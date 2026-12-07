@@ -1,4 +1,13 @@
 # A Nation Asunder for Hex of Steel
+
+## Chickamauga 0.9 · integrated PC test build
+
+**[Download the complete test package](https://github.com/garrettmbf-sudo/hex-of-steel-civil-war/archive/f56601a85f00aa4876218dd0989df4921526b66a.zip)** · [Install and Steam checklist](dist/Chickamauga%200.9%20install.md) · [Packaging verification](dist/Chickamauga%200.9%20assembly%20checks.md)
+
+One private download replaces seven manual downloads: two native Chickamauga scenarios with the current wagon parks, corrected Painted Atlas, period sounds and named counters, plus Field Desk, Field Rules, Landscape and Field Fire. The package offers a no-DLL fallback. The new Windows preparation script verifies all packaged files before exposing the ready mod and never writes to the game's directories. This is the first combined build; the combined Harmony setup still needs a Steam client run. Do not merge it into an older install.
+
+The notes below preserve earlier development milestones and are not the current installation path.
+
 ## Chickamauga Painted Atlas 0.8.0 · native PC preview
 
 **Install the Field Desk extension to see the new interface inside Hex of Steel.** This is a native mod, not a separate game or a reskin of all Hex of Steel. Steam 8.5.2 launched an older 0.4 build. This package passed authoring SDK and independent native-save checks; the new interface has not yet been inspected in Steam.
