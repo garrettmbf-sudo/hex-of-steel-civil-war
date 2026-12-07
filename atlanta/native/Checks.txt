@@ -1,5 +1,5 @@
-Offline authoring and native SDK checks, 0.1.0:
-GOG - Atlanta 1864 - Opening Preview - Union: 8040 hexes; 47494 native links; 253 water, 5 crossings, 182 railroad, 0 works; 12 depots; 37 opening counters; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.
-GOG - Atlanta 1864 - Opening Preview - Confederate: 8040 hexes; 47494 native links; 253 water, 5 crossings, 182 railroad, 0 works; 12 depots; 37 opening counters; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.
-All 633 closed river edges are represented by native water cells. Four conditional crossing sites remain closed.
-No in-game launch, AI turn, movement action, or live graphics test performed.
+GOG - Atlanta 1864 - Campaign Preview - Union: 8040 hexes; 47494 native links; 254 water, 5 crossings, 197 railroad, 0 works; 12 depots; 37 opening counters / 6 dated reinforcements; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.
+GOG - Atlanta 1864 - Campaign Preview - Confederate: 8040 hexes; 47494 native links; 254 water, 5 crossings, 197 railroad, 0 works; 12 depots; 37 opening counters / 6 dated reinforcements; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.
+PASS: 122 entry-rule checks, 196 registered rail edges, all six formations delivered once in a 135-round closure/reopen exercise.
+Native SDK event schema + IL audit: stock date guards precede consumption; images and launch not tested.
+Harmony build: see documented System.Net.Http reference warning. Only the authored plugin is distributed.

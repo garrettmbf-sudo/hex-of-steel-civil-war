@@ -1,6 +1,6 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Stage 3: native opening preview.** [Download 0.1](dist/Atlanta%201864%20-%20Native%20Opening%200.1.zip) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios, not a finished or balanced campaign. The map survey below remains the geographic reference.
+**Stage 4: native campaign preview.** [Download 0.2](dist/Atlanta%201864%20-%20Native%20Campaign%200.2.zip) · [Reinforcement rules and provenance](arrivals/README.md) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios with later conditional arrivals, not a finished or balanced campaign. The map survey below remains the geographic reference.
 
 ## Registered theater
 
@@ -37,5 +37,5 @@ python atlanta/tests/verify-geography.py
 python atlanta/tests/verify-corridors.py
 ```
 
-Next development gate: complete verified later arrivals, extend the geographic survey and period artwork, and improve the operational opening and sustained opposition. Native scenarios have passed offline checks; no Steam playthrough has been performed.
+Next development gate: extend the geographic survey and period artwork, broaden late-campaign coverage, and improve sustained opposition. Native scenarios have passed offline checks; no Steam playthrough has been performed.
 

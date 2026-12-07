@@ -201,12 +201,29 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
     var e=RuntimeHelpers.GetUninitializedObject(T("Event"));
     Set(e,"ID",events.Count+1);Set(e,"Group","None");Set(e,"Chance",100);Set(e,"CheckDate",d);Set(e,"DontCheckBeforeDate",d);
     Collection(e,"EventActions");Collection(e,"VPsToBeLost");
-    Set(e,"Name","Arrival: "+Get(u,"CustomName"));Set(e,"MasterPlayer",C(side));Set(e,"CheckType","TURN_COUNT");
-    Set(e,"TurnBasedEvent",true);Set(e,"CheckTurnCount",N(r,"Round"));Set(e,"MaxExecutions",1);Set(e,"ExecutionsLeft",1);
+    Set(e,"Name","GOG Reinforcement: "+Get(u,"CustomName"));Set(e,"MasterPlayer",C(side));Set(e,"CheckType","TURN_COUNT");
+    Set(e,"TurnBasedEvent",true);Set(e,"CheckTurnCount",N(r,"Round"));Set(e,"DontCheckBeforeTurnCount",32767);Set(e,"MaxExecutions",1);Set(e,"ExecutionsLeft",1);
     var act=New("EventAction");Set(act,"Type","SPAWN_UNIT");Set(act,"TargetPlayerName1",P(side));
     Set(act,"PosX",N(c,"X"));Set(act,"PosY",N(c,"Y"));Set(act,"Unit",u);Set(act,"UnitName",name);Set(act,"UnitCountry",C(side));
     ((IList)Get(e,"EventActions")).Add(act);events.Add(e);
-    Verify((bool)T("Event").GetMethod("IsEventReady",ins).Invoke(e,new object[]{false}),"Rejected arrival");
+    var ready=T("Event").GetMethod("IsEventReady",ins);
+    Verify((bool)ready.Invoke(e,new object[]{false}),"Native event schema rejected the reinforcement");
+    // Inspect the official assembly without executing Unity/Photon calls.
+    // Stock process must read both date guards before RemoveExecution.
+    var eventType=T("Event");
+    var il=tm.GetMethod("ProcessSingleEvent",ins).GetMethodBody().GetILAsByteArray();
+    int Call(MethodInfo target) {
+      int token=target.MetadataToken;
+      for(int j=0;j+4<il.Length;j++)
+        if((il[j]==0x28||il[j]==0x6f)&&BitConverter.ToInt32(il,j+1)==token)return j;
+      return -1;
+    }
+    int dueGuard=Call(eventType.GetProperty("CheckTurnCount").GetMethod);
+    int holdGuard=Call(eventType.GetProperty("DontCheckBeforeTurnCount").GetMethod);
+    int spend=Call(eventType.GetMethod("RemoveExecution",ins));
+    Verify(dueGuard>=0&&holdGuard>=0&&spend>holdGuard&&spend>dueGuard,"Stock scheduler has no guarded stock slot");
+    Verify(N(r,"Round")>=2&&N(r,"Round")<=135&&I(e,"ExecutionsLeft")==1&&
+      I(e,"DontCheckBeforeTurnCount")==32767&&!B(act,"Processed"),"Unprotected arrival or wrong schedule");
    }else{
     Verify(Get(tile,"GroundUnit")==null,"Stacked opening placement "+name);
     Set(tile,"GroundUnit",u);((IList)Get(sideMap[side],"ListOfUnits")).Add(u);opening++;
@@ -217,7 +234,7 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  using var stream=File.Create(Path.Combine(mod,"Maps",title+".sav"));
  using var zip=new DeflateStream(stream,CompressionLevel.Optimal);
  new BinaryFormatter().Serialize(zip,g);
- Verify(opening>=33,"Opening roster truncated");
- Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.");
+ Verify(opening==37&&events.Count==6,"Opening roster or arrivals truncated");
+ Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count} dated reinforcements; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.");
 }
 

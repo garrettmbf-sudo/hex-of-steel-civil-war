@@ -1,9 +1,11 @@
 {
   "cells": 8040,
   "opening_formations": 37,
+  "later_formations": 6,
+  "rome_branch_cells": 15,
   "roads": 96,
-  "rails": 182,
-  "water": 253,
+  "rails": 197,
+  "water": 254,
   "bridge_tiles": {
     "2505": "resaca-rail",
     "4315": "gillem",

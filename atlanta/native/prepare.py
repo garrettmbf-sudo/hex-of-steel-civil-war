@@ -2,7 +2,8 @@
 Usage: python prepare.py ATLANTA_ROOT AUTHORED_CHICKAMAUGA_MOD BUILD_DIRECTORY
 No proprietary client assets or DLLs are copied.
 """
-import csv, json, math, sys, shutil
+import csv, json, math, sys, shutil, heapq
+from datetime import date
 from pathlib import Path
 from collections import defaultdict
 try:
@@ -20,6 +21,8 @@ from PIL import Image, ImageDraw, ImageFont
 root, art, out = (Path(a).resolve() for a in sys.argv[1:])
 atlas=json.loads((root/'geography/registered-corridors.json').read_text())
 base=json.loads((root/'geography/registered-theater.json').read_text())
+reinforcements=json.loads(Path(__file__).with_name('reinforcements.json').read_text())
+rome_line=json.loads(Path(__file__).with_name('rome-rail.json').read_text())
 opening=json.loads(Path(__file__).with_name('opening.json').read_text())
 xy=[v[:2] for v in base['cells_easting_northing_height_m']]
 ht=base['height']; n=len(xy)
@@ -49,7 +52,7 @@ for side,new in countries.items():
     (mod/'Graphics/Units'/new).mkdir(exist_ok=True)
     shutil.copytree(art/'Graphics/Flags'/old,mod/'Graphics/Flags'/new,dirs_exist_ok=True)
 shutil.copytree(art/'Sounds',mod/'Sounds',dirs_exist_ok=True)
-(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.1.0','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native development preview. May 7 deployments, surveyed full theatre and provisional balance.'},indent=2)+'\n')
+(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.2.0','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native development preview. May 7 deployments, surveyed full theatre and provisional balance. Optional HarmonyCore activates conditional reinforcement waves.'},indent=2)+'\n')
 roads={i for r in atlas['roads'].values() for i in r['cells']}
 rail_sequences={k:list(v['cells']) for k,v in atlas['rail'].items()}
 # A triangle in the native Etowah raster would let units bypass the bridge
@@ -72,6 +75,45 @@ closed_edges=set(wet)-set(open_edges)
 neighbors=defaultdict(set)
 for a,b in closed_edges:neighbors[a].add(b);neighbors[b].add(a)
 labels={'chattanooga':('us',6),'ringgold':('us',3),'dalton':('cs',2),'resaca':('cs',2),'rome':('cs',2),'kingston':('cs',2),'cartersville':('cs',2),'marietta':('cs',3),'atlanta':('cs',8),'east-point':('cs',3),'jonesborough':('cs',3),'lovejoy':('cs',3)}
+# Rome Railroad diverges at Kingston. Fit the old registered track to
+# contiguous north-bank cells; crossing the Etowah to trace a curve is illegal.
+def axial(i):
+    x,y=divmod(i,ht);return y-(x+1)//2,x
+cell_id={axial(i):i for i in range(n)}
+def near(i):
+    q,r=axial(i)
+    return (cell_id[k] for dq,dr in ((0,1),(1,0),(1,-1),(0,-1),(-1,0),(-1,1)) if (k:=(q+dq,r+dr)) in cell_id)
+projected=[projection(*p) for p in rome_line['lonlat']]
+samples=projected[:]
+for a,b in zip(projected,projected[1:]):
+    for t in (.2,.4,.6,.8):samples.append((a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])))
+rome=base['places']['rome']['cell']
+kingston=base['places']['kingston']['cell']
+if kingston not in rails:
+    kingston=min(rails,key=lambda i:math.dist(xy[i],xy[kingston]))
+constraints={i:min(math.dist(xy[i],p) for p in samples) for i in range(n)
+             if 666000<xy[i][0]<691000 and 3785000<xy[i][1]<3799000}
+q=[(0.,rome)]; costs={rome:0.}; previous={}
+while q:
+    best,a=heapq.heappop(q)
+    if best!=costs[a]:continue
+    if a==kingston:break
+    for b in near(a):
+        e=tuple(sorted((a,b)))
+        if e in wet or constraints.get(b,100000)>2600:continue
+        score=best+1+(constraints[b]/1000)**2
+        if score<costs.get(b,float('inf')):
+            costs[b]=score;previous[b]=a;heapq.heappush(q,(score,b))
+assert kingston in previous,'No contiguous dry Rome Railroad'
+route=[kingston]
+while route[-1]!=rome:route.append(previous[route[-1]])
+rail_sequences['Rome Railroad']=route[::-1];rails.update(route)
+chatt=base['places']['chattanooga']['cell']
+if chatt not in rails:
+    attach=[i for i in near(chatt) if i in rails and tuple(sorted((chatt,i))) not in wet]
+    assert attach
+    rail_sequences['Chattanooga depot lead']=[chatt,min(attach,key=lambda i:math.dist(xy[chatt],xy[i]))]
+    rails.add(chatt)
 places={v['cell']:{'name':v['name'],'owner':labels[k][0],'value':labels[k][1], 'primary':k=='atlanta'} for k,v in base['places'].items() if k in labels}
 forced=rails|set(places)
 open_banks={i for e in open_edges for i in e}
@@ -124,20 +166,40 @@ font_dir=Path('/usr/share/fonts/truetype/dejavu')
 def fnt(px):
     p=font_dir/'DejaVuSans-Bold.ttf'
     return ImageFont.truetype(str(p),px) if p.exists() else ImageFont.load_default()
-for side,id,label,parent,typ,lon,lat in opening['formations']:
+union_start=base['places']['chattanooga']['cell']
+ringgold=base['places']['ringgold']['cell']
+gate_cells={'rome':rome,'kingston':kingston, 'chattanooga':union_start,'ringgold':ringgold}
+assert all(gate_cells[k] in rails and gate_cells[k] not in blocked for k in gate_cells),[(k,v,v in rails,v in blocked,v in places) for k,v in gate_cells.items()]
+assert all(gate_cells[k] in places for k in gate_cells)
+staged={}; records=[]
+all_formations=list(opening['formations'])
+start=date.fromisoformat(reinforcements['opening'])
+for wave in reinforcements['groups']:
+    due=(date.fromisoformat(wave['available'])-start).days+1
+    for id,label,parent,typ in wave['formations']:
+        assert id not in staged
+        all_formations.append([wave['side'],id,label,parent,typ,None,None])
+        staged[id]=(due,gate_cells[wave['source_depot']],gate_cells[wave['alternate_depot']])
+for side,id,label,parent,typ,lon,lat in all_formations:
     country=countries[side]
     old='ANA Union' if side=='us' else 'ANA Confederacy'
     row=next(u for u in units if u['Country']==old and role(u)==typ)
     key=prefix+label+' ['+id+']'
     hp,dmg,mp,ammo=profile[typ]
     rules.append({**row,'Name':key,'Country':country,'MaxHP':hp,'SoftDamage':dmg,'MaxMP':mp,'MaxAmmo':ammo,'Range':2 if typ=='Artillery' else 1})
-    at=projection(lon,lat)
-    candidates=[i for i,c in enumerate(cells) if c.get('Owner')==side and i not in used and c['Kind']!='River']
-    ix=min(candidates,key=lambda i:math.dist(at,xy[i]))
-    error=math.dist(at,xy[ix])
-    if error>3400:raise ValueError(f'Formation outside its assembly area: {label} {error}')
-    used.add(ix)
-    deployed.append({'Name':key,'Pos':str(ix),'Side':side,'Type':typ,'Round':1,'Formation':parent,'AssemblyErrorM':round(error)})
+    if id in staged:
+        due,ix,alt=staged[id];error=0
+        assert cells[ix]['Owner']==side and cells[alt]['Owner']==side
+        records.append(f'{key}|{country}|{due}|{ix}|{alt}')
+    else:
+        due=1
+        at=projection(lon,lat)
+        candidates=[i for i,c in enumerate(cells) if c.get('Owner')==side and i not in used and c['Kind']!='River']
+        ix=min(candidates,key=lambda i:math.dist(at,xy[i]))
+        error=math.dist(at,xy[ix])
+        if error>3400:raise ValueError(f'Formation outside its assembly area: {label} {error}')
+        used.add(ix)
+    deployed.append({'Name':key,'Pos':str(ix),'Side':side,'Type':typ,'Round':due,'Formation':parent,'AssemblyErrorM':round(error)})
     folder=art/'Graphics/Units'/old
     dest=mod/'Graphics/Units'/country/(key+'.png')
     if typ!='HQ':
@@ -153,10 +215,13 @@ for side,id,label,parent,typ,lon,lat in opening['formations']:
         im.save(dest)
 save_csv(mod/'CSV/Units.csv',uf,rules)
 date='1864-05-07'
-scenario={'Key':'Opening Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Full theater, first-pass May 7 assembly areas. Terrain relief and counters are provisional. No historical battle is forced. Use this as a development preview, not a balanced release.',
-    'Date':date,'Columns':base['width'],'Rows':base['height'],'Days':1,'Turns':135,'First':'us','Deadline':'Atlanta','Stores':{'us':0,'cs':0},'RailStart':rail_sequences['Western & Atlantic'][0], 'RailEnd':rail_sequences['Macon & Western'][-1], 'RailBridges':[i for i,k in bridge_by_cell.items() if gates[k]['type']=='rail_bridge'],'Cells':cells,'Units':deployed}
+scenario={'Key':'Campaign Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Full theater, first-pass May 7 assembly areas. Terrain relief and counters are provisional. No historical battle is forced. HarmonyCore enables six conditional reinforcement arrivals; without it those units stay off-board. Use this as a development preview, not a balanced release.',
+    'Date':date,'Columns':base['width'],'Rows':base['height'],'Days':1,'Turns':135,'First':'us','Deadline':'Atlanta','Stores':{'us':0,'cs':0},'RailStart':chatt, 'RailEnd':rail_sequences['Macon & Western'][-1], 'RailBridges':[i for i,k in bridge_by_cell.items() if gates[k]['type']=='rail_bridge'],'Cells':cells,'Units':deployed}
 (source/'native-maps.json').write_text(json.dumps([scenario],separators=(',',':'))+'\n')
-report={'cells':n,'opening_formations':len(deployed),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact'],
+rail_edges={tuple(sorted((a,b))) for path in rail_sequences.values() for a,b in zip(path,path[1:])}
+assert all((e not in wet or e in open_edges) and not set(e)&blocked for e in rail_edges)
+(source/'arrivals.txt').write_text('\n'.join(records+[f'edge|{a}|{b}' for a,b in sorted(rail_edges)])+'\n',encoding='utf8')
+report={'cells':n,'opening_formations':len(used),'later_formations':len(records),'rome_branch_cells':len(route),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact'],
  'native_etowah_approach_adjustment':{'survey_cell':4456,'native_cell':4390}, 'bank_approximation_edges':[{'a':a,'b':b,'rivers':wet[a,b]} for a,b in sorted(uncovered)],
  'source_note':'Tile based approximation; uncovered edges are known differences from geographic bank control. See native README.'}
 (source/'native-map-report.json').write_text(json.dumps(report,indent=2)+'\n')

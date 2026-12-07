@@ -1,0 +1,27 @@
+{
+  "scope":"First three documented reinforcement groups. Coordinates of final historical rendezvous are not spawn coordinates.",
+  "opening":"1864-05-07",
+  "groups":[
+    {
+      "id":"polk", "side":"cs", "available":"1864-05-12",
+      "sources":["https://www.resacabattlefield.org/FoRBefore.htm","https://www.nps.gov/kemo/learn/historyculture/confederate-order-of-battle.htm","https://history.army.mil/portals/143/Images/Publications/catalog/75-13.pdf"],
+      "note":"Loring's division concentrated by May 12 in the Resaca account. This is an availability date for the grouped counter, not the date every component arrived. Polk's staff is grouped with it.",
+      "source_depot":"rome", "alternate_depot":"kingston",
+      "formations":[["polk","Leonidas Polk","Army of Mississippi","HQ"],["loring","Loring’s Division","Army of Mississippi","Infantry"]]
+    },
+    {
+      "id":"french", "side":"cs", "available":"1864-05-16",
+      "sources":["https://www.georgiahistory.com/ghmi_marker_updated/frenchs-div-at-rome/","https://dlg.usg.edu/record/dlg_ghm_frenchs-div"],
+      "note":"French was at Rome by May 16 and did not fight at Resaca. Movement from Rome is not scripted.",
+      "source_depot":"rome", "alternate_depot":"kingston",
+      "formations":[["french","French’s Division","Army of Mississippi","Infantry"]]
+    },
+    {
+      "id":"blair", "side":"us", "available":"1864-06-08",
+      "sources":["https://history.army.mil/portals/143/Images/Publications/catalog/75-13.pdf","https://www.gutenberg.org/files/5852/5852-h/5852-h.htm","https://www.nps.gov/kemo/learn/historyculture/union-order-of-battle.htm"],
+      "note":"Sherman places Blair with two divisions at Acworth on June 8. The scenario makes them available at the Federal rear from that date; no teleport to Acworth. The fourth division is labeled by number rather than assuming its late-July commander on arrival.",
+      "source_depot":"chattanooga", "alternate_depot":"ringgold",
+      "formations":[["blair","Francis P. Blair Jr.","XVII Corps","HQ"],["leggett","Leggett’s Division","XVII Corps","Infantry"],["seventeenth-four","4th Division, XVII Corps","XVII Corps","Infantry"]]
+    }
+  ]
+}
