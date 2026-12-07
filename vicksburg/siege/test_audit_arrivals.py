@@ -1,6 +1,7 @@
 """Regression tests for the Vicksburg arrival audit's route guarantees."""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import shutil
@@ -8,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -66,7 +68,7 @@ class ArrivalRouteTests(unittest.TestCase):
 class NativePackageTests(unittest.TestCase):
     def setUp(self) -> None:
         self.root = SCRIPT.parents[2]
-        self.full = self.root / "vicksburg/dist/Vicksburg 1863 - Native Mod 0.5.zip"
+        self.full = self.root / "vicksburg/dist/Vicksburg 1863 - Native Mod 0.6.zip"
 
     def test_package_checks_both_native_campaigns(self) -> None:
         result = subprocess.run(
@@ -77,7 +79,7 @@ class NativePackageTests(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout)["nativeArrivalEventsChecked"], 54)
 
     def test_packages_with_different_siege_dlls_fail(self) -> None:
-        patch = self.root / "vicksburg/dist/Vicksburg 0.5 - Reinforcement Roads Update.zip"
+        patch = self.root / "vicksburg/dist/Vicksburg 0.6 - First Convoy Update.zip"
         with tempfile.TemporaryDirectory() as tmp:
             changed = Path(tmp) / "changed.zip"
             with ZipFile(patch) as source, ZipFile(changed, "w") as target:
@@ -93,6 +95,29 @@ class NativePackageTests(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("full mod and update packages contain different siege DLLs", result.stderr)
+
+    def test_native_event_with_renamed_prefix_fails_even_with_matching_digest(self) -> None:
+        title = "ANA - Vicksburg 1863 - Campaign - Union"
+        with tempfile.TemporaryDirectory() as tmp:
+            patched = Path(tmp) / "renamed.zip"
+            with ZipFile(self.full) as source, ZipFile(patched, "w") as target:
+                for item in source.infolist():
+                    blob = source.read(item)
+                    if item.filename == f"ANA-Vicksburg/Maps/{title}.sav":
+                        raw = zlib.decompress(blob, -15)
+                        self.assertEqual(raw.count(b"Arrival: Hovey Division"), 1)
+                        raw = raw.replace(b"Arrival: Hovey Division", b"Delayed: Hovey Division")
+                        encoder = zlib.compressobj(wbits=-15)
+                        blob = encoder.compress(raw) + encoder.flush()
+                        digest = hashlib.sha256(blob).hexdigest()
+                    target.writestr(item.filename, blob)
+            verification = Path(tmp) / "Verification.json"
+            data = json.loads((self.root / "vicksburg/Verification.json").read_text())
+            data[title]["sha256"] = digest
+            verification.write_text(json.dumps(data))
+            schedule = self.root / "vicksburg/siege/Siege/arrivals.txt"
+            with self.assertRaisesRegex(ValueError, "runtime event prefix"):
+                AUDIT.audit_native_campaigns(patched, schedule, verification, None)
 
     def test_valid_but_wrong_arrival_day_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

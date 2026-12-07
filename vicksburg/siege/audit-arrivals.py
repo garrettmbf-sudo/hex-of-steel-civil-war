@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent standard-library audit for Vicksburg 0.5 arrival routing."""
+"""Offline audit for Vicksburg arrival routing and shipping packages."""
 from __future__ import annotations
 
 import argparse
@@ -19,11 +19,13 @@ BOARD_SIZE = 63 * 73
 MOD_DLL = "ANA-Vicksburg/Libraries/Ana.VicksSiege.dll"
 FULL_DLL = "Optional-Harmony/Libraries/Ana.VicksSiege.dll"
 COUNTRIES = {"us": "ANA Union", "cs": "ANA Confederacy"}
-PATCH_FILES = {
-    MOD_DLL,
-    "ARRIVALS.md",
-    "Arrival-Checks.txt",
-}
+# Native enum values used by the pinned authoring SDK.
+TURN_COUNT = 1
+SPAWN_UNIT = 4
+PATCH_DOCUMENTS = (
+    ("ARRIVALS.md", "Arrival-Checks.txt"),  # 0.5
+    ("RELIEF.md", "Relief-Checks.txt"),       # 0.6
+)
 
 
 def require(condition: bool, message: str) -> None:
@@ -179,9 +181,18 @@ def audit_native_campaigns(
                 name = f(action, "UnitName")
                 require(name in expected and name not in seen,
                         f"{title}: foreign or duplicate native arrival: {name}")
+                prefix = f(event, "Name")
+                require(isinstance(prefix, str) and prefix.startswith("Arrival: "),
+                        f"{title}: runtime event prefix missing for {name}")
+                due = f(event, "CheckTurnCount")
+                gate = f(event, "DontCheckBeforeTurnCount")
+                require(f(event, "CheckType") == TURN_COUNT and 0 <= gate <= due,
+                        f"{title}: wrong turn trigger or retry gate for {name}")
+                require(f(action, "Type") == SPAWN_UNIT and f(action, "Processed") is False,
+                        f"{title}: {name} is not an unprocessed spawn action")
                 x, y = f(action, "PosX"), f(action, "PosY")
                 require(0 <= x < 63 and 0 <= y < 73, f"{title}: out-of-bounds arrival: {name}")
-                actual = (f(action, "UnitCountry"), f(event, "CheckTurnCount"), x * 73 + y)
+                actual = (f(action, "UnitCountry"), due, x * 73 + y)
                 require(actual == expected[name],
                         f"{title}: native arrival differs for {name}: "
                         f"country, round, hex {actual!r}; expected {expected[name]!r}")
@@ -196,19 +207,19 @@ def audit_native_campaigns(
 
 
 def audit_patch(root: Path, patch_path: Path) -> dict[str, object]:
-    expected_readme = (root / "vicksburg" / "ARRIVALS.md").read_bytes()
-    expected_checks = (root / "vicksburg" / "Arrival-Checks.txt").read_bytes()
     with ZipFile(patch_path) as archive:
         require(archive.testzip() is None, "update archive CRC check failed")
         names = [info.filename for info in archive.infolist() if not info.is_dir()]
         require(len(names) == len(set(names)), "duplicate paths in update archive")
         files = set(names)
-        require(files == PATCH_FILES, f"unexpected update files: {sorted(files)}")
+        docs = next((pair for pair in PATCH_DOCUMENTS if files == {MOD_DLL, *pair}), None)
+        require(docs is not None, f"unexpected update files: {sorted(files)}")
+        note, checks = docs
         dll = archive.read(MOD_DLL)
         require(dll[:2] == b"MZ", "update DLL has no PE header")
-        require(archive.read("ARRIVALS.md") == expected_readme,
+        require(archive.read(note) == (root / "vicksburg" / note).read_bytes(),
                 "update note differs from the branch source")
-        require(archive.read("Arrival-Checks.txt") == expected_checks,
+        require(archive.read(checks) == (root / "vicksburg" / checks).read_bytes(),
                 "check report differs from the branch source")
     return {
         "bytes": patch_path.stat().st_size,

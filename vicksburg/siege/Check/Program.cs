@@ -111,8 +111,22 @@ a.Advance(51,true,false,48);
 Check(a.Loads==0&&a.IsolatedDays==21&&a.SpentDays==1&&a.MoraleCost==11&&a.SupplyCap==0,"zero stocks stop issue and erode morale");
 Check(Magazine.Decode(a.Encode(),out var restarted)&&restarted.Encode()==a.Encode(),"encoded fields round-trip");
 Check(!Magazine.Decode("1|43|999|1|0|13|1|0",out _)&&!Magazine.Decode("invalid",out _),"corrupt save ledger rejected");
-Check(restarted.Advance(52,true,true,48)&&restarted.Loads==2&&restarted.SupplyCap==100&&restarted.MoraleCost==0,
+Check(restarted.Advance(52,true,true,48)&&restarted.Loads==2&&restarted.SupplyCap==35&&restarted.MoraleCost==6,
     "restoring the road brings a small shipment, not full restock");
+Check(restarted.CanIssue&&restarted.SourceOutput==.35f,"first convoy permits limited depot issue only");
+var relief=Magazine.Opening(10);
+for(int day=11;day<=24;day++)relief.Advance(day,true,false,95);
+Check(!relief.CanIssue&&relief.SourceOutput==0f,"an empty city cannot act as a stock supply depot");
+for(int day=25;day<=32;day++){
+ Check(relief.Advance(day,true,true,95)&&relief.Loads==day-24&&relief.SupplyCap==35&&relief.MoraleCost==6,
+     "heavy garrison consumes most of the daily shipment, relief day "+day);
+}
+Check(Magazine.Decode(relief.Encode(),out var restoredRelief)&&restoredRelief.SupplyCap==35,
+    "partial relief stays rationed after reload");
+Check(restoredRelief.Advance(33,true,true,95)&&restoredRelief.Loads==9&&restoredRelief.SupplyCap==100&&
+    restoredRelief.MoraleCost==0&&restoredRelief.SourceOutput==.82f,"normal supply resumes once reserve is rebuilt");
+Check(restoredRelief.Advance(34,true,false,95)&&restoredRelief.Loads==6&&restoredRelief.SupplyCap==35,
+    "losing the reopened road sends the garrison back to rationing");
 restarted.Advance(53,false,false,48);
 Check(restarted.Loads==0&&!restarted.Held&&restarted.MoraleCost==0,"lost city doesn't feed former garrison");
 restarted.Advance(54,true,false,48);

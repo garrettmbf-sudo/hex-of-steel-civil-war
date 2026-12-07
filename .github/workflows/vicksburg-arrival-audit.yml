@@ -30,5 +30,5 @@ jobs:
       - name: Audit native campaigns and both shipping archives
         run: >-
           python vicksburg/siege/audit-arrivals.py
-          --full-zip "vicksburg/dist/Vicksburg 1863 - Native Mod 0.5.zip"
-          --patch-zip "vicksburg/dist/Vicksburg 0.5 - Reinforcement Roads Update.zip"
+          --full-zip "vicksburg/dist/Vicksburg 1863 - Native Mod 0.6.zip"
+          --patch-zip "vicksburg/dist/Vicksburg 0.6 - First Convoy Update.zip"
