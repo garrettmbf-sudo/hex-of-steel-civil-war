@@ -25,4 +25,4 @@ jobs:
       - name: Run arrival regression tests
         run: python -m unittest discover -s vicksburg/siege -p 'test_*.py' -v
       - name: Audit Vicksburg 0.5 sources and update package
-        run: python vicksburg/siege/audit-arrivals.py --patch-zip "dist/Vicksburg 0.5 - Reinforcement Roads Update.zip"
+        run: python vicksburg/siege/audit-arrivals.py
