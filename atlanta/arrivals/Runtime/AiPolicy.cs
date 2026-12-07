@@ -45,6 +45,7 @@ namespace GatesOfGeorgia {
         static readonly string[] northernReserve={"cleburne","bate"};
         static readonly string[] southernReserve={"french","loring","walker"};
         static readonly string[] easternReserve={"stevenson","stewart"};
+        public bool IsRailGuard(string name)=>guard.Contains(Key(name));
         public bool Assigned(string name,string side) {
             var k=Key(name);
             return side==DepotBook.Union?

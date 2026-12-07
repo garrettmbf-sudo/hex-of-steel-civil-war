@@ -1,0 +1,14 @@
+PASS: 41 Atlanta objective checks: alternative routes, native legal steps, closed/repaired-route regression and the actual Chattanooga–Dalton–Resaca rail graph.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 2505, detour estimate increases 135 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 4315, detour estimate increases 11 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 4457, detour estimate increases 29 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 4517, detour estimate increases 9 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 6014, detour estimate increases beyond search budget.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: actual native board, rail-and-wagon crossings and reachable Atlanta.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 2505, detour estimate increases 135 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 4315, detour estimate increases 11 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 4457, detour estimate increases 29 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 4517, detour estimate increases 9 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 6014, detour estimate increases beyond search budget.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: actual native board, rail-and-wagon crossings and reachable Atlanta.
+Harmony DLL compiled against the pinned official SDK; patch ZIP passed integrity validation. No live game client was run.

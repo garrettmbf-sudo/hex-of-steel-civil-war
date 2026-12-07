@@ -7,5 +7,6 @@
     <Compile Include="../Runtime/ArrivalReceipt.cs" Link="ArrivalReceipt.cs" />
     <Compile Include="../Runtime/RailSupply.cs" Link="RailSupply.cs" />
     <Compile Include="../Runtime/Observation.cs" Link="Observation.cs" />
+      <Compile Include="../Runtime/RouteProgress.cs" Link="RouteProgress.cs" />
   </ItemGroup>
 </Project>

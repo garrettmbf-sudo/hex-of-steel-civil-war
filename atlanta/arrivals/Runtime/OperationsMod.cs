@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
@@ -59,6 +60,26 @@ internal sealed class GatesOperationsMod {
     }
     static bool Passable(Tile t)=>t!=null&&t.enumType!=TileTypes.RIVER&&
         t.enumType!=TileTypes.SEA&&!t.IsBridgeDestroyed;
+    static IEnumerable<int> NeighborIds(Tile t){
+        if(t?.neighbours==null)yield break;
+        foreach(var n in t.neighbours)if(n!=null)yield return IdOf(n);
+    }
+    static int RoutePick(Map m,int from,int goal,List<RailIntent.Step> candidates,Player army){
+        var required=candidates.Where(s=>!s.Threatened).Select(s=>s.Id).Append(from);
+        int Cost(int cell){
+            var t=At(m,cell);
+            if(!Passable(t)||t.enumType==TileTypes.MOUNTAIN||t.enumType==TileTypes.MARSH)return -1;
+            // A known enemy inside an objective does not erase the objective;
+            // the stock AI must still resolve contact. Other visible enemies
+            // interrupt this forecast. Never consult hidden occupiers.
+            if(cell!=goal&&RailIntent.VisibleEnemy(t.isVisible,()=>t.GroundUnit is Unit u&&
+               !u.IsDead&&u.OwnerPlayer!=null&&army.IsAtWarWith(u.OwnerPlayer)))return -1;
+            return Math.Max(1,(int)t.MPCost);
+        }
+        var costs=RouteProgress.Remaining(EntryRules.Width*EntryRules.Height,goal,required,
+            i=>NeighborIds(At(m,i)),Cost);
+        return RouteProgress.Pick(from,costs,candidates);
+    }
     static void Suggest(UnitGO __0,ref TileGO __result,bool ____goingForRepair,
         bool ____ignoreOrder,TileGO ____VPGOfromNeighbourGoal) {
         var native=__result;
@@ -107,6 +128,7 @@ internal sealed class GatesOperationsMod {
             var objective=At(m,aim.Cell);
             int now=Utils.GetHeuristicDistance(origin,objective);
             if(now<=0)return;
+            bool routeAware=army.Country==DepotBook.Union;
             var moves=new Dictionary<int,TileGO>();var steps=new List<RailIntent.Step>();
             foreach(var tileGO in __0.listOfpotentialTiles){
                 var t=tileGO?.tile;
@@ -117,12 +139,22 @@ internal sealed class GatesOperationsMod {
                 int i=IdOf(t);
                 if(moves.ContainsKey(i))continue;
                 int remaining=Utils.GetHeuristicDistance(t,objective);
-                if(remaining>=now)continue;
+                if(!routeAware&&remaining>=now)continue;
                 moves.Add(i,tileGO);
                 steps.Add(new RailIntent.Step(i,remaining,t.MPCost,t.Railroad||t.Type=="Road",
                     t.isVisible&&t.IsVictoryPoint&&t.ownerPlayer?.isAtWarWithCurrentPlayer==true,EnemyNear(t,1)));
             }
-            int chosen=RailIntent.PickStep(now,steps);
+            if(steps.Count==0||!steps.Any(s=>!s.Threatened))return;
+            int from=IdOf(origin);
+            int chosen=routeAware?RoutePick(m,from,aim.Cell,steps,army):RailIntent.PickStep(now,steps);
+            // An unworkable flank is optional, not a reason to stall. Only a
+            // sustained formation retries the onward route; otherwise keep stock
+            // repair/recovery rather than asking a depleted column to press on.
+            if(chosen<0&&routeAware&&aim.Id!="atlanta"&&
+               aim.Id!="chattanooga"&&aim.Id!="ringgold"&&
+               !Own(policy.Get("atlanta").Cell)&&u.SupplyPercentage>=70&&
+               !policy.IsRailGuard(u.Name))
+                chosen=RoutePick(m,from,policy.Get("atlanta").Cell,steps,army);
             if(chosen>=0&&moves.TryGetValue(chosen,out var step))__result=step;
         }catch(Exception e){
             suspended=true;__result=native;
