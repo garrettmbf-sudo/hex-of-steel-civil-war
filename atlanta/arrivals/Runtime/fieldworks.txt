@@ -1,0 +1,6 @@
+5394|New Hope Church|GOG Woodland Road|12|22
+5329|Pickett’s Mill|GOG Woodland|20|30
+5338|Little Kennesaw|GOG Wooded Ridge|24|34
+5471|Cheatham Hill|GOG Meadow|0|10
+6145|Turner’s Ferry Line|GOG Meadow|0|10
+6484|Atlanta Exterior Line|GOG Meadow|0|10

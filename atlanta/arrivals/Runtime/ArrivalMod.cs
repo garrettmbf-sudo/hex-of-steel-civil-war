@@ -19,6 +19,7 @@ public sealed class GatesArrivalMod : GameModification {
     GatesWorksArt worksArt;
     GatesObservationMod observation;
     GatesReplacementMod replacements;
+    GatesFieldworkMod fieldworks;
     public GatesArrivalMod(Mod mod):base(mod){}
     static MethodInfo Hook(string name,params Type[] args) {
         var m=AccessTools.Method(typeof(TurnManager),name,args);
@@ -43,11 +44,12 @@ public sealed class GatesArrivalMod : GameModification {
             worksArt=new GatesWorksArt();worksArt.Start(mod.InstallLocation);
             observation=new GatesObservationMod();observation.Start();
             replacements=new GatesReplacementMod();replacements.Start();
+            fieldworks=new GatesFieldworkMod();fieldworks.Start();
         } catch(Exception e) {
             OnModUnloaded(); Debug.Log("Gates of Georgia arrivals unavailable; staged formations stay off-board. "+e.Message);
         }
     }
-    public override void OnModUnloaded() {replacements?.Stop();replacements=null;observation?.Stop();observation=null;worksArt?.Stop();worksArt=null;terrain?.Stop();terrain=null;campaignReturn?.Stop();campaignReturn=null;operations?.Stop();operations=null;depotRules?.Stop();depotRules=null;harmony?.UnpatchAll(PatchId);harmony=null;rules=null;}
+    public override void OnModUnloaded() {fieldworks?.Stop();fieldworks=null;replacements?.Stop();replacements=null;observation?.Stop();observation=null;worksArt?.Stop();worksArt=null;terrain?.Stop();terrain=null;campaignReturn?.Stop();campaignReturn=null;operations?.Stop();operations=null;depotRules?.Stop();depotRules=null;harmony?.UnpatchAll(PatchId);harmony=null;rules=null;}
     static Map MapNow(){
         var d=GameData.Instance;var m=d?.map;
         return m!=null&&rules!=null&&EntryRules.IsLocalScenario(m.ScenarioName,m.SizeX,m.SizeY,

@@ -336,6 +336,27 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  Collection(replacement,"EventActions");Collection(replacement,"VPsToBeLost");
  var weekly=New("EventAction");Set(weekly,"Type","SHOW_MESSAGE");Set(weekly,"MessageText","0");
  ((IList)Get(replacement,"EventActions")).Add(weekly);events.Add(replacement);
+ var fieldwork=RuntimeHelpers.GetUninitializedObject(T("Event"));
+ Set(fieldwork,"ID",events.Count+1);Set(fieldwork,"Group","None");
+ Set(fieldwork,"Name","GOG Ledger: Fieldworks / 1");Set(fieldwork,"Chance",100);
+ Set(fieldwork,"CheckType","TURN_COUNT");Set(fieldwork,"TurnBasedEvent",true);
+ Set(fieldwork,"CheckDate",new DateTime(9999,1,1));Set(fieldwork,"DontCheckBeforeDate",new DateTime(9999,1,1));
+ Set(fieldwork,"CheckTurnCount",32767);Set(fieldwork,"DontCheckBeforeTurnCount",32767);
+ Set(fieldwork,"MaxExecutions",1);Set(fieldwork,"ExecutionsLeft",1);
+ Collection(fieldwork,"EventActions");Collection(fieldwork,"VPsToBeLost");
+ var fieldState=New("EventAction");Set(fieldState,"Type","SHOW_MESSAGE");Set(fieldState,"MessageText","0||");
+ ((IList)Get(fieldwork,"EventActions")).Add(fieldState);events.Add(fieldwork);
+ foreach(var line in File.ReadAllLines(Path.Combine(root,"source","fieldworks.txt"))){
+   var f=line.Split('|');int site=int.Parse(f[0]);var original=Cell(site);
+   var finished=Terrain("GOG Fieldworks - "+f[1]);
+   Verify((string)Get(original,"Name")==f[2]&&!B(original,"Railroad")&&!B(original,"Bridge")&&
+         !B(original,"IsVictoryPoint")&&Get(original,"GroundUnit")==null,"new fieldwork site/availability mismatch");
+   Verify(Get(finished,"Type").Equals(Get(original,"Type"))&&I(finished,"MPCost")==I(original,"MPCost")&&
+         I(finished,"DamageModificator")==int.Parse(f[4])&&I(original,"DamageModificator")==int.Parse(f[3]),
+         "fieldwork may only improve cover");
+   Verify(File.Exists(Path.Combine(mod,"Landscape","Works",site+".png"))&&
+      File.Exists(Path.Combine(mod,"Graphics","Tiles","Summer","GOG Fieldworks - "+f[1]+".png")),"missing fieldwork art");
+ }
  Set(map,"EventIDs",events.Count);
  Directory.CreateDirectory(Path.Combine(mod,"Maps"));
  using var stream=File.Create(Path.Combine(mod,"Maps",title+".sav"));
@@ -376,7 +397,7 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
           (5338,"GOG Wooded Ridge"),(2097,"GOG Woodland Road"),(1429,"GOG Road")})
      Verify(J(cells[cell.ToString()],"Artwork")==art,"historical terrain control "+cell);
  Console.WriteLine("PASS: all 8,040 native tile types and costs, woodland defense values, four works, Roswell ford and registered terrain controls.");
- Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} bridges, {fords} ford, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-2} dated reinforcements and dormant rail/replacement ledgers; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
+ Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} bridges, {fords} ford, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-3} dated reinforcements and dormant rail/replacement/fieldwork ledgers; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
 }
 
 

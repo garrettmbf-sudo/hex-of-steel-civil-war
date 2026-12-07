@@ -12,6 +12,12 @@ namespace GatesOfGeorgia {
             "GOG Works - Dug Gap" => percent==34,
             "GOG Works - Crow Valley" => percent==26,
             "GOG Works - East Spur" => percent==22,
+            "GOG Fieldworks - New Hope Church" => percent==22,
+            "GOG Fieldworks - Pickett’s Mill" => percent==30,
+            "GOG Fieldworks - Little Kennesaw" => percent==34,
+            "GOG Fieldworks - Cheatham Hill" => percent==10,
+            "GOG Fieldworks - Turner’s Ferry Line" => percent==10,
+            "GOG Fieldworks - Atlanta Exterior Line" => percent==10,
             _ => false
         };
         internal static int Loss(int damage, string tile, int percent) {

@@ -30,6 +30,8 @@ rome_line=json.loads(Path(__file__).with_name('rome-rail.json').read_text())
 east_line=json.loads(Path(__file__).with_name('georgia-rail.json').read_text())
 opening=json.loads(Path(__file__).with_name('opening.json').read_text())
 ford=json.loads(Path(__file__).with_name('roswell-ford.json').read_text())
+future_works=json.loads(Path(__file__).with_name('later-works.json').read_text())['sites']
+assert len({w['cell'] for w in future_works})==6
 works_book=json.loads(Path(__file__).with_name('dalton-works.json').read_text())
 assert works_book['date']=='1864-05-07'
 works={w['cell']:w for w in works_book['sectors']}
@@ -87,6 +89,21 @@ with Image.open(mod/'Graphics/Tiles/Summer'/'GOG Water.png') as base_art:
     ford_art=base_art.convert('RGBA').resize(ford_plate.size,Image.Resampling.LANCZOS)
 ford_art.alpha_composite(ford_plate)
 ford_art.save(mod/'Graphics/Tiles/Summer'/f'{ford_key}.png',optimize=True)
+fieldwork_resources=[]
+for work in future_works:
+    name=prefix+'Fieldworks - '+work['key']
+    substrate=prefix+work['from']
+    row=next(r for r in rows if r['Name']==substrate)
+    old=int(row['DamageModificator']);cover=old+10
+    rows.append({**row,'Name':name,'DamageModificator':cover})
+    fieldwork_resources.append(f"{work['cell']}|{work['key']}|{substrate}|{old}|{cover}")
+    plate=works_art.works_plate(work)
+    plate.save(works_art_dir/f"{work['cell']}.png",optimize=True)
+    with Image.open(mod/'Graphics/Tiles/Summer'/f'{substrate}.png') as base_art:
+        im=base_art.convert('RGBA').resize(plate.size,Image.Resampling.LANCZOS)
+    im.alpha_composite(plate)
+    im.save(mod/'Graphics/Tiles/Summer'/f'{name}.png',optimize=True)
+(source/'fieldworks.txt').write_text('\n'.join(fieldwork_resources)+'\n',encoding='utf8')
 save_csv(mod/'CSV/Tiles.csv',fields,rows)
 save_csv(mod/'CSV/Countries.csv',['Country'],[{'Country':c} for c in countries.values()])
 for side,new in countries.items():
@@ -94,7 +111,7 @@ for side,new in countries.items():
     (mod/'Graphics/Units'/new).mkdir(exist_ok=True)
     shutil.copytree(art/'Graphics/Flags'/old,mod/'Graphics/Flags'/new,dirs_exist_ok=True)
 shutil.copytree(art/'Sounds',mod/'Sounds',dirs_exist_ok=True)
-(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.6.4','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native campaign preview with the Roswell ford, Dalton works and crossing-aware Union planning. HarmonyCore enables conditional arrivals, rail supply, campaign returns and infantry terrain cover.'},indent=2)+'\n')
+(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.6.5','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native campaign preview with the Roswell ford, Dalton works and crossing-aware Union planning. HarmonyCore enables conditional arrivals, rail supply, campaign returns and infantry terrain cover.'},indent=2)+'\n')
 roads={i for r in atlas['roads'].values() for i in r['cells']}
 rail_sequences={k:list(v['cells']) for k,v in atlas['rail'].items()}
 # A triangle in the native Etowah raster would let units bypass the bridge
@@ -249,6 +266,10 @@ for i,loc in enumerate(xy):
         c['Works']=True
     cells.append(c)
 
+for work in future_works:
+    i=work['cell'];c=cells[i]
+    assert c['Artwork']==prefix+work['from'] and not c['Rail'] and not c['Bridge'] and i not in places
+    assert c['Kind'] not in ('River','Ford') and i not in works
 uf,units=load_csv(art/'CSV/Units.csv')
 if 'CustomManpowerCost' not in uf:uf.append('CustomManpowerCost')
 rules=[]; deployed=[]; used=set()
@@ -325,7 +346,7 @@ for side,id,label,parent,typ,lon,lat in all_formations:
         im.save(dest)
 save_csv(mod/'CSV/Units.csv',uf,rules)
 date='1864-05-07'
-scenario={'Key':'Campaign Return Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Atlanta decides the campaign at the deadline. Its capture alone does not end the game. Full theater, first-pass May 7 assembly areas. Dalton opens with four mapped sectors of the works at Rocky Face, Crow Valley and Dug Gap. Cheatham and Stevenson hold the northern line, with Hood’s guns on its eastern spur. Dug Gap begins unoccupied at division scale. Roswell Shallow Ford is a slow non-rail crossing; this scenario assumes passable water levels. Stoneman is the long-range scout; McCook and Wheeler can screen with stock Zone of Control. Use HarmonyCore for artillery sightlines: keep batteries where the ground gives them a clear view and let forward troops spot at range. Wood boundaries outside three documented battlefield anchors are a conservative modern proxy, not a historical vegetation survey. HarmonyCore lets infantry benefit from terrain cover against other infantry. No historical battle is forced. HarmonyCore enables the railhead depot rules and six conditional reinforcement arrivals and the final campaign report; without it those units stay off-board. Enable Manpower and Finite Manpower with HarmonyCore: replacements come from starting reserves and finite weekly receipts. Use as a development preview, not a balanced release.',
+scenario={'Key':'Campaign Return Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Atlanta decides the campaign at the deadline. Its capture alone does not end the game. Full theater, first-pass May 7 assembly areas. Dalton opens with four mapped sectors of the works at Rocky Face, Crow Valley and Dug Gap. Cheatham and Stevenson hold the northern line, with Hood’s guns on its eastern spur. Dug Gap begins unoccupied at division scale. Roswell Shallow Ford is a slow non-rail crossing; this scenario assumes passable water levels. Stoneman is the long-range scout; McCook and Wheeler can screen with stock Zone of Control. Use HarmonyCore for artillery sightlines: keep batteries where the ground gives them a clear view and let forward troops spot at range. Wood boundaries outside three documented battlefield anchors are a conservative modern proxy, not a historical vegetation survey. HarmonyCore lets infantry benefit from terrain cover against other infantry. No historical battle is forced. HarmonyCore enables the railhead depot rules and six conditional reinforcement arrivals and the final campaign report; without it those units stay off-board. Enable Manpower and Finite Manpower with HarmonyCore: replacements come from starting reserves and finite weekly receipts. Supplied infantry can make lasting fieldworks at six later campaign sectors by holding its prepared position. Use as a development preview, not a balanced release.',
     'Date':date,'Columns':base['width'],'Rows':base['height'],'Days':1,'Turns':135,'First':'us','Deadline':'Atlanta','Stores':{'us':72,'cs':48},'RailStart':chatt, 'RailEnd':rail_sequences['Macon & Western'][-1], 'RailBridges':[i for i,k in bridge_by_cell.items() if gates[k]['type']=='rail_bridge'],'Cells':cells,'Units':deployed}
 def observation_screen(i,c):
     # Relief within a hex is a blocker only where the registered profile
@@ -375,7 +396,7 @@ from collections import Counter
 assert all(cells[i]['Artwork'] in ('GOG Woodland','GOG Wooded Ridge','GOG Woodland Road','GOG Works - Dug Gap') for i in period_cover), [
     (i,cells[i]['Artwork']) for i in period_cover]
 report={'cells':n,'terrain_profiles':dict(sorted(Counter(c['Artwork'] for c in cells).items())),
- 'opening_works':list(works.values()), 'ford_opening':ford, 'period_cover_cells':dict((i,cells[i]['Artwork']) for i in period_cover), 'forest_threshold':72,'ai_waypoint_count':len(aims),'georgia_branch_cells':len(east_route),'georgia_branch_route':east_route,'depot_count':len(places),'rail_sources':heads,'opening_formations':len(used),'later_formations':len(records),'rome_branch_cells':len(route),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact' and g['id']!=ford['key']],
+ 'opening_works':list(works.values()), 'ford_opening':ford, 'later_fieldwork_sites':future_works, 'period_cover_cells':dict((i,cells[i]['Artwork']) for i in period_cover), 'forest_threshold':72,'ai_waypoint_count':len(aims),'georgia_branch_cells':len(east_route),'georgia_branch_route':east_route,'depot_count':len(places),'rail_sources':heads,'opening_formations':len(used),'later_formations':len(records),'rome_branch_cells':len(route),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact' and g['id']!=ford['key']],
  'native_etowah_approach_adjustment':{'survey_cell':4456,'native_cell':4390}, 'bank_approximation_edges':[{'a':a,'b':b,'rivers':wet[a,b]} for a,b in sorted(uncovered)],
  'source_note':'Tile based approximation; uncovered edges are known differences from geographic bank control. See native README.'}
 (source/'native-map-report.json').write_text(json.dumps(report,indent=2)+'\n')

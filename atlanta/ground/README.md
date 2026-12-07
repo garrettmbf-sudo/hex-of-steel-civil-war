@@ -2,7 +2,7 @@
 
 **The painted board now plugs into both native Atlanta 0.5 maps.** It replaces terrain sprites, not the map or saved campaign. Keep the existing 0.5 Campaign Return mod and enable HarmonyCore. No new save is required for the visuals. The same names are used for 0.6.x; the art reflects the original stylized coverage and is not the 0.6 native woodland classification. Inspect a hex for its movement and cover, or disable this art layer to see the native 0.6 tile profiles.
 
-The opening Dalton works and the 0.6.3 Roswell ford draw over these same plates via the main mod. The three parts below are unchanged.
+The Dalton works, Roswell ford and completed 0.6.5 fieldworks draw over these same plates via the main mod. The three parts below are unchanged.
 
 ### Install
 

@@ -1,0 +1,2 @@
+06af6e5c47e1a5e0f11655be7e39f337c6109294be6cbb0d7b5372e11cf8e0c4  Atlanta 1864 - Fieldworks 0.6.5.zip
+fc613ee7ee9154cd31d03d99ba0c744383df68d850db2ba03f8e7dc222a8eb61  Atlanta 1864 - Fieldworks 0.6.5 Updater.zip

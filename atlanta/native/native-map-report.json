@@ -77,6 +77,62 @@
     ],
     "note": "An existing ford downstream of the separate covered bridge at Roswell, represented as an operational-scale non-rail crossing. No forced July opening, no pontoon, no river-stage subsystem."
   },
+  "later_fieldwork_sites": [
+    {
+      "cell": 5394,
+      "key": "New Hope Church",
+      "from": "Woodland Road",
+      "material": "earth",
+      "course": "straight",
+      "source": "https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=ga010",
+      "basis": "Historically fought sector on the western approach; a possible game line on the existing road, not an exact trench footprint."
+    },
+    {
+      "cell": 5329,
+      "key": "Pickett\u2019s Mill",
+      "from": "Woodland",
+      "material": "earth",
+      "course": "return",
+      "source": "https://npgallery.nps.gov/GetAsset/91b5345e-63c0-4ded-9dfa-0dbeb32cf3ce",
+      "basis": "Wooded ravine battlefield documented by the National Register; representative fieldworks at division scale."
+    },
+    {
+      "cell": 5338,
+      "key": "Little Kennesaw",
+      "from": "Wooded Ridge",
+      "material": "stone",
+      "course": "bend",
+      "source": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000063.pdf#page=87",
+      "basis": "Registered Little Kennesaw\u2013Pigeon Hill ridge sector with documented earth and stone positions."
+    },
+    {
+      "cell": 5471,
+      "key": "Cheatham Hill",
+      "from": "Meadow",
+      "material": "earth",
+      "course": "return",
+      "source": "https://irma.nps.gov/DataStore/Reference/Profile/2229913",
+      "basis": "Registered Illinois Monument sector using the NPS monument-area anchor; does not create a hill on the existing terrain lattice."
+    },
+    {
+      "cell": 6145,
+      "key": "Turner\u2019s Ferry Line",
+      "from": "Meadow",
+      "material": "earth",
+      "course": "bend",
+      "source": "https://npgallery.nps.gov/AssetDetail/NRIS/15000222",
+      "basis": "Nearest valid dry sector west of the Johnston River Line Discovery Boulevard nomination polygon, not a new ferry."
+    },
+    {
+      "cell": 6484,
+      "key": "Atlanta Exterior Line",
+      "from": "Meadow",
+      "material": "earth",
+      "course": "straight",
+      "source": "https://www.loc.gov/item/2007626704/",
+      "basis": "Representative southwest exterior siege line near Cascade; not Fort Walker or the 1863 inner city works."
+    }
+  ],
   "period_cover_cells": {
     "5394": "GOG Woodland Road",
     "5329": "GOG Woodland",

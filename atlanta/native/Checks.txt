@@ -2,11 +2,11 @@ PASS: pinned SDK has expected AI goal seam, stock legal-move list and all three 
 GOG - Atlanta 1864 - Campaign Return Preview - Union: opening resupply credits 72 Federal / 48 Confederate; native depot income 57/35 before damage or occupation.
 PASS: native cavalry screening tested against hostile infantry, including ammunition and strength limits.
 PASS: all 8,040 native tile types and costs, woodland defense values, four works, Roswell ford and registered terrain controls.
-GOG - Atlanta 1864 - Campaign Return Preview - Union: 8040 hexes; 47494 native links; 253 water, 5 bridges, 1 ford, 211 railroad, 4 works; 14 depots; 37 opening counters / 6 dated reinforcements and dormant rail/replacement ledgers; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
+GOG - Atlanta 1864 - Campaign Return Preview - Union: 8040 hexes; 47494 native links; 253 water, 5 bridges, 1 ford, 211 railroad, 4 works; 14 depots; 37 opening counters / 6 dated reinforcements and dormant rail/replacement/fieldwork ledgers; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
 GOG - Atlanta 1864 - Campaign Return Preview - Confederate: opening resupply credits 72 Federal / 48 Confederate; native depot income 57/35 before damage or occupation.
 PASS: native cavalry screening tested against hostile infantry, including ammunition and strength limits.
 PASS: all 8,040 native tile types and costs, woodland defense values, four works, Roswell ford and registered terrain controls.
-GOG - Atlanta 1864 - Campaign Return Preview - Confederate: 8040 hexes; 47494 native links; 253 water, 5 bridges, 1 ford, 211 railroad, 4 works; 14 depots; 37 opening counters / 6 dated reinforcements and dormant rail/replacement ledgers; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate: 8040 hexes; 47494 native links; 253 water, 5 bridges, 1 ford, 211 railroad, 4 works; 14 depots; 37 opening counters / 6 dated reinforcements and dormant rail/replacement/fieldwork ledgers; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
 PASS: 128 entry-rule checks, 210 registered rail edges, all six formations delivered once in a 135-round closure/reopen exercise.
 PASS: 304 combined reinforcement and supply checks; both Atlanta feeder cuts, alternate route, six-day depletion, stored state, capture and three-day restoration.
 PASS: 307 total offline checks including authored opening reserve ledger and mapped opening ownership.
@@ -14,8 +14,7 @@ PASS: 346 combined offline checks, including actual May 7 waypoints, paired rail
 PASS: 378 combined offline checks, including full campaign diaries, save snapshots, recapture, costly vs durable outcomes, and stock caption preservation.
 PASS: surveyed sightlines, 23747 adjacent pairs, 31278 clear and 15593 screened two-hex pairs.
 PASS: 483 combined checks including exact economy totals, six stock-debit recovery paths, no duplicate arrivals, and infantry cover arithmetic.
-PASS: 41 Atlanta objective checks: alternative routes, native legal steps, closed/repaired-route regression and the actual Chattanooga–Dalton–Resaca rail graph.
-PASS: 553 schedule, save-marker and native-price affordability checks.
-PASS: GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: native reserves, no reset, formation prices, untouched crossing and six arrivals.
-PASS: GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: native reserves, no reset, formation prices, untouched crossing and six arrivals.
-Zip integrity and 43 counters verified. No live Steam campaign was run.
+PASS: 26 fieldwork persistence and cover checks.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: six unbuilt openings, finished native tile round-trips, art and campaign state.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: six unbuilt openings, finished native tile round-trips, art and campaign state.
+Exact same install verified for 0.6.4 plus the repository updater or the full 0.6.5 ZIP. No live game client was run.
