@@ -1,0 +1,29 @@
+{
+  "scope": "Only documented strong terrain anchors, generalized to existing 2,000-yard hexes. This is not a reconstruction of 1864 field boundaries.",
+  "cells": {
+    "5394": {
+      "feature": "New Hope Church",
+      "classification": "wooded",
+      "source": "https://www.govinfo.gov/content/pkg/GOVPUB-D114-PURL-gpo55167/pdf/GOVPUB-D114-PURL-gpo55167.pdf",
+      "evidence": "U.S. Army campaign history describes close forest fighting in the New Hope Church sector."
+    },
+    "5329": {
+      "feature": "Pickett's Mill",
+      "classification": "wooded",
+      "source": "https://npgallery.nps.gov/GetAsset/91b5345e-63c0-4ded-9dfa-0dbeb32cf3ce",
+      "evidence": "National Register description records a dense wood cut by ravines in May 1864."
+    },
+    "5338": {
+      "feature": "Little Kennesaw\u2013Pigeon Hill sector",
+      "classification": "wooded",
+      "source": "https://irma.nps.gov/DataStore/FileSource/Get/2214792?filename=KEMO+CLR+final+November+2013.pdf",
+      "evidence": "NPS landscape report documents wooded slopes and clearings. Use the adjacent high-relief terrain hex, not the rail hex that shares the Big Kennesaw place pin."
+    },
+    "1697": {
+      "feature": "Dug Gap",
+      "classification": "rugged-pass",
+      "source": "https://www.loc.gov/item/99447330/",
+      "evidence": "Contemporary Dalton map shows the gap; NPS landscape report and historical accounts describe the steep ridge and prepared defenses. Model the steep approach as hill terrain, not a fast wagon road."
+    }
+  }
+}

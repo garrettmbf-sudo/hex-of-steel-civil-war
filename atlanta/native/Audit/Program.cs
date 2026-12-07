@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.Loader;
 using System.Runtime.Serialization.Formatters.Binary;
@@ -16,6 +17,9 @@ AssemblyLoadContext.Default.Resolving+=(c,n)=>{
     return File.Exists(path)?c.LoadFromAssemblyPath(path):null;
 };
 var assembly=Assembly.LoadFrom(Path.Combine(sdk,"Assembly-CSharp.dll"));
+var terrainMode=args.Length==5&&args[4]=="terrain";
+var pinned052="72cc1b2df3f0db62710f3d57c055905eab765ee6c5ffd21d95103fb3ca458992";
+var prior=new Dictionary<string,Dictionary<(int x,int y),object>>();
 var old="67bd735ad5194f6afc1c31eacf4e0580bb51060e7902b7956ab42ad62bf34d39";
 string FileSha(string f)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(f))).ToLowerInvariant();
 const BindingFlags flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
@@ -29,7 +33,7 @@ object TrustedSave(Stream stream){
     using var zipped=new DeflateStream(stream,CompressionMode.Decompress);
     return new BinaryFormatter().Deserialize(zipped);
 }
-foreach(var (path,expected,updated) in new[]{(args[1],old,false),(args[2],args[3],true)}){
+foreach(var (path,expected,updated) in new[]{(args[1],terrainMode?pinned052:old,false),(args[2],args[3],true)}){
     Check(FileSha(path)==expected,"Archive did not match the pinned release hash. No save read attempted.");
     using var zip=ZipFile.OpenRead(path);
     var saves=zip.Entries.Where(e=>e.FullName.StartsWith("The-Gates-of-Georgia/Maps/")&&e.Name.EndsWith(".sav")).ToList();
@@ -45,6 +49,29 @@ foreach(var (path,expected,updated) in new[]{(args[1],old,false),(args[2],args[3
         Check(people.Single(p=>!B(p,"IsComputer")).Let(p=>S(p,"Country"))==(member.Name.EndsWith("Union.sav")?"GOG Union":"GOG Confederacy"),"correct human side");
         Check(N(m,"NumberOfTurnsToWin")==135&&B(m,"DisablePurchases"),"native win schedule and purchases lock");
         Check(tiles.Count(t=>B(t,"Railroad"))==211&&tiles.Count(t=>B(t,"Bridge"))==5,"native rail and crossings");
+        if(terrainMode){
+            var board=(Array)Get(m,"TilesTable");
+            var byCoord=(from x in Enumerable.Range(0,board.GetLength(0)) from y in Enumerable.Range(0,board.GetLength(1)) select (x,y)).ToDictionary(i=>i,i=>board.GetValue(i.x,i.y));
+            if(!updated)prior.Add(member.Name,byCoord);
+            else{
+                var before=prior[member.Name];
+                foreach(var (cell,t) in byCoord){
+                    var b=before[cell];
+                    foreach(var key in new[]{"Railroad","Bridge","IsVictoryPoint","IsReinforcementTile","CityName","OwnerName","MoneyProductionPerTurn"})
+                        Check(Equals(Get(b,key),Get(t,key)),"terrain pass changed "+key+" at "+cell);
+                    if(B(t,"Railroad")||B(t,"Bridge")||S(t,"Type")=="River")
+                       Check(N(t,"MPCost")==N(b,"MPCost")&&S(t,"Type")==S(b,"Type"),"transport profile changed at "+cell);
+                }
+                foreach(var(name,count,mp,cover) in new[]{("GOG Woodland",1394,3,20),("GOG Wooded Ridge",935,4,24),
+                        ("GOG Woodland Road",15,1,12),("GOG Open Ridge",185,3,12),("GOG Dug Gap",1,3,24)}){
+                    var group=tiles.Where(t=>S(t,"Name")==name).ToList();
+                    Check(group.Count==count&&group.All(t=>N(t,"MPCost")==mp&&N(t,"DamageModificator")==cover),"written cover profile "+name);
+                }
+                foreach(var(id,name) in new[]{(1697,"GOG Dug Gap"),(5394,"GOG Woodland Road"),(5329,"GOG Woodland"),
+                        (5338,"GOG Wooded Ridge"),(2097,"GOG Woodland Road"),(1429,"GOG Road")})
+                    Check(S(byCoord[(id/67,id%67)],"Name")==name,"registered control failed "+id);
+            }
+        }
         var events=A(m,"Events").Cast<object>().ToList();
         var arrivals=events.Where(e=>S(e,"Name").StartsWith("GOG Reinforcement: ")).ToList();
         Check(arrivals.Count==6&&arrivals.All(e=>N(e,"ExecutionsLeft")==1&&N(e,"DontCheckBeforeTurnCount")==32767),"dormant arrivals intact");
@@ -55,11 +82,11 @@ foreach(var (path,expected,updated) in new[]{(args[1],old,false),(args[2],args[3
             bool us=S(p,"Country")=="GOG Union";
             string owner=S(p,"Name");
             int sum=tiles.Where(t=>B(t,"IsVictoryPoint")&&S(t,"OwnerName")==owner).Sum(t=>N(t,"MoneyProductionPerTurn"));
-            Check(sum==(us?(updated?57:9):35),"depot income");
-            Check(N(p,"MoneyAmount")==(updated?(us?72:48):0),"stored treasury");
+            Check(sum==(us?(updated||terrainMode?57:9):35),"depot income");
+            Check(N(p,"MoneyAmount")==(updated||terrainMode?(us?72:48):0),"stored treasury");
             Check(!tiles.Any(t=>B(t,"IsVictoryPoint")&&N(t,"OccupiedMoneyProductionPerTurn")>0),"no occupied-city revenue");
         }
-        Console.WriteLine($"PASS: {(updated?"0.5.2":"0.5.0")} {member.Name}: actual serialized treasury, native map and all six events.");
+        Console.WriteLine($"PASS: {(terrainMode?(updated?"0.6.0":"0.5.2"):(updated?"0.5.2":"0.5.0"))} {member.Name}: actual serialized treasury, native map and all six events{(terrainMode&&updated?", terrain profiles and identical transport/depot positions":"")}.");
     }
 }
 static class Extension {

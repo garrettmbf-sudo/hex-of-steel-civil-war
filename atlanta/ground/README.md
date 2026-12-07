@@ -1,6 +1,6 @@
 # Atlanta · Painted Ground add-on
 
-**The painted board now plugs into both native Atlanta 0.5 maps.** It replaces terrain sprites, not the map or saved campaign. Keep the existing 0.5 Campaign Return mod and enable HarmonyCore. No new save is required.
+**The painted board now plugs into both native Atlanta 0.5 maps.** It replaces terrain sprites, not the map or saved campaign. Keep the existing 0.5 Campaign Return mod and enable HarmonyCore. No new save is required for the visuals. The same names are used for 0.6.0; the art reflects the original stylized coverage and is not the 0.6 native woodland classification. Inspect a hex for its movement and cover, or disable this art layer to see the native 0.6 tile profiles.
 
 ### Install
 
@@ -28,3 +28,4 @@ The proof images are crops from the actual downloadable art, not game captures. 
 ### Rebuild
 
 Use the 0.5 native preparation tool to regenerate native-maps.json and arrivals.txt. Reuse the team's original Painted-Atlas-Source.png and the [3DEP request parameters](../source/Close%20Zoom%20Inputs.md). Run paint.py with the regional TIFF first, then the north, mid and south detail TIFFs. Run verify.py on the output to generate layout.txt and check the exact substrate. Build Runtime/Gates.Ground.csproj with the pinned official SDK and the HosSdkReferences argument used by the campaign source. The Check project validates the compiled renderer hook against that same SDK without creating a Unity window.
+

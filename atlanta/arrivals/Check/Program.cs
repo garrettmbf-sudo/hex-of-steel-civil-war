@@ -296,4 +296,17 @@ foreach(var o in rows){
     }
     Check(!book.IsDue(o,o.Due+4,nleft,marked),"successful receipt cannot be issued again");
 }
-Console.WriteLine($"PASS: {n} combined checks including exact economy totals, six stock-debit recovery paths and no duplicate issued reinforcement.");
+foreach(var (tile, percent, loss) in new[]{
+    ("GOG Open Ridge",12,1),("GOG Woodland Road",12,1),("GOG Woodland",20,2),
+    ("GOG Wooded Ridge",24,2),("GOG Dug Gap",24,2)}) {
+ Check(TerrainCover.Loss(10,tile,percent)==loss,"normal infantry cover "+tile);
+ Check(TerrainCover.Loss(0,tile,percent)==0,"no damage floor "+tile);
+ Check(TerrainCover.Loss(1,tile,percent)==1,"native minimum absorbed "+tile);
+ Check(TerrainCover.Loss(10,tile,percent+1)==0,"edited profile not double-applied "+tile);
+}
+Check(TerrainCover.Loss(20,"GOG Wooded Ridge",24)==5,"wooded ridge stronger than woods");
+Check(TerrainCover.Loss(20,"GOG Woodland",20)==4,"woods absorb as published");
+Check(TerrainCover.Loss(10,"GOG Ridge",12)==0,"old scenario terrain unchanged");
+Check(TerrainCover.Loss(10,"GOG Meadow",0)==0,"open ground has no cover");
+Check(TerrainCover.Loss(10,"ANA Woods",20)==0,"unrelated campaign terrain untouched");
+Console.WriteLine($"PASS: {n} combined checks including exact economy totals, six stock-debit recovery paths, no duplicate arrivals, and infantry cover arithmetic.");

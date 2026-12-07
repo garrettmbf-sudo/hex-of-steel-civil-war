@@ -80,6 +80,14 @@ Verify(unitGO.GetField("listOfpotentialTiles",ins)?.FieldType.GetGenericArgument
     "Native legal-move list no longer matches");
 Console.WriteLine("PASS: pinned SDK has expected AI goal seam, stock legal-move list and all three preservation flags.");
 
+var expectedTerrain=new Dictionary<string,(string kind,int mp,int cover)>{
+ ["GOG Meadow"]=("PLAIN",2,0),["GOG Road"]=("PLAIN",1,0),
+ ["GOG Open Ridge"]=("HILL",3,12),["GOG Woodland"]=("FOREST",3,20),
+ ["GOG Wooded Ridge"]=("HILL",4,24),["GOG Woodland Road"]=("PLAIN",1,12),
+ ["GOG Dug Gap"]=("HILL",3,24)
+};
+var coverSeam=unitType.GetMethod("ApplyTerrainDamageModifier",ins,null,new[]{T("BattleContext")},null);
+Verify(coverSeam?.ReturnType==typeof(void)&&unitType.GetField("terrainBreakdown",ins)?.FieldType==typeof(int),"Stock cover contract changed.");
 foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  var kind=J(stage,"Key");var title="GOG - Atlanta 1864 - "+kind+" - "+(human=="us"?"Union":"Confederate");
  var d=DateTime.Parse(J(stage,"Date"));
@@ -139,8 +147,19 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  solve.Invoke(null,Array.Empty<object>());
  var ownerField=tileType.GetField("ownerPlayer",ins);
  var links=0;var bridges=0;var rails=0;var river=0;var forts=0;
+ var terrainCounts=new Dictionary<string,int>();
  foreach(var (tile,c) in index){
   tileType.GetMethod("SetRuntimeOptimizations").Invoke(tile,null);
+  string artKey=J(c,"Artwork");
+  terrainCounts[artKey]=terrainCounts.GetValueOrDefault(artKey)+1;
+  if(expectedTerrain.TryGetValue(artKey,out var profile))
+      Verify(Get(tile,"enumType").ToString()==profile.kind&&I(tile,"MPCost")==profile.mp&&
+             I(tile,"DamageModificator")==profile.cover,"stock terrain profile "+artKey+" "+J(c,"id"));
+  if(JB(c,"Rail")&&!JB(c,"Bridge"))
+      Verify(artKey=="GOG Meadow"||artKey=="GOG Road"||artKey=="GOG Open Ridge",
+             "overlay turned a rail cell into woodland");
+  if(J(c,"Label")!=null)Verify(!artKey.Contains("Wood"),"woods painted over a depot");
+
   if(J(c,"Kind")=="River"){
    if(JB(c,"Bridge")){Verify(Get(tile,"enumType").ToString()=="PLAIN"&&I(tile,"MPCost")==2,"bridge "+J(c,"id"));bridges++;}
    else{Verify(Get(tile,"enumType").ToString()=="RIVER","river blocked "+J(c,"id"));river++;}
@@ -275,6 +294,11 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  using var stream=File.Create(Path.Combine(mod,"Maps",title+".sav"));
  using var zip=new DeflateStream(stream,CompressionLevel.Optimal);
  new BinaryFormatter().Serialize(zip,g);
+ Verify(terrainCounts.Count==9&&terrainCounts.GetValueOrDefault("GOG Dug Gap")==1,"all nine mapped profiles");
+ foreach(var (cell,art) in new[]{(1697,"GOG Dug Gap"),(5394,"GOG Woodland Road"),(5329,"GOG Woodland"),
+          (5338,"GOG Wooded Ridge"),(2097,"GOG Woodland Road"),(1429,"GOG Road")})
+     Verify(J(cells[cell.ToString()],"Artwork")==art,"historical terrain control "+cell);
+ Console.WriteLine("PASS: all 8,040 native tile types and costs, woodland defense values, six registered terrain/route controls.");
  Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
 }
 

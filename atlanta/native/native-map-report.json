@@ -1,5 +1,23 @@
 {
   "cells": 8040,
+  "terrain_profiles": {
+    "GOG Bridge": 5,
+    "GOG Dug Gap": 1,
+    "GOG Meadow": 5174,
+    "GOG Open Ridge": 185,
+    "GOG Road": 77,
+    "GOG Water": 254,
+    "GOG Wooded Ridge": 935,
+    "GOG Woodland": 1394,
+    "GOG Woodland Road": 15
+  },
+  "period_cover_cells": {
+    "5394": "GOG Woodland Road",
+    "5329": "GOG Woodland",
+    "5338": "GOG Wooded Ridge",
+    "1697": "GOG Dug Gap"
+  },
+  "forest_threshold": 72,
   "ai_waypoint_count": 12,
   "georgia_branch_cells": 15,
   "georgia_branch_route": [
