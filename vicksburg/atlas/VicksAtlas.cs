@@ -77,13 +77,16 @@ public sealed partial class VicksAtlas : GameModification
         var hd=Path.Combine(folder,"Vicksburg "+active.Key+" Atlas HD.jpg");
         sheetScale=1;
         if(registeredRiver){
-            // A wrong shoreline is worse than the native fallback. Never
-            // use an earlier atlas against the new movement topology.
-            if(Math.Max(active.Width,active.Height)*2>SystemInfo.maxTextureSize)
-                throw new InvalidDataException("Period bend atlas requires a 5292px texture.");
-            sheet=ReadSheet(Path.Combine(folder,"Vicksburg Campaign River Atlas.jpg"),2);
-            sheetScale=2;
-            return;
+            foreach(var candidate in RiverAtlasOptions.For(SystemInfo.maxTextureSize,Math.Max(active.Width,active.Height))){
+                var path=Path.Combine(folder,candidate.File);
+                if(!File.Exists(path))continue;
+                try {
+                    sheet=ReadSheet(path,candidate.Scale);
+                    sheetScale=candidate.Scale;
+                    return;
+                } catch(Exception e) { Log("Skipping "+candidate.File+": "+e.Message); }
+            }
+            throw new InvalidDataException("No compatible registered-river sheet. Using the native board.");
         }
         var ground=Path.Combine(folder,"Vicksburg "+active.Key+" Ground.jpg");
         int groundScale=active==AtlasGeometry.Assaults?3:2;
