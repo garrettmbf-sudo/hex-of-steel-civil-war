@@ -1,5 +1,7 @@
 # Atlanta 1864 · The Resaca Crossings (0.6.7)
 
+**After installing this core:** [Bridge Trains 0.6.8](BRIDGE-TRAINS-0.6.8.md) adds supply-gated engineering, the Calhoun breakout, and separate pontoon artwork. Existing 0.6.7 saves can use it.
+
 [Core update](../dist/Atlanta%201864%20-%20Resaca%200.6.7%20Core%20Update.zip) · [Dalton and Rocky Face detail](../ground/resaca-proof/Dalton%20-%20Rocky%20Face%20and%20depot.jpg) · [Resaca detail](../ground/resaca-proof/Resaca%20-%20two%20crossings.jpg)
 
 ## Install

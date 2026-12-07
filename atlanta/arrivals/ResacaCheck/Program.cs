@@ -32,6 +32,18 @@ Check(Intent(defense:true,ferry:true,supply:30)==-1,"depleted division stays wit
 Check(Intent(defense:true,ferry:true,unit:"GOG Baird [baird]")==-1,"rail guard does not abandon logistics");
 Check(EngineeringRules.NearbyWorks(new[]{new EngineeringRules.Job(2770,3,false,true,true,true,false,false)}).Single().Cell==2770,
     "engineering can target the visible ferry worksite");
+bool Supplied(int carried,float pct,bool bank,bool complex=true)=>BridgeSupplyRules.Allows(carried,pct,bank,complex);
+Check(!Supplied(0,100,true),"crew with empty train cannot build");
+Check(!Supplied(3,34.9f,true)&&Supplied(3,35,true),"explicit live supply threshold");
+Check(!Supplied(3,85,false),"blocked bank or own broken depot cannot feed worksite");
+Check(Supplied(3,100,false,false),"respect optional simple supply rules");
+Check(!Supplied(3,float.NaN,true),"invalid supply never passes");
+Check(Intent(defense:true,ferry:true,unit:"GOG Osterhaus [osterhaus]")==-1,"ferry expedition remains a small wing");
+var unitGO=sdk.GetType("UnitGO",true)!;
+Check(sdk.GetType("UIManager",true)!.GetMethod("BlowUpRepairBridge",flags)?.ReturnType==typeof(void)
+   && sdk.GetType("AI",true)!.GetMethod("RepairOrBlowupBridge",flags,null,new[]{unitGO},null)?.ReturnType==typeof(void)
+   && unitGO.GetMethod("GetSupplyRouteTilePenalty",flags,null,new[]{sdk.GetType("Tile",true)!},null)?.ReturnType==typeof(int)
+   && sdk.GetType("Tile",true)!.GetMethod("IsValidSupplySource",flags)?.ReturnType==typeof(bool),"all four native Harmony contracts");
 var rail=new EntryRules(File.OpenText(Path.Combine(root,"source","arrivals.txt")));
 var maps=Directory.GetFiles(Path.Combine(root,"A-Nation-Asunder","Maps"),"*.sav");
 Check(maps.Length==2,"both native scenarios");
@@ -63,6 +75,37 @@ foreach(var f in maps){
     Check(March(2703,2837,true)<=5&&March(2703,2837,false)>5,"actual alternate bank crossing only after engineering");
     bool reachesRail(int unavailable)=>rail.Connected(new[]{275},i=>B(At(i),"Railroad")&&i!=unavailable,(a,b)=>true).Contains(6353);
     Check(reachesRail(wagon)&&reachesRail(ferry)&&!reachesRail(track),"non-rail alternatives do not restore rail supply");
+    int OffsetDistance(int a,int b) {
+        int X(int i)=>i/67;
+        int Y(int i)=>i%67-(X(i)+(X(i)&1))/2;
+        int dx=X(a)-X(b),dy=Y(a)-Y(b);
+        return Math.Max(Math.Abs(dx),Math.Max(Math.Abs(dy),Math.Abs(dx+dy)));
+    }
+    var banks=ResacaBanks.Build(Adj,i=>Get(At(i),"Type").ToString()!="River",i=>OffsetDistance(i,ferry)<=11);
+    Check(banks!=null&&banks.North(2703)&&banks.South(2837)&&banks.South(2839),"two disjoint native banks");
+    var book=banks!;
+    Check(book.Objective(2703,-1,false,true)==-1,"no staging through a closed ferry");
+    Check(book.Objective(2703,ferry,true,true)==ferry,"North bank takes open ferry");
+    Check(book.Objective(2703,wagon,true,true)==wagon,"North bank takes usable wagon fallback");
+    Check(book.Objective(ferry,-1,true,true)==2839&&book.Objective(wagon,-1,true,true)==2839,"commit across deck to southern rail approaches");
+    Check(book.Objective(2837,ferry,true,true)==-1,"no policy loop back to ferry from south bank");
+    Check(!book.Allows(2703,ferry,track)&&!book.Allows(2703,ferry,wagon)&&!book.Allows(ferry,2839,2703),"no route through another span or back across the river");
+    int Stage(int a,int b,int allowance,bool opened){
+        int C(int i)=>book.Allows(a,b,i)&&Eligible(i,opened,Array.Empty<int>())?Math.Max(1,V(At(i),"MPCost")):-1;
+        // Forward fixture of possible endpoints from the exact native graph.
+        var options=RouteProgress.Remaining(8040,b,Enumerable.Range(0,8040).Where(i=>C(i)>0),Adj,C);
+        var reachable=new List<RailIntent.Step>();
+        for(int i=0;i<8040;i++){
+          if(i==a||C(i)<0||OffsetDistance(a,i)>allowance)continue;
+          int forward=RouteProgress.Remaining(8040,i,new[]{a},Adj,C,allowance)[a];
+          if(forward<=allowance)reachable.Add(new RailIntent.Step(i,0,forward,false,false,false));
+        }
+        return RouteProgress.Pick(a,options,reachable);
+    }
+    Check(Stage(2703,ferry,4,false)==-1&&Stage(2703,ferry,4,true)==ferry,"approach spends a turn entering only a built ferry");
+    int exit=Stage(ferry,2839,4,true);
+    Check(exit>=0&&book.South(exit)&&exit!=2703,"following move clears the deck on its south bank");
+    Check(ResacaBanks.Build(Adj,_=>true,i=>OffsetDistance(i,ferry)<=11)==null,"reject leaky altered geography");
     Console.WriteLine($"{Path.GetFileName(f)}: intact {open} MP, rail out {railOut}, wagon out {wagonOut}, both out {both}, both out + ferry {withFerry}.");
 }
 Console.WriteLine($"PASS: {checks} native crossing, rail and AI checks.");

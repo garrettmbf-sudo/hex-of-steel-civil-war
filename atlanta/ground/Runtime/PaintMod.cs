@@ -153,9 +153,8 @@ public sealed class GatesGroundMod : GameModification {
             var r=(SpriteRenderer)renderer.GetValue(__instance);
             if(r==null||r.sprite==null)return;
             int id=t.PosX*Rows+t.PosY;
-            // The ferry's normal ground has no bridge artwork. Once the
-            // engineers activate it, show the native pontoon tile instead.
-            if((id==2770&&!t.IsBridgeDestroyed)||(id!=2770&&t.IsBridgeDestroyed)||(rails[id]=='1'&&!t.Railroad)){
+            // Ferry art is a separate transparent overlay managed by the main mod.
+            if((id!=2770&&t.IsBridgeDestroyed)||(rails[id]=='1'&&!t.Railroad)){
                 if(Painted(r.sprite)&&previous.TryGetValue(r,out var original))r.sprite=original;
                 previous.Remove(r);
                 return;

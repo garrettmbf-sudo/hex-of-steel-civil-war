@@ -14,7 +14,8 @@ internal sealed class GatesWorksArt {
         {5394,"GOG Fieldworks - New Hope Church"},{5329,"GOG Fieldworks - Pickett’s Mill"},
         {5338,"GOG Fieldworks - Little Kennesaw"},{5471,"GOG Fieldworks - Cheatham Hill"},
         {6145,"GOG Fieldworks - Turner’s Ferry Line"},{6484,"GOG Fieldworks - Atlanta Exterior Line"},
-        {2436,"GOG Fieldworks - Resaca · Camp Creek"},{2303,"GOG Fieldworks - Resaca · North Ridge"}
+        {2436,"GOG Fieldworks - Resaca · Camp Creek"},{2303,"GOG Fieldworks - Resaca · North Ridge"},
+        {2770,"GOG Lay’s Ferry Pontoon"}
     };
     static readonly Dictionary<int,(SpriteRenderer layer,Texture2D texture,Sprite sprite)> Layers=
         new Dictionary<int,(SpriteRenderer,Texture2D,Sprite)>();
@@ -65,7 +66,7 @@ internal sealed class GatesWorksArt {
                  d.isPBEM||d.offlinePBEM,MultiplayerManager.IsRealtimeMultiplayer(),d.isFromMapEditor))return;
             var r=(SpriteRenderer)renderer.GetValue(__instance);
             var s=r==null?null:r.sprite;
-            bool painted=tile.Name==key&&s!=null&&s.name.StartsWith(NativePaint,StringComparison.Ordinal);
+            bool painted=(id!=2770||!tile.IsBridgeDestroyed)&&tile.Name==key&&s!=null&&s.name.StartsWith(NativePaint,StringComparison.Ordinal);
             if(Layers.TryGetValue(id,out var found)){
                 if(found.layer!=null){
                     found.layer.enabled=painted;
@@ -89,7 +90,7 @@ internal sealed class GatesWorksArt {
                 texture.filterMode=FilterMode.Bilinear;texture.wrapMode=TextureWrapMode.Clamp;
                 float ppu=texture.width/(s.rect.width/s.pixelsPerUnit);
                 sprite=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),new Vector2(.5f,.5f),ppu,0,SpriteMeshType.FullRect);
-                go=new GameObject("GOG Dalton works");go.layer=r.gameObject.layer;
+                go=new GameObject("GOG terrain detail");go.layer=r.gameObject.layer;
                 go.transform.SetParent(r.transform,false);
                 var layer=go.AddComponent<SpriteRenderer>();
                 layer.sprite=sprite;layer.color=r.color;layer.sortingLayerID=r.sortingLayerID;

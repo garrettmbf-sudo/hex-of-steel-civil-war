@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Runtime/AiPolicy.cs" Link="AiPolicy.cs" />
+    <Compile Include="../Runtime/ResacaBanks.cs" Link="ResacaBanks.cs" />
     <Compile Include="../Runtime/AtlantaApproach.cs" Link="AtlantaApproach.cs" />
     <Compile Include="../Runtime/EntryRules.cs" Link="EntryRules.cs" />
     <Compile Include="../Runtime/ArrivalReceipt.cs" Link="ArrivalReceipt.cs" />

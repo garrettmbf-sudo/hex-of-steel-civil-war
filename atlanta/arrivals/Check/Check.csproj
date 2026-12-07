@@ -3,6 +3,7 @@
   <ItemGroup><Compile Include="../Runtime/EntryRules.cs" Link="EntryRules.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../Runtime/RailSupply.cs" Link="RailSupply.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../Runtime/AiPolicy.cs" Link="AiPolicy.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../Runtime/ResacaBanks.cs" Link="ResacaBanks.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../Runtime/CampaignReturn.cs" Link="CampaignReturn.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../Runtime/ArrivalReceipt.cs" Link="ArrivalReceipt.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../Runtime/TerrainCover.cs" Link="TerrainCover.cs" /></ItemGroup>

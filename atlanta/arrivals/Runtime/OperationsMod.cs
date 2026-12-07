@@ -12,6 +12,8 @@ internal sealed class GatesOperationsMod {
     static RailIntent policy;
     static EntryRules railway;
     static bool suspended;
+    static Map bankBoard;
+    static ResacaBanks banks;
     Harmony harmony;
     public void Start(){
         if(harmony!=null)return;
@@ -37,7 +39,7 @@ internal sealed class GatesOperationsMod {
             Stop();Debug.Log("Gates of Georgia: native AI kept; operations goals unavailable. "+e.Message);
         }
     }
-    public void Stop(){harmony?.UnpatchAll(Id);harmony=null;policy=null;railway=null;suspended=false;}
+    public void Stop(){harmony?.UnpatchAll(Id);harmony=null;policy=null;railway=null;suspended=false;bankBoard=null;banks=null;}
     static Map Active(){
         var d=GameData.Instance;var m=d?.map;
         return !suspended&&policy!=null&&m!=null&&m.turnCount<=EntryRules.Limit&&
@@ -64,9 +66,22 @@ internal sealed class GatesOperationsMod {
         if(t?.neighbours==null)yield break;
         foreach(var n in t.neighbours)if(n!=null)yield return IdOf(n);
     }
-    static int RoutePick(Map m,int from,int goal,List<RailIntent.Step> candidates,Player army,bool repairAtGoal=false){
-        var required=candidates.Where(s=>!s.Threatened).Select(s=>s.Id).Append(from);
+    static ResacaBanks Banks(Map m) {
+        if(!ReferenceEquals(m,bankBoard)){
+            bankBoard=m;
+            var ferry=At(m,ResacaBanks.Ferry);
+            banks=ResacaBanks.Build(i=>NeighborIds(At(m,i)),i=>{
+                var t=At(m,i);
+                return t!=null&&t.Type!="River"&&t.Type!="Sea";
+            },i=>Utils.GetHeuristicDistance(At(m,i),ferry)<=11);
+        }
+        return banks;
+    }
+    static int RoutePick(Map m,int from,int goal,List<RailIntent.Step> candidates,Player army,
+        bool repairAtGoal=false,Func<int,bool> corridor=null){
+        var required=candidates.Where(s=>!s.Threatened&&(corridor==null||corridor(s.Id))).Select(s=>s.Id).Append(from);
         int Cost(int cell){
+            if(corridor!=null&&!corridor(cell))return -1;
             var t=At(m,cell);
             if(!Passable(t)&&!(repairAtGoal&&cell==goal&&t?.Bridge==true&&t.IsBridgeDestroyed))return -1;
             if(t.enumType==TileTypes.MOUNTAIN||t.enumType==TileTypes.MARSH)return -1;
@@ -148,6 +163,8 @@ internal sealed class GatesOperationsMod {
             bool Threat(int i)=>EnemyNear(At(m,i),3);
             int Distance(int i)=>Utils.GetHeuristicDistance(origin,At(m,i));
             RailIntent.Target aim;
+            Func<int,bool> ferryCorridor=null;
+            int from=IdOf(origin);
             if(army.Country==DepotBook.Union){
                 int supply=(int)u.SupplyPercentage;
                 var root=new[]{policy.Get("chattanooga").Cell};
@@ -177,7 +194,13 @@ internal sealed class GatesOperationsMod {
                     int detour=policy.OostanaulaCrossing(u.Name,Distance(RailIntent.ResacaRail),
                         Distance(RailIntent.LaysFerry),supply,EnemyNear(railSpan,2),
                         railClosed,KnownOpen(wagonSpan),KnownOpen(ferry),!EnemyNear(ferry,1));
-                    if(detour>=0)aim=new RailIntent.Target(detour==RailIntent.LaysFerry?"lays-ferry":"resaca-wagon",detour);
+                    var banks=Banks(m);
+                    int target=banks?.Objective(from,detour,KnownOpen(ferry),KnownOpen(wagonSpan))??-1;
+                    if(target>=0){
+                        ferryCorridor=i=>banks.Allows(from,target,i);
+                        aim=new RailIntent.Target(target==ResacaBanks.Calhoun?"calhoun-breakout":
+                            target==RailIntent.LaysFerry?"lays-ferry":"resaca-wagon",target);
+                    }
                 }
             }else aim=policy.Decide(u.Name,army.Country,Own,Threat,Distance);
             if(aim==null)return;
@@ -201,12 +224,11 @@ internal sealed class GatesOperationsMod {
                     t.isVisible&&t.IsVictoryPoint&&t.ownerPlayer?.isAtWarWithCurrentPlayer==true,EnemyNear(t,1)));
             }
             if(steps.Count==0||!steps.Any(s=>!s.Threatened))return;
-            int from=IdOf(origin);
-            int chosen=routeAware?RoutePick(m,from,aim.Cell,steps,army):RailIntent.PickStep(now,steps);
+            int chosen=routeAware?RoutePick(m,from,aim.Cell,steps,army,corridor:ferryCorridor):RailIntent.PickStep(now,steps);
             // An unworkable flank is optional, not a reason to stall. Only a
             // sustained formation retries the onward route; otherwise keep stock
             // repair/recovery rather than asking a depleted column to press on.
-            if(chosen<0&&routeAware&&aim.Id!="atlanta"&&
+            if(chosen<0&&ferryCorridor==null&&routeAware&&aim.Id!="atlanta"&&
                aim.Id!="chattanooga"&&aim.Id!="ringgold"&&
                !Own(policy.Get("atlanta").Cell)&&u.SupplyPercentage>=70&&
                !policy.IsRailGuard(u.Name))
