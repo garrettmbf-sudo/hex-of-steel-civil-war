@@ -1,0 +1,1 @@
+26 offline checks passed: native hooks, exact command radius and HQ eligibility, quiet-turn conditions, morale caps, existing field rules.

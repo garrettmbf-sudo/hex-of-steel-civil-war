@@ -4,7 +4,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 
-public sealed class FieldRulesMod : GameModification
+public sealed partial class FieldRulesMod : GameModification
 {
     const string PatchId = "ana.hexofsteel.chickamauga.fieldrules";
     const string ScenarioPrefix = "ANA - Chickamauga 1863 - ";
@@ -20,6 +20,7 @@ public sealed class FieldRulesMod : GameModification
         var supply = Find(typeof(Tile), "IsValidSupplySource", typeof(bool));
         var arrivals = Find(typeof(TurnManager), "ProcessSingleEvent", typeof(void), typeof(Event), typeof(EventData));
         if (cmd == null || exertion == null || supply == null || arrivals == null) {
+            InstallRally(harmony);
             Log("ANA field rules: incompatible game hooks; stock rules kept."); return;
         }
         harmony = new Harmony(PatchId);
@@ -48,8 +49,8 @@ public sealed class FieldRulesMod : GameModification
         !pbem && !editor && !realtime;
     static bool Active() {
         var data=GameData.Instance;
-        return data?.map!=null && InScope(data.map.ScenarioName) &&
-            LocalScenario(data.isPBEM,data.isFromMapEditor,MultiplayerManager.IsRealtimeMultiplayer());
+        return data?.map!=null && data.map.SizeX==35 && data.map.SizeY==30 && InScope(data.map.ScenarioName) &&
+            LocalScenario(data.isPBEM||data.offlinePBEM,data.isFromMapEditor,MultiplayerManager.IsRealtimeMultiplayer());
     }
     static bool Faction(string s) => s == "ANA Union" || s == "ANA Confederacy";
     public static string ParentCommand(string unitName, bool headquarters) {
@@ -117,8 +118,7 @@ public sealed class FieldRulesMod : GameModification
     public static bool ArrivalPrefix(Event __0) {
         var data=GameData.Instance;
         var map=data?.map;
-        if (map==null || !InScope(map.ScenarioName) || data.isPBEM || data.isFromMapEditor ||
-            MultiplayerManager.IsRealtimeMultiplayer() || __0==null ||
+        if (map==null || !Active() || __0==null ||
             __0.Name?.StartsWith("Arrival: ",StringComparison.Ordinal)!=true ||
             __0.CheckType!=CheckTypes.TURN_COUNT || __0.EventActions?.Count!=1) return true;
         var action=__0.EventActions[0];
