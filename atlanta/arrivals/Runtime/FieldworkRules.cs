@@ -47,7 +47,7 @@ namespace GatesOfGeorgia {
                     throw new InvalidDataException("Bad Atlanta fieldwork site");
                 sites.Add(i,new Site(i,f[2],baseline,f[1],cover));
             }
-            if(sites.Count!=6)throw new InvalidDataException("Unexpected Atlanta fieldwork sites");
+            if((sites.Count!=6&&sites.Count!=8))throw new InvalidDataException("Unexpected Atlanta fieldwork sites");
         }
         public Ledger Decode(string raw){
             if(string.IsNullOrEmpty(raw))return null;

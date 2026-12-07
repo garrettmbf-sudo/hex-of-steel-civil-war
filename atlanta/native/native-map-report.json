@@ -2,11 +2,13 @@
   "cells": 8040,
   "terrain_profiles": {
     "GOG Bridge": 5,
+    "GOG Lay\u2019s Ferry Pontoon": 1,
     "GOG Meadow": 5173,
     "GOG Open Ridge": 184,
+    "GOG Resaca Wagon Bridge": 1,
     "GOG Road": 77,
     "GOG Roswell Shallow Ford": 1,
-    "GOG Water": 253,
+    "GOG Water": 251,
     "GOG Wooded Ridge": 934,
     "GOG Woodland": 1394,
     "GOG Woodland Road": 15,
@@ -159,6 +161,24 @@
       "course": "straight",
       "source": "https://www.loc.gov/item/2007626704/",
       "basis": "Representative southwest exterior siege line near Cascade; not Fort Walker or the 1863 inner city works."
+    },
+    {
+      "cell": 2436,
+      "key": "Resaca \u00b7 Camp Creek",
+      "from": "Road",
+      "material": "earth",
+      "course": "bend",
+      "source": "https://www.loc.gov/item/99447340/",
+      "basis": "Representative western defensive sector. Earthworks require maintained occupation, not a date trigger."
+    },
+    {
+      "cell": 2303,
+      "key": "Resaca \u00b7 North Ridge",
+      "from": "Woodland",
+      "material": "earth",
+      "course": "return",
+      "source": "https://www.resacaga.org/government/the-battle-of-resaca/",
+      "basis": "Representative wooded north approach, not a claim about an individual work."
     }
   ],
   "period_cover_cells": {
@@ -211,6 +231,31 @@
     "island",
     "paces"
   ],
+  "resaca_crossings": {
+    "source": "https://www.loc.gov/item/99447340/",
+    "account": "https://www.resacaga.org/government/the-battle-of-resaca/",
+    "note": "Campaign hexes are 2,000 yards. The two historical spans were closer than a hex: their playable cells are separated to model independent passage and damage. Wagon bridge is abstracted immediately west/southwest of the railward approach. Lay's Ferry begins without a deck; the stock broken-bridge flag models a place for engineers to put one in.",
+    "rail": 2505,
+    "wagon": {
+      "cell": 2571,
+      "approach": [
+        2436,
+        2504,
+        2571,
+        2572,
+        2640
+      ],
+      "name": "Resaca Wagon Bridge"
+    },
+    "lay": {
+      "cell": 2770,
+      "approach": [
+        2703,
+        2770
+      ],
+      "name": "Lay\u2019s Ferry Pontoon"
+    }
+  },
   "native_etowah_approach_adjustment": {
     "survey_cell": 4456,
     "native_cell": 4390

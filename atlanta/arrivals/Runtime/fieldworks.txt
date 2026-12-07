@@ -4,3 +4,5 @@
 5471|Cheatham Hill|GOG Meadow|0|10
 6145|Turner’s Ferry Line|GOG Meadow|0|10
 6484|Atlanta Exterior Line|GOG Meadow|0|10
+2436|Resaca · Camp Creek|GOG Road|0|10
+2303|Resaca · North Ridge|GOG Woodland|20|30

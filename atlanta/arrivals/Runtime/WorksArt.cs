@@ -13,7 +13,8 @@ internal sealed class GatesWorksArt {
         {1297,"GOG Works - East Spur"},{1697,"GOG Works - Dug Gap"},{5148,"GOG Roswell Shallow Ford"},
         {5394,"GOG Fieldworks - New Hope Church"},{5329,"GOG Fieldworks - Pickett’s Mill"},
         {5338,"GOG Fieldworks - Little Kennesaw"},{5471,"GOG Fieldworks - Cheatham Hill"},
-        {6145,"GOG Fieldworks - Turner’s Ferry Line"},{6484,"GOG Fieldworks - Atlanta Exterior Line"}
+        {6145,"GOG Fieldworks - Turner’s Ferry Line"},{6484,"GOG Fieldworks - Atlanta Exterior Line"},
+        {2436,"GOG Fieldworks - Resaca · Camp Creek"},{2303,"GOG Fieldworks - Resaca · North Ridge"}
     };
     static readonly Dictionary<int,(SpriteRenderer layer,Texture2D texture,Sprite sprite)> Layers=
         new Dictionary<int,(SpriteRenderer,Texture2D,Sprite)>();

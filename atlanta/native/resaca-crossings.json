@@ -1,0 +1,8 @@
+{
+  "source": "https://www.loc.gov/item/99447340/",
+  "account": "https://www.resacaga.org/government/the-battle-of-resaca/",
+  "note": "Campaign hexes are 2,000 yards. The two historical spans were closer than a hex: their playable cells are separated to model independent passage and damage. Wagon bridge is abstracted immediately west/southwest of the railward approach. Lay's Ferry begins without a deck; the stock broken-bridge flag models a place for engineers to put one in.",
+  "rail": 2505,
+  "wagon": {"cell":2571,"approach":[2436,2504,2571,2572,2640],"name":"Resaca Wagon Bridge"},
+  "lay": {"cell":2770,"approach":[2703,2770],"name":"Lay’s Ferry Pontoon"}
+}

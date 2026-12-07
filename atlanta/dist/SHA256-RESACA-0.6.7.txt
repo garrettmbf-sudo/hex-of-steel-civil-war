@@ -1,0 +1,5 @@
+dbb2df2ae0e3f65f43771a603ac9017fb3f22e90efdfcb761694356ca41de1b1  dist/Atlanta 1864 - Resaca 0.6.7 Core Update.zip
+6d574f22ac03a7cd337a4b6e96e701b03d80d17145b15cd027faa90c99c81cff  dist/Atlanta 1864 - Resaca Atlas 1 of 4.zip
+c84a1d8f7998a1be1ab6fa629847d22d891a0fe26b7b54779c723c6cfd64bb75  dist/Atlanta 1864 - Resaca Atlas 2 of 4.zip
+310ab6947b1a5537b075318ea05901e67620c4e5e2963a65399cfbd603f98015  dist/Atlanta 1864 - Resaca Atlas 3 of 4.zip
+711bb6cb3f0274b2eac3776f41f655b16c1a50fe21be4088368bdb75acdf9d15  dist/Atlanta 1864 - Resaca Atlas 4 of 4.zip

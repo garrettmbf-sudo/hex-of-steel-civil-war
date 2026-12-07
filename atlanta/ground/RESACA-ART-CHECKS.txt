@@ -1,0 +1,4 @@
+PASS: 8040 native pieces; 23747 adjacent pairs share coverage; maximum center error 0.000300 source pixel.
+PASS: 7763 × 11785 continuous source, 23 checked strip joins, max join/interior color delta ratio 1.50.
+PASS: all 211 rail-cut display flags match the native map; no scenario files in the art layer.
+Offline image and registration proof; no Steam render or frame rate claimed.

@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace GatesOfGeorgia {
     public static class EngineeringRules {
-        public static readonly int[] Crossings={2505,4315,4457,4517,6014};
+        public static readonly int[] Crossings={2505,2571,2770,4315,4457,4517,6014};
         public static bool IsDetail(string unit,string side)=>
             side==DepotBook.Union?unit=="GOG 1st Michigan Engineers Detachment [michigan-engineers]":
             side==DepotBook.Confederate&&unit=="GOG Presstman’s Engineer Detachment [presstman-engineers]";

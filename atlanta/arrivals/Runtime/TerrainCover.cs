@@ -18,6 +18,8 @@ namespace GatesOfGeorgia {
             "GOG Fieldworks - Cheatham Hill" => percent==10,
             "GOG Fieldworks - Turner’s Ferry Line" => percent==10,
             "GOG Fieldworks - Atlanta Exterior Line" => percent==10,
+            "GOG Fieldworks - Resaca · Camp Creek" => percent==10,
+            "GOG Fieldworks - Resaca · North Ridge" => percent==30,
             _ => false
         };
         internal static int Loss(int damage, string tile, int percent) {

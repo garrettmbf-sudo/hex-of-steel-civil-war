@@ -9,7 +9,7 @@ cells=json.loads(board.read_text())[0]['Cells']
 flags=(art/'rails.txt').read_text().strip()
 W,H,B=s['width'],s['height'],s['band']
 assert W<=8192 and B==512 and H>W
-Ppu=112/6.12;D=5.1*Ppu;Pitch=D*math.sqrt(3)/2
+Ppu=s["pixels_per_sprite"]/6.12;D=5.1*Ppu;Pitch=D*math.sqrt(3)/2
 e0,s0=s['east0'],s['south0']; xref,yref=s['origin']
 M=s['metres_per_pixel']
 maxerr=0; points=[]; axial={}

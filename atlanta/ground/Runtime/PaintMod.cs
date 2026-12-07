@@ -10,7 +10,7 @@ public sealed class GatesGroundMod : GameModification {
     const string PatchId="ana.hexofsteel.atlanta.ground.1";
     const string Title="GOG - Atlanta 1864 - Campaign Return Preview - ";
     const string ArtSprite="GOG Ground / ";
-    const int Columns=120,Rows=67,Size=112,Across=10,PerPage=100;
+    const int Columns=120,Rows=67,Size=132,Across=10,PerPage=100;
     const float Ppu=Size/6.12f,Spacing=5.1f*Ppu,Pitch=Spacing*.866025403784f;
     static string folder;
     static Map current;
@@ -54,7 +54,7 @@ public sealed class GatesGroundMod : GameModification {
         Band=int.Parse(vals[2],CultureInfo.InvariantCulture);
         east0=float.Parse(vals[3],CultureInfo.InvariantCulture);south0=float.Parse(vals[4],CultureInfo.InvariantCulture);
         rails=File.ReadAllText(Path.Combine(folder,"rails.txt")).Trim();
-        if(W<6400||W>8000||H<9500||H>11500||Band!=512||rails.Length!=Columns*Rows||
+        if(W<7600||W>8192||H<11500||H>12400||Band!=512||rails.Length!=Columns*Rows||
            east0<100||south0<100||east0+Spacing*Rows+Size>W||
            south0+Pitch*(Columns-1)+Size>H||W>SystemInfo.maxTextureSize||
            !SystemInfo.SupportsTextureFormat(TextureFormat.DXT5))
@@ -137,7 +137,15 @@ public sealed class GatesGroundMod : GameModification {
         if(__instance==null)return;
         try{
             var m=Board();
-            if(m!=current){Clear();current=m;failed=false;if(m!=null)Settings();}
+            if(m!=current){
+                Clear();current=m;failed=false;
+                if(m!=null){
+                    var wagon=m.TilesTable[38,25];
+                    if(wagon?.Name?.StartsWith("GOG Resaca Wagon Bridge",StringComparison.Ordinal)!=true)
+                        throw new InvalidDataException("0.6.7 crossing board required; use a fresh campaign.");
+                    Settings();
+                }
+            }
             if(m==null||failed)return;
             var t=__instance.tile;
             if(t==null||t.Name?.StartsWith("GOG ",StringComparison.Ordinal)!=true||
@@ -145,7 +153,9 @@ public sealed class GatesGroundMod : GameModification {
             var r=(SpriteRenderer)renderer.GetValue(__instance);
             if(r==null||r.sprite==null)return;
             int id=t.PosX*Rows+t.PosY;
-            if(t.IsBridgeDestroyed||(rails[id]=='1'&&!t.Railroad)){
+            // The ferry's normal ground has no bridge artwork. Once the
+            // engineers activate it, show the native pontoon tile instead.
+            if((id==2770&&!t.IsBridgeDestroyed)||(id!=2770&&t.IsBridgeDestroyed)||(rails[id]=='1'&&!t.Railroad)){
                 if(Painted(r.sprite)&&previous.TryGetValue(r,out var original))r.sprite=original;
                 previous.Remove(r);
                 return;

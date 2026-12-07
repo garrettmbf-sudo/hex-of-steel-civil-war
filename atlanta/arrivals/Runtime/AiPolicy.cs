@@ -45,6 +45,17 @@ namespace GatesOfGeorgia {
         static readonly string[] northernReserve={"cleburne","bate"};
         static readonly string[] southernReserve={"french","loring","walker"};
         static readonly string[] easternReserve={"stevenson","stewart"};
+        public const int ResacaRail=2505, ResacaWagon=2571, LaysFerry=2770;
+        public int OostanaulaCrossing(string name,int resacaDistance,int ferryDistance,int supply,
+            bool defended,bool railClosed,bool wagonOpen,bool ferryOpen,bool ferrySafe) {
+            if(!western.Contains(Key(name))||resacaDistance<1||resacaDistance>8||supply<50) return -1;
+            if(ferryOpen&&ferrySafe&&ferryDistance>0&&ferryDistance<=8&&(defended||railClosed))
+                return LaysFerry;
+            if(railClosed&&wagonOpen&&!defended) return ResacaWagon;
+            // Preserve stock contact and the existing Atlanta objective rather than
+            // sending line infantry to wait at an unbuilt pontoon.
+            return -1;
+        }
         public bool IsRailGuard(string name)=>guard.Contains(Key(name));
         public bool Assigned(string name,string side) {
             var k=Key(name);

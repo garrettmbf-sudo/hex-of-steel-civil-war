@@ -144,7 +144,8 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  var depots=new List<(object tile,string side)>();
  foreach(var c in cells.Values){
    var tile=Terrain(J(c,"Artwork"));var side=J(c,"Owner");
-   Set(tile,"Bridge",JB(c,"Bridge"));Set(tile,"Railroad",JB(c,"Rail"));
+   Set(tile,"Bridge",JB(c,"Bridge"));Set(tile,"IsBridgeDestroyed",JB(c,"BridgeDestroyed"));
+   if(JB(c,"BridgeDestroyed"))Set(tile,"Name",J(c,"Artwork")+" destroyed");Set(tile,"Railroad",JB(c,"Rail"));
    if(side!=null){Set(tile,"OwnerName",P(side));Set(tile,"OriginalCountryOwner",C(side));}
    if(J(c,"Label") is string name){
     Set(tile,"CityName",name);Set(tile,"IsVictoryPoint",true);
@@ -221,7 +222,7 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  }
  Verify(depots.All(d=>I(d.tile,"OccupiedMoneyProductionPerTurn")==0),"occupied town can create a credit windfall");
  Console.WriteLine($"{title}: opening resupply credits 72 Federal / 48 Confederate; native depot income {treasury["us"]}/{treasury["cs"]} before damage or occupation.");
- Verify(deadline.Count==1&&depots.Count>1&&rails>10&&river>50&&links>45000 && bridges==5,"scenario lacks geography or objectives");
+ Verify(deadline.Count==1&&depots.Count>1&&rails>10&&river>50&&links>45000 && bridges==7,"scenario lacks geography or objectives");
  foreach(var (tile,side) in depots){
    var player=sideMap[side];ownerField.SetValue(tile,player);
    Set(player,"isAlliedWithGivenPlayer",true);
@@ -382,7 +383,7 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
      Set(unit,"CurrHP",hp);Set(unit,"OwnerPlayer",null);Set(target,"OwnerPlayer",null);
  }
  Console.WriteLine("PASS: native cavalry screening tested against hostile infantry, including ammunition and strength limits.");
- Verify(terrainCounts.Count==13&&forts==4&&fords==1,"13 mapped profiles, four works, one ford");
+ Verify(terrainCounts.Count==15&&forts==4&&fords==1,"15 mapped profiles, four works, one ford");
  Verify(((IEnumerable)Get(Cell(5148),"neighbours")).Cast<object>().Contains(Cell(5216))&&
       Get(Cell(5215),"enumType").ToString()=="RIVER"&&Get(Cell(5149),"enumType").ToString()=="RIVER",
       "Roswell outlet edge or adjacent blocked banks moved");

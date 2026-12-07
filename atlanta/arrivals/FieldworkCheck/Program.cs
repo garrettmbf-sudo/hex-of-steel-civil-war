@@ -15,7 +15,7 @@ void Check(bool ok,string why){if(!ok)throw new InvalidDataException(why);n++;}
 var rules=new FieldworkRules(File.OpenText(args[0]));
 var initial=rules.Decode("0||");
 var sites=rules.Sites.ToArray();
-Check(sites.Length==6&&initial.Day==0,"opening ledger");
+Check(sites.Length==8&&initial.Day==0,"opening ledger");
 Check(rules.Decode("0||5394")==null&&rules.Decode("39|1,20,U|")==null&&rules.Decode("3|5394,7,U|5394")==null,
     "invalid ledger entries rejected");
 int calls=0;
@@ -47,7 +47,7 @@ var later=rules.Advance(rules.Decode(finished.Encode()),41,U,Build);
 Check(later.Done(k)&&calls==1,"finished ground lasts after capture and cannot stack");
 var across=rules.Advance(initial,100,_=>new FieldworkRules.Worker(20,'U'),Build);
 across=rules.Advance(across,101,_=>new FieldworkRules.Worker(20,'U'),Build);
-Check(sites.All(s=>across.Done(s.Cell))&&calls==7,"both sides use the same rule, all six sectors can finish");
+Check(sites.All(s=>across.Done(s.Cell))&&calls==9,"both sides use the same rule, all eight sectors can finish");
 foreach(var s in sites){
  Check(TerrainCover.Accepts(s.Artwork,s.Cover)&&s.Cover-s.BaseCover==10,"approved cover "+s.Title);
  Check(TerrainCover.Loss(30,s.Artwork,s.Cover)>TerrainCover.Loss(30,s.Original,s.BaseCover),"improved foot cover "+s.Title);

@@ -166,6 +166,19 @@ internal sealed class GatesOperationsMod {
                     return AtlantaApproach.TrackGain(railway,root,rail,id,true,Own(id),Live(t),KnownPass);
                 }
                 aim=policy.Federal(u.Name,Own,Threat,Distance,supply,Gain);
+                // The board marker gates this option on the updated native scenario.
+                var railSpan=At(m,RailIntent.ResacaRail);
+                var wagonSpan=At(m,RailIntent.ResacaWagon);
+                var ferry=At(m,RailIntent.LaysFerry);
+                if(aim?.Id!="snake" && !Own(policy.Get("atlanta").Cell) &&
+                   wagonSpan?.Name?.StartsWith("GOG Resaca Wagon Bridge",StringComparison.Ordinal)==true) {
+                    bool KnownOpen(Tile t)=>t?.isVisible==true&&t.Bridge&&!t.IsBridgeDestroyed;
+                    bool railClosed=railSpan?.isVisible==true&&railSpan.IsBridgeDestroyed;
+                    int detour=policy.OostanaulaCrossing(u.Name,Distance(RailIntent.ResacaRail),
+                        Distance(RailIntent.LaysFerry),supply,EnemyNear(railSpan,2),
+                        railClosed,KnownOpen(wagonSpan),KnownOpen(ferry),!EnemyNear(ferry,1));
+                    if(detour>=0)aim=new RailIntent.Target(detour==RailIntent.LaysFerry?"lays-ferry":"resaca-wagon",detour);
+                }
             }else aim=policy.Decide(u.Name,army.Country,Own,Threat,Distance);
             if(aim==null)return;
             var objective=At(m,aim.Cell);
