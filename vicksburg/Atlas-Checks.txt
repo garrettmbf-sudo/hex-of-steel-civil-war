@@ -1,7 +1,7 @@
-2,850 centers and unique atlas slots match native authoring data. 40 works, 1033 forest and 428 water cells.
-468,000 software raster coverage probes passed, including joins and triple junctions.
-Only the two 60×48 Assaults titles match. North-up art maps onto the native axes.
-Extension build: net48, developer SDK c8895ff, zero warnings or errors.
-All files inherited from 0.2, apart from the updated start guide, are byte-identical.
-All four native scenarios, four previous Harmony DLLs, and the siege and campaign data are unchanged.
-Offline art proofs visually reviewed. Windows Steam launch not verified.
+Assaults: 2,850 matched hex centers; 468,000 software raster seam probes; 0 bridge slots.
+Campaign: 4,599 matched hex centers; 468,000 software raster seam probes; 3 bridge slots.
+Atlas scope matches only the two Assaults and two Campaign variants.
+4,599 mapped cells, 161 water/crossing cells; 397 road, 61 rail edges, crossings: Birdsong Ferry, Big Black Railroad Bridge, Big Black Road Crossing.
+Compiled with official developer SDK c8895ff, zero warnings or errors.
+All four original native saves and all other Harmony libraries are byte-identical.
+Offline relief and scale proofs reviewed; Windows Steam renderer has not been verified.

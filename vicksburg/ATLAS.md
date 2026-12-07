@@ -1,4 +1,6 @@
-# 0.3 · The Bluff Atlas
+# 0.3 · The Bluff Atlas (Assaults)
+
+For the current 0.4 install and the separate **Campaign** atlas, see [River to the Redoubts](CAMPAIGN-ATLAS.md). The scope and setup below describe the original 0.3 release.
 **For the two Vicksburg Assaults scenarios, Union and Confederate.** Requires the separately installed HarmonyCore and the native Vicksburg mod, with no other conflicting faction mod enabled.
 
 - **Read the whole landscape.** The Mississippi, period shoreline, bluff relief, streams, fields and woodland now continue across hex boundaries instead of repeating the same colored tiles. The existing rail and road lines retain their authored geographical trace.
