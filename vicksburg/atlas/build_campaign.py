@@ -11,7 +11,8 @@ from pyproj import Transformer
 from scipy.ndimage import gaussian_filter,distance_transform_edt
 from scipy.spatial import cKDTree
 
-src,out=map(Path,sys.argv[1:])
+src,out=map(Path,sys.argv[1:3])
+paper=Path(sys.argv[3]) if len(sys.argv)>3 else None
 out.mkdir(parents=True,exist_ok=True)
 board=next(b for b in json.loads((src/'source/native-maps.json').read_text()) if b['Key']=='Campaign')
 cells=board['Cells']
@@ -76,7 +77,16 @@ rgb=np.empty((H,W,3),np.uint8)
 for k,(plain,green,bottom) in enumerate(zip((178,172,110),(93,115,76),(140,147,102))):
  base=(plain+(green-plain)*cover)*(1-low)+bottom*low
  rgb[:,:,k]=np.clip(base*landlight+fine*83,0,255)
-im=Image.fromarray(rgb)
+if paper:
+ import importlib.util
+ spec=importlib.util.spec_from_file_location('continuous_ground',Path(__file__).with_name('continuous-ground.py'))
+ ground=importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(ground)
+ zeros=np.zeros_like(arr)
+ im=ground.mix_patterns(W,H,ground.materials(paper),arr,(landlight-1)*3.3,cover,zeros,zeros,zeros)
+ del zeros
+else:
+ im=Image.fromarray(rgb)
 d=DrawScaled(im,'RGBA')
 def stroke(pts,col,width):
  d.line(pts,fill=col,width=width,joint='curve')
@@ -87,8 +97,8 @@ def stroke(pts,col,width):
 
 # Irregular canopy groups, with no identical hex-local tile patterns. Forest
 # gameplay remains the registered cell type, not the trees on the painting.
-for y in range(7,H//K-7,6):
- for x in range(7,W//K-7,6):
+for y in range(7,H//K-7,11 if paper else 6):
+ for x in range(7,W//K-7,11 if paper else 6):
   a,b=x+rng.randrange(6),y+rng.randrange(6)
   if rng.random()>.42*cover[b*K,a*K]**1.45:continue
   shade=landlight[b*K,a*K]
@@ -246,7 +256,7 @@ for c in cells:
  x,y=pt(c)
  d.arc((x-11,y-10,x+11,y+10),290,65,fill='#493c2a',width=3)
  d.arc((x-10,y-11,x+12,y+9),290,65,fill='#bd955d',width=2)
-im.save(out/'Vicksburg Campaign Atlas HD.jpg',quality=89,subsampling=0,optimize=True)
+im.save(out/('Vicksburg Campaign Ground.jpg' if paper else 'Vicksburg Campaign Atlas HD.jpg'),quality=85,subsampling=0,optimize=True)
 print(f'{len(cells):,} mapped cells, {len(water):,} water/crossing cells; {len(edges["R"])} road, {len(edges["L"])} rail edges, crossings: {", ".join(cross)}.')
 
 fontdir=Path('/usr/share/fonts/truetype/dejavu')
@@ -275,5 +285,5 @@ def proof(bounds,scale,filename,sub):
   p.text((u+vx,v+vy),n,font=font(15 if scale>.8 else 12,True),fill='#fff1d3',stroke_fill='#332d24',stroke_width=2)
  p.text((18,h+99),'Clay roads  /  Dark railroad  /  Pale bridge decking  /  No borders or labels are baked into the in-game texture',font=font(13),fill='#5b4c37')
  frame.save(out/filename,quality=86,optimize=True)
-proof((22,13,2628,1975),.61,'HD Campaign - north-up.jpg','RIVER TO THE REDOUBTS')
-proof((640,525,1660,965),1.23,'HD Campaign - the Big Black.jpg','VICKSBURG, THE RAILROAD AND THE BIG BLACK')
+proof((22,13,2628,1975),.61,'Ground Campaign - north-up.jpg' if paper else 'HD Campaign - north-up.jpg','RIVER TO THE REDOUBTS')
+proof((640,525,1660,965),1.23,'Ground Campaign - the Big Black.jpg' if paper else 'HD Campaign - the Big Black.jpg','VICKSBURG, THE RAILROAD AND THE BIG BLACK')

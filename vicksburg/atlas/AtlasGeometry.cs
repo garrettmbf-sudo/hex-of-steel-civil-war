@@ -2,7 +2,7 @@ using System;
 
 internal sealed class AtlasGeometry
 {
-    internal const int Size=96, Across=12, PageSize=Across*Across;
+    internal const int Size=112, Across=10, PageSize=Across*Across;
     internal static readonly AtlasGeometry Assaults=new AtlasGeometry("Assaults",60,48,2000,2180,41.56922f,36f);
     internal static readonly AtlasGeometry Campaign=new AtlasGeometry("Campaign",63,73,2646,1984,36f,31.176915f);
     internal readonly string Key,FileName;

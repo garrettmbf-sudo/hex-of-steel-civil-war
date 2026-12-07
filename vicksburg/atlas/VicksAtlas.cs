@@ -65,6 +65,12 @@ public sealed partial class VicksAtlas : GameModification
         if(sheet!=null)return;
         var hd=Path.Combine(folder,"Vicksburg "+active.Key+" Atlas HD.jpg");
         sheetScale=1;
+        var ground=Path.Combine(folder,"Vicksburg "+active.Key+" Ground.jpg");
+        int groundScale=active==AtlasGeometry.Assaults?3:2;
+        if(File.Exists(ground)&&Math.Max(active.Width,active.Height)*groundScale<=SystemInfo.maxTextureSize) {
+            try { sheet=ReadSheet(ground,groundScale);sheetScale=groundScale;return; }
+            catch(Exception e){Log("Continuous ground unavailable; trying the prior atlas: "+e.Message);}
+        }
         if(File.Exists(hd)&&Math.Max(active.Width,active.Height)*2<=SystemInfo.maxTextureSize) {
             try { sheet=ReadSheet(hd,2);sheetScale=2;return; }
             catch(Exception e){Log("HD sheet unavailable; using the standard plate: "+e.Message);}

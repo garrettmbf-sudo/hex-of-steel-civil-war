@@ -1,0 +1,82 @@
+[
+  {
+    "nativeKey": "ANA Ulysses S. Grant [HQ grant]",
+    "side": "ANA Union",
+    "role": "ARMY HQ",
+    "main": "GRANT",
+    "secondary": "Ulysses S. Grant",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Union/ANA Ulysses S. Grant [HQ grant].png"
+  },
+  {
+    "nativeKey": "ANA William T. Sherman [HQ sherman]",
+    "side": "ANA Union",
+    "role": "CORPS HQ",
+    "main": "SHERMAN",
+    "secondary": "William T. Sherman",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Union/ANA William T. Sherman [HQ sherman].png"
+  },
+  {
+    "nativeKey": "ANA John C. Pemberton [HQ pemberton]",
+    "side": "ANA Confederacy",
+    "role": "ARMY HQ",
+    "main": "PEMBERTON",
+    "secondary": "John C. Pemberton",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Confederacy/ANA John C. Pemberton [HQ pemberton].png"
+  },
+  {
+    "nativeKey": "ANA Joseph E. Johnston [HQ johnston]",
+    "side": "ANA Confederacy",
+    "role": "RELIEF ARMY HQ",
+    "main": "JOHNSTON",
+    "secondary": "Joseph E. Johnston",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Confederacy/ANA Joseph E. Johnston [HQ johnston].png"
+  },
+  {
+    "nativeKey": "ANA John S. Bowen [HQ bowen]",
+    "side": "ANA Confederacy",
+    "role": "DIVISION HQ",
+    "main": "BOWEN",
+    "secondary": "John S. Bowen",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Confederacy/ANA John S. Bowen [HQ bowen].png"
+  },
+  {
+    "nativeKey": "ANA Cockrell Brigade [bowen-cockrell]",
+    "side": "ANA Confederacy",
+    "role": "INFANTRY",
+    "main": "COCKRELL",
+    "secondary": "1st Missouri Brigade",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Confederacy/ANA Cockrell Brigade [bowen-cockrell].png"
+  },
+  {
+    "nativeKey": "ANA Green Brigade [bowen-green]",
+    "side": "ANA Confederacy",
+    "role": "INFANTRY",
+    "main": "GREEN",
+    "secondary": "Ark. & Mo. Brigade",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Confederacy/ANA Green Brigade [bowen-green].png"
+  },
+  {
+    "nativeKey": "ANA Boomer Brigade [crocker-boomer]",
+    "side": "ANA Union",
+    "role": "INFANTRY",
+    "main": "BOOMER",
+    "secondary": "Crocker’s Division",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Union/ANA Boomer Brigade [crocker-boomer].png"
+  },
+  {
+    "nativeKey": "ANA Guibor’s Battery [bowen-guibor]",
+    "side": "ANA Confederacy",
+    "role": "ARTILLERY",
+    "main": "GUIBOR",
+    "secondary": "Bowen’s Division",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Confederacy/ANA Guibor’s Battery [bowen-guibor].png"
+  },
+  {
+    "nativeKey": "ANA Barrett’s Battery [blair-barrett]",
+    "side": "ANA Union",
+    "role": "ARTILLERY",
+    "main": "BARRETT",
+    "secondary": "Blair’s Division",
+    "relativeFile": "ANA-Vicksburg/Graphics/Units/ANA Union/ANA Barrett’s Battery [blair-barrett].png"
+  }
+]

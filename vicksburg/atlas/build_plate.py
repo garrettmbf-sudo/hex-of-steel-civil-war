@@ -11,6 +11,8 @@ import numpy as np
 
 p=argparse.ArgumentParser(description=__doc__)
 for key in ['maps','terrain','waterfront','mod','output']:p.add_argument(key,type=Path)
+p.add_argument('--underpainting',type=Path)
+p.add_argument('--scale',type=int,choices=(2,3),default=2)
 args=p.parse_args()
 stage=next(x for x in json.loads(args.maps.read_text()) if x['Key']=='Assaults')
 art=json.loads(args.waterfront.read_text())
@@ -20,21 +22,24 @@ named={c['Label']:c for c in cells if c.get('MajorWork')}
 assert len(cells)==2850 and len(named)==9 and sum(c['Works'] for c in cells)==40
 source=Image.open(args.terrain).convert('RGB')
 assert source.size==(2000,2180)
-K=2
-pic=source.resize((source.width*K,source.height*K),Image.Resampling.BICUBIC)
-# Supplement the original registered painting with finely shaded ground grain.
-# This is surface art, not additional surveyed relief or movement terrain.
-pic=ImageEnhance.Color(pic).enhance(.85)
-pic=ImageEnhance.Contrast(pic).enhance(.80)
-pic=pic.filter(ImageFilter.UnsharpMask(radius=1.1,percent=75,threshold=4))
-rgb=np.array(pic,dtype=np.uint8)
-rng=np.random.default_rng(18630518)
-grain=np.asarray(Image.fromarray(rng.standard_normal((1229,1111),dtype=np.float32)).resize(pic.size,Image.Resampling.BICUBIC))
-for y in range(0,pic.height,128):
- strip=rgb[y:y+128].astype(np.float32)
- land=np.clip((strip[:,:,0]-strip[:,:,2]-3)/42,0,1)
- rgb[y:y+128]=np.clip(strip+(grain[y:y+128]*land*3.7)[:,:,None],0,255).astype(np.uint8)
-pic=Image.fromarray(rgb)
+K=args.scale
+target=(source.width*K,source.height*K)
+pic=Image.open(args.underpainting).convert('RGB') if args.underpainting else source.resize(target,Image.Resampling.BICUBIC)
+if pic.size!=target:raise ValueError(f'Wrong registered underpainting size: {pic.size}')
+if not args.underpainting:
+ # Supplement the original registered painting with finely shaded ground grain.
+ # This is surface art, not additional surveyed relief or movement terrain.
+ pic=ImageEnhance.Color(pic).enhance(.85)
+ pic=ImageEnhance.Contrast(pic).enhance(.80)
+ pic=pic.filter(ImageFilter.UnsharpMask(radius=1.1,percent=75,threshold=4))
+ rgb=np.array(pic,dtype=np.uint8)
+ rng=np.random.default_rng(18630518)
+ grain=np.asarray(Image.fromarray(rng.standard_normal((1229,1111),dtype=np.float32)).resize(pic.size,Image.Resampling.BICUBIC))
+ for y in range(0,pic.height,128):
+  strip=rgb[y:y+128].astype(np.float32)
+  land=np.clip((strip[:,:,0]-strip[:,:,2]-3)/42,0,1)
+  rgb[y:y+128]=np.clip(strip+(grain[y:y+128]*land*3.7)[:,:,None],0,255).astype(np.uint8)
+ pic=Image.fromarray(rgb)
 draw=ImageDraw.Draw(pic,'RGBA')
 def points(pts):return [(x*K,y*K) for x,y in pts]
 def line(pts,col,width):draw.line(points(pts),col,width=max(1,round(K*width)),joint='curve')
@@ -66,6 +71,14 @@ for x,y,a,b,h,kind,angle in sorted(art['homes'],key=lambda a:a[1]):
   poly([g(aa,bb),g(cc,bb),g(cc,dd),g(aa,dd)],ink)
  line([g(-a,0),g(a,0)],(225,202,158,146),.6)
  line([g(-a,b),g(a,b)],(35,28,24,200),.75)
+ if args.underpainting:
+  # Shingle seams and the eave / side wall read in close zoom only.
+  for j in range(1,4):
+   t=-b+b*j/4
+   line([g(-a,t),g(a,t)],(213,197,162,80),.31)
+   line([g(-a,-t),g(a,-t)],(59,48,37,85),.31)
+  line([g(-a,b+.65),g(a,b+.65)],(206,167,113,170),.45)
+ 
  if kind in ('church','court'):
   poly([g(-1.4,-1.4),g(1.4,-1.4),g(1.4,1.4),g(-1.4,1.4)],'#b8a282')
   poly([g(-.7,-.7),g(.7,-.7),g(.7,.7),g(-.7,.7)],'#544c3c')
@@ -95,7 +108,7 @@ for name,c in named.items():
 
 args.output.mkdir(exist_ok=True,parents=True)
 sheet=pic
-sheet.save(args.output/'Vicksburg Assaults Atlas HD.jpg',quality=89,subsampling=0,optimize=True)
+sheet.save(args.output/('Vicksburg Assaults Ground.jpg' if args.underpainting else 'Vicksburg Assaults Atlas HD.jpg'), quality=83,subsampling=2,optimize=True)
 # Source-art render demonstrating the registration at overview and close scale.
 # Unit positions, counters and names come from the exported native scenario.
 fontpath='/usr/share/fonts/truetype/dejavu/'
@@ -139,7 +152,7 @@ def proof(bounds,scale,caption,filename,show_units):
  dd.polygon([(w-3,135),(w-11,154),(w-3,150),(w+5,154)],fill='#fff0cf',outline='#332d24')
  dd.rectangle((19,87,w+20,h+88),outline='#534b36',width=2)
  out.save(args.output/filename,quality=87,optimize=True)
-proof((0,0,2000,2180),.65,'THE ASSAULTS   ·   450 yards per hex   ·   Registered art proof, not a Steam screenshot','HD Assaults - north-up.jpg',False)
-proof((825,560,1685,1190),1.53,'THE CITY AND EASTERN WORKS   ·   Native opening counters   ·   Offline art proof','HD Assaults - city and works.jpg',True)
-proof((1060,590,1580,975),2.20,'BLUFFS AND PARAPETS   ·   Terrain and work silhouettes without counters','HD Assaults - parapet detail.jpg',False)
+proof((0,0,2000,2180),.65,'THE ASSAULTS   ·   450 yards per hex   ·   Registered art proof, not a Steam screenshot','Ground Assaults - north-up.jpg',False)
+proof((825,560,1685,1190),1.53,'THE CITY AND EASTERN WORKS   ·   Ten-counter trial subset   ·   Offline art proof','Ground Assaults - city and works.jpg',True)
+proof((1060,590,1580,975),3.00,'BLUFFS AND PARAPETS   ·   Terrain and work silhouettes without counters','Ground Assaults - parapet detail.jpg',False)
 print('Registered 2,850 cells, 40 defended hexes, nine named works;',len(art['homes']),'structures and',len(art['piers']),'wharves.')

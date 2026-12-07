@@ -1,0 +1,5 @@
+Assaults: 2,850 matched hex centers; 468,000 software raster seam probes; 0 bridge slots.
+Campaign: 4,599 matched hex centers; 468,000 software raster seam probes; 3 bridge slots.
+Atlas scope matches only the two Assaults and two Campaign variants.
+PASS: three release archives passed CRC; identical Atlas DLL across terrain ZIPs; 10 native-key counter graphics have transparency.
+Not exercised in Steam.

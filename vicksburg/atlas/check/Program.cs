@@ -6,6 +6,10 @@ using System.Collections.Generic;
 using static AtlasGeometry;
 
 void Check(bool b,string msg){if(!b)throw new Exception(msg);}
+Check(Size==112&&Across==10,"new tile density and page target");
+Check(Assaults.Width*3==6000&&Assaults.Height*3==6540,"tactical sheet extent");
+Check(Campaign.Width*2==5292&&Campaign.Height*2==3968,"operational sheet extent");
+Check(Math.Abs(Size/Assaults.Ppu-56f*5.1f/Assaults.Spacing)<.00001f,"world footprint unchanged");
 var data=JsonDocument.Parse(File.ReadAllText(args[0])).RootElement.EnumerateArray().ToArray();
 foreach(var (board,want,works) in new[]{(Assaults,2850,40),(Campaign,4599,3)}) {
  var cells=data.Single(a=>a.GetProperty("Key").GetString()==board.Key).GetProperty("Cells");
