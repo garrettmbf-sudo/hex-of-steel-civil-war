@@ -1,5 +1,7 @@
 # A Nation Asunder for Hex of Steel
 
+**Also available:** [Vicksburg 1863 native campaign and 450-yard assaults](https://github.com/garrettmbf-sudo/hex-of-steel-civil-war/tree/vicksburg-native/vicksburg) on its own branch. Use the Vicksburg download separately; simultaneous activation with Chickamauga is not verified.
+
 ## Chickamauga 0.9.1 · officers and batteries
 
 **[Download the full private 0.9.1 package](https://github.com/garrettmbf-sudo/hex-of-steel-civil-war/archive/efe3ce944be438d237602e3341c8acbe6a5da3b3.zip)** · [Upgrade an existing 0.9 install](dist/Chickamauga%200.9.1%20-%20Combat%20Update.zip) · [Rules and verification](dist/Chickamauga%200.9.1%20combat%20update.md)
