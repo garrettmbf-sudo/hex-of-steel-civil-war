@@ -10,7 +10,9 @@
 - Identified the supplied Workshop packages: American Civil War, CivilWarMaps_JColeman, CivilWarUnits, and HarmonyCore 1.0.1. The last contains `0Harmony.dll` and `HarmonyCore.dll`.
 - Confirmed that the installed game's log records HarmonyCore and the existing Vicksburg command, fire, supply, reinforcement, and siege hooks registering. The observed chat-disable exceptions belong to `MultiplayerChat.OnDisable`; no causal attribution to the proposed AI module is possible because that module does not exist yet.
 - Compared the official SDK and installed game's AI method/field inventories; no differences were reported.
+- Verified that the SDK and installed `Assembly-CSharp.dll` are byte-identical by SHA-256: `12039f1850caa6fcf7b139e87d55ffe3f7b09b807a881eb299854c5a8f6e87b9`.
 - Inspected the native movement flow: `AI.Move` calls `GetTurnMovementGoal`, stores the returned goal, and calls native pathfinding. Identified attack-risk, activation-order, and defensive-position hooks.
+- Verified the attack score contract from the local method body and its `CheckForAttack` call site: `GetAttackRiskRewardRatio` returns a signed benefit/risk score; the caller rejects negative scores and prefers a larger score. It is not a probability. Preserve the native negative rejection when adding Union caution or opportunity scoring.
 - Wrote a concrete design for a separate Union-only Harmony module, including observation limits, persistent planning state, operational priorities, tactical coordination, fallback, and acceptance checks.
 
 **Current status:** design review; no Union AI product code or compiled AI library has been produced or installed. Existing maps, graphics, clocks, and game files have not been changed.

@@ -1,0 +1,25 @@
+{
+  "checkedOn": "2026-12-07",
+  "kind": "read-only local metadata and method-flow inspection",
+  "scenarioBaselineCommit": "3594bfced4a062f42b1c4b5b43b9da30e2695a25",
+  "sdkCommit": "c8895ff16f10d4131004b60fc0251f8e6cc28190",
+  "assemblySha256": {
+    "installedAssemblyCSharp": "12039f1850caa6fcf7b139e87d55ffe3f7b09b807a881eb299854c5a8f6e87b9",
+    "sdkAssemblyCSharp": "12039f1850caa6fcf7b139e87d55ffe3f7b09b807a881eb299854c5a8f6e87b9",
+    "workshop0Harmony": "932b52a8b17fb24ea906b02e36d0372d5e8ee62f3ff46225d089413d92b341e8"
+  },
+  "aiFieldAndMethodInventoryEqual": true,
+  "verifiedSignatures": [
+    "TileGO AI.GetTurnMovementGoal(UnitGO)",
+    "void AI.GetPathToGoal(UnitGO, AI.RunTimes)",
+    "float AI.GetAttackRiskRewardRatio(UnitGO, UnitGO)",
+    "List<Unit> AI.SortUnitsForBestStrategicPlayOrder(List<Unit>)",
+    "bool AI.ShouldTakeDefensivePosition(UnitGO, out TileGO)"
+  ],
+  "movementFlow": "AI.Move assigns the result of GetTurnMovementGoal to UnitGO.goal and invokes native GetPathToGoal.",
+  "attackScoreContract": "Signed score, not probability: CheckForAttack rejects negative scores and selects a larger eligible score.",
+  "productImplementationStarted": false,
+  "liveUnionAiPlaytestCompleted": false,
+  "limits": "Metadata and method-flow compatibility do not prove Harmony patch registration or in-game AI behavior. No new AI module exists yet."
+}
+
