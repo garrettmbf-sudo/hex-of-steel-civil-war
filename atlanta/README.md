@@ -1,6 +1,6 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Stage 5: native rail campaign preview.** [Download 0.3](dist/Atlanta%201864%20-%20Native%20Rail%20Campaign%200.3.zip) · [Rail supply and eastern route](arrivals/RAIL-SUPPLY.md) · [Reinforcement rules and provenance](arrivals/README.md) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios with later conditional arrivals and rail-fed supply, not a finished or balanced campaign. The map survey below remains the geographic reference.
+**Stage 6: native operations preview.** [Download 0.4](dist/Atlanta%201864%20-%20Native%20Operations%200.4.zip) · [Operations and AI notes](arrivals/OPERATIONS.md) · [Rail supply and eastern route](arrivals/RAIL-SUPPLY.md) · [Reinforcement rules and provenance](arrivals/README.md) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios with conditional arrivals, rail-fed depots and an optional operations-goal overlay, not a finished or balanced campaign. The map survey below remains the geographic reference.
 
 ## Registered theater
 
@@ -38,5 +38,6 @@ python atlanta/tests/verify-corridors.py
 ```
 
 Next development gate: extend the geographic survey and period artwork, broaden late-campaign coverage, and improve sustained opposition. Native scenarios have passed offline checks; no Steam playthrough has been performed.
+
 
 

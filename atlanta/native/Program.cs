@@ -71,6 +71,15 @@ var tileType=T("Tile");
 var unitType=T("Unit");
 var tm=T("TurnManager");
 var mapMethods=T("MapGO");
+var ai=T("AI");var tileGO=T("TileGO");var unitGO=T("UnitGO");
+var seam=ai.GetMethod("GetTurnMovementGoal",ins,null,new[]{unitGO},null);
+Verify(seam?.ReturnType==tileGO&&ai.GetField("_goingForRepair",ins)?.FieldType==typeof(bool)&&
+    ai.GetField("_ignoreOrder",ins)?.FieldType==typeof(bool)&&ai.GetField("_VPGOfromNeighbourGoal",ins)?.FieldType==tileGO,
+    "Stock goal seam or preservation fields changed");
+Verify(unitGO.GetField("listOfpotentialTiles",ins)?.FieldType.GetGenericArguments().Single()==tileGO,
+    "Native legal-move list no longer matches");
+Console.WriteLine("PASS: pinned SDK has expected AI goal seam, stock legal-move list and all three preservation flags.");
+
 foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  var kind=J(stage,"Key");var title="GOG - Atlanta 1864 - "+kind+" - "+(human=="us"?"Union":"Confederate");
  var d=DateTime.Parse(J(stage,"Date"));
@@ -250,5 +259,6 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  new BinaryFormatter().Serialize(zip,g);
  Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.");
 }
+
 
 

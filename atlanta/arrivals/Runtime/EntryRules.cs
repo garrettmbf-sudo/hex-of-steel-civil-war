@@ -8,11 +8,13 @@ namespace GatesOfGeorgia {
         public const int Width=120, Height=67, Dormant=32767, Limit=135;
         public const string NamePrefix="GOG - Atlanta 1864 - Campaign Preview - ";
         public const string RailPrefix="GOG - Atlanta 1864 - Rail Campaign Preview - ";
+        public const string AiPrefix="GOG - Atlanta 1864 - Operations Preview - ";
         public const string EventPrefix="GOG Reinforcement: ";
         public static bool IsLocalScenario(string n,int w,int h,bool pbem,bool realtime,bool editor) =>
             !pbem&&!realtime&&!editor&&w==Width&&h==Height&&
             (n==NamePrefix+"Union"||n==NamePrefix+"Confederate"||IsRailScenario(n));
-        public static bool IsRailScenario(string n)=>n==RailPrefix+"Union"||n==RailPrefix+"Confederate";
+        public static bool IsRailScenario(string n)=>n==RailPrefix+"Union"||n==RailPrefix+"Confederate"||IsAiScenario(n);
+        public static bool IsAiScenario(string n)=>n==AiPrefix+"Union"||n==AiPrefix+"Confederate";
         public sealed class Order {
             public readonly string Key,Side;
             public readonly int Due,Source,Alternate;
@@ -79,4 +81,5 @@ namespace GatesOfGeorgia {
         }
     }
 }
+
 

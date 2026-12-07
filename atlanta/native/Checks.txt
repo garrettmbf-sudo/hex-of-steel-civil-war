@@ -1,6 +1,8 @@
-GOG - Atlanta 1864 - Rail Campaign Preview - Union: 8040 hexes; 47494 native links; 254 water, 5 crossings, 211 railroad, 0 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.
-GOG - Atlanta 1864 - Rail Campaign Preview - Confederate: 8040 hexes; 47494 native links; 254 water, 5 crossings, 211 railroad, 0 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.
+PASS: pinned SDK has expected AI goal seam, stock legal-move list and all three preservation flags.
+GOG - Atlanta 1864 - Operations Preview - Union: 8040 hexes; 47494 native links; 254 water, 5 crossings, 211 railroad, 0 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.
+GOG - Atlanta 1864 - Operations Preview - Confederate: 8040 hexes; 47494 native links; 254 water, 5 crossings, 211 railroad, 0 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.
 PASS: 122 entry-rule checks, 210 registered rail edges, all six formations delivered once in a 135-round closure/reopen exercise.
 PASS: 298 combined reinforcement and supply checks; both Atlanta feeder cuts, alternate route, six-day depletion, stored state, capture and three-day restoration.
 PASS: 301 total offline checks including authored opening reserve ledger and mapped opening ownership.
-Offline only. Entry and depot rules compiled against the official SDK; the authored optional DLL is the only DLL in the package.
+PASS: 340 combined offline checks, including actual May 7 waypoints, paired rail objectives, mid-battle reassessment, fog and stock fallbacks.
+Authored plugin compiled using the pinned official SDK. Only offline checks performed.

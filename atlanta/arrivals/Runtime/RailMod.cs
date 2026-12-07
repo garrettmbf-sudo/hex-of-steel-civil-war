@@ -117,3 +117,4 @@ internal sealed class GatesRailMod {
         __result*=cached.At(entry.Id).ForCurrentOwner(Owner(__instance));
     }
 }
+

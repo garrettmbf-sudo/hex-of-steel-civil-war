@@ -1,0 +1,12 @@
+chattanooga|275
+ringgold|955
+dalton|1566
+resaca|2505
+cartersville|4389
+marietta|5406
+east-point|6686
+jonesborough|7427
+decatur|6223
+atlanta|6353
+snake|2097
+stone|6096

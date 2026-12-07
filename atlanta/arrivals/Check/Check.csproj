@@ -2,5 +2,7 @@
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup>
   <ItemGroup><Compile Include="../Runtime/EntryRules.cs" Link="EntryRules.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../Runtime/RailSupply.cs" Link="RailSupply.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../Runtime/AiPolicy.cs" Link="AiPolicy.cs" /></ItemGroup>
 </Project>
+
 

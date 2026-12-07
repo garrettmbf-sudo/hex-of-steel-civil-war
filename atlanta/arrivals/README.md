@@ -36,3 +36,4 @@ dotnet build atlanta/arrivals/Runtime/Gates.Arrivals.csproj -p:HosSdkReferences=
 
 Put only the authored `Gates.Arrivals.dll` into the mod's `Libraries` folder. The SDK still produces a dependency reference warning for System.Net.Http; the plugin does not use it and the package contains no dependency assemblies.
 
+

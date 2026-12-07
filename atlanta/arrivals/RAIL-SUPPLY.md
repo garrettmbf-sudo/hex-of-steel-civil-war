@@ -35,3 +35,4 @@ Follow [0.2 build instructions](README.md), but copy **both** `BUILD_DIRECTORY/s
 ```sh
 dotnet run --project atlanta/arrivals/Check/Check.csproj -- BUILD_DIRECTORY/source/arrivals.txt BUILD_DIRECTORY/source/depots.txt BUILD_DIRECTORY/source/native-maps.json
 ```
+

@@ -12,6 +12,7 @@ public sealed class GatesArrivalMod : GameModification {
     static EntryRules rules;
     Harmony harmony;
     GatesRailMod depotRules;
+    GatesOperationsMod operations;
     public GatesArrivalMod(Mod mod):base(mod){}
     static MethodInfo Hook(string name,params Type[] args) {
         var m=AccessTools.Method(typeof(TurnManager),name,args);
@@ -29,11 +30,12 @@ public sealed class GatesArrivalMod : GameModification {
             harmony.Patch(one,prefix:Patch(nameof(BeforeSpawn)),finalizer:Patch(nameof(RestoreSpawn)));
             Debug.Log("Gates of Georgia: dated reinforcement gates initialized.");
             depotRules=new GatesRailMod();depotRules.Start();
+            operations=new GatesOperationsMod();operations.Start();
         } catch(Exception e) {
             OnModUnloaded(); Debug.Log("Gates of Georgia arrivals unavailable; staged formations stay off-board. "+e.Message);
         }
     }
-    public override void OnModUnloaded() {depotRules?.Stop();depotRules=null;harmony?.UnpatchAll(PatchId);harmony=null;rules=null;}
+    public override void OnModUnloaded() {operations?.Stop();operations=null;depotRules?.Stop();depotRules=null;harmony?.UnpatchAll(PatchId);harmony=null;rules=null;}
     static Map MapNow(){
         var d=GameData.Instance;var m=d?.map;
         return m!=null&&rules!=null&&EntryRules.IsLocalScenario(m.ScenarioName,m.SizeX,m.SizeY,
@@ -79,4 +81,5 @@ public sealed class GatesArrivalMod : GameModification {
         return __exception;
     }
 }
+
 
