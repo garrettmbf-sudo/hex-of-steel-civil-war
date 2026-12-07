@@ -23,6 +23,7 @@ atlas=json.loads((root/'geography/registered-corridors.json').read_text())
 base=json.loads((root/'geography/registered-theater.json').read_text())
 reinforcements=json.loads(Path(__file__).with_name('reinforcements.json').read_text())
 rome_line=json.loads(Path(__file__).with_name('rome-rail.json').read_text())
+east_line=json.loads(Path(__file__).with_name('georgia-rail.json').read_text())
 opening=json.loads(Path(__file__).with_name('opening.json').read_text())
 xy=[v[:2] for v in base['cells_easting_northing_height_m']]
 ht=base['height']; n=len(xy)
@@ -52,7 +53,7 @@ for side,new in countries.items():
     (mod/'Graphics/Units'/new).mkdir(exist_ok=True)
     shutil.copytree(art/'Graphics/Flags'/old,mod/'Graphics/Flags'/new,dirs_exist_ok=True)
 shutil.copytree(art/'Sounds',mod/'Sounds',dirs_exist_ok=True)
-(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.2.0','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native development preview. May 7 deployments, surveyed full theatre and provisional balance. Optional HarmonyCore activates conditional reinforcement waves.'},indent=2)+'\n')
+(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.3.0','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native development preview. May 7 deployments, surveyed full theatre and provisional balance. Optional HarmonyCore activates conditional reinforcement waves.'},indent=2)+'\n')
 roads={i for r in atlas['roads'].values() for i in r['cells']}
 rail_sequences={k:list(v['cells']) for k,v in atlas['rail'].items()}
 # A triangle in the native Etowah raster would let units bypass the bridge
@@ -114,7 +115,40 @@ if chatt not in rails:
     assert attach
     rail_sequences['Chattanooga depot lead']=[chatt,min(attach,key=lambda i:math.dist(xy[chatt],xy[i]))]
     rails.add(chatt)
+# Add the historic eastern Georgia Railroad as a genuinely separate feeder
+# so taking Jonesborough is not enough by itself to isolate the city.
+east_points=[projection(*p) for p in east_line['lonlat']]
+atlanta=base['places']['atlanta']['cell']
+stone=min(range(n),key=lambda i:math.dist(xy[i],east_points[-1]))
+decatur=base['places']['decatur']['cell']
+east_samples=east_points[:]
+for a,b in zip(east_points,east_points[1:]):
+    for frac in (.2,.4,.6,.8):east_samples.append((a[0]+frac*(b[0]-a[0]),a[1]+frac*(b[1]-a[1])))
+east_dist={i:min(math.dist(xy[i],p) for p in east_samples) for i in range(n)
+           if xy[atlanta][0]-2500<xy[i][0]<xy[stone][0]+2500 and abs(xy[i][1]-xy[atlanta][1])<11000}
+def east_native(start,finish):
+    costs={start:0.}; before={}; q=[(0.,start)]
+    while q:
+        cost,a=heapq.heappop(q)
+        if cost!=costs[a]:continue
+        if a==finish:break
+        for b in near(a):
+            d=east_dist.get(b,100000)
+            if d>2500 or tuple(sorted((a,b))) in wet:continue
+            c=cost+1+(d/750)**2
+            if c<costs.get(b,float('inf')):
+                costs[b]=c;before[b]=a;heapq.heappush(q,(c,b))
+    assert finish in before,(start,finish)
+    line=[finish]
+    while line[-1]!=start:line.append(before[line[-1]])
+    return line[::-1]
+east_route=east_native(atlanta,decatur)+east_native(decatur,stone)[1:]
+assert len(east_route)==len(set(east_route)) and set(east_route)&rails=={atlanta}
+rail_sequences['Georgia Railroad']=east_route
+rails.update(east_route)
+labels['decatur']=('cs',2)
 places={v['cell']:{'name':v['name'],'owner':labels[k][0],'value':labels[k][1], 'primary':k=='atlanta'} for k,v in base['places'].items() if k in labels}
+places[stone]={'name':'Stone Mountain Station','owner':'cs','value':3,'primary':False}
 forced=rails|set(places)
 open_banks={i for e in open_edges for i in e}
 forced|=open_banks
@@ -215,15 +249,39 @@ for side,id,label,parent,typ,lon,lat in all_formations:
         im.save(dest)
 save_csv(mod/'CSV/Units.csv',uf,rules)
 date='1864-05-07'
-scenario={'Key':'Campaign Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Full theater, first-pass May 7 assembly areas. Terrain relief and counters are provisional. No historical battle is forced. HarmonyCore enables six conditional reinforcement arrivals; without it those units stay off-board. Use this as a development preview, not a balanced release.',
+scenario={'Key':'Rail Campaign Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Full theater, first-pass May 7 assembly areas. Terrain relief and counters are provisional. No historical battle is forced. HarmonyCore enables the railhead depot rules and six conditional reinforcement arrivals; without it those units stay off-board. Use this as a development preview, not a balanced release.',
     'Date':date,'Columns':base['width'],'Rows':base['height'],'Days':1,'Turns':135,'First':'us','Deadline':'Atlanta','Stores':{'us':0,'cs':0},'RailStart':chatt, 'RailEnd':rail_sequences['Macon & Western'][-1], 'RailBridges':[i for i,k in bridge_by_cell.items() if gates[k]['type']=='rail_bridge'],'Cells':cells,'Units':deployed}
 (source/'native-maps.json').write_text(json.dumps([scenario],separators=(',',':'))+'\n')
 rail_edges={tuple(sorted((a,b))) for path in rail_sequences.values() for a,b in zip(path,path[1:])}
 assert all((e not in wet or e in open_edges) and not set(e)&blocked for e in rail_edges)
 (source/'arrivals.txt').write_text('\n'.join(records+[f'edge|{a}|{b}' for a,b in sorted(rail_edges)])+'\n',encoding='utf8')
-report={'cells':n,'opening_formations':len(used),'later_formations':len(records),'rome_branch_cells':len(route),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact'],
+heads={chatt:'GOG Union',base['places']['lovejoy']['cell']:'GOG Confederacy',stone:'GOG Confederacy'}
+assert set(heads)<=set(places) and set(places)<=rails
+rail_adjacency=defaultdict(set)
+for a,b in rail_edges:rail_adjacency[a].add(b);rail_adjacency[b].add(a)
+def country(i):return {'us':'GOG Union','cs':'GOG Confederacy'}.get(cells[i].get('Owner'))
+def opening_fed(side):
+    seen={i for i,name in heads.items() if name==side and country(i)==side};q=list(seen)
+    while q:
+        a=q.pop()
+        for b in rail_adjacency[a]:
+            if b not in seen and country(b)==side:
+                seen.add(b);q.append(b)
+    return seen
+fed={side:opening_fed(side) for side in heads.values()}
+entries=[]
+for i in sorted(places):
+    side=country(i); assert side
+    receives=i in fed[side]
+    entries.append(f'{i},{"U" if side=="GOG Union" else "C"},{6 if receives else 2},{int(receives)}')
+scenario['SupplyLedgerOpening']='1|'+';'.join(entries)
+assert base['places']['atlanta']['cell'] in fed['GOG Confederacy']
+(source/'native-maps.json').write_text(json.dumps([scenario],separators=(',',':'))+'\n')
+(source/'depots.txt').write_text('\n'.join(f'{i}|{p["name"]}|{heads.get(i,"")}' for i,p in sorted(places.items()))+'\n',encoding='utf8')
+report={'cells':n,'georgia_branch_cells':len(east_route),'georgia_branch_route':east_route,'depot_count':len(places),'rail_sources':heads,'opening_formations':len(used),'later_formations':len(records),'rome_branch_cells':len(route),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact'],
  'native_etowah_approach_adjustment':{'survey_cell':4456,'native_cell':4390}, 'bank_approximation_edges':[{'a':a,'b':b,'rivers':wet[a,b]} for a,b in sorted(uncovered)],
  'source_note':'Tile based approximation; uncovered edges are known differences from geographic bank control. See native README.'}
 (source/'native-map-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print({k:v for k,v in report.items() if k!='bank_approximation_edges'})
 print(f'{len(uncovered)} geographic river-edge restrictions not representable without splitting active routes or a custom movement rule.')
+

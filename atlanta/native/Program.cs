@@ -229,12 +229,26 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
     Set(tile,"GroundUnit",u);((IList)Get(sideMap[side],"ListOfUnits")).Add(u);opening++;
    }
  }
+ Verify(opening==37&&events.Count==6,"Opening roster or arrivals truncated");
+ // An unreachable native event carries the versioned supply snapshot. No
+ // client hook calls into it when the add-on is absent.
+ var record=RuntimeHelpers.GetUninitializedObject(T("Event"));
+ Set(record,"ID",events.Count+1);Set(record,"Group","None");
+ Set(record,"Name","GOG Ledger: Rail Depot Reserves / 1");Set(record,"Chance",100);
+ Set(record,"CheckType","TURN_COUNT");Set(record,"TurnBasedEvent",true);
+ Set(record,"CheckDate",new DateTime(9999,1,1));Set(record,"DontCheckBeforeDate",new DateTime(9999,1,1));
+ Set(record,"CheckTurnCount",32767);Set(record,"DontCheckBeforeTurnCount",32767);
+ Set(record,"MaxExecutions",1);Set(record,"ExecutionsLeft",1);
+ Collection(record,"EventActions");Collection(record,"VPsToBeLost");
+ var payload=New("EventAction");Set(payload,"Type","SHOW_MESSAGE");Set(payload,"MessageText",J(stage,"SupplyLedgerOpening"));
+ Verify(J(stage,"SupplyLedgerOpening").Split(';').Length==14,"Incomplete opening depot ledger");
+ ((IList)Get(record,"EventActions")).Add(payload);events.Add(record);
  Set(map,"EventIDs",events.Count);
  Directory.CreateDirectory(Path.Combine(mod,"Maps"));
  using var stream=File.Create(Path.Combine(mod,"Maps",title+".sav"));
  using var zip=new DeflateStream(stream,CompressionLevel.Optimal);
  new BinaryFormatter().Serialize(zip,g);
- Verify(opening==37&&events.Count==6,"Opening roster or arrivals truncated");
- Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count} dated reinforcements; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.");
+ Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.");
 }
+
 

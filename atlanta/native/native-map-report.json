@@ -1,10 +1,34 @@
 {
   "cells": 8040,
+  "georgia_branch_cells": 15,
+  "georgia_branch_route": [
+    6353,
+    6354,
+    6288,
+    6289,
+    6290,
+    6223,
+    6224,
+    6158,
+    6091,
+    6092,
+    6026,
+    6027,
+    6028,
+    6029,
+    6096
+  ],
+  "depot_count": 14,
+  "rail_sources": {
+    "275": "GOG Union",
+    "7831": "GOG Confederacy",
+    "6096": "GOG Confederacy"
+  },
   "opening_formations": 37,
   "later_formations": 6,
   "rome_branch_cells": 15,
   "roads": 96,
-  "rails": 197,
+  "rails": 211,
   "water": 254,
   "bridge_tiles": {
     "2505": "resaca-rail",

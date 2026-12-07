@@ -11,6 +11,7 @@ public sealed class GatesArrivalMod : GameModification {
     const string PatchId="ana.hexofsteel.atlanta.entries.v1";
     static EntryRules rules;
     Harmony harmony;
+    GatesRailMod depotRules;
     public GatesArrivalMod(Mod mod):base(mod){}
     static MethodInfo Hook(string name,params Type[] args) {
         var m=AccessTools.Method(typeof(TurnManager),name,args);
@@ -27,11 +28,12 @@ public sealed class GatesArrivalMod : GameModification {
             harmony=new Harmony(PatchId);
             harmony.Patch(one,prefix:Patch(nameof(BeforeSpawn)),finalizer:Patch(nameof(RestoreSpawn)));
             Debug.Log("Gates of Georgia: dated reinforcement gates initialized.");
+            depotRules=new GatesRailMod();depotRules.Start();
         } catch(Exception e) {
             OnModUnloaded(); Debug.Log("Gates of Georgia arrivals unavailable; staged formations stay off-board. "+e.Message);
         }
     }
-    public override void OnModUnloaded() {harmony?.UnpatchAll(PatchId);harmony=null;rules=null;}
+    public override void OnModUnloaded() {depotRules?.Stop();depotRules=null;harmony?.UnpatchAll(PatchId);harmony=null;rules=null;}
     static Map MapNow(){
         var d=GameData.Instance;var m=d?.map;
         return m!=null&&rules!=null&&EntryRules.IsLocalScenario(m.ScenarioName,m.SizeX,m.SizeY,
@@ -77,3 +79,4 @@ public sealed class GatesArrivalMod : GameModification {
         return __exception;
     }
 }
+

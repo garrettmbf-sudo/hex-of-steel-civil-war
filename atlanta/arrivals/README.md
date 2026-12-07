@@ -1,5 +1,7 @@
 # Atlanta 0.2 • Reinforcement roads
 
+For the current build, see [0.3 Rail Supply](RAIL-SUPPLY.md).
+
 **Development preview, not a complete campaign.** The full May 7 board and opening 37 counters stay in place. There are six subsequent counters in three groups:
 
 | Earliest eligible day | Formations | Rear route |
@@ -28,8 +30,9 @@ There are 122 passing entry-rule checks on the real 196-edge registered rail gra
 Follow [the native tools setup](../native/README.md), generating data with `prepare.py`, then run the native SDK compiler. Copy `BUILD_DIRECTORY/source/arrivals.txt` to `atlanta/arrivals/Runtime/arrivals.txt`, then:
 
 ```sh
-dotnet run --project atlanta/arrivals/Check/Check.csproj -- BUILD_DIRECTORY/source/arrivals.txt
+dotnet run --project atlanta/arrivals/Check/Check.csproj -- BUILD_DIRECTORY/source/arrivals.txt BUILD_DIRECTORY/source/depots.txt BUILD_DIRECTORY/source/native-maps.json
 dotnet build atlanta/arrivals/Runtime/Gates.Arrivals.csproj -p:HosSdkReferences=/absolute/path/to/official/Libraries
 ```
 
 Put only the authored `Gates.Arrivals.dll` into the mod's `Libraries` folder. The SDK still produces a dependency reference warning for System.Net.Http; the plugin does not use it and the package contains no dependency assemblies.
+

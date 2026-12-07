@@ -7,10 +7,12 @@ namespace GatesOfGeorgia {
     public sealed class EntryRules {
         public const int Width=120, Height=67, Dormant=32767, Limit=135;
         public const string NamePrefix="GOG - Atlanta 1864 - Campaign Preview - ";
+        public const string RailPrefix="GOG - Atlanta 1864 - Rail Campaign Preview - ";
         public const string EventPrefix="GOG Reinforcement: ";
         public static bool IsLocalScenario(string n,int w,int h,bool pbem,bool realtime,bool editor) =>
             !pbem&&!realtime&&!editor&&w==Width&&h==Height&&
-            (n==NamePrefix+"Union"||n==NamePrefix+"Confederate");
+            (n==NamePrefix+"Union"||n==NamePrefix+"Confederate"||IsRailScenario(n));
+        public static bool IsRailScenario(string n)=>n==RailPrefix+"Union"||n==RailPrefix+"Confederate";
         public sealed class Order {
             public readonly string Key,Side;
             public readonly int Due,Source,Alternate;
@@ -52,14 +54,20 @@ namespace GatesOfGeorgia {
             return true;
         }
         public bool IsDue(Order o,int turn,int left,bool processed)=>o!=null&&turn>=o.Due&&turn<=Limit&&left==1&&!processed;
-        public int Pick(Order row,Func<int,bool> pass,Func<int,bool> empty,Func<int,int,bool> liveEdge){
-            if(row==null||!pass(row.Source))return -1;
-            var q=new Queue<int>();var reach=new HashSet<int>{row.Source};q.Enqueue(row.Source);
+        public HashSet<int> Connected(IEnumerable<int> roots,Func<int,bool> pass,Func<int,int,bool> liveEdge){
+            var q=new Queue<int>();var reach=new HashSet<int>();
+            foreach(int r in roots)if(pass(r)&&reach.Add(r))q.Enqueue(r);
             while(q.Count>0){
                 var a=q.Dequeue();
                 if(!edges.TryGetValue(a,out var e))continue;
-                foreach(var b in e)if(!reach.Contains(b)&&pass(b)&&liveEdge(a,b)&&reach.Add(b))q.Enqueue(b);
+                foreach(var b in e)
+                    if(!reach.Contains(b)&&pass(b)&&liveEdge(a,b)&&reach.Add(b))q.Enqueue(b);
             }
+            return reach;
+        }
+        public int Pick(Order row,Func<int,bool> pass,Func<int,bool> empty,Func<int,int,bool> liveEdge){
+            if(row==null)return -1;
+            var reach=Connected(new[]{row.Source},pass,liveEdge);
             var considered=new HashSet<int>();
             foreach(var k in new[]{row.Source,row.Alternate}){
                 if(!reach.Contains(k))continue;
@@ -71,3 +79,4 @@ namespace GatesOfGeorgia {
         }
     }
 }
+

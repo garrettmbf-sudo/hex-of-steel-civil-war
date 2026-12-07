@@ -1,0 +1,14 @@
+275|Chattanooga|GOG Union
+955|Ringgold|
+1566|Dalton|
+2505|Resaca|
+3968|Rome|
+4113|Kingston|
+4389|Cartersville|
+5406|Marietta|
+6096|Stone Mountain Station|GOG Confederacy
+6223|Decatur|
+6353|Atlanta|
+6686|East Point|
+7427|Jonesborough|
+7831|Lovejoy’s Station|GOG Confederacy

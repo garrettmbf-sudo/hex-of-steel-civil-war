@@ -9,5 +9,7 @@
     <Reference Include="PhotonUnityNetworking" HintPath="$(HosSdkReferences)/PhotonUnityNetworking.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(HosSdkReferences)/UnityEngine.CoreModule.dll" Private="false" />
     <EmbeddedResource Include="arrivals.txt" LogicalName="GatesOfGeorgia.Arrivals" />
+    <EmbeddedResource Include="depots.txt" LogicalName="GatesOfGeorgia.Depots" />
   </ItemGroup>
 </Project>
+
