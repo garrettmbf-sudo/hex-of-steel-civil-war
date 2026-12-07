@@ -1,0 +1,112 @@
+﻿Country,NativeKey,MainLabel,DetailLabel,FullDisplayName,HistoricalCommander,Affiliation
+ANA Union,ANA Scribner Brigade [baird-1],SCRIBNER,BAIRD · XIV,Benjamin F. Scribner’s Infantry Brigade,Benjamin F. Scribner,BAIRD · XIV
+ANA Union,ANA King Brigade [baird-2],J. H. KING,BAIRD · XIV CORPS,John H. King’s Infantry Brigade,John H. King,BAIRD · XIV
+ANA Union,ANA Starkweather Brigade [baird-3],STARKWEATHER,BAIRD · XIV,John C. Starkweather’s Infantry Brigade,John C. Starkweather,BAIRD · XIV
+ANA Union,ANA Willich Brigade [johnson_u-1],WILLICH,JOHNSON · XX,August Willich’s Infantry Brigade,August Willich,JOHNSON · XX
+ANA Union,ANA Dodge Brigade [johnson_u-2],DODGE,JOHNSON · XX,Joseph Dodge’s Infantry Brigade,Joseph Dodge,JOHNSON · XX
+ANA Union,ANA Baldwin Brigade [johnson_u-3],BALDWIN,JOHNSON · XX,Philemon Baldwin’s Infantry Brigade,Philemon Baldwin,JOHNSON · XX
+ANA Union,ANA Cruft Brigade [palmer-1],CRUFT,PALMER · XXI,Charles Cruft’s Infantry Brigade,Charles Cruft,PALMER · XXI
+ANA Union,ANA Hazen Brigade [palmer-2],HAZEN,PALMER · XXI,William B. Hazen’s Infantry Brigade,William B. Hazen,PALMER · XXI
+ANA Union,ANA Grose Brigade [palmer-3],GROSE,PALMER · XXI,William Grose’s Infantry Brigade,William Grose,PALMER · XXI
+ANA Union,ANA Connell Brigade [brannan-1],CONNELL,BRANNAN · XIV,John Connell’s Infantry Brigade,John Connell,BRANNAN · XIV
+ANA Union,ANA Croxton Brigade [brannan-2],CROXTON,BRANNAN · XIV,John T. Croxton’s Infantry Brigade,John T. Croxton,BRANNAN · XIV
+ANA Union,ANA Van Derveer Brigade [brannan-3],VAN DERVEER,BRANNAN · XIV,Ferdinand Van Derveer’s Infantry Brigade,Ferdinand Van Derveer,BRANNAN · XIV
+ANA Union,ANA Turchin Brigade [reynolds-1],TURCHIN,REYNOLDS · XIV,John B. Turchin’s Infantry Brigade,John B. Turchin,REYNOLDS · XIV
+ANA Union,ANA King Brigade [reynolds-2],E. A. KING,REYNOLDS · XIV,Edward A. King’s Infantry Brigade,Edward A. King,REYNOLDS · XIV
+ANA Union,ANA Beatty Brigade [negley-1],JOHN BEATTY,NEGLEY · XIV CORPS,John Beatty’s Infantry Brigade,John Beatty,NEGLEY · XIV
+ANA Union,ANA Sirwell Brigade [negley-2],SIRWELL,NEGLEY · XIV,William Sirwell’s Infantry Brigade,William Sirwell,NEGLEY · XIV
+ANA Union,ANA Stanley Brigade [negley-3],STANLEY,NEGLEY · XIV,Timothy Stanley’s Infantry Brigade,Timothy Stanley,NEGLEY · XIV
+ANA Union,ANA Post Brigade [davis-1],POST,DAVIS · XX,Sidney Post’s Infantry Brigade,Sidney Post,DAVIS · XX
+ANA Union,ANA Carlin Brigade [davis-2],CARLIN,DAVIS · XX,William P. Carlin’s Infantry Brigade,William P. Carlin,DAVIS · XX
+ANA Union,ANA Heg Brigade [davis-3],HEG,DAVIS · XX,Hans C. Heg’s Infantry Brigade,Hans C. Heg,DAVIS · XX
+ANA Union,ANA Lytle Brigade [sheridan-1],LYTLE,SHERIDAN · XX,William H. Lytle’s Infantry Brigade,William H. Lytle,SHERIDAN · XX
+ANA Union,ANA Laiboldt Brigade [sheridan-2],LAIBOLDT,SHERIDAN · XX,Bernard Laiboldt’s Infantry Brigade,Bernard Laiboldt,SHERIDAN · XX
+ANA Union,ANA Bradley Brigade [sheridan-3],BRADLEY,SHERIDAN · XX,Luther P. Bradley’s Infantry Brigade,Luther P. Bradley,SHERIDAN · XX
+ANA Union,ANA Harker Brigade [wood-1],HARKER,WOOD · XXI,Charles G. Harker’s Infantry Brigade,Charles G. Harker,WOOD · XXI
+ANA Union,ANA Buell Brigade [wood-2],BUELL,WOOD · XXI,George P. Buell’s Infantry Brigade,George P. Buell,WOOD · XXI
+ANA Union,ANA Beatty (Samuel) Brigade [vancleve-1],SAMUEL BEATTY,VAN CLEVE · XXI,Samuel Beatty’s Infantry Brigade,Samuel Beatty,VAN CLEVE · XXI
+ANA Union,ANA Dick Brigade [vancleve-2],DICK,VAN CLEVE · XXI,George F. Dick’s Infantry Brigade,George F. Dick,VAN CLEVE · XXI
+ANA Union,ANA Barnes Brigade [vancleve-3],BARNES,VAN CLEVE · XXI,Sidney Barnes’s Infantry Brigade,Sidney Barnes,VAN CLEVE · XXI
+ANA Union,ANA Whitaker Brigade [steedman-1],WHITAKER,STEEDMAN · RESERVE,Walter C. Whitaker’s Infantry Brigade,Walter C. Whitaker,STEEDMAN · RESERVE
+ANA Union,ANA Mitchell Brigade [steedman-2],MITCHELL,STEEDMAN · RESERVE,John G. Mitchell’s Infantry Brigade,John G. Mitchell,STEEDMAN · RESERVE
+ANA Union,ANA Wilder Brigade [wilder-1],WILDER,MOUNTED INF. BRIGADE,John T. Wilder’s Mounted Infantry Brigade,John T. Wilder,WILDER · XIV
+ANA Confederacy,ANA Jackson Brigade [cheatham-1],JACKSON,CHEATHAM · POLK’S,John K. Jackson’s Infantry Brigade,John K. Jackson,CHEATHAM · POLK’S
+ANA Confederacy,ANA Smith Brigade [cheatham-2],P. SMITH,CHEATHAM · POLK’S,Preston Smith’s Infantry Brigade,Preston Smith,CHEATHAM · POLK’S
+ANA Confederacy,ANA Maney Brigade [cheatham-3],MANEY,CHEATHAM · POLK’S,George Maney’s Infantry Brigade,George Maney,CHEATHAM · POLK’S
+ANA Confederacy,ANA Strahl Brigade [cheatham-4],STRAHL,CHEATHAM · POLK’S,Otho F. Strahl’s Infantry Brigade,Otho F. Strahl,CHEATHAM · POLK’S
+ANA Confederacy,ANA Wright Brigade [cheatham-5],WRIGHT,CHEATHAM · POLK’S,Marcus J. Wright’s Infantry Brigade,Marcus J. Wright,CHEATHAM · POLK’S
+ANA Confederacy,ANA Deas Brigade [hindman-1],DEAS,HINDMAN · POLK’S,Zachariah C. Deas’s Infantry Brigade,Zachariah C. Deas,HINDMAN · POLK’S
+ANA Confederacy,ANA Manigault Brigade [hindman-2],MANIGAULT,HINDMAN · POLK’S,Arthur M. Manigault’s Infantry Brigade,Arthur M. Manigault,HINDMAN · POLK’S
+ANA Confederacy,ANA Anderson Brigade [hindman-3],ANDERSON,HINDMAN · POLK’S,Patton Anderson’s Infantry Brigade,Patton Anderson,HINDMAN · POLK’S
+ANA Confederacy,ANA Wood Brigade [cleburne-1],S. A. M. WOOD,CLEBURNE · HILL’S,S. A. M. Wood’s Infantry Brigade,S. A. M. Wood,CLEBURNE · HILL’S
+ANA Confederacy,ANA Polk Brigade [cleburne-2],POLK,CLEBURNE · HILL’S,Lucius E. Polk’s Infantry Brigade,Lucius E. Polk,CLEBURNE · HILL’S
+ANA Confederacy,ANA Deshler Brigade [cleburne-3],DESHLER,CLEBURNE · HILL’S,James Deshler’s Infantry Brigade,James Deshler,CLEBURNE · HILL’S
+ANA Confederacy,ANA Helm Brigade [breck-1],HELM,BRECKINRIDGE · HILL’S,Benjamin H. Helm’s Infantry Brigade,Benjamin H. Helm,BRECKINRIDGE · HILL’S
+ANA Confederacy,ANA Stovall Brigade [breck-2],STOVALL,BRECKINRIDGE · HILL’S,Marcellus A. Stovall’s Infantry Brigade,Marcellus A. Stovall,BRECKINRIDGE · HILL’S
+ANA Confederacy,ANA Adams Brigade [breck-3],ADAMS,BRECKINRIDGE · HILL’S,Daniel W. Adams’s Infantry Brigade,Daniel W. Adams,BRECKINRIDGE · HILL’S
+ANA Confederacy,ANA Brown Brigade [stewart-1],BROWN,STEWART · BUCKNER’S,John C. Brown’s Infantry Brigade,John C. Brown,STEWART · BUCKNER’S
+ANA Confederacy,ANA Clayton Brigade [stewart-2],CLAYTON,STEWART · BUCKNER’S,Henry D. Clayton’s Infantry Brigade,Henry D. Clayton,STEWART · BUCKNER’S
+ANA Confederacy,ANA Bate Brigade [stewart-3],BATE,STEWART · BUCKNER’S,William B. Bate’s Infantry Brigade,William B. Bate,STEWART · BUCKNER’S
+ANA Confederacy,ANA Gracie Brigade [preston-1],GRACIE,PRESTON · BUCKNER’S,Archibald Gracie’s Infantry Brigade,Archibald Gracie,PRESTON · BUCKNER’S
+ANA Confederacy,ANA Kelly Brigade [preston-2],KELLY,PRESTON · BUCKNER’S,John H. Kelly’s Infantry Brigade,John H. Kelly,PRESTON · BUCKNER’S
+ANA Confederacy,ANA Trigg Brigade [preston-3],TRIGG,PRESTON · BUCKNER’S,Robert C. Trigg’s Infantry Brigade,Robert C. Trigg,PRESTON · BUCKNER’S
+ANA Confederacy,ANA Govan Brigade [liddell-1],GOVAN,LIDDELL · WALKER’S,Daniel C. Govan’s Infantry Brigade,Daniel C. Govan,LIDDELL · WALKER’S
+ANA Confederacy,ANA Walthall Brigade [liddell-2],WALTHALL,LIDDELL · WALKER’S,Edward C. Walthall’s Infantry Brigade,Edward C. Walthall,LIDDELL · WALKER’S
+ANA Confederacy,ANA Gist Brigade [gists-1],COLQUITT,GIST’S BRIGADE,Gist’s Infantry Brigade — Col. Peyton H. Colquitt,Peyton H. Colquitt,GIST · WALKER’S
+ANA Confederacy,ANA Wilson Brigade [gists-2],WILSON,GIST · WALKER’S,Claudius C. Wilson’s Infantry Brigade,Claudius C. Wilson,GIST · WALKER’S
+ANA Confederacy,ANA Ector Brigade [gists-3],ECTOR,GIST · WALKER’S,Mathew D. Ector’s Infantry Brigade,Mathew D. Ector,GIST · WALKER’S
+ANA Confederacy,ANA Fulton Brigade [johnson_c-1],FULTON,JOHNSON · PROVISIONAL,John S. Fulton’s Infantry Brigade,John S. Fulton,JOHNSON · PROVISIONAL
+ANA Confederacy,ANA McNair Brigade [johnson_c-2],MCNAIR,JOHNSON · PROVISIONAL,Evander McNair’s Infantry Brigade,Evander McNair,JOHNSON · PROVISIONAL
+ANA Confederacy,ANA Gregg Brigade [johnson_c-3],GREGG,JOHNSON · PROVISIONAL,John Gregg’s Infantry Brigade,John Gregg,JOHNSON · PROVISIONAL
+ANA Confederacy,ANA Law Brigade [hood-1],LAW,HOOD · VIRGINIA DET.,Evander M. Law’s Infantry Brigade,Evander M. Law,HOOD · VIRGINIA DET.
+ANA Confederacy,ANA Robertson Brigade [hood-2],ROBERTSON,HOOD · VIRGINIA DET.,Jerome B. Robertson’s Infantry Brigade,Jerome B. Robertson,HOOD · VIRGINIA DET.
+ANA Confederacy,ANA Benning Brigade [hood-3],BENNING,HOOD · VIRGINIA DET.,Henry L. Benning’s Infantry Brigade,Henry L. Benning,HOOD · VIRGINIA DET.
+ANA Confederacy,ANA Kershaw Brigade [hood-4],KERSHAW,HOOD · VIRGINIA DET.,Joseph B. Kershaw’s Infantry Brigade,Joseph B. Kershaw,HOOD · VIRGINIA DET.
+ANA Confederacy,ANA Humphreys Brigade [hood-5],HUMPHREYS,HOOD · VIRGINIA DET.,Benjamin G. Humphreys’s Infantry Brigade,Benjamin G. Humphreys,HOOD · VIRGINIA DET.
+ANA Union,ANA Lilly’s 18th Indiana [wilder-battery],LILLY’S,18TH INDIANA BATTERY,Lilly’s 18th Indiana,Eli Lilly,WILDER · XIV
+ANA Union,"ANA Battery I, 4th U.S. [brannan-battery]",BATTERY I,4TH U.S. ARTILLERY,"Battery I, 4th U.S.",Frank G. Smith,BRANNAN · XIV
+ANA Union,"ANA Battery F, 1st Ohio [palmer-battery]",BATTERY F,1ST OHIO ARTILLERY,"Battery F, 1st Ohio",Giles J. Cockerill,PALMER · XXI
+ANA Union,"ANA Battery E, 1st Ohio [wood-battery]",BATTERY E,1ST OHIO ARTILLERY,"Battery E, 1st Ohio",Warren Estep,WOOD · XXI
+ANA Union,"ANA Battery G, 1st Missouri [sheridan-battery]",BATTERY G,1ST MISSOURI ARTILLERY,"Battery G, 1st Missouri",Henry Hescock,SHERIDAN · XX
+ANA Union,"ANA Battery M, 1st Illinois [steedman-battery]",BATTERY M,1ST ILLINOIS ARTILLERY,"Battery M, 1st Illinois",John A. Elgin,STEEDMAN · RESERVE
+ANA Confederacy,ANA Smith’s Mississippi Battery [cheatham-battery],W. B. SMITH,MISSISSIPPI BATTERY,Smith’s Mississippi Battery,William B. Smith,CHEATHAM · POLK’S
+ANA Confederacy,ANA Semple’s Alabama Battery [cleburne-battery],SEMPLE’S,ALABAMA BATTERY,Semple’s Alabama Battery,Henry C. Semple,CLEBURNE · HILL’S
+ANA Confederacy,ANA Fenner’s Louisiana Battery [stewart-battery],FENNER’S,LOUISIANA BATTERY,Fenner’s Louisiana Battery,Charles E. Fenner,STEWART · BUCKNER’S
+ANA Confederacy,ANA Swett’s Mississippi Battery [liddell-battery],SWETT’S,MISSISSIPPI BATTERY,Swett’s Mississippi Battery,Charles Swett,LIDDELL · WALKER’S
+ANA Confederacy,ANA Representative Virginia section [hood-battery],VIRGINIA,REPRESENTATIVE SECTION,Representative Virginia Artillery Section,Field battery command,HOOD · VIRGINIA DET.
+ANA Union,ANA Absalom Baird [HQ baird],BAIRD,XIV,Absalom Baird,Absalom Baird,BAIRD · XIV
+ANA Union,ANA Richard W. Johnson [HQ johnson_u],R. W. JOHNSON,XX,Richard W. Johnson,Richard W. Johnson,JOHNSON · XX
+ANA Union,ANA John M. Palmer [HQ palmer],PALMER,XXI,John M. Palmer,John M. Palmer,PALMER · XXI
+ANA Union,ANA John M. Brannan [HQ brannan],BRANNAN,XIV,John M. Brannan,John M. Brannan,BRANNAN · XIV
+ANA Union,ANA Joseph J. Reynolds [HQ reynolds],REYNOLDS,XIV,Joseph J. Reynolds,Joseph J. Reynolds,REYNOLDS · XIV
+ANA Union,ANA James S. Negley [HQ negley],NEGLEY,XIV,James S. Negley,James S. Negley,NEGLEY · XIV
+ANA Union,ANA Jefferson C. Davis [HQ davis],DAVIS,XX,Jefferson C. Davis,Jefferson C. Davis,DAVIS · XX
+ANA Union,ANA Philip H. Sheridan [HQ sheridan],SHERIDAN,XX,Philip H. Sheridan,Philip H. Sheridan,SHERIDAN · XX
+ANA Union,ANA Thomas J. Wood [HQ wood],T. J. WOOD,XXI,Thomas J. Wood,Thomas J. Wood,WOOD · XXI
+ANA Union,ANA Horatio P. Van Cleve [HQ vancleve],VAN CLEVE,XXI,Horatio P. Van Cleve,Horatio P. Van Cleve,VAN CLEVE · XXI
+ANA Union,ANA James B. Steedman [HQ steedman],STEEDMAN,RESERVE,James B. Steedman,James B. Steedman,STEEDMAN · RESERVE
+ANA Union,ANA John T. Wilder [HQ wilder],WILDER,XIV,John T. Wilder,John T. Wilder,WILDER · XIV
+ANA Confederacy,ANA Benjamin F. Cheatham [HQ cheatham],CHEATHAM,POLK’S,Benjamin F. Cheatham,Benjamin F. Cheatham,CHEATHAM · POLK’S
+ANA Confederacy,ANA Thomas C. Hindman [HQ hindman],HINDMAN,POLK’S,Thomas C. Hindman,Thomas C. Hindman,HINDMAN · POLK’S
+ANA Confederacy,ANA Patrick R. Cleburne [HQ cleburne],CLEBURNE,HILL’S,Patrick R. Cleburne,Patrick R. Cleburne,CLEBURNE · HILL’S
+ANA Confederacy,ANA John C. Breckinridge [HQ breck],BRECKINRIDGE,HILL’S,John C. Breckinridge,John C. Breckinridge,BRECKINRIDGE · HILL’S
+ANA Confederacy,ANA Alexander P. Stewart [HQ stewart],STEWART,BUCKNER’S,Alexander P. Stewart,Alexander P. Stewart,STEWART · BUCKNER’S
+ANA Confederacy,ANA William Preston [HQ preston],PRESTON,BUCKNER’S,William Preston,William Preston,PRESTON · BUCKNER’S
+ANA Confederacy,ANA St. John R. Liddell [HQ liddell],LIDDELL,WALKER’S,St. John R. Liddell,St. John R. Liddell,LIDDELL · WALKER’S
+ANA Confederacy,ANA States Rights Gist [HQ gists],GIST,WALKER’S,States Rights Gist,States Rights Gist,GIST · WALKER’S
+ANA Confederacy,ANA Bushrod R. Johnson [HQ johnson_c],B. R. JOHNSON,PROVISIONAL,Bushrod R. Johnson,Bushrod R. Johnson,JOHNSON · PROVISIONAL
+ANA Confederacy,ANA John Bell Hood [HQ hood],HOOD,VIRGINIA DET.,John Bell Hood,John Bell Hood,HOOD · VIRGINIA DET.
+ANA Union,ANA Infantry Brigade,INFANTRY,GENERIC BRIGADE,Infantry Brigade,,
+ANA Union,ANA Cavalry Brigade,CAVALRY,GENERIC BRIGADE,Cavalry Brigade,,
+ANA Union,ANA Field Battery,FIELD BATTERY,GENERIC ARTILLERY,Field Battery,,
+ANA Union,ANA Division Headquarters,HEADQUARTERS,GENERIC DIVISION HQ,Division Headquarters,,
+ANA Union,ANA Partisan Detachment,PARTISANS,GENERIC DETACHMENT,Partisan Detachment,,
+ANA Union,ANA Engineer Detachment,ENGINEERS,GENERIC DETACHMENT,Engineer Detachment,,
+ANA Union,ANA River Ironclad,IRONCLAD,GENERIC RIVER VESSEL,River Ironclad,,
+ANA Confederacy,ANA Infantry Brigade,INFANTRY,GENERIC BRIGADE,Infantry Brigade,,
+ANA Confederacy,ANA Cavalry Brigade,CAVALRY,GENERIC BRIGADE,Cavalry Brigade,,
+ANA Confederacy,ANA Field Battery,FIELD BATTERY,GENERIC ARTILLERY,Field Battery,,
+ANA Confederacy,ANA Division Headquarters,HEADQUARTERS,GENERIC DIVISION HQ,Division Headquarters,,
+ANA Confederacy,ANA Partisan Detachment,PARTISANS,GENERIC DETACHMENT,Partisan Detachment,,
+ANA Confederacy,ANA Engineer Detachment,ENGINEERS,GENERIC DETACHMENT,Engineer Detachment,,
+ANA Confederacy,ANA River Ironclad,IRONCLAD,GENERIC RIVER VESSEL,River Ironclad,,

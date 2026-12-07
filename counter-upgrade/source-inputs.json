@@ -1,0 +1,41 @@
+{
+  "repository": "garrettmbf-sudo/hex-of-steel-civil-war",
+  "ref": "99b6970988c0033b802174d6f00b9a692de7637d",
+  "files": [
+    {
+      "path": "commander-assets/Chickamauga-Commanders-v1.0.1.zip",
+      "sha": "df5326ec33230583bbbb14d3866511f567dc2caa",
+      "size": 11721446
+    },
+    {
+      "path": "tools/Art/CSA-cav.webp",
+      "sha": "d98771767594347f9be6526f0bcf5969b788b842",
+      "size": 48984
+    },
+    {
+      "path": "tools/Art/CSA.webp",
+      "sha": "f55cfe2a29cb4eb801812ec87cee3ae7b91e0ef6",
+      "size": 49352
+    },
+    {
+      "path": "tools/Art/HQ.webp",
+      "sha": "6c4ae39f2ca8ec2ca86f91f92d06fb48fccbbbea",
+      "size": 51592
+    },
+    {
+      "path": "tools/Art/USA-cav.webp",
+      "sha": "07e3d9a6c87f83f6faef7450671a7237349580fb",
+      "size": 49458
+    },
+    {
+      "path": "tools/Art/USA.webp",
+      "sha": "7cfd2a51f94631fc440af40aa822a945413809c0",
+      "size": 51320
+    },
+    {
+      "path": "tools/Art/battery.webp",
+      "sha": "8afa7b1a9e801fd54715857f077549ece4f52e9f",
+      "size": 54208
+    }
+  ]
+}
