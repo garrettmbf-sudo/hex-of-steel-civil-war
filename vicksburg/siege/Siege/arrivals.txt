@@ -1,0 +1,27 @@
+ANA Hovey Division [op-hovey]|us|3949|2|3949,3881,3371
+ANA A. J. Smith Division [op-ajsmith]|us|3881|2|3881,3949,3371
+ANA Logan Division [op-logan]|us|3949|3|3949,3881,3371
+ANA Crocker Division [op-crocker]|us|3881|4|3881,3949,3371
+ANA Steele Division [op-steele]|us|3949|8|3949,3881,3371
+ANA Tuttle Division [op-tuttle]|us|3881|9|3881,3949,3371
+ANA Blair Division [op-blair]|us|3949|12|3949,3881,3371
+ANA McArthur Division [op-mcarthur]|us|3881|14|3881,3949,3371
+ANA Lauman Division [op-lauman]|us|3949|23|3949,3881,3371
+ANA Herron Division [op-herron]|us|3881|46|3881,3949,3371
+ANA Kimball Division [op-kimball]|us|3949|37|3949,3881,3371
+ANA Potter Division [op-potter]|us|3881|49|3881,3949,3371
+ANA De Golyer Battery [op-degolyer]|us|3949|4|3949,3881,3371
+ANA Loomis Battery [op-loomis]|us|3881|8|3881,3949,3371
+ANA Federal Cavalry Screen [op-cav]|us|3949|6|3949,3881,3371
+ANA Ulysses S. Grant [HQ grant]|us|3875|4|3881,3949,3371
+ANA James B. McPherson [HQ mcpherson]|us|3949|5|3949,3881,3371
+ANA William T. Sherman [HQ sherman]|us|3881|10|3881,3949,3371
+ANA Featherston Brigade [op-featherston]|cs|357|3|357,1956
+ANA Buford Brigade [op-buford]|cs|1956|5|1956,357
+ANA Gregg Brigade [op-gregg]|cs|3553|9|3553,1956,357
+ANA Walker Brigade [op-walker]|cs|1956|13|1956,357
+ANA Gist Brigade [op-gist]|cs|1956|16|1956,357
+ANA Ector Brigade [op-ector]|cs|357|19|357,1956
+ANA Breckinridge Division [op-breck]|cs|357|35|357,1956
+ANA W. H. Jackson Cavalry [op-whjackson]|cs|357|27|357,1956
+ANA Joseph E. Johnston [HQ johnston]|cs|357|15|357,1956

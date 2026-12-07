@@ -9,5 +9,6 @@
     <Reference Include="Assembly-CSharp" HintPath="$(HosSdkReferences)/Assembly-CSharp.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(HosSdkReferences)/UnityEngine.CoreModule.dll" Private="false" />
     <EmbeddedResource Include="corridors.txt"><LogicalName>Ana.VicksSiege.Corridors</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="arrivals.txt"><LogicalName>Ana.VicksSiege.Arrivals</LogicalName></EmbeddedResource>
   </ItemGroup>
 </Project>

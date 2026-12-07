@@ -14,6 +14,9 @@ public sealed class VicksburgSiegeMod : GameModification {
     const string CSA="ANA Confederacy", USA="ANA Union";
     const string DebriefSeparator="\n\nHEADQUARTERS RETURN";
     static Corridors roads;
+    static ArrivalBook arrivals;
+    static WeakReference<Map> lastReturn;
+    static int lastDay=-1,lastWaiting=-1;
     static bool failed;
     Harmony harmony;
     public VicksburgSiegeMod(Mod mod):base(mod) {}
@@ -29,6 +32,10 @@ public sealed class VicksburgSiegeMod : GameModification {
     public static Corridors LoadCorridors() {
         using(var input=typeof(VicksburgSiegeMod).Assembly.GetManifestResourceStream("Ana.VicksSiege.Corridors"))
         using(var reader=new StreamReader(input))return new Corridors(reader);
+    }
+    public static ArrivalBook LoadArrivals() {
+        using(var input=typeof(VicksburgSiegeMod).Assembly.GetManifestResourceStream("Ana.VicksSiege.Arrivals"))
+        using(var reader=new StreamReader(input))return new ArrivalBook(reader);
     }
     static MethodInfo Hook(Type t,string name,Type result,params Type[] args) {
         var method=AccessTools.Method(t,name,args);
@@ -48,20 +55,20 @@ public sealed class VicksburgSiegeMod : GameModification {
             var finish=Hook(typeof(MapGO),"CheckIfEndOfScenario",typeof(void));
             var recovery=Hook(typeof(Unit),"NextTurn",typeof(void));
             var actions=new[]{"ResupplyAmmo","ResupplyFuel","Heal"}.Select(n=>Hook(typeof(Unit),n,typeof(void))).ToArray();
-            roads=LoadCorridors();failed=false;
+            roads=LoadCorridors();arrivals=LoadArrivals();failed=false;
             harmony=new Harmony(PatchId);
-            harmony.Patch(day,prefix:PatchMethod(nameof(Dawn)));
-            harmony.Patch(arrival,prefix:PatchMethod(nameof(Landing),Priority.First));
+            harmony.Patch(day,prefix:PatchMethod(nameof(Dawn)),postfix:PatchMethod(nameof(ArrivalReturn)));
+            harmony.Patch(arrival,prefix:PatchMethod(nameof(Arrival),Priority.First),finalizer:PatchMethod(nameof(RestoreArrival),Priority.Last));
             harmony.Patch(sources,postfix:PatchMethod(nameof(Source),Priority.Last));
             harmony.Patch(output,postfix:PatchMethod(nameof(Output),Priority.Last));
             harmony.Patch(route,postfix:PatchMethod(nameof(Route),Priority.Last));
             harmony.Patch(finish,prefix:PatchMethod(nameof(Debrief)));
             harmony.Patch(recovery,postfix:PatchMethod(nameof(AfterRecovery),Priority.Last));
             foreach(var a in actions)harmony.Patch(a,prefix:PatchMethod(nameof(PrepareResupply)));
-            Log("registered daily ledger, magazine resupply, alternate landings and campaign return; local Campaign only.");
+            Log("registered daily ledger, magazine resupply, two-sided reinforcement routing and campaign return; local Campaign only.");
         }catch(Exception e){OnModUnloaded();Log("could not load; stock game kept: "+e.Message);}
     }
-    public override void OnModUnloaded(){harmony?.UnpatchAll(PatchId);harmony=null;roads=null;failed=false;}
+    public override void OnModUnloaded(){harmony?.UnpatchAll(PatchId);harmony=null;roads=null;arrivals=null;lastReturn=null;lastDay=-1;lastWaiting=-1;failed=false;}
     static void Log(string message)=>Debug.Log("ANA Vicksburg Siege: "+message);
     static Tile TileAt(Map map,int i)=>map.TilesTable[i/73,i%73];
     static Tile City(Map map) {
@@ -137,40 +144,73 @@ public sealed class VicksburgSiegeMod : GameModification {
             }
         }catch(Exception e){failed=true;Log("daily siege disabled for this session: "+e.Message);}
     }
-    static readonly (int index,string label)[] LandingSites={
-        (3949,"Bruinsburg"),(3881,"Federal Landing Stores"),(3371,"Grand Gulf")
-    };
-    public static int SelectLanding(int preferred,IEnumerable<int> candidates,Func<int,bool> open) {
-        if(preferred>=0&&open(preferred))return preferred;
-        foreach(int c in candidates) if(c>=0&&c!=preferred&&open(c))return c;
-        return -1;
+    static bool ReadArrival(Event e,Map m,out EventAction act){
+        act=null;
+        if (e==null||e.ExecutionsLeft<=0||e.CheckType!=CheckTypes.TURN_COUNT||
+            e.Name?.StartsWith("Arrival: ",StringComparison.Ordinal)!=true||
+            m.turnCount<e.CheckTurnCount||m.turnCount<e.DontCheckBeforeTurnCount||
+            e.EventActions?.Count!=1)return false;
+        var a=e.EventActions[0];
+        if (a==null||a.Processed||a.Type!=ActionTypes.SPAWN_UNIT||
+            a.PosX<0||a.PosX>=63||a.PosY<0||a.PosY>=73||
+            !arrivals.Recognizes(a.UnitName,a.UnitCountry,e.CheckTurnCount,a.PosX*73+a.PosY))return false;
+        act=a;return true;
     }
-    static bool LegalLanding(Tile t)=>t!=null&&Owner(t)==USA&&t.Type!="River"&&t.Type!="Sea"&&
-        !t.IsBridgeDestroyed&&t.GroundUnit==null&&t.tileGO!=null&&t.tileGO.groundUnitGO==null;
-    static int Index(Tile t)=>t.PosX*73+t.PosY;
-    static bool Landing(Event __0) {
+    static bool Dry(Tile t)=>t!=null&&t.Type!="Sea"&&t.Type!="River"&&!t.Bridge&&!t.IsBridgeDestroyed;
+    static bool CanStage(Tile t,string side)=>Dry(t)&&Owner(t)==side&&
+        (t.GroundUnit==null||t.GroundUnit.IsDead||t.GroundUnit.Country==side);
+    static bool Muster(Tile t,int id,string side){
+        if(!CanStage(t,side))return false;
+        if(id==ArrivalBook.CrystalSprings)
+            return t.Name=="ANA Vicks Forest 1 R13"; // registered southern road entry, no city flag
+        return t.CityName==ArrivalBook.Label(id)&&t.IsReinforcementTile;
+    }
+    sealed class PendingArrival {
+        public EventAction Action;
+        public int X,Y,Destination,Anchor;
+    }
+    static bool Arrival(Event __0,out PendingArrival __state){
+        __state=null;
         var m=Active();
-        if(m==null||__0==null||__0.Name?.StartsWith("Arrival: ",StringComparison.Ordinal)!=true||
-            __0.CheckType!=CheckTypes.TURN_COUNT||m.turnCount<__0.CheckTurnCount||
-            m.turnCount<__0.DontCheckBeforeTurnCount||__0.EventActions?.Count!=1)return true;
-        var act=__0.EventActions[0];
-        if(act==null||act.Processed||act.Type!=ActionTypes.SPAWN_UNIT||act.UnitCountry!=USA||
-            act.PosX<0||act.PosX>=63||act.PosY<0||act.PosY>=73)return true;
-        var intended=m.TilesTable[act.PosX,act.PosY];
-        if(intended==null)return false;
-        var towers=LandingSites.Select(d=>(tile:TileAt(m,d.index),label:d.label))
-            .Where(d=>d.tile?.CityName==d.label&&d.tile.IsReinforcementTile).Select(d=>d.tile).ToArray();
-        if(towers.Length!=LandingSites.Length||!towers.Any(t=>t==intended||t.neighbours?.Contains(intended)==true))return true;
-        // The wave follows its designated wharf first, then another fully held
-        // landing. Only one adjacent tile may be used and it too must be friendly.
-        var friendly=towers.Where(t=>Owner(t)==USA)
-            .OrderBy(t=>Utils.GetHeuristicDistance(intended,t)).ThenBy(t=>Index(t)).ToArray();
-        var choices=friendly.SelectMany(t=>new[]{t}.Concat((t.neighbours??new List<Tile>()).OrderBy(Index))).Select(Index).Distinct();
-        bool intendedSafe=friendly.Any(t=>t==intended||t.neighbours?.Contains(intended)==true);
-        int dest=SelectLanding(intendedSafe?Index(intended):-1,choices,i=>LegalLanding(TileAt(m,i)));
-        if(dest<0)return false; // do not consume the native one-shot event
-        act.PosX=dest/73;act.PosY=dest%73;
+        if(m==null||arrivals==null||!ReadArrival(__0,m,out var a))return true;
+        var plan=arrivals.Plan(a.UnitName,i=>Muster(TileAt(m,i),i,a.UnitCountry),i=>{
+            var t=TileAt(m,i);
+            return CanStage(t,a.UnitCountry)&&t.GroundUnit==null&&t.tileGO!=null&&t.tileGO.groundUnitGO==null;
+        },roads.Neighbors);
+        if(plan.tile<0)return false; // Stock would spend the only execution before checking the spawn slot.
+        __state=new PendingArrival {Action=a,X=a.PosX,Y=a.PosY,Destination=plan.tile,Anchor=plan.anchor};
+        a.PosX=plan.tile/73;a.PosY=plan.tile%73;
         return true;
+    }
+    static Exception RestoreArrival(PendingArrival __state,Exception __exception){
+        if(__state==null)return __exception;
+        var a=__state.Action;
+        a.PosX=__state.X;a.PosY=__state.Y; // Retain the plan's original entry in saves and on retry.
+        if(__exception!=null||!a.Processed||TurnManager.humanPlayer?.Country!=a.UnitCountry)return __exception;
+        var m=Active();
+        if(m==null)return __exception;
+        var t=TileAt(m,__state.Destination);
+        // The stock event also marks an unregistered unit processed. Report only an actual spawn.
+        if(t?.GroundUnit?.Name!=a.UnitName)return __exception;
+        string name=a.UnitName.Split(new[]{" ["},StringSplitOptions.None)[0].Substring(4);
+        string where=ArrivalBook.Label(__state.Anchor);
+        UIManager.ShowMessage($"{name} has arrived at {where}{(__state.Destination!=__state.Anchor?" (approach road)":"")}.",4.5f);
+        return __exception;
+    }
+    static void ArrivalReturn(){
+        var m=Active();var side=TurnManager.humanPlayer?.Country;
+        if(m==null||arrivals==null||m.Events==null||(side!=USA&&side!=CSA))return;
+        if(lastReturn==null||!lastReturn.TryGetTarget(out var old)||old!=m){
+            lastReturn=new WeakReference<Map>(m);lastDay=-1;lastWaiting=-1;
+        }
+        if(lastDay==m.turnCount)return;
+        lastDay=m.turnCount;
+        int count=m.Events.Count(e=>ReadArrival(e,m,out var a)&&a.UnitCountry==side);
+        if(count>0&&(count!=lastWaiting||m.turnCount%3==0)){
+            string place=side==USA?"landing roads":"rear assembly roads";
+            UIManager.ShowMessage($"{count} scheduled {(count==1?"formation is":"formations are")} waiting off-board. Clear or retake the {place}.",5f);
+        }
+        lastWaiting=count;
     }
     static void Source(Tile __instance,ref bool __result) {
         if(__instance.CityName!="Vicksburg")return;

@@ -1,5 +1,7 @@
 # Vicksburg native 0.2 · The Siege Line
 
+**0.5 update:** The entry rules below describe 0.2. [The Reinforcement Roads](ARRIVALS.md) extends them to all scheduled arrivals on both sides.
+
 This update builds on the two native maps in 0.1 without changing their hexes, roster, or victory targets. Install the **full HarmonyCore profile** to enable it. The no-DLL build and the 450-yard Assaults scenario retain their prior rules.
 
 ## Cut the roads or keep a way out

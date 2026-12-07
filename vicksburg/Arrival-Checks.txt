@@ -1,0 +1,4 @@
+PASS: 162 checks; actual board has 385 route nodes and 3 exits. Ration ledger, returning convoy, two-sided queued arrivals and native event round-trip verified. Windows Steam not exercised.
+0.5 extension built against developer SDK c8895ff with zero warnings.
+54 arrival records independently matched to the two native Campaign saves. Four native saves are byte-identical to 0.4.
+Both installation archives verified. The turn-loop checks are a model harness, not a live Windows Steam playthrough.

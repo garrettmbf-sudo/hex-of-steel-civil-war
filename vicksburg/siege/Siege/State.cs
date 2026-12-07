@@ -75,6 +75,7 @@ namespace ANA.VicksSiege {
             if(targets.Contains(b))throw new InvalidDataException("Duplicate corridor");
             targets.Add(b);
         }
+        public IEnumerable<int> Neighbors(int i)=>edges.TryGetValue(i,out var list)?(IEnumerable<int>)list:Array.Empty<int>();
         public bool Connected(Func<int,bool> transit,Func<int,bool> activeDepot) {
             if(!transit(City))return false;
             var seen=new HashSet<int>{City};

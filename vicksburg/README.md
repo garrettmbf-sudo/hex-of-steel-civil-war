@@ -1,6 +1,8 @@
 # A Nation Asunder · Vicksburg 1863 for Hex of Steel
 
-**Native private test build 0.4.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
+**Native private test build 0.5.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
+
+**[0.5: The Reinforcement Roads](ARRIVALS.md)** sends both sides’ scheduled formations through friendly landing or muster roads. [Download 0.5](dist/Vicksburg%201863%20-%20Native%20Mod%200.5.zip) or [upgrade from 0.4](dist/Vicksburg%200.5%20-%20Reinforcement%20Roads%20Update.zip).
 
 **[0.4: River to the Redoubts](CAMPAIGN-ATLAS.md)** gives the full 2,000-yard Campaign board a continuous relief atlas with separate road, rail and water art. [Download 0.4](dist/Vicksburg%201863%20-%20Native%20Mod%200.4.zip) or [upgrade from 0.3](dist/Vicksburg%200.4%20-%20Campaign%20Atlas%20Update.zip).
 
@@ -10,7 +12,7 @@
 
 ## Play
 
-1. Download **Vicksburg 1863 - Native Mod 0.4.zip** and extract it. In Hex of Steel open the local MODS folder, then close the game before copying `ANA-Vicksburg` into it.
+1. Download **Vicksburg 1863 - Native Mod 0.5.zip** and extract it. In Hex of Steel open the local MODS folder, then close the game before copying `ANA-Vicksburg` into it.
 2. Enable A Nation Asunder • Vicksburg 1863. For the first test, **disable Chickamauga and other faction mods**. Both ANA titles use the same faction keys, and simultaneous activation is not verified.
 3. For the full conversion, separately enable [HarmonyCore](https://steamcommunity.com/sharedfiles/filedetails/?id=3574617535) and copy the five DLLs under `Optional-Harmony/Libraries` into `ANA-Vicksburg/Libraries`. The unpatched native scenarios remain available without them.
 4. Open Custom Scenarios. Choose **Campaign** or **Assaults**, then **Union** or **Confederate**. Start fresh. Use Complex Supplies with infinite ammo/fuel off; leave native rail transport enabled if you want to test rail transfer. No old Chickamauga or browser saves are imported.
@@ -29,7 +31,7 @@ The separate **450-yard** map keeps 2,850 registered geographical hexes, all nin
 
 - **Vicks Atlas:** continuous relief at both scales. The Assaults retains the historical city trace and works; the Campaign illustrates the existing 2,000-yard transport graph. No authored hex or game rule changes.
 
-- **Vicks Siege:** campaign-only finite stores, blockade and relief tracing, alternate Federal landings and a field-army return.
+- **Vicks Siege:** campaign-only finite stores, blockade and relief tracing, two-sided reinforcement roads and a field-army return.
 
 - **Vicks Desk:** the Chickamauga-style engraved icons and era cleanup, native input controls, and a deadline fix that judges objective control from either player's perspective.
 - **Vicks Rules:** local scenario only. Named brigades in Assaults can benefit from their own active and nearby commander, not a neighboring division HQ. Army-level command on the Campaign map does not apply this brigade bonus. Also adds retry gates to the existing campaign arrivals.
