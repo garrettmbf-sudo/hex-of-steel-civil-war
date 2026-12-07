@@ -65,7 +65,7 @@ public sealed class VicksburgSiegeMod : GameModification {
             harmony.Patch(finish,prefix:PatchMethod(nameof(Debrief)));
             harmony.Patch(recovery,postfix:PatchMethod(nameof(AfterRecovery),Priority.Last));
             foreach(var a in actions)harmony.Patch(a,prefix:PatchMethod(nameof(PrepareResupply)));
-            Log("registered daily ledger, magazine resupply, two-sided reinforcement routing and campaign return; local Campaign only.");
+            Log("registered daily ledger, staged siege relief, two-sided reinforcement routing and campaign return; local Campaign only.");
         }catch(Exception e){OnModUnloaded();Log("could not load; stock game kept: "+e.Message);}
     }
     public override void OnModUnloaded(){harmony?.UnpatchAll(PatchId);harmony=null;roads=null;arrivals=null;lastReturn=null;lastDay=-1;lastWaiting=-1;failed=false;}
@@ -138,8 +138,8 @@ public sealed class VicksburgSiegeMod : GameModification {
             if(TurnManager.humanPlayer?.Country==CSA&&
                 (before!=ledger.Connected||oldCap!=ledger.SupplyCap||wasHeld!=held||(held&&m.turnCount%7==0))){
                 string msg=!held?"Vicksburg is lost. The city magazine can no longer issue stores.":
-                    ledger.Connected?$"Vicksburg: convoy route open. City magazine {ledger.Loads}/{Magazine.Capacity} loads.":
-                    $"Vicksburg: isolated. City magazine {ledger.Loads}/{Magazine.Capacity} loads.";
+                    $"Vicksburg: {(ledger.Connected?"convoy route open":"isolated")}. City magazine {ledger.Loads}/{Magazine.Capacity} loads."
+                    +(ledger.Connected&&ledger.SupplyCap<=35?" The garrison remains on short rations.":"");
                 UIManager.ShowMessage(msg,4.5f);
             }
         }catch(Exception e){failed=true;Log("daily siege disabled for this session: "+e.Message);}
@@ -217,7 +217,7 @@ public sealed class VicksburgSiegeMod : GameModification {
         var m=Active();if(m==null||!ReferenceEquals(__instance,City(m)))return;
         if(__instance.ownerPlayer?.Country!=CSA || !__instance.ownerPlayer.isAlliedWithGivenPlayer)return;
         var state=Read(m,FindLedger(m));
-        if(state!=null&&state.Held&&state.Loads>0)__result=true;
+        if(state?.Held==true)__result=state.CanIssue;
     }
     static void Output(Tile __instance,ref float __result) {
         if(__instance.CityName!="Vicksburg")return;
@@ -225,13 +225,13 @@ public sealed class VicksburgSiegeMod : GameModification {
         if(m==null||!ReferenceEquals(__instance,City(m))
             ||__instance.ownerPlayer?.Country!=CSA||!__instance.ownerPlayer.isAlliedWithGivenPlayer)return;
         var state=Read(m,FindLedger(m));
-        if(state!=null&&state.Held&&state.Loads>0)__result=state.Connected?.82f:state.SupplyCap/100f;
+        if(state?.Held==true)__result=state.SourceOutput;
     }
     static void Limit(Unit unit,Tile where) {
         if(!CombatFormation(unit)||!InDistrict(where))return;
         var m=Active();
         var state=Read(m,FindLedger(m));
-        if(state?.Held==true&&!state.Connected)unit.SupplyPercentage=Math.Min(unit.SupplyPercentage,state.SupplyCap);
+        if(state?.Held==true&&state.SupplyCap<100)unit.SupplyPercentage=Math.Min(unit.SupplyPercentage,state.SupplyCap);
     }
     static void AfterRecovery(Unit __instance) {
         if(!CombatFormation(__instance)||!InDistrict(__instance.unitGO?.tileGO?.tile))return;
@@ -251,7 +251,7 @@ public sealed class VicksburgSiegeMod : GameModification {
             if(Utils.IsTileInsideRadiusSimplified(city,t,3))inside+=u.CurrHP;else outside+=u.CurrHP;
         }
         string line=Owner(city)==CSA?"Confederate":"Federal";
-        string extra=$"{DebriefSeparator}\nThe city is in {line} hands. Recorded isolation: {state.IsolatedDays} days, {state.SpentDays} with the garrison out of stores.\nSurviving Confederate strength: {inside} points near Vicksburg and {outside} in the field. These are game strength points, not a headcount.";
+        string extra=$"{DebriefSeparator}\nThe city is in {line} hands. Recorded isolation: {state.IsolatedDays} days, {state.SpentDays} with the garrison out of stores. Relief deliveries added {state.Deliveries} loads to the city magazine.\nSurviving Confederate strength: {inside} points near Vicksburg and {outside} in the field. These are game strength points, not a headcount.";
         m.ScenarioVictoryText=(m.ScenarioVictoryText?.Split(new[]{DebriefSeparator},StringSplitOptions.None)[0]??"")+extra;
         m.ScenarioDefeatText=(m.ScenarioDefeatText?.Split(new[]{DebriefSeparator},StringSplitOptions.None)[0]??"")+extra;
     }

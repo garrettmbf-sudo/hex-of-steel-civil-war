@@ -9,8 +9,10 @@ namespace ANA.VicksSiege {
         public int Day,Loads,IsolatedDays,SpentDays,Deliveries;
         public bool Held,Connected;
         public static Magazine Opening(int day) => new Magazine {Day=day,Loads=Capacity,Held=true,Connected=true};
-        public int SupplyCap => !Held || Connected ? 100 : Loads==0 ? 0 : Loads<=8 ? 35 : 70;
-        public int MoraleCost => !Held || Connected || Loads>8 ? 0 : Loads==0 ? 11 : 6;
+        public int SupplyCap => !Held ? 100 : Loads==0 ? 0 : Loads<=8 ? 35 : Connected ? 100 : 70;
+        public int MoraleCost => !Held || Loads>8 ? 0 : Loads==0 ? 11 : 6;
+        public bool CanIssue => Held && Loads>0;
+        public float SourceOutput => !CanIssue ? 0f : Math.Min(.82f, SupplyCap/100f);
         public static int Demand(int hp) => hp<=0?0:hp>80?3:hp>45?2:1;
 
         public bool Advance(int day,bool held,bool connected,int garrisonHP) {
