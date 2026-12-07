@@ -35,6 +35,9 @@ for f in sorted((root/'A-Nation-Asunder/Maps').glob('*.sav')):
   assert get(u,'Country')==p['Country'] and get(u,'CurrHP')==get(u,'MaxHP')>0
   row=catalogue[(p['Country'],get(u,'Name'))]
   assert get(u,'MaxHP')==int(row['MaxHP'])
+  for k in ('MaxMP','MaxAmmo','SoftDamage'):assert get(u,k)==int(row[k])
+  if p['Id']=='wilder-1':assert (get(u,'MaxMP'),get(u,'SoftDamage'),get(u,'MaxAmmo'),get(u,'IsCavalry'))==(6,6,8,False)
+  if p['Id']=='wilder-battery':assert (get(u,'SoftDamage'),get(u,'MaxAmmo'))==(6,6)
   if get(u,'IsCommander'):
    hq+=1
    assert get(u,'Range')==2 and get(u,'SoftDamage')==0 and get(u,'CurrAmmo')==0 and get(u,'CommanderTargets')=='FilterInfantry' and get(u,'NoCapture')

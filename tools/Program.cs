@@ -36,3 +36,38 @@ if(args.Length>2) {
  }
  Console.WriteLine("PASS: era-guard prefix denies both ANA factions and defers to the base game for unrelated factions. Runtime patch application not exercised.");
 }
+
+if(args.Length>3) {
+ var mod=Assembly.LoadFrom(args[3]);var field=mod.GetType("FieldRulesMod",true);
+ object Call(string name, params object[] p)=>field.GetMethod(name).Invoke(null,p);
+ void Assert(bool condition,string why){if(!condition)throw new Exception(why);}
+ Assert((bool)Call("InScope","ANA - Chickamauga 1863 - Union")&&!(bool)Call("InScope","Europe 1939"),"Scope");
+ Assert((int)Call("ExertionPenalty",1,8)==0&&(int)Call("ExertionPenalty",3,8)>0&&(int)Call("ExertionPenalty",8,2)==1,"Exertion cap");
+ Assert(!(bool)Call("SupplyAllowed",true,true,"Kelly Field",false)&&(bool)Call("SupplyAllowed",true,true,"Rossville road",false)&&
+      !(bool)Call("SupplyAllowed",false,true,"Rossville road",false)&&(bool)Call("SupplyAllowed",true,true,"Kelly Field",true),"Supply eligibility");
+ var ut=dll.GetType("Unit",true);var tt=dll.GetType("Tile",true);
+ object Unit(string name, bool commander, int hp, string owner){
+  var u=Activator.CreateInstance(ut);
+  foreach(var (k,v) in new (string, object)[]{("Name",name),("Country","ANA Union"),("OwnerName",owner),("IsCommander",commander),("CurrHP",hp),("Range",(byte)2)})ut.GetProperty(k).SetValue(u,v);
+  return u;
+ }
+ object Tile(int x,int y){var t=Activator.CreateInstance(tt);tt.GetField("PosX").SetValue(t,(short)x);tt.GetField("PosY").SetValue(t,(short)y);return t;}
+ var infantry=Unit("ANA Scribner Brigade [baird-1]",false,10,"Union");
+ var assigned=Unit("ANA Absalom Baird [HQ baird]",true,6,"Union");
+ var others=Unit("ANA Richard Johnson [HQ johnson]",true,6,"Union");
+ var dead=Unit("ANA Absalom Baird [HQ baird]",true,0,"Union");
+ var wrongOwner=Unit("ANA Absalom Baird [HQ baird]",true,6,"Other");
+ var arrayType=typeof(Func<,>).MakeGenericType(ut,tt);
+ Delegate At(object tile) {
+  var p=System.Linq.Expressions.Expression.Parameter(ut);
+  return System.Linq.Expressions.Expression.Lambda(arrayType,System.Linq.Expressions.Expression.Constant(tile,tt),p).Compile();
+ }
+ var gt=dll.GetType("GameData",true);var mt=dll.GetType("Map",true);
+ var map=System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(mt);
+ var game=Activator.CreateInstance(gt);gt.GetField("map").SetValue(game,map);
+ gt.GetField("_instance",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,game);
+ var own=Tile(5,5);var near=Tile(6,5);var far=Tile(18,18);
+ bool Command(object hq,object tile) {var list=Array.CreateInstance(ut,1);list.SetValue(hq,0);return (bool)Call("HasAssignedCommander",infantry,own,list,At(tile));}
+ Assert(Command(assigned,near)&&!Command(assigned,far)&&!Command(dead,near)&&!Command(others,near)&&!Command(wrongOwner,near),"Branch-specific command");
+ Console.WriteLine("PASS: scoped Field Rules assembly; assigned living nearby HQ only (SDK radius), bounded march exertion, and no new supply eligibility conferred by the depot rule.");
+}

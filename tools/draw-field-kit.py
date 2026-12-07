@@ -28,7 +28,7 @@ def art(type_,r):
         d.polygon([(355,578),(414,512),(611,512),(666,578)],fill=face)
         d.rectangle((501,402,540,522),fill=face)
         for x in (435,575):d.ellipse((x,547,x+29,568),fill=bg)
-    elif r['IsCavalry']=='true':
+    elif r['IsCavalry']=='true' or r['Name'].endswith('[wilder-1]'):
         d.ellipse((286,532,607,626),fill=face)
         d.polygon([(538,561),(591,477),(644,456),(711,497),(694,537),(645,526),(602,580)],fill=face)
         for x in (336,535):d.line((x,595,x-30,665),fill=face,width=20)

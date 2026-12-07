@@ -29,7 +29,7 @@
       ],
       "highGroundHexes": 153,
       "woodedRoadHexes": 28,
-      "sha256": "a73e6bc507a4c0b75ad2cc9c1ff6ff41010009e9bc8928099d55e9ea451506ce"
+      "sha256": "e439cdb9b5359d52538cec88dac2342c94fdf4aac4f4946bbda7c0fb4a9da8f1"
     },
     "ANA - Chickamauga 1863 - Union.sav": {
       "humanFaction": "ANA Union",
@@ -54,7 +54,7 @@
       ],
       "highGroundHexes": 153,
       "woodedRoadHexes": 28,
-      "sha256": "206f49ca35bcd002c53187c8bcf3d4e3e43e52d71802296d51b4229e0a736dda"
+      "sha256": "89ee5d3ed67fd90ff2b870a140d86b3ac28aa1857dbae7cbd41aceaeddbf82d2"
     }
   },
   "uncoveredSourceRiverEdges": [],

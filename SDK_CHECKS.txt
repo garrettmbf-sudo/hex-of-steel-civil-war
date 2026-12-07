@@ -6,3 +6,4 @@ Stock river-eligibility checks passed for all 97 land formations and scheduled a
 Generated ANA - Chickamauga 1863 - Confederate – 97 formations and 19 native arrival events
 PASS: official Hex of Steel SDK CSV parser identified both native tables and parsed all 111 unit rows without errors.
 PASS: era-guard prefix denies both ANA factions and defers to the base game for unrelated factions. Runtime patch application not exercised.
+PASS: scoped Field Rules assembly; assigned living nearby HQ only (SDK radius), bounded march exertion, and no new supply eligibility conferred by the depot rule.

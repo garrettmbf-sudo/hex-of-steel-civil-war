@@ -30,7 +30,18 @@ const commanders=Object.entries(E.division).map(([id,c])=>({id,a:c.side,name:'AN
 const units=[...merged.map(i=>{
  const u=row(i.a,i.name,i.actual),battery=i.actual==='artillery';
  u.MaxHP=battery?(i.strength>=65?8:6):Math.max(7,Math.min(13,Math.round(i.strength/170)));
- if(battery)u.SoftDamage=i.strength>=65?5:4;
+ if(battery){
+  if(i.id==='wilder-battery')Object.assign(u,{SoftDamage:6,MaxAmmo:6,MaxMP:3});
+  else if(i.strength>=65)Object.assign(u,{SoftDamage:5,MaxAmmo:5,MaxMP:3});
+  else Object.assign(u,{SoftDamage:4,MaxAmmo:4,MaxMP:4});
+ }else if(i.id==='wilder-1'){
+  // Mounted infantry according to the National Park Service; values are game tuning.
+  Object.assign(u,{MaxMP:6,SoftDamage:6,MaxAmmo:8,Visibility:3});
+ }else if(i.actual==='infantry'&&i.strength<=1300){
+  Object.assign(u,{MaxMP:5,SoftDamage:3,MaxAmmo:5}); // Smaller formation: quicker, less fire and fewer supplies.
+ }else if(i.actual==='infantry'&&i.strength>=1850){
+  Object.assign(u,{MaxMP:4,SoftDamage:5,MaxAmmo:6});
+ }
  return u;
 }),...commanders.map(i=>row(i.a,i.name,'commander'))];
 for(const a of ['us','cs'])for(const [kind,label] of Object.entries({infantry:'Infantry Brigade',cavalry:'Cavalry Brigade',artillery:'Field Battery',commander:'Division Headquarters',partisans:'Partisan Detachment',engineers:'Engineer Detachment',ironclad:'River Ironclad'}))units.push(row(a,'ANA '+label,kind));
@@ -48,5 +59,5 @@ assert.equal(commanders.length,22);assert.equal(E.tiles.length,1015);assert.equa
 assert(merged.filter(x=>x.actual==='artillery').every(x=>units.find(r=>r.Name===x.name).MoveOrAttack));
 assert(units.every(x=>x.AvailabilityOption===no));
 fs.writeFileSync(path.join(root,'Roster_Verification.json'),JSON.stringify({unitEntries:units.length,openingFormations:56,scheduledFormations:19,divisionHQ:22,genericArchetypes:14,goals:11,sourceHexes:1015,groundScaleYards:450,crossings:board.crossingEdges.map(edge=>edge[2]),nativeGameRun:false},null,2)+'\n');
-const manifest={modName:"A Nation Asunder - Civil War Field Kit",modVersion:"0.3.0",modAuthor:"A Nation Asunder",supportedGameVersion:"8.5.2+",dependencies:"None",modDescription:"Original American Civil War roster and tactical unit archetypes. Includes two native Chickamauga scenario previews."};
+const manifest={modName:"A Nation Asunder - Civil War Field Kit",modVersion:"0.4.0",modAuthor:"A Nation Asunder",supportedGameVersion:"8.5.2+",dependencies:"None",modDescription:"Original American Civil War roster and tactical unit archetypes. Includes two native Chickamauga scenario previews."};
 fs.writeFileSync(path.join(root,'A-Nation-Asunder/Manifest.json'),JSON.stringify(manifest,null,2)+'\n');
