@@ -211,3 +211,59 @@ Check(EntryRules.IsAiScenario(EntryRules.AiPrefix+"Union")&&EntryRules.IsAiScena
 Check(!EntryRules.IsAiScenario(EntryRules.RailPrefix+"Union"),"AI omitted on older maps");
 Check(EntryRules.IsRailScenario(EntryRules.AiPrefix+"Union"),"existing stock-based logistics carried forward");
 Console.WriteLine($"PASS: {n} combined offline checks, including actual May 7 waypoints, paired rail objectives, mid-battle reassessment, fog and stock fallbacks.");
+
+
+Check(EntryRules.IsReturnScenario(EntryRules.ReturnPrefix+"Union"),"return scope US");
+Check(EntryRules.IsReturnScenario(EntryRules.ReturnPrefix+"Confederate"),"return scope CSA");
+Check(!EntryRules.IsReturnScenario(EntryRules.AiPrefix+"Union"),"older map no return state");
+Check(EntryRules.IsAiScenario(EntryRules.ReturnPrefix+"Union")&&EntryRules.IsRailScenario(EntryRules.ReturnPrefix+"Union"),"retains both previous modules");
+Check(cells.Values.All(c=>!c.TryGetProperty("Primary",out var x)||!x.GetBoolean()),"no primary VP instant ending on serialized map inputs");
+Check(stage.GetProperty("Deadline").GetString()=="Atlanta"&&stage.GetProperty("Turns").GetInt32()==135,
+      "Atlanta still determines the stock deadline result");
+var federal=new CampaignReturn.Field(20,17,2,210);var confederate=new CampaignReturn.Field(13,10,1,142);
+var depleted=new CampaignReturn.Field(7,2,0,42);
+CampaignReturn.Report Return(char owner,bool s,bool e,bool norm,CampaignReturn.Field blue=null,CampaignReturn.Field gray=null)=>
+    new CampaignReturn.Report(owner,s,e,norm,blue??federal,gray??confederate,owner=='U'?10:4,owner=='U'?4:10);
+CampaignReturn.Journal Cycle(Func<int,CampaignReturn.Report> f,int? save=null) {
+    CampaignReturn.Journal j=null;
+    for(int i=1;i<=135;i++){
+        j=CampaignReturn.Observe(j,i,f(i));
+        if(i==save){
+            var encoded=j.Encode();
+            itsRoundCheck(encoded);
+            j=CampaignReturn.Decode(encoded);
+        }
+    }
+    return j;
+}
+void itsRoundCheck(string encoded)=>Check(CampaignReturn.Decode(encoded)?.Encode()==encoded,"checkpoint round-trip");
+var secured=Cycle(i=>i<102?Return('C',true,true,false):Return('U',false,false,true),75);
+Check(secured.Samples==135&&secured.Day==135,"complete 135-turn trace");
+Check(secured.FederalFirst==102&&secured.FederalHeld==34&&secured.ConfederateHeld==101,"holds and first capture");
+Check(secured.Changes==1&&secured.ControlRun==34,"durable uninterrupted final occupation");
+Check(secured.CsaIsolated==0,"not counting disconnected Confederate lines after Atlanta captured");
+Check(CampaignReturn.Grade(secured,Return('U',false,false,true)).Contains("secured"),"secure Federal win");
+Check(CampaignReturn.Grade(secured,Return('U',false,false,true,depleted)).Contains("depleted"),"same ownership can be costly");
+Check(CampaignReturn.Grade(secured,Return('U',false,false,false)).Contains("not secure"),"same owner cannot claim connected victory");
+var close=Cycle(i=>i<135?Return('C',i<90,true,false):Return('U',false,false,true));
+Check(CampaignReturn.Grade(close,Return('U',false,false,true)).Contains("recent"),"last-day capture is a foothold");
+var failed=Cycle(i=>Return('C',i<96,i<106,false,i<120?federal:depleted,i<124?confederate:depleted),115);
+Check(failed.CsaIsolated==30&&failed.ConfederateHeld==135,"isolation counts only while both lines closed");
+Check(failed.PeakCsa==142,"later losses don't alter comparison baseline");
+Check(CampaignReturn.Grade(failed,Return('C',false,false,false,depleted,depleted)).Contains("isolated"),"isolated depleted hold");
+Check(CampaignReturn.Grade(failed,Return('C',true,false,false,depleted,depleted)).Contains("severe cost"),"resupplied army remains depleted");
+Check(CampaignReturn.Grade(failed,Return('C',false,true,false)).Contains("effective"),"one reopened line can support a healthy hold");
+var back=Cycle(i=>i>=38&&i<=48?Return('U',false,false,true):Return('C',true,true,false),59);
+Check(back.FederalHeld==11&&back.Changes==2&&back.Owner=='C'&&back.ControlRun==87,"recapture erases uninterrupted streak but not history");
+Check(back.FederalFirst==38,"recapture preserves first observed occupation");
+Check(ReferenceEquals(back,CampaignReturn.Observe(back,135,Return('U',false,false,true))),"same dawn is idempotent");
+Check(ReferenceEquals(back,CampaignReturn.Observe(back,136,Return('U',false,false,true))),"final reads don't rewrite diary");
+Check(CampaignReturn.Observe(CampaignReturn.Observe(null,5,Return('U',false,false,true)),8,Return('U',false,false,true)).ControlRun==1,
+    "missing observations don't become consecutive history");
+Check(CampaignReturn.Decode("nonsense")==null&&CampaignReturn.Decode("1|1|67|5|0|1|0|0|0|0|0")==null,"reject invalid diary");
+Check(CampaignReturn.Decode(secured.Encode()+"|1")==null,"reject trailing data");
+string caption=CampaignReturn.Append("Native victory",CampaignReturn.Text(secured,Return('U',false,false,true)));
+Check(caption.StartsWith("Native victory")&&caption.Contains("day 102")&&caption.Contains("not casualty"),"preserve stock header and present history/limits");
+Check(CampaignReturn.Append(caption,"New report")==CampaignReturn.Append("Native victory","New report"),"cannot double report on same caption");
+Check(CampaignReturn.Text(null,Return('-',false,false,false)).Contains("No daily record"),"no fabricated campaign if missing");
+Console.WriteLine($"PASS: {n} combined offline checks, including full campaign diaries, save snapshots, recapture, costly vs durable outcomes, and stock caption preservation.");

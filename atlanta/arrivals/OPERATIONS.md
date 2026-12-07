@@ -26,3 +26,4 @@ Use the native SDK and preparation steps in [the source README](../native/README
 dotnet run --project atlanta/arrivals/Check/Check.csproj -- BUILD_DIRECTORY/source/arrivals.txt BUILD_DIRECTORY/source/depots.txt BUILD_DIRECTORY/source/native-maps.json BUILD_DIRECTORY/source/ai-waypoints.txt
 dotnet build atlanta/arrivals/Runtime/Gates.Arrivals.csproj -p:HosSdkReferences=/absolute/path/to/official/Libraries
 ```
+

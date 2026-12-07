@@ -183,6 +183,12 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
    ownerField.SetValue(tile,null);
  }
  var obj=deadline.Keys.Cast<object>().Single();
+ // Stock also ends when one faction holds ALL primary VPs. A sole
+ // primary Atlanta therefore short-circuited the timetable. Use only
+ // the explicit hold-at-deadline record; keep ordinary depot VPs.
+ Verify(index.Keys.All(t=>!B(t,"PrimaryObjective")),"Instant primary-objective ending still configured");
+ var ui=T("UIManager");var outcome=T("GameOutcomes");
+ Verify(ui.GetMethod("EndTheGame",ins,null,new[]{outcome},null)?.ReturnType==typeof(void),"Stock final panel seam changed");
  tm.GetField("humanPlayer").SetValue(null,sideMap[human]);
  tm.GetField("currPlayer").SetValue(null,sideMap[J(stage,"First")]);
  Set(map,"turnCount",rounds);ownerField.SetValue(obj,sideMap["cs"]);
@@ -257,8 +263,9 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  using var stream=File.Create(Path.Combine(mod,"Maps",title+".sav"));
  using var zip=new DeflateStream(stream,CompressionLevel.Optimal);
  new BinaryFormatter().Serialize(zip,g);
- Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked.");
+ Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
 }
+
 
 
 
