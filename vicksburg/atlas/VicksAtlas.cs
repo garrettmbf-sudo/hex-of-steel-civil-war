@@ -12,7 +12,8 @@ public sealed partial class VicksAtlas : GameModification
     const string SpritePrefix="ANA Vicks Plate ";
     static string folder;
     static AtlasGeometry active;
-    static readonly HashSet<AtlasGeometry> failed=new HashSet<AtlasGeometry>();
+    static bool registeredRiver;
+    static readonly HashSet<(AtlasGeometry,bool)> failed=new HashSet<(AtlasGeometry,bool)>();
     static Color32[] sheet;
     static int sheetScale=1;
     static FieldInfo field;
@@ -61,10 +62,29 @@ public sealed partial class VicksAtlas : GameModification
         for(int y=0;y<Size;y++)for(int x=0;x<Size;x++)result[y*Size+x]=active.Inside(x,y);
         return result;
     }
+    static bool HasPeriodBend(AtlasGeometry board) {
+        if(board!=Campaign)return false;
+        var tiles=GameData.Instance?.map?.TilesTable;
+        if(tiles==null||tiles.GetLength(0)!=Campaign.Columns||tiles.GetLength(1)!=Campaign.Rows)return false;
+        // The old board has a dry 11:22 slot. The corrected board has two
+        // newly flooded tiles; use both markers before replacing an atlas.
+        return Water(tiles[22,22])&&Water(tiles[21,22]);
+    }
+    static bool Water(Tile tile) => tile?.Name=="ANA Vicks Water"
+        || tile?.Name?.StartsWith("ANA Vicks River ",StringComparison.Ordinal)==true;
     static void Load(){
         if(sheet!=null)return;
         var hd=Path.Combine(folder,"Vicksburg "+active.Key+" Atlas HD.jpg");
         sheetScale=1;
+        if(registeredRiver){
+            // A wrong shoreline is worse than the native fallback. Never
+            // use an earlier atlas against the new movement topology.
+            if(Math.Max(active.Width,active.Height)*2>SystemInfo.maxTextureSize)
+                throw new InvalidDataException("Period bend atlas requires a 5292px texture.");
+            sheet=ReadSheet(Path.Combine(folder,"Vicksburg Campaign River Atlas.jpg"),2);
+            sheetScale=2;
+            return;
+        }
         var ground=Path.Combine(folder,"Vicksburg "+active.Key+" Ground.jpg");
         int groundScale=active==AtlasGeometry.Assaults?3:2;
         if(File.Exists(ground)&&Math.Max(active.Width,active.Height)*groundScale<=SystemInfo.maxTextureSize) {
@@ -137,14 +157,16 @@ public sealed partial class VicksAtlas : GameModification
     {
         if(__instance==null)return;
         AtlasGeometry board=null;
+        bool corrected=false;
         try {
             board=LiveBoard();
-            if(board!=null&&failed.Contains(board))return;
-            if(board!=active){
-                Clear();active=board;
+            corrected=HasPeriodBend(board);
+            if(board!=null&&failed.Contains((board,corrected)))return;
+            if(board!=active||corrected!=registeredRiver){
+                Clear();active=board;registeredRiver=corrected;
                 if(active!=null)mask=MakeMask();
             }
-            if(board==null||failed.Contains(board))return;
+            if(board==null||failed.Contains((board,corrected)))return;
             int Columns=board.Columns,Rows=board.Rows;
             var t=__instance.tile;
             if(t==null||t.Name?.StartsWith("ANA ",StringComparison.Ordinal)!=true||t.PosX<0||t.PosX>=Columns||t.PosY<0||t.PosY>=Rows)return;
@@ -162,7 +184,7 @@ public sealed partial class VicksAtlas : GameModification
             if(!IsAtlas(r.sprite))originals[r]=r.sprite;
             r.sprite=SpriteAt(t.PosX*Rows+t.PosY);
         } catch(Exception e) {
-            if(board!=null)failed.Add(board);
+            if(board!=null)failed.Add((board,corrected));
             Clear();Log("Atlas disabled for this board; using original tiles: "+e.Message);
         }
     }
@@ -172,7 +194,7 @@ public sealed partial class VicksAtlas : GameModification
         foreach(var page in pages.Values)foreach(var s in page)if(s!=null)UnityEngine.Object.Destroy(s);
         pages.Clear();
         foreach(var t in textures)if(t!=null)UnityEngine.Object.Destroy(t);
-        textures.Clear();sheet=null;sheetScale=1;mask=null;active=null;
+        textures.Clear();sheet=null;sheetScale=1;mask=null;active=null;registeredRiver=false;
     }
     public override void OnModUnloaded(){patch?.UnpatchAll(Id);patch=null;RestorePresentation();Clear();}
 }

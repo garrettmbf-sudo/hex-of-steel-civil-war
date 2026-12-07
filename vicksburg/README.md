@@ -2,6 +2,8 @@
 
 **Native private test build 0.7.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
 
+**[0.10: River and Bluffs](RIVER-AND-BLUFFS.md)** corrects the Campaign's native and painted Mississippi bend, and reworks the bluff city and regional atlas. [Campaign updater](dist/Vicksburg%200.10%20-%20River%20and%20Bluffs.zip) · [Port and bluffs](Vicksburg%20-%20port%20and%20bluffs.jpg) · [Regional campaign map](Vicksburg%20-%20Regional%20Campaign%20Map.jpg). Install over 0.9 and start a new Campaign.
+
 **[0.9: Continuous Ground](CONTINUOUS-GROUND.md)** repaints both maps in the Chickamauga terrain style. [Assaults terrain](dist/Vicksburg%200.9%20-%20Assaults%20Terrain.zip) · [Campaign terrain](dist/Vicksburg%200.9%20-%20Campaign%20Terrain.zip) · [Optional ten-counter trial](dist/Vicksburg%20-%20Ten%20Named%20Counter%20Trial.zip). Install over 0.8.
 
 **[0.8: The Readable Map](READABLE-MAP.md)** is a visual test upgrade over 0.7: HD terrain, larger upright chits, restrained overlays and an opt-in north-up camera. [Upgrade from 0.7](dist/Vicksburg%200.8%20-%20Readable%20Map%20Update.zip).
