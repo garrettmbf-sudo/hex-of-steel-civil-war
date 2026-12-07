@@ -2,6 +2,9 @@
 
 **Stage 1: registered theatre survey. This is not a playable Hex of Steel scenario.**
 
+**Development directive:** [Implementation and release plan](DEVELOPMENT_PLAN.md) — agreed engine-first scope, map/art requirements, logistics and AI feasibility gates, and acceptance tests for Dotbot. This plan does not change the survey's current playable status.
+
+
 A north-up map from Chattanooga to Lovejoy’s Station, with room to leave the Western & Atlantic corridor. The six-direction lattice is laid out in UTM Zone 16N with a measured 2,000-yard center-to-center spacing. It contains **8,040** hex positions, an intentional larger starting grid than Vicksburg; it needs a native performance pass before being frozen for release.
 
 ## What is actually present
