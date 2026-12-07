@@ -15,7 +15,8 @@ public sealed class VicksburgSiegeMod : GameModification {
     const string DebriefSeparator="\n\nHEADQUARTERS RETURN";
     static Corridors roads;
     static ArrivalBook arrivals;
-    static WeakReference<Map> lastReturn;
+    static WeakReference<Map> lastReturn,lastSiegeReport;
+    static int lastSource=-1;
     static int lastDay=-1,lastWaiting=-1;
     static bool failed;
     Harmony harmony;
@@ -68,7 +69,7 @@ public sealed class VicksburgSiegeMod : GameModification {
             Log("registered daily ledger, staged siege relief, two-sided reinforcement routing and campaign return; local Campaign only.");
         }catch(Exception e){OnModUnloaded();Log("could not load; stock game kept: "+e.Message);}
     }
-    public override void OnModUnloaded(){harmony?.UnpatchAll(PatchId);harmony=null;roads=null;arrivals=null;lastReturn=null;lastDay=-1;lastWaiting=-1;failed=false;}
+    public override void OnModUnloaded(){harmony?.UnpatchAll(PatchId);harmony=null;roads=null;arrivals=null;lastReturn=null;lastSiegeReport=null;lastSource=-1;lastDay=-1;lastWaiting=-1;failed=false;}
     static void Log(string message)=>Debug.Log("ANA Vicksburg Siege: "+message);
     static Tile TileAt(Map map,int i)=>map.TilesTable[i/73,i%73];
     static Tile City(Map map) {
@@ -126,21 +127,25 @@ public sealed class VicksburgSiegeMod : GameModification {
             var entry=FindLedger(m);var ledger=Read(m,entry);
             if(ledger==null||m.turnCount<=ledger.Day)return;
             bool held=Owner(city)==CSA;
-            bool connected=held&&roads.Connected(i=>SafeCorridor(TileAt(m,i)),i=>{
+            int source=held?roads.FindSource(i=>SafeCorridor(TileAt(m,i)),i=>{
                 var rear=TileAt(m,i);
                 return rear.IsReinforcementTile&&rear.IsVictoryPoint&&rear.ownerPlayer?.Country==CSA;
-            });
+            }):-1;
             var garrison=held?Garrison(m,city):new List<Unit>();
             bool before=ledger.Connected;bool wasHeld=ledger.Held;int oldCap=ledger.SupplyCap;
-            if(!ledger.Advance(m.turnCount,held,connected,garrison.Sum(u=>u.CurrHP)))return;
+            int strength=garrison.Sum(u=>u.CurrHP);
+            if(!ledger.Advance(m.turnCount,held,source>=0,strength))return;
             if(entry==null)entry=AddLedger(m,ledger);
             entry.EventActions[0].MessageText=ledger.Encode();
-            if(TurnManager.humanPlayer?.Country==CSA&&
-                (before!=ledger.Connected||oldCap!=ledger.SupplyCap||wasHeld!=held||(held&&m.turnCount%7==0))){
-                string msg=!held?"Vicksburg is lost. The city magazine can no longer issue stores.":
-                    $"Vicksburg: {(ledger.Connected?"convoy route open":"isolated")}. City magazine {ledger.Loads}/{Magazine.Capacity} loads."
-                    +(ledger.Connected&&ledger.SupplyCap<=35?" The garrison remains on short rations.":"");
-                UIManager.ShowMessage(msg,4.5f);
+            if(TurnManager.humanPlayer?.Country==CSA) {
+                bool resumed=lastSiegeReport==null||!lastSiegeReport.TryGetTarget(out var previous)||previous!=m;
+                bool changedSource=source!=lastSource;
+                lastSiegeReport=new WeakReference<Map>(m);lastSource=source;
+                if(before!=ledger.Connected||oldCap!=ledger.SupplyCap||wasHeld!=held||
+                   (held&&(resumed||changedSource||m.turnCount%7==0))) {
+                    var depot=source>=0?TileAt(m,source)?.CityName:null;
+                    UIManager.ShowMessage(SiegeDispatch.Describe(ledger,strength,depot),7f);
+                }
             }
         }catch(Exception e){failed=true;Log("daily siege disabled for this session: "+e.Message);}
     }

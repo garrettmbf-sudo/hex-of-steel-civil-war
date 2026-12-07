@@ -9,11 +9,13 @@ namespace ANA.VicksSiege {
         public int Day,Loads,IsolatedDays,SpentDays,Deliveries;
         public bool Held,Connected;
         public static Magazine Opening(int day) => new Magazine {Day=day,Loads=Capacity,Held=true,Connected=true};
-        public int SupplyCap => !Held ? 100 : Loads==0 ? 0 : Loads<=8 ? 35 : Connected ? 100 : 70;
-        public int MoraleCost => !Held || Loads>8 ? 0 : Loads==0 ? 11 : 6;
+        public int SupplyCap => !Held ? 100 : Loads==0 ? 0 : Loads<ReserveFloor ? 35 : Connected ? 100 : 70;
+        public int MoraleCost => !Held || Loads>=ReserveFloor ? 0 : Loads==0 ? 11 : 6;
         public bool CanIssue => Held && Loads>0;
         public float SourceOutput => !CanIssue ? 0f : Math.Min(.82f, SupplyCap/100f);
+        public const int ReserveFloor=9;
         public static int Demand(int hp) => hp<=0?0:hp>80?3:hp>45?2:1;
+        public static int NetDelivery(int hp) => Math.Max(0,4-Demand(hp));
 
         public bool Advance(int day,bool held,bool connected,int garrisonHP) {
             if(day<=Day)return false;
@@ -21,7 +23,7 @@ namespace ANA.VicksSiege {
             if(!held){Loads=0;return true;}
             if(Connected) {
                 // Supply comes through a real line and does not refill instantly.
-                int received=Math.Min(Capacity-Loads,Math.Max(0,4-Demand(garrisonHP)));
+                int received=Math.Min(Capacity-Loads,NetDelivery(garrisonHP));
                 Loads+=received;Deliveries+=received;
             } else {
                 IsolatedDays++;
@@ -43,6 +45,29 @@ namespace ANA.VicksSiege {
                 (v[3]==0&&v[2]!=0))return false;
             ledger=new Magazine {Day=v[1],Loads=v[2],Held=v[3]==1,Connected=v[4]==1,IsolatedDays=v[5],SpentDays=v[6],Deliveries=v[7]};
             return true;
+        }
+    }
+
+    public static class SiegeDispatch {
+        static string Days(int days) => days==1?"1 day":$"{days} days";
+        public static string Describe(Magazine magazine,int strength,string depot) {
+            if(!magazine.Held)return "Vicksburg is lost. The city magazine can no longer issue stores.";
+            string tally=$"Magazine: {magazine.Loads}/{Magazine.Capacity} loads.";
+            if(!magazine.Connected) {
+                if(magazine.Loads==0)return $"Vicksburg isolated. {tally} No issues until a road reopens.";
+                int demand=Magazine.Demand(strength);
+                if(demand==0)return $"Vicksburg isolated. {tally} No garrison drawing stores.";
+                int days=(magazine.Loads+demand-1)/demand;
+                return $"Vicksburg isolated. {tally} About {Days(days)} left at this strength.";
+            }
+            string line=string.IsNullOrEmpty(depot)?"Convoy road open":$"Convoy road open from {depot}";
+            int net=Magazine.NetDelivery(strength);
+            if(magazine.Loads<Magazine.ReserveFloor) {
+                int days=(Magazine.ReserveFloor-magazine.Loads+net-1)/net;
+                string wait=days==1?"1 more day":$"{days} more days";
+                return $"{line}. {tally} Short rations for about {wait} if the road holds and strength is unchanged.";
+            }
+            return $"{line}. {tally} Reserve adequate.";
         }
     }
 
@@ -78,17 +103,19 @@ namespace ANA.VicksSiege {
             targets.Add(b);
         }
         public IEnumerable<int> Neighbors(int i)=>edges.TryGetValue(i,out var list)?(IEnumerable<int>)list:Array.Empty<int>();
-        public bool Connected(Func<int,bool> transit,Func<int,bool> activeDepot) {
-            if(!transit(City))return false;
+        public bool Connected(Func<int,bool> transit,Func<int,bool> activeDepot) =>
+            FindSource(transit,activeDepot)>=0;
+        public int FindSource(Func<int,bool> transit,Func<int,bool> activeDepot) {
+            if(!transit(City))return -1;
             var seen=new HashSet<int>{City};
             var queue=new Queue<int>();
             queue.Enqueue(City);
             while(queue.Count>0){
                 var here=queue.Dequeue();
-                if(depots.Contains(here)&&activeDepot(here))return true;
+                if(depots.Contains(here)&&activeDepot(here))return here;
                 foreach(var next in edges[here]) if(seen.Add(next)&&transit(next))queue.Enqueue(next);
             }
-            return false;
+            return -1;
         }
     }
 }

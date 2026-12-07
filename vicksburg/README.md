@@ -1,6 +1,8 @@
 # A Nation Asunder · Vicksburg 1863 for Hex of Steel
 
-**Native private test build 0.6.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
+**Native private test build 0.7.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
+
+**[0.7: The Quartermaster’s Return](DISPATCH.md)** names the open supply depot and forecasts shortage or recovery. [Download 0.7](dist/Vicksburg%201863%20-%20Native%20Mod%200.7.zip) or [upgrade from 0.6](dist/Vicksburg%200.7%20-%20Quartermaster%20Update.zip).
 
 **[0.6: The First Convoy](RELIEF.md)** makes relief gradual: reopening a road starts deliveries but does not immediately feed an exhausted garrison. [Download 0.6](dist/Vicksburg%201863%20-%20Native%20Mod%200.6.zip) or [upgrade from 0.5](dist/Vicksburg%200.6%20-%20First%20Convoy%20Update.zip).
 
@@ -14,7 +16,7 @@
 
 ## Play
 
-1. Download **Vicksburg 1863 - Native Mod 0.6.zip** and extract it. In Hex of Steel open the local MODS folder, then close the game before copying `ANA-Vicksburg` into it.
+1. Download **Vicksburg 1863 - Native Mod 0.7.zip** and extract it. In Hex of Steel open the local MODS folder, then close the game before copying `ANA-Vicksburg` into it.
 2. Enable A Nation Asunder • Vicksburg 1863. For the first test, **disable Chickamauga and other faction mods**. Both ANA titles use the same faction keys, and simultaneous activation is not verified.
 3. For the full conversion, separately enable [HarmonyCore](https://steamcommunity.com/sharedfiles/filedetails/?id=3574617535) and copy the five DLLs under `Optional-Harmony/Libraries` into `ANA-Vicksburg/Libraries`. The unpatched native scenarios remain available without them.
 4. Open Custom Scenarios. Choose **Campaign** or **Assaults**, then **Union** or **Confederate**. Start fresh. Use Complex Supplies with infinite ammo/fuel off; leave native rail transport enabled if you want to test rail transfer. No old Chickamauga or browser saves are imported.

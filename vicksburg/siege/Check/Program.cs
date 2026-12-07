@@ -131,6 +131,25 @@ restarted.Advance(53,false,false,48);
 Check(restarted.Loads==0&&!restarted.Held&&restarted.MoraleCost==0,"lost city doesn't feed former garrison");
 restarted.Advance(54,true,false,48);
 Check(restarted.Loads==0&&!restarted.Connected,"recapture does not refill");
+var brief = typeof(Magazine).Assembly.GetType("ANA.VicksSiege.SiegeDispatch");
+string Report(Magazine ledger, int strength, string depot) =>
+    (string)brief!.GetMethod("Describe")!.Invoke(null,new object[]{ledger,strength,depot})!;
+Check(brief!=null,"dispatch gives supply forecasts from the campaign ledger");
+var outlook=Magazine.Opening(40);
+outlook.Advance(41,true,false,95);
+outlook.Loads=5;
+Check(Report(outlook,95,null!).Contains("About 2 days"),"isolated garrison sees its ration runway");
+Check(!Report(outlook,0,null!).Contains("days"),"empty works do not predict consumption");
+outlook.Advance(42,true,true,95);
+Check(Report(outlook,95,"Jackson").Contains("from Jackson")&&
+    Report(outlook,95,"Jackson").Contains("about 3 more days"),"relief report identifies depot and remaining wait");
+outlook.Advance(43,false,false,0);
+Check(!Report(outlook,0,"Jackson").Contains("Jackson"),"lost city does not report a depot");
+var findSource=ct.GetMethod("FindSource")!;
+int Find(Func<int,bool> open,Func<int,bool> eligible)=>
+    (int)findSource.Invoke(book,new object[]{open,eligible})!;
+Check(Find(_=>true,x=>x==1956)==1956&&Find(x=>x!=1956,x=>x==1956)==-1,"named route uses the same viable depot as logistics");
+Check(Find(x=>!gates.Contains(x),_=>true)==-1,"no source reported through severed approaches");
 var eventType=T("Event");
 var eventActionType=T("EventAction");
 // Serialize and deserialize only the new internally constructed test object. No user save is loaded.
