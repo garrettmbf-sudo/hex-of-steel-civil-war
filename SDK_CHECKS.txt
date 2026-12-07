@@ -15,4 +15,4 @@ PASS: all 111 SDK unit definitions have both a period movement and attack clip.
 PASS: official SDK parsed the summer terrain library and every directional road key has a matching PNG.
 PASS: era-guard prefix denies both ANA factions and defers to the base game for unrelated factions. Runtime patch application not exercised.
 PASS: scoped Field Rules assembly; assigned living nearby HQ only (SDK radius), bounded march exertion, and no new supply eligibility conferred by the depot rule.
-PASS: Field Desk scoped to two scenarios; 19 embedded art glyphs; six SDK UI hooks and native deadline hook; correct winners regardless of active side.
+PASS: Field Desk scoped to two scenarios; 19 embedded art glyphs; seven SDK UI hooks and native deadline hook; correct winners regardless of active side.

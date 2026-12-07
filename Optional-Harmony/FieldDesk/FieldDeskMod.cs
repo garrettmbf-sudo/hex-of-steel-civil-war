@@ -16,6 +16,7 @@ public sealed class FieldDeskMod : GameModification
     static readonly BindingFlags Fields = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
     static readonly Dictionary<string, Sprite> icons = new Dictionary<string, Sprite>();
     static readonly Dictionary<Image, Sprite> previous = new Dictionary<Image, Sprite>();
+    static readonly Dictionary<SpriteRenderer, bool> counterBackings = new Dictionary<SpriteRenderer, bool>();
     static readonly Dictionary<TooltipGO, string> previousTips = new Dictionary<TooltipGO, string>();
     static readonly Dictionary<GameObject, bool> hidden = new Dictionary<GameObject, bool>();
     static readonly HashSet<GameObject> toolbar = new HashSet<GameObject>();
@@ -61,11 +62,12 @@ public sealed class FieldDeskMod : GameModification
             (typeof(HoverUnitUI), "Show", nameof(Hovered), false, new[] { typeof(UnitGO) }),
             (typeof(SelectedUnitExtraStatsUI), "RefreshInfos", nameof(Extra), false, Type.EmptyTypes),
             (typeof(UnitStatsPanelUI), "Open", nameof(History), false, new[] { typeof(UnitGO) }),
+            (typeof(UnitGO), "SetSprite", nameof(FitCounter), false, Type.EmptyTypes),
             (typeof(MapGO), "CheckEndOfScenarioHoldingVPs", nameof(Deadline), true, Type.EmptyTypes)
         };
         var targets = hooks.Select(x => AccessTools.Method(x.Item1, x.Item2, x.Item5)).ToArray();
-        if (targets.Any(x => x == null) || targets[6].ReturnType != typeof(GameStates)
-            || targets.Take(6).Any(x => x.ReturnType != typeof(void))) {
+        if (targets.Any(x => x == null) || targets[7].ReturnType != typeof(GameStates)
+            || targets.Take(7).Any(x => x.ReturnType != typeof(void))) {
             Log("SDK signatures differ. No interface changes installed."); return;
         }
         harmony = new Harmony(PatchId);
@@ -93,6 +95,8 @@ public sealed class FieldDeskMod : GameModification
     {
         foreach (var p in previous) if (p.Key != null) p.Key.sprite = p.Value;
         previous.Clear();
+        foreach (var p in counterBackings) if (p.Key != null) p.Key.enabled = p.Value;
+        counterBackings.Clear();
         foreach (var p in previousTips) if (p.Key != null) p.Key.forcedText = p.Value;
         previousTips.Clear();
         foreach (var p in hidden) if (p.Key != null) p.Key.SetActive(p.Value);
@@ -253,7 +257,7 @@ public sealed class FieldDeskMod : GameModification
                 .SelectMany(p => p.ListOfUnits).Where(OurUnit).ToArray();
             int absentMove = units.Select(u => u.GetMovementSound()).Distinct().Count(k => SoundManager.GetMovementSound(k) == null);
             int absentAttack = units.Select(u => u.AttackSound).Distinct().Count(k => SoundManager.GetAttackSound(k) == null);
-            Log($"0.7 asset probe: terrain keys={keys.Length}; unresolved={missing.Length}; missing movement clips={absentMove}; missing attack clips={absentAttack}."
+            Log($"0.8 asset probe: terrain keys={keys.Length}; unresolved={missing.Length}; missing movement clips={absentMove}; missing attack clips={absentAttack}."
                 + (missing.Length > 0 ? " Terrain misses: " + string.Join(", ",missing) : ""));
         } catch (Exception ex) {
             Log("asset probe skipped: " + ex.Message);
@@ -291,6 +295,24 @@ public sealed class FieldDeskMod : GameModification
         Stat(__instance,"_infantryKills_text","infantry");
         Stat(__instance,"_ArtilleryKills_text","artillery");
     });
+    // The custom art has its own rounded frame. Keep selection/health/action
+    // indicators, but don't draw the stock square underneath a confirmed ANA sprite.
+    static void FitCounter(UnitGO __instance)
+    {
+        if (failed || !Active() || !OurUnit(__instance?.unit)) return;
+        var picture = __instance.unitSprite?.sprite;
+        var frame = __instance.backgroundSprite;
+        if (picture == null || frame == null) return;
+        string key = __instance.unit.Country + " " + __instance.unit.Name;
+        if (!string.Equals(picture.name,key,StringComparison.Ordinal)) {
+            if (counterBackings.TryGetValue(frame,out var v)) {
+                frame.enabled = v;counterBackings.Remove(frame);
+            }
+            return;
+        }
+        if (!counterBackings.ContainsKey(frame)) counterBackings.Add(frame,frame.enabled);
+        frame.enabled = false;
+    }
     static bool Deadline(ref GameStates __result)
     {
         if (!Active()) return true;

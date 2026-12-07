@@ -118,8 +118,8 @@ if(args.Length>4) {
  var uiFlags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
  foreach(var (type,method,parameters) in new[]{("UIManager","Start",Type.EmptyTypes),("UIManager","Update",Type.EmptyTypes),
   ("SelectedUnitUI","RefreshInfos",Type.EmptyTypes),("HoverUnitUI","Show",new[]{dll.GetType("UnitGO",true)}),
-  ("SelectedUnitExtraStatsUI","RefreshInfos",Type.EmptyTypes),("UnitStatsPanelUI","Open",new[]{dll.GetType("UnitGO",true)})})
+  ("SelectedUnitExtraStatsUI","RefreshInfos",Type.EmptyTypes),("UnitGO","SetSprite",Type.EmptyTypes),("UnitStatsPanelUI","Open",new[]{dll.GetType("UnitGO",true)})})
     Require(dll.GetType(type,true).GetMethod(method,uiFlags,null,parameters,null)?.ReturnType==typeof(void),"Missing interface hook "+type+"."+method);
  Require(dll.GetType("MapGO",true).GetMethod("CheckEndOfScenarioHoldingVPs",flags)?.ReturnType==dll.GetType("GameStates",true),"Missing native deadline hook");
- Console.WriteLine("PASS: Field Desk scoped to two scenarios; 19 embedded art glyphs; six SDK UI hooks and native deadline hook; correct winners regardless of active side.");
+ Console.WriteLine("PASS: Field Desk scoped to two scenarios; 19 embedded art glyphs; seven SDK UI hooks and native deadline hook; correct winners regardless of active side.");
 }

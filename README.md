@@ -1,7 +1,16 @@
 # A Nation Asunder for Hex of Steel
-## Chickamauga Field Service 0.7.1 · native PC preview
+## Chickamauga Painted Atlas 0.8.0 · native PC preview
 
 **Install the Field Desk extension to see the new interface inside Hex of Steel.** This is a native mod, not a separate game or a reskin of all Hex of Steel. Steam 8.5.2 launched an older 0.4 build. This package passed authoring SDK and independent native-save checks; the new interface has not yet been inspected in Steam.
+
+### Painted Atlas 0.8
+- The existing 450-yard terrain is repainted with original watercolor-and-ink atlas textures. The shaded limestone slopes are selected from the registered elevation samples and the direction of change between neighboring hexes. Layered oak-and-hickory canopy, painted stubble, warm creek banks, wheel tracks and timber planks replace the previous flat terrain textures.
+- The map retains the same brush-sized markers, 151 registered road/bridge hexes, three named crossings and all location and unit assignments. The creek’s defended water hexes are the original game abstraction; the artwork is not a surveyed sub-hex bank or historical field boundary map.
+- The optional Field Desk uses the ANA frame without the second stock backing where the native renderer confirms it has loaded the custom sprite. It does not alter the configured unit size, health or activation indicators. The asset check tested all counter alpha bounds against the engine hex size at the larger stock default scale.
+- Both map variants were checked against Field Service 0.7.1. All 1,050 native positions per variant, terrain costs and cover, ownership, all formation records, 19 arrivals and the round-18 objective compare equal. Artwork and the optional visual extension changed; no movement or elevation mechanics changed. The preview files are direct renders of the export textures, not Steam screenshots. Live verification of the exact 0.8 build remains open.
+- From GitHub use all four 0.8 ZIPs together, as described in the [install note](dist/Painted%20Atlas%200.8%20install.md). Replace the old local mod folder; do not add the 0.8 tiles on top of a running older mod. Open a fresh 0.8 scenario to see the new tile variants.
+
+Rebuild the art and package data with `bash tools/rebuild-painted-atlas.sh PATH_TO_SDK_LIBRARIES` (.NET 8, Python 3, NumPy, Pillow, and nrbf 0.1.2). Run `python tools/check-painted-equivalence.py PATH_TO_0.7.1` to repeat the independent rules audit.
 
 ### Field Service 0.7.1
 - **Roads are visible and joined:** 36 directional road and bridge variants follow the nine registered routes across 151 hexes. Road artwork does not introduce direction-specific movement restrictions. This retains the 450-yard board and the correct absence of a period rail line inside this tactical footprint.
