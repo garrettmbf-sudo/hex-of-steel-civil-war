@@ -1,0 +1,4 @@
+PASS: 43 exact filenames against the released 0.5 ZIP and against its own stock unit CSV; no renamed or missing art.
+PASS: {'HQ': 8, 'Infantry': 28, 'Cavalry': 3, 'Artillery': 4}; eight distinct archival sources; 384px sprites and 64px shrink proof, with no baked-in strength points.
+PASS: official SDK rotation and SpriteRenderer checks; exact local title scope, no NATO/PBEM/editor/multiplayer replacement.
+Stock client, frame rate and live play not tested.

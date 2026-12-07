@@ -1,0 +1,432 @@
+[
+  {
+    "key": "GOG George H. Thomas [thomas]",
+    "country": "GOG Union",
+    "id": "thomas",
+    "parent": "Army of the Cumberland",
+    "role": "HQ",
+    "title": "GEORGE H. THOMAS",
+    "title_px": 29,
+    "sha256": "bfe09a18a762a8571bfb1cec943801822303edf51fd6133f38c73396c01d8502"
+  },
+  {
+    "key": "GOG James B. McPherson [mcpherson]",
+    "country": "GOG Union",
+    "id": "mcpherson",
+    "parent": "Army of the Tennessee",
+    "role": "HQ",
+    "title": "J. B. MCPHERSON",
+    "title_px": 35,
+    "sha256": "06907cb8c948e1b879a4db2a41e1334aa0dc078948cc199d58c2e58da6111b43"
+  },
+  {
+    "key": "GOG John M. Schofield [schofield]",
+    "country": "GOG Union",
+    "id": "schofield",
+    "parent": "Army of the Ohio",
+    "role": "HQ",
+    "title": "J. M. SCHOFIELD",
+    "title_px": 37,
+    "sha256": "e2fd913f5ad3d4ad7c04fda29774e852989d6116f4cb01fa0b830dd190a33e83"
+  },
+  {
+    "key": "GOG Stanley’s Division [stanley]",
+    "country": "GOG Union",
+    "id": "stanley",
+    "parent": "IV Corps",
+    "role": "Infantry",
+    "title": "STANLEY",
+    "title_px": 43,
+    "sha256": "44d53143f5225e1e05e25d2121bfd85aac619d4fe3138a24f199e8619da77b07"
+  },
+  {
+    "key": "GOG Newton’s Division [newton]",
+    "country": "GOG Union",
+    "id": "newton",
+    "parent": "IV Corps",
+    "role": "Infantry",
+    "title": "NEWTON",
+    "title_px": 43,
+    "sha256": "1f524e777ac5b60a3da64992820e4af5cd52bc9505084b6f89eb67ef0c41a857"
+  },
+  {
+    "key": "GOG Wood’s Division [wood]",
+    "country": "GOG Union",
+    "id": "wood",
+    "parent": "IV Corps",
+    "role": "Infantry",
+    "title": "WOOD",
+    "title_px": 43,
+    "sha256": "33bd247658a99d0e23f53f0a4f05874f47b3e6255198c0089d05330048edefef"
+  },
+  {
+    "key": "GOG R. W. Johnson’s Division [richard-johnson]",
+    "country": "GOG Union",
+    "id": "richard-johnson",
+    "parent": "XIV Corps",
+    "role": "Infantry",
+    "title": "R. W. JOHNSON",
+    "title_px": 41,
+    "sha256": "f5bf62f05cacd07db492f1f1952189762344c50f5b2968af1633173c6a1a50dc"
+  },
+  {
+    "key": "GOG Davis’s Division [davis]",
+    "country": "GOG Union",
+    "id": "davis",
+    "parent": "XIV Corps",
+    "role": "Infantry",
+    "title": "DAVIS",
+    "title_px": 43,
+    "sha256": "0b4e328645c647a40de241390f0513086aa84259343487298e92db19c4866573"
+  },
+  {
+    "key": "GOG Baird’s Division [baird]",
+    "country": "GOG Union",
+    "id": "baird",
+    "parent": "XIV Corps",
+    "role": "Infantry",
+    "title": "BAIRD",
+    "title_px": 43,
+    "sha256": "933458844cbfa265abf1339bb4dd7de448b9d98416badccbeadae170e3406b3b"
+  },
+  {
+    "key": "GOG Williams’s Division [williams]",
+    "country": "GOG Union",
+    "id": "williams",
+    "parent": "XX Corps",
+    "role": "Infantry",
+    "title": "WILLIAMS",
+    "title_px": 43,
+    "sha256": "d5a51fa4e295e11a143c18d39367c2e68d14a0e6902d4451a01be56866ac456e"
+  },
+  {
+    "key": "GOG Geary’s Division [geary]",
+    "country": "GOG Union",
+    "id": "geary",
+    "parent": "XX Corps",
+    "role": "Infantry",
+    "title": "GEARY",
+    "title_px": 43,
+    "sha256": "f5bac46404697688ba51191eff0a6df3fbf0b413622e15511baac6e839b1090d"
+  },
+  {
+    "key": "GOG Butterfield’s Division [butterfield]",
+    "country": "GOG Union",
+    "id": "butterfield",
+    "parent": "XX Corps",
+    "role": "Infantry",
+    "title": "BUTTERFIELD",
+    "title_px": 43,
+    "sha256": "8571aaa9dcd4496c55af0960bb59ed1d3d285e59f62e911bcb0c34cb48a3c032"
+  },
+  {
+    "key": "GOG Osterhaus’s Division [osterhaus]",
+    "country": "GOG Union",
+    "id": "osterhaus",
+    "parent": "XV Corps",
+    "role": "Infantry",
+    "title": "OSTERHAUS",
+    "title_px": 43,
+    "sha256": "7bbf2ae7708a01cf573c6d57a4855b825763680fc1a83fe8991b2161cd5c1ea6"
+  },
+  {
+    "key": "GOG M. L. Smith’s Division [morgan-smith]",
+    "country": "GOG Union",
+    "id": "morgan-smith",
+    "parent": "XV Corps",
+    "role": "Infantry",
+    "title": "M. L. SMITH",
+    "title_px": 43,
+    "sha256": "a76f35c188756d7cc65aa2bc251db5b9bc4d99741759fc18642e52ac8586c717"
+  },
+  {
+    "key": "GOG Harrow’s Division [harrow]",
+    "country": "GOG Union",
+    "id": "harrow",
+    "parent": "XV Corps",
+    "role": "Infantry",
+    "title": "HARROW",
+    "title_px": 43,
+    "sha256": "0411be68387a24880d7a01acd06bf9b51cf646f9e6b7b2102d1c180b141ddff3"
+  },
+  {
+    "key": "GOG Sweeny’s Division [sweeny]",
+    "country": "GOG Union",
+    "id": "sweeny",
+    "parent": "XVI Corps detachment",
+    "role": "Infantry",
+    "title": "SWEENY",
+    "title_px": 43,
+    "sha256": "9411a99479ca19f7c2291eed3710371ea5cb5d00e8326d95547f006b85e2d31b"
+  },
+  {
+    "key": "GOG Veatch’s Division [veatch]",
+    "country": "GOG Union",
+    "id": "veatch",
+    "parent": "XVI Corps detachment",
+    "role": "Infantry",
+    "title": "VEATCH",
+    "title_px": 43,
+    "sha256": "1a13ff1e5cb86196b8c032c469b77ee43a0446a93258cf6f9b70993b5ae34331"
+  },
+  {
+    "key": "GOG Hovey’s Division [hovey]",
+    "country": "GOG Union",
+    "id": "hovey",
+    "parent": "XXIII Corps",
+    "role": "Infantry",
+    "title": "HOVEY",
+    "title_px": 43,
+    "sha256": "abfaa582a4f5189635f75d67ffbf9c77395603729d9d0f4981f13ea3996ea675"
+  },
+  {
+    "key": "GOG Judah’s Division [judah]",
+    "country": "GOG Union",
+    "id": "judah",
+    "parent": "XXIII Corps",
+    "role": "Infantry",
+    "title": "JUDAH",
+    "title_px": 43,
+    "sha256": "1a2829030b95aad4ac5c58ce94a956d796ac6c701257f9d2644579b60f42a832"
+  },
+  {
+    "key": "GOG Cox’s Division [cox]",
+    "country": "GOG Union",
+    "id": "cox",
+    "parent": "XXIII Corps",
+    "role": "Infantry",
+    "title": "COX",
+    "title_px": 43,
+    "sha256": "333e96d5639f128b15c50f9b23705ba7249166e894d69f33258ace63f5bb91f4"
+  },
+  {
+    "key": "GOG McCook’s Cavalry [mccook]",
+    "country": "GOG Union",
+    "id": "mccook",
+    "parent": "Army of the Cumberland",
+    "role": "Cavalry",
+    "title": "MCCOOK",
+    "title_px": 43,
+    "sha256": "d16aef10246d74c9470664ef5661e934e85e1055784bd2b5555f13088c0c749f"
+  },
+  {
+    "key": "GOG Stoneman’s Cavalry [stoneman]",
+    "country": "GOG Union",
+    "id": "stoneman",
+    "parent": "Army of the Ohio",
+    "role": "Cavalry",
+    "title": "STONEMAN",
+    "title_px": 43,
+    "sha256": "1a64fbba70ab508ebcaf1c5048d89caaa7e499c14a600e41173a6cfd4ef5c8b8"
+  },
+  {
+    "key": "GOG Cumberland Field Artillery [cumberland-guns]",
+    "country": "GOG Union",
+    "id": "cumberland-guns",
+    "parent": "Army of the Cumberland",
+    "role": "Artillery",
+    "title": "CUMBERLAND GUNS",
+    "title_px": 29,
+    "sha256": "876a1f3ea99b15c464ee56c947ca86f9214763c8e21be49d8352dc611ca5b240"
+  },
+  {
+    "key": "GOG Tennessee Field Artillery [tennessee-guns]",
+    "country": "GOG Union",
+    "id": "tennessee-guns",
+    "parent": "Army of the Tennessee",
+    "role": "Artillery",
+    "title": "TENNESSEE GUNS",
+    "title_px": 34,
+    "sha256": "6e5d70051f4ec646ff3298a6f3f0fc51228aa46a494fc88fb18b51431b1c9190"
+  },
+  {
+    "key": "GOG Joseph E. Johnston [johnston]",
+    "country": "GOG Confederacy",
+    "id": "johnston",
+    "parent": "Army of Tennessee",
+    "role": "HQ",
+    "title": "J. E. JOHNSTON",
+    "title_px": 40,
+    "sha256": "caabf8e5d4d735bebcaba3024dca67a6fc349e9ee1232e74e3ff3b13fa2dc883"
+  },
+  {
+    "key": "GOG William J. Hardee [hardee]",
+    "country": "GOG Confederacy",
+    "id": "hardee",
+    "parent": "Hardee’s Corps",
+    "role": "HQ",
+    "title": "W. J. HARDEE",
+    "title_px": 43,
+    "sha256": "a973fdbad40b1dfbd1cf2439aa222e0659ddcd69c1b6e5e20c4655a383730f07"
+  },
+  {
+    "key": "GOG John Bell Hood [hood]",
+    "country": "GOG Confederacy",
+    "id": "hood",
+    "parent": "Hood’s Corps",
+    "role": "HQ",
+    "title": "JOHN BELL HOOD",
+    "title_px": 34,
+    "sha256": "cf04162e2616619bb54f5fffaa8aaa5c37b5ee9ef8d75f93414db76780ca38ce"
+  },
+  {
+    "key": "GOG Cheatham’s Division [cheatham]",
+    "country": "GOG Confederacy",
+    "id": "cheatham",
+    "parent": "Hardee’s Corps",
+    "role": "Infantry",
+    "title": "CHEATHAM",
+    "title_px": 43,
+    "sha256": "1b9c84ec0459c72a9319862486c2eca6ab78d1c26ea31557370bbf54e694bcdf"
+  },
+  {
+    "key": "GOG Cleburne’s Division [cleburne]",
+    "country": "GOG Confederacy",
+    "id": "cleburne",
+    "parent": "Hardee’s Corps",
+    "role": "Infantry",
+    "title": "CLEBURNE",
+    "title_px": 43,
+    "sha256": "2b831863d978e922a60bfeb55996834a35f6eaac4e0bda032f78a640e1cc44a8"
+  },
+  {
+    "key": "GOG Bate’s Division [bate]",
+    "country": "GOG Confederacy",
+    "id": "bate",
+    "parent": "Hardee’s Corps",
+    "role": "Infantry",
+    "title": "BATE",
+    "title_px": 43,
+    "sha256": "e1a06445328da7f153dcf2e88e0b815cdf33384db90c5ae787209209858cf327"
+  },
+  {
+    "key": "GOG W. H. T. Walker’s Division [walker]",
+    "country": "GOG Confederacy",
+    "id": "walker",
+    "parent": "Hardee’s Corps",
+    "role": "Infantry",
+    "title": "W. H. T. WALKER",
+    "title_px": 37,
+    "sha256": "a1ffcf8b8d147c54eda1b75800af18ce31f3b5e5e7e64d52f4d062406613659c"
+  },
+  {
+    "key": "GOG Hindman’s Division [hindman]",
+    "country": "GOG Confederacy",
+    "id": "hindman",
+    "parent": "Hood’s Corps",
+    "role": "Infantry",
+    "title": "HINDMAN",
+    "title_px": 43,
+    "sha256": "8561c5b031fd06e3af9e49de0550429385e82ef5ae546a67fb6d337297fac123"
+  },
+  {
+    "key": "GOG Stevenson’s Division [stevenson]",
+    "country": "GOG Confederacy",
+    "id": "stevenson",
+    "parent": "Hood’s Corps",
+    "role": "Infantry",
+    "title": "STEVENSON",
+    "title_px": 43,
+    "sha256": "09b6e74338fb51679ce2eb7589454da7a78f527c11f27781b8df4d3c21c13490"
+  },
+  {
+    "key": "GOG Stewart’s Division [stewart]",
+    "country": "GOG Confederacy",
+    "id": "stewart",
+    "parent": "Hood’s Corps",
+    "role": "Infantry",
+    "title": "STEWART",
+    "title_px": 43,
+    "sha256": "fc2159505502ff50152072990e74bc28183726927d6fd0ac7280b3c2cd6d3033"
+  },
+  {
+    "key": "GOG Wheeler’s Cavalry [wheeler]",
+    "country": "GOG Confederacy",
+    "id": "wheeler",
+    "parent": "Army of Tennessee",
+    "role": "Cavalry",
+    "title": "WHEELER",
+    "title_px": 43,
+    "sha256": "9fb0c4524f6df9cf565a0314f651c8dc1ad5f6ef99afe10a6cb530eeb43ee85f"
+  },
+  {
+    "key": "GOG Hardee Corps Artillery [hardee-guns]",
+    "country": "GOG Confederacy",
+    "id": "hardee-guns",
+    "parent": "Hardee’s Corps",
+    "role": "Artillery",
+    "title": "HARDEE’S GUNS",
+    "title_px": 37,
+    "sha256": "b4d54afda58b58f146620c62cd7824d185e58d8b98d22afbe0caf4550a260d88"
+  },
+  {
+    "key": "GOG Hood Corps Artillery [hood-guns]",
+    "country": "GOG Confederacy",
+    "id": "hood-guns",
+    "parent": "Hood’s Corps",
+    "role": "Artillery",
+    "title": "HOOD’S GUNS",
+    "title_px": 43,
+    "sha256": "4a4c8da92384d54d7f22227722f25290bd44caf918d3a79eb036a5cbee731052"
+  },
+  {
+    "key": "GOG Leonidas Polk [polk]",
+    "country": "GOG Confederacy",
+    "id": "polk",
+    "parent": "Army of Mississippi",
+    "role": "HQ",
+    "title": "LEONIDAS POLK",
+    "title_px": 37,
+    "sha256": "7a6a0eb4612aea7fdbbc225ff885fc7204b9aa2ec98a977ea6535d8836733328"
+  },
+  {
+    "key": "GOG Loring’s Division [loring]",
+    "country": "GOG Confederacy",
+    "id": "loring",
+    "parent": "Army of Mississippi",
+    "role": "Infantry",
+    "title": "LORING",
+    "title_px": 43,
+    "sha256": "1bbb1eb481eae045c2e88c781f1f211ca56c87c54dfc6eb599d5d46117e2964a"
+  },
+  {
+    "key": "GOG French’s Division [french]",
+    "country": "GOG Confederacy",
+    "id": "french",
+    "parent": "Army of Mississippi",
+    "role": "Infantry",
+    "title": "FRENCH",
+    "title_px": 43,
+    "sha256": "07a4a629c1d0de7c38db9a13dc05d96e11e0ebea5bc2b9a5e03f45d967da0aca"
+  },
+  {
+    "key": "GOG Francis P. Blair Jr. [blair]",
+    "country": "GOG Union",
+    "id": "blair",
+    "parent": "XVII Corps",
+    "role": "HQ",
+    "title": "FRANK P. BLAIR JR.",
+    "title_px": 31,
+    "sha256": "29898c2dc74434afc1aef02c6f7de28c5d3f7002d14117c331591d04a2a59a13"
+  },
+  {
+    "key": "GOG Leggett’s Division [leggett]",
+    "country": "GOG Union",
+    "id": "leggett",
+    "parent": "XVII Corps",
+    "role": "Infantry",
+    "title": "LEGGETT",
+    "title_px": 43,
+    "sha256": "c9c2747dc9587aae1de5932a7dc6daed901460aa59ad4a007aeca7149a0c0d26"
+  },
+  {
+    "key": "GOG 4th Division, XVII Corps [seventeenth-four]",
+    "country": "GOG Union",
+    "id": "seventeenth-four",
+    "parent": "XVII Corps",
+    "role": "Infantry",
+    "title": "4TH DIVISION",
+    "title_px": 43,
+    "sha256": "ddbc6db39498c8e2979bf72fb8f2fe5fbde2927e95b0cfd8166cbd351f67e159"
+  }
+]

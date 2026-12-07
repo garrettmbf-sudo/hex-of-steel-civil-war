@@ -1,0 +1,10 @@
+{
+  "thomas":{"name":"George H. Thomas","source":"https://www.loc.gov/item/2018666501/","image":"https://tile.loc.gov/storage-services/service/pnp/cwpb/07100/07196v.jpg","crop":[0.48,0.38,0.67]},
+  "mcpherson":{"name":"James B. McPherson","source":"https://www.loc.gov/item/2018666457/","image":"https://tile.loc.gov/storage-services/service/pnp/cwpb/07000/07051v.jpg","crop":[0.53,0.37,0.66]},
+  "schofield":{"name":"John M. Schofield","source":"https://www.loc.gov/item/2018666484/","image":"https://tile.loc.gov/storage-services/service/pnp/cwpb/05900/05934v.jpg","crop":[0.54,0.31,0.68]},
+  "blair":{"name":"Francis P. Blair Jr.","source":"https://www.loc.gov/item/2018666396/","image":"https://tile.loc.gov/storage-services/service/pnp/cwpb/05500/05566v.jpg","crop":[0.50,0.35,0.60]},
+  "johnston":{"name":"Joseph E. Johnston","source":"https://www.loc.gov/item/2018666539/","image":"https://tile.loc.gov/storage-services/service/pnp/cwpb/06200/06280v.jpg","crop":[0.56,0.31,0.73]},
+  "hardee":{"name":"William J. Hardee","source":"https://www.loc.gov/item/00652519/","image":"https://tile.loc.gov/storage-services/service/pnp/cph/3g00000/3g07000/3g07900/3g07972v.jpg","crop":[0.56,0.43,0.54]},
+  "hood":{"name":"John Bell Hood","source":"https://www.loc.gov/item/2002722867/","image":"https://commons.wikimedia.org/wiki/File:John_Bell_Hood.jpg","crop":[0.50,0.32,0.83]},
+  "polk":{"name":"Leonidas Polk","source":"https://www.loc.gov/item/2018666546/","image":"https://tile.loc.gov/storage-services/service/pnp/cwpb/06700/06714v.jpg","crop":[0.60,0.32,0.53],"note":"Shown in ecclesiastical dress in the archival photograph; retained, not redrawn as uniform."}
+}
