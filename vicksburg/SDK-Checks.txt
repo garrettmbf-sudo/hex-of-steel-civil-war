@@ -1,0 +1,4 @@
+ANA - Vicksburg 1863 - Campaign - Union: 4599 hexes; 27052 native links; 158 water, 3 crossings, 62 railroad, 3 works; 7 depots; 21 opening counters and 27 arrivals; both deadline outcomes checked.
+ANA - Vicksburg 1863 - Campaign - Confederate: 4599 hexes; 27052 native links; 158 water, 3 crossings, 62 railroad, 3 works; 7 depots; 21 opening counters and 27 arrivals; both deadline outcomes checked.
+ANA - Vicksburg 1863 - Assaults - Union: 2850 hexes; 16672 native links; 428 water, 0 crossings, 28 railroad, 40 works; 3 depots; 67 opening counters and 0 arrivals; both deadline outcomes checked.
+ANA - Vicksburg 1863 - Assaults - Confederate: 2850 hexes; 16672 native links; 428 water, 0 crossings, 28 railroad, 40 works; 3 depots; 67 opening counters and 0 arrivals; both deadline outcomes checked.

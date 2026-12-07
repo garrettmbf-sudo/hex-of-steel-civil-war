@@ -1,0 +1,205 @@
+using System;
+using System.IO;
+using System.Reflection;
+using System.Runtime.Loader;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO.Compression;
+using System.Runtime.Serialization.Formatters.Binary;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
+
+// Serializes only the new scenario produced below. Never loads a saved game.
+var sdk=Path.GetFullPath(args[0]);
+var root=Path.GetFullPath(args[1]);
+AssemblyLoadContext.Default.Resolving+=(ctx,n)=>{
+    var f=Path.Combine(sdk,n.Name+".dll");
+    return File.Exists(f)?ctx.LoadFromAssemblyPath(f):null;
+};
+var asm=Assembly.LoadFrom(Path.Combine(sdk,"Assembly-CSharp.dll"));
+Type T(string s)=>asm.GetType(s,true);
+object New(string n,params object[] a)=>Activator.CreateInstance(T(n),a);
+const BindingFlags ins=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+object Get(object o,string n)=>o.GetType().GetProperty(n,ins)?.GetValue(o)??o.GetType().GetField(n,ins)?.GetValue(o);
+void Set(object o,string n,object v) {
+    var t=o.GetType();
+    var f=t.GetField("<"+n+">k__BackingField",ins)??t.GetField(n,ins);
+    if(f!=null){ f.SetValue(o,As(v,f.FieldType));return; }
+    var p=t.GetProperty(n,ins)??throw new InvalidDataException(t.Name+"."+n);
+    p.SetValue(o,As(v,p.PropertyType));
+}
+object As(object v,Type t) {
+    if(v==null||t.IsInstanceOfType(v))return v;
+    if(t.IsEnum)return Enum.Parse(t,(string)v);
+    if(v is Array src && t.IsArray) { var arr=Array.CreateInstance(t.GetElementType(),src.Length);for(int i=0;i<src.Length;i++)arr.SetValue(As(src.GetValue(i),t.GetElementType()),i);return arr; }
+    return Convert.ChangeType(v,t,System.Globalization.CultureInfo.InvariantCulture);
+}
+object Collection(object o,string n) {
+    var type=o.GetType();
+    var t=type.GetField(n,ins)?.FieldType??type.GetProperty(n,ins)?.PropertyType;
+    var c=Activator.CreateInstance(t??throw new InvalidDataException(n));Set(o,n,c);return c;
+}
+var mod=Path.Combine(root,"A-Nation-Asunder");
+var dt=JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"source","native-maps.json"))).RootElement;
+string J(JsonElement e,string k)=>e.TryGetProperty(k,out var x)&&x.ValueKind==JsonValueKind.String?x.GetString():null;
+int N(JsonElement e,string k)=>e.TryGetProperty(k,out var x)&&x.TryGetInt32(out var v)?v:0;
+bool JB(JsonElement e,string k)=>e.TryGetProperty(k,out var x)&&x.ValueKind==JsonValueKind.True;
+int I(object o,string k)=>Convert.ToInt32(Get(o,k));
+bool B(object o,string k)=>Get(o,k) is true;
+string C(string side)=>side=="us"?"ANA Union":"ANA Confederacy";
+string P(string side)=>side=="us"?"Army of the Tennessee":"Department of Mississippi";
+string F(string side)=>side=="us"?"Allies":"Axis";
+bool Has(object o,string k)=>o.GetType().GetProperty(k,ins)!=null||o.GetType().GetField(k,ins)!=null;
+void At(object o,string k,object v){if(Has(o,k))Set(o,k,v);}
+void Verify(bool ok,string reason){if(!ok)throw new InvalidDataException(reason);}
+var tables=T("CSVTables");
+var utable=tables.GetField("Units").GetValue(null);
+var ttable=tables.GetField("Tiles").GetValue(null);
+object[] argsCsv={File.ReadAllText(Path.Combine(mod,"CSV","Units.csv")),"Units.csv",null};
+var up=((IEnumerable)utable.GetType().GetMethod("Parse").Invoke(utable,argsCsv)).Cast<object>().ToList();
+Verify(!((IEnumerable)argsCsv[2]).Cast<object>().Any(),"Units CSV");
+var makeUnit=utable.GetType().GetMethod("CreateItem");
+var byname=up.ToDictionary(p=>(string)Get(makeUnit.Invoke(utable,new[]{p}),"Name"));
+object[] argsTiles={File.ReadAllText(Path.Combine(mod,"CSV","Tiles.csv")),"Tiles.csv",null};
+var tp=((IEnumerable)ttable.GetType().GetMethod("Parse").Invoke(ttable,argsTiles)).Cast<object>().ToList();
+Verify(!((IEnumerable)argsTiles[2]).Cast<object>().Any(),"Tiles CSV");
+var makeTile=ttable.GetType().GetMethod("CreateItem");
+var tileKeys=tp.ToDictionary(p=>(string)Get(makeTile.Invoke(ttable,new[]{p}),"Name"));
+var game=T("GameData").GetField("_instance",BindingFlags.NonPublic|BindingFlags.Static);
+var staticFlags=BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static;
+var solve=T("Utils").GetMethod("GetAllTilesNeighbours",staticFlags);
+var tileType=T("Tile");
+var unitType=T("Unit");
+var tm=T("TurnManager");
+var mapMethods=T("MapGO");
+foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
+ var kind=J(stage,"Key");var title="ANA - Vicksburg 1863 - "+kind+" - "+(human=="us"?"Union":"Confederate");
+ var d=DateTime.Parse(J(stage,"Date"));
+ int width=N(stage,"Columns"),height=N(stage,"Rows"),rounds=N(stage,"Turns");
+ var g=New("GameData");var map=RuntimeHelpers.GetUninitializedObject(T("Map"));
+ Set(g,"map",map);Set(g,"sessionID",Guid.NewGuid());Collection(g,"messages");
+ var players=(IList)Collection(g,"listOfPlayers");
+ var options=New("GameSettings");Set(g,"gameSettings",options);
+ foreach(var opt in new[]{"fogOfWarON","zoneOfControlON","moraleON","prototypesDisabled"})Set(options,opt,true);
+ Set(map,"ScenarioName",title);Set(map,"FileName",title);
+ Set(map,"ScenarioDescription",J(stage,"Title")+"\n"+J(stage,"Description")+"\n"+
+  (human=="us"?"Union: Take and hold "+J(stage,"Deadline")+" at the deadline.":"Confederacy: Hold "+J(stage,"Deadline")+" through the deadline.")+
+  "\nUse Complex Supplies with infinite ammo/fuel off for the supply routes.");
+ Set(map,"ScenarioVictoryText",human=="us"?"The Union controls the citadel at assessment.":"The Confederate citadel remains in friendly hands at assessment.");
+ Set(map,"ScenarioDefeatText",human=="us"?"The Confederate citadel remains in friendly hands at assessment.":"The Union controls the citadel at assessment.");
+ Set(map,"SizeX",width);Set(map,"SizeY",height);Set(map,"Date",d);
+ Set(map,"NumberOfDaysThatGoesByPerTurn",N(stage,"Days"));Set(map,"NumberOfTurnsToWin",rounds);
+ foreach(var k in new[]{"DisablePurchases","DisableResearch","DisableUpkeep","DisableWeather","DisableManpower"})Set(map,k,true);
+ Set(map,"DamageToWinFaction","Both");Set(map,"TilesToBombFaction","Both");
+ Set(map,"WeatherChanceTable",new[]{35,30,35,40,15,8,5,15,35,50,35,40});
+ Set(map,"BaseWeatherPredictionAccuracy",100);Set(map,"MaxTurnsPrediction",8);Set(map,"DailyWeatherPredictionAccuracyLoss",10);
+ Set(map,"WeatherSeed",18630430);Set(map,"OverlayOpacity",1f);
+ foreach(var k in new[]{"listOfVPThatNeedsToBeHeld","listOfUnitsThatNeedToBeKilled","generatedRailroadPairs","Notifications"})Collection(map,k);
+ var deadline=(IDictionary)Get(map,"listOfVPThatNeedsToBeHeld");
+ var events=(IList)Collection(map,"Events");
+ var grid=Array.CreateInstance(tileType,width,height);Set(map,"TilesTable",grid);
+ var sideMap=new Dictionary<string,object>();
+ foreach(var side in new[]{J(stage,"First"),J(stage,"First")=="us"?"cs":"us"}){
+   var player=New("Player",P(side));players.Add(player);sideMap.Add(side,player);
+   Set(player,"Country",C(side));Set(player,"MoneyAmount",N(stage.GetProperty("Stores"),side));
+   Set(player,"Faction",F(side));Set(player,"IsPlaying",side==J(stage,"First"));Set(player,"IsPlayingFirst",side==J(stage,"First"));
+   Set(player,"IsComputer",side!=human);
+   ((HashSet<string>)Collection(player,"PlayersAtWar")).Add(P(side=="us"?"cs":"us"));
+   Collection(player,"AlliedPlayers");
+ }
+ object Terrain(string key){
+  var tile=makeTile.Invoke(ttable,new[]{tileKeys[key]});Set(tile,"IsOfficial",false);return tile;
+ }
+ for(int x=0;x<width;x++)for(int y=0;y<height;y++)grid.SetValue(Terrain("ANA Vicks Water"),x,y);
+ var cells=stage.GetProperty("Cells").EnumerateArray().ToDictionary(e=>J(e,"id"));
+ var index=new Dictionary<object,JsonElement>();
+ var depots=new List<(object tile,string side)>();
+ foreach(var c in cells.Values){
+   var tile=Terrain(J(c,"Artwork"));var side=J(c,"Owner");
+   Set(tile,"Bridge",JB(c,"Bridge"));Set(tile,"Railroad",JB(c,"Rail"));
+   if(side!=null){Set(tile,"OwnerName",P(side));Set(tile,"OriginalCountryOwner",C(side));}
+   if(J(c,"Label") is string name){
+    Set(tile,"CityName",name);Set(tile,"IsVictoryPoint",true);
+    Set(tile,"PrimaryObjective",JB(c,"Primary"));Set(tile,"SecondaryObjective",N(c,"Depot")==0&&!JB(c,"Primary"));
+    if(N(c,"Depot")>0){Set(tile,"IsReinforcementTile",true);Set(tile,"MoneyProductionPerTurn",N(c,"Depot"));
+     Set(tile,"OccupiedMoneyProductionPerTurn",0);depots.Add((tile,side));}
+    if(name==J(stage,"Deadline"))deadline.Add(tile,"Axis");
+   }
+   grid.SetValue(tile,N(c,"X"),N(c,"Y"));index.Add(tile,c);
+ }
+ game.SetValue(null,g);
+ solve.Invoke(null,Array.Empty<object>());
+ var ownerField=tileType.GetField("ownerPlayer",ins);
+ var links=0;var bridges=0;var rails=0;var river=0;var forts=0;
+ foreach(var (tile,c) in index){
+  tileType.GetMethod("SetRuntimeOptimizations").Invoke(tile,null);
+  if(J(c,"Kind")=="River"){
+   if(JB(c,"Bridge")){Verify(Get(tile,"enumType").ToString()=="PLAIN"&&I(tile,"MPCost")==2,"bridge "+J(c,"id"));bridges++;}
+   else{Verify(Get(tile,"enumType").ToString()=="RIVER","river blocked "+J(c,"id"));river++;}
+  }
+  if(JB(c,"Rail"))rails++;
+  if(JB(c,"Works"))forts++;
+  Verify(File.Exists(Path.Combine(mod,"Graphics","Tiles","Summer",J(c,"Artwork")+".png")),"Missing asset"); 
+  foreach(var neighbour in (IEnumerable)Get(tile,"neighbours")){
+   if(!index.TryGetValue(neighbour,out var n))continue;
+   int x=N(c,"q")-N(n,"q"), y=N(c,"r")-N(n,"r");
+   Verify(Math.Abs(x)+Math.Abs(y)+Math.Abs(x+y)==2,$"Invalid native registration {J(c,"id")} -> {J(n,"id")}");
+   links++;
+  }
+ }
+ Verify(deadline.Count==1&&depots.Count>1&&rails>10&&river>50&&forts>1,"scenario lacks geography or objectives");
+ foreach(var (tile,side) in depots){
+   var player=sideMap[side];ownerField.SetValue(tile,player);
+   Set(player,"isAlliedWithGivenPlayer",true);
+   Verify((bool)tileType.GetMethod("IsValidSupplySource").Invoke(tile,null),"friendly depot disabled");
+   Set(player,"isAlliedWithGivenPlayer",false);
+   Verify(!(bool)tileType.GetMethod("IsValidSupplySource").Invoke(tile,null),"hostile depot allowed");
+   ownerField.SetValue(tile,null);
+ }
+ var obj=deadline.Keys.Cast<object>().Single();
+ tm.GetField("humanPlayer").SetValue(null,sideMap[human]);
+ tm.GetField("currPlayer").SetValue(null,sideMap[J(stage,"First")]);
+ Set(map,"turnCount",rounds);ownerField.SetValue(obj,sideMap["cs"]);
+ Verify(mapMethods.GetMethod("HasReachedTurnLimit").Invoke(null,null).ToString()=="ONGOING","ends early");
+ Set(map,"turnCount",rounds+1);
+ foreach(var controller in new[]{"us","cs"}){
+   ownerField.SetValue(obj,sideMap[controller]);
+   Verify(mapMethods.GetMethod("CheckEndOfScenarioHoldingVPs").Invoke(null,null).ToString()==(controller==human?"VICTORY":"DEFEAT"),"deadline failed");
+ }
+ ownerField.SetValue(obj,null);Set(map,"turnCount",0);tm.GetField("humanPlayer").SetValue(null,null);tm.GetField("currPlayer").SetValue(null,null);
+
+ int units=0,opening=0;
+ foreach(var r in stage.GetProperty("Units").EnumerateArray()){
+   var c=cells[J(r,"Pos")];var tile=grid.GetValue(N(c,"X"),N(c,"Y"));
+   Verify(J(c,"Kind")!="River"||JB(c,"Bridge"),"Illegal setup");
+   string name=J(r,"Name"),side=J(r,"Side"),type=J(r,"Type");
+   var u=makeUnit.Invoke(utable,new[]{byname[name]});
+   Set(u,"ID",++units);Set(u,"OwnerName",P(side));
+   Set(u,"CustomName",name.Split(" [")[0].Replace("ANA ",""));Set(u,"ForcedCustomName",true);
+   Set(u,"CurrHP",Get(u,"MaxHP"));Set(u,"CurrMP",Get(u,"MaxMP"));Set(u,"CurrAmmo",Get(u,"MaxAmmo"));
+   Set(u,"CurrAutonomy",Get(u,"MaxAutonomy"));Set(u,"ActionPoints",2);Set(u,"Morale",100);
+   Verify(!(bool)unitType.GetMethod("CanMoveOnRivers",ins).Invoke(u,null),"ordinary troops cross water");
+   if(type!="HQ"&&JB(c,"Works")){int level=JB(c,"MajorWork")?3:2;Set(u,"EntrenchmentLevel",level);Set(u,"EntrenchmentLevelOnStart",(byte)level);}
+   if(N(r,"Round")>1){
+    var e=RuntimeHelpers.GetUninitializedObject(T("Event"));
+    Set(e,"ID",events.Count+1);Set(e,"Group","None");Set(e,"Chance",100);Set(e,"CheckDate",d);Set(e,"DontCheckBeforeDate",d);
+    Collection(e,"EventActions");Collection(e,"VPsToBeLost");
+    Set(e,"Name","Arrival: "+Get(u,"CustomName"));Set(e,"MasterPlayer",C(side));Set(e,"CheckType","TURN_COUNT");
+    Set(e,"TurnBasedEvent",true);Set(e,"CheckTurnCount",N(r,"Round"));Set(e,"MaxExecutions",1);Set(e,"ExecutionsLeft",1);
+    var act=New("EventAction");Set(act,"Type","SPAWN_UNIT");Set(act,"TargetPlayerName1",P(side));
+    Set(act,"PosX",N(c,"X"));Set(act,"PosY",N(c,"Y"));Set(act,"Unit",u);Set(act,"UnitName",name);Set(act,"UnitCountry",C(side));
+    ((IList)Get(e,"EventActions")).Add(act);events.Add(e);
+    Verify((bool)T("Event").GetMethod("IsEventReady",ins).Invoke(e,new object[]{false}),"Rejected arrival");
+   }else{
+    Verify(Get(tile,"GroundUnit")==null,"Stacked opening placement "+name);
+    Set(tile,"GroundUnit",u);((IList)Get(sideMap[side],"ListOfUnits")).Add(u);opening++;
+   }
+ }
+ Set(map,"EventIDs",events.Count);
+ Directory.CreateDirectory(Path.Combine(mod,"Maps"));
+ using var stream=File.Create(Path.Combine(mod,"Maps",title+".sav"));
+ using var zip=new DeflateStream(stream,CompressionLevel.Optimal);
+ new BinaryFormatter().Serialize(zip,g);
+ Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters and {events.Count} arrivals; both deadline outcomes checked.");
+}

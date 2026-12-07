@@ -1,0 +1,34 @@
+{
+  "ANA - Vicksburg 1863 - Campaign - Union": {
+    "cells": 4599,
+    "opened": 21,
+    "arrivals": 27,
+    "roads": 397,
+    "railEdges": 61,
+    "sha256": "477bf0b2c90d1bc9f87e5cd6a0a01f511597ecde09899098447fc2a1d571043e"
+  },
+  "ANA - Vicksburg 1863 - Campaign - Confederate": {
+    "cells": 4599,
+    "opened": 21,
+    "arrivals": 27,
+    "roads": 397,
+    "railEdges": 61,
+    "sha256": "4b11438510df0f8f7d1800bbd012bc556526e096a22ac3b154f54785a1dfc315"
+  },
+  "ANA - Vicksburg 1863 - Assaults - Union": {
+    "cells": 2850,
+    "opened": 67,
+    "arrivals": 0,
+    "roads": 168,
+    "railEdges": 27,
+    "sha256": "edfe99b100eebd9d7b56a9a622140523fe00eb8d51bd0d67dc840f45c17ce6cf"
+  },
+  "ANA - Vicksburg 1863 - Assaults - Confederate": {
+    "cells": 2850,
+    "opened": 67,
+    "arrivals": 0,
+    "roads": 168,
+    "railEdges": 27,
+    "sha256": "3845660e3d0494fd854e9e2d920ca0ce305357c90a382f3e4c6f0e0ce0ee38c3"
+  }
+}

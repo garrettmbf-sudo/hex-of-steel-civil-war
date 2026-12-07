@@ -1,0 +1,2 @@
+Tactical sight 32614 directed pairs: woods 4792, ridge 4312, clear 21862, ridge and woods 1648
+PASS: four scoped scenario titles, both deadline outcomes, occupied/hostile arrival, battery range and deployment. Managed checks; Steam not run.
