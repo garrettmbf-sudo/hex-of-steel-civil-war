@@ -15,6 +15,23 @@ Assert(unit.GetMethod("CanAttackUnit",all,null,new[]{unitGO,typeof(bool),typeof(
 Assert(unitGO.GetMethod("ShowPotentialTargets",all,null,Type.EmptyTypes,null)?.ReturnType==typeof(void),"target display and selection hook");
 Assert(unitGO.GetMethod("AttackUnit",all,null,new[]{unitGO,typeof(bool),typeof(bool),typeof(bool)},null)?.ReturnType==typeof(void),"resolved direct shot hook");
 Assert(unitGO.GetMethod("CR_SupportAttackedUnit",all,null,new[]{unitGO},null)?.ReturnType==typeof(IEnumerator),"support coroutine hook");
+Assert(unit.GetMethod("NextTurn",all,null,Type.EmptyTypes,null)?.ReturnType==typeof(void),"native unit reset");
+Assert(unit.GetProperty("HasMoved",all)?.PropertyType==typeof(bool),"native saved commitment");
+var hover=native.GetType("HoverUnitUI",true)!;
+Assert(hover.GetMethod("Show",all,null,new[]{unitGO},null)?.ReturnType==typeof(void)
+    && hover.GetField("_unitName_text",all)?.FieldType.FullName=="TMPro.TextMeshProUGUI","optional hover caption");
+string Ready(bool strict,bool committed,int orders=0,int hexes=0) =>
+    (string)api.GetMethod("Readiness")!.Invoke(null,new object[]{strict,committed,orders,hexes})!;
+bool Reserve(string status,bool pending,bool live=true) =>
+    (bool)api.GetMethod("CanReserveVolley")!.Invoke(null,new object[]{status,pending,live})!;
+Assert(Ready(true,false)=="ready" && Reserve(Ready(true,false),false),"deployed unspent battery");
+Assert(Ready(true,true)=="spent" && !Reserve(Ready(true,true),false),"direct or supporting shot used commitment");
+Assert(Ready(true,false,1)=="moving" && !Reserve(Ready(true,false,1),false),"swap or movement order disallows support");
+Assert(Ready(true,false,0,2)=="moving" && !Reserve(Ready(true,false,0,2),false),"hex march disallows support");
+Assert(!Reserve(Ready(true,false),true),"a waiting support coroutine cannot be reserved twice");
+Assert(!Reserve(Ready(true,false),false,false),"no reservation for dead target");
+Assert(Ready(false,true,1,2)=="ready","no new movement-or-fire restriction on a non-strict unit");
+Assert(Reserve(Ready(true,false),false),"available again after native reset");
 bool Scope(string name,int x=35,int y=30)=>(bool)api.GetMethod("ScenarioAllowed")!.Invoke(null,new object[]{name,x,y})!;
 Assert(Scope("ANA - Chickamauga 1863 - Confederate")&&Scope("ANA - Chickamauga 1863 - Union"),"both native variants");
 Assert(!Scope("ANA - Chickamauga 1863 - Union",35,31)&&!Scope("Europe 1940"),"don't change unrelated scenarios");
@@ -97,8 +114,8 @@ Assert(Shot(Fixture((fork.c,760,0)),fork.a,fork.b)=="clear","clear alternate sha
 Assert(Shot(Fixture((fork.c,760,0),(fork.d,700,1)),fork.a,fork.b)=="ridge and woods","both corridors block");
 Assert(Shot(original,new[]{-1,0},new[]{0,0})=="stock","off-board fallback");
 Assert(cases.GetValueOrDefault("ridge")>0&&cases.GetValueOrDefault("woods")>0&&cases.GetValueOrDefault("clear")>0,"actual battlefield exercises the rule");
-Console.WriteLine(JsonSerializer.Serialize(new{sdkHooksVerified=4,sourceHexes=rows.Length,adjacentPairsUntouched=adjacent,
+Console.WriteLine(JsonSerializer.Serialize(new{sdkHooksVerified=6,sourceHexes=rows.Length,adjacentPairsUntouched=adjacent,
     directedTwoHexChecks=cases.Values.Sum(),terrainResults=cases,representativeNativeCoordinates=samples,
     fixtures=new[]{"flat clear","ridge blocked","woods blocked","high ground clears woods","adjacent uses original",
        "one side of border clear","both sides obstructed","out-of-area falls back"},
-    nativeSupportRangeTriangles=triangles,rangeAndDeploymentFixtures=8,existingSavesUnmodified=true,steamHarmonyRuntimeVerified=false},new JsonSerializerOptions{WriteIndented=true}));
+    nativeSupportRangeTriangles=triangles,rangeAndDeploymentFixtures=8,batteryReadinessFixtures=8,existingSavesUnmodified=true,steamHarmonyRuntimeVerified=false},new JsonSerializerOptions{WriteIndented=true}));
