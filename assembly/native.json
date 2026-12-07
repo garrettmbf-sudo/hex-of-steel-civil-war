@@ -7,7 +7,8 @@
     "Painted Atlas 0.8 seam fix - C.zip": "9880bdca7ac505ab8940e07a040d1298960cbd4a05ad9593535ef0d0e37af4d6",
     "Chickamauga - Field Logistics Update.zip": "bbad803b257b77c99cc046f5270bd743d92dc30bd83c677275741577942e24a7",
     "Chickamauga Landscape Board - Add-on.zip": "358b595c42a98067db33576f11f70870cab3fa0e22fee0e7ebda0f7d1d60086e",
-    "Chickamauga - Field Fire Add-on.zip": "7beb2c57752ef3b9e87243485a2b0a8ae07042ec1216ac317e9c4ff6e5c14d89"
+    "Chickamauga - Field Fire Add-on.zip": "7beb2c57752ef3b9e87243485a2b0a8ae07042ec1216ac317e9c4ff6e5c14d89",
+    "Chickamauga 0.9.1 - Combat Update.zip": "5a64b2aa2577820c73ce210f68011bf9f6c5596c14e1b4daf74ee41a1f83430b"
   },
   "checks": {
     "nativeMaps": 2,
@@ -248,7 +249,7 @@
     "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Whitaker Brigade [steedman-1].png": "54d95a6a1f2e72b45a1a3aadb06e8a8464f2ed4799cbb886fc6dc206e0011e1c",
     "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Wilder Brigade [wilder-1].png": "80767cfc47f46d18dcfc47b6e5758855c1a9bc97f65c84f96e91d233a29fcbba",
     "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Willich Brigade [johnson_u-1].png": "4c78f5ef49cd3688cd79e8dc1e68679c1f021374740fd1ee918778324db8ac7b",
-    "A-Nation-Asunder/Manifest.json": "a63a7d458c455ff38e069107a2910ad8d7ab30bfbb4d2cc891930f0e78b561bb",
+    "A-Nation-Asunder/Manifest.json": "9628e239385fedaecb81899998c0418e813709a648e837c979cfbe37af8e75b6",
     "A-Nation-Asunder/Maps/ANA - Chickamauga 1863 - Confederate.sav": "797c0354f4a95e68d6088cd1601fd5e0962fdc7f9ca763ef4d614d9f7246f725",
     "A-Nation-Asunder/Maps/ANA - Chickamauga 1863 - Union.sav": "3fb81906fb036261cc2c51b14636971eed1019dc10298b4f9c925698af1d3da2",
     "A-Nation-Asunder/Sounds/Attack/ANA Carbine Fire.wav": "1bfc1170fc17e239a7d02acbb47d22c24c2a6f25fbcb5ce7396e64e9be1042bb",

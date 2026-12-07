@@ -18,6 +18,7 @@ COMPONENTS = {
     "Chickamauga - Field Logistics Update.zip": "bbad803b257b77c99cc046f5270bd743d92dc30bd83c677275741577942e24a7",
     "Chickamauga Landscape Board - Add-on.zip": "358b595c42a98067db33576f11f70870cab3fa0e22fee0e7ebda0f7d1d60086e",
     "Chickamauga - Field Fire Add-on.zip": "7beb2c57752ef3b9e87243485a2b0a8ae07042ec1216ac317e9c4ff6e5c14d89",
+    "Chickamauga 0.9.1 - Combat Update.zip": "5a64b2aa2577820c73ce210f68011bf9f6c5596c14e1b4daf74ee41a1f83430b",
 }
 MAPS = {MOD + f"Maps/ANA - Chickamauga 1863 - {side}.sav"
         for side in ("Union", "Confederate")}
@@ -84,7 +85,7 @@ def audit(files, enhanced):
 
 def assemble(dist, enhanced):
     groups = [members(dist/name, sha) for name, sha in COMPONENTS.items()]
-    core, *terrain, logistics, landscape, fire = groups
+    core, *terrain, logistics, landscape, fire, combat = groups
     files = {p: b for p,b in core.items() if p.startswith(MOD)}
     seams = {}
     for group in terrain:
@@ -106,9 +107,14 @@ def assemble(dist, enhanced):
             overlay = {p:b for p,b in group.items() if p.startswith(MOD)}
             require(set(overlay)==expected and not files.keys() & overlay.keys(), "Unexpected add-on overlay")
             files.update(overlay)
+        updated = {p:b for p,b in combat.items() if p.startswith(MOD)}
+        expected = {MOD+"Libraries/"+n for n in ("Ana.FieldRules.dll","Ana.FieldFire.dll")}
+        require(set(updated) == expected and all(p in files for p in updated), "Wrong combat overlay")
+        require(all(files[p]!=updated[p] for p in updated),"Combat patch did not update both DLLs")
+        files.update(updated)
     p = MOD + "Manifest.json"
     manifest = json.loads(files[p])
-    manifest.update(modVersion="0.9.0",
+    manifest.update(modVersion="0.9.1",
         modDescription="Chickamauga 1863: native Union and Confederate scenarios, corrected Painted Atlas, and Field Logistics"
                         + (" with optional HarmonyCore-backed interface, landscape, command and artillery sight." if enhanced else "."))
     files[p] = (json.dumps(manifest, indent=2)+"\n").encode()
@@ -126,7 +132,7 @@ def main():
     files = assemble(args.dist, not args.native)
     stats = audit(files, not args.native)
     payload = {p:digest(b) for p,b in sorted(files.items())}
-    files["START HERE.md"] = (root/"dist/Chickamauga 0.9 install.md").read_bytes()
+    files["START HERE.md"] = (root/"dist/Chickamauga 0.9.1 install.md").read_bytes()
     files["ART CREDITS.md"] = (root/"tools/Art/CREDITS.md").read_bytes()
     files["RELEASE-MANIFEST.json"] = (json.dumps({
         "profile":"native" if args.native else "full",
