@@ -43,12 +43,15 @@ def main(a):
         b*=1+shade[sl,:,None]*.70+ridge[sl,:,None]*.16
         rgb[sl]=np.uint8(np.clip(b,0,255))
     pic=Image.fromarray(rgb);d=ImageDraw.Draw(pic)
+    routes=json.loads(a.corridors.read_text()) if a.corridors else spec
     def at(p):return ((p[0]-E0)/factor,(N0-p[1])/factor)
     for name,line in spec['hydrography_m']:
         pts=[at(p) for p in line]
         d.line(pts,fill='#6e7961',width=4 if name in ('Tennessee River','Chattahoochee River') else 3)
         d.line(pts,fill='#4d7b83',width=3 if name in ('Tennessee River','Chattahoochee River') else 2)
-    for name,path in spec['rail'].items():
+    for road in routes.get('roads',{}).values():
+        d.line([at(p) for p in road['geometry_m']],fill='#b79a6d',width=4,joint='curve')
+    for name,path in routes['rail'].items():
         line=[at(p) for p in path['geometry_m']]
         d.line(line,fill='#c6b187',width=7,joint='curve')
         d.line(line,fill='#483629',width=3,joint='curve')
@@ -84,7 +87,7 @@ def main(a):
         g.rectangle((23,85,w+24,h+86),outline='#514a3a')
         g.text((w-20,102),'N',font=font(19,True),fill='#fff3d1',stroke_width=2,stroke_fill='#44392c')
         g.polygon([(w-11,132),(w-20,150),(w-11,146),(w-2,150)],fill='#fff1cf',outline='#44392c')
-        g.text((24,h+96),'USGS relief  /  Modern alignment controls, checked against period route names  /  Working map, not a game capture',font=font(13),fill='#655239')
+        g.text((24,h+96),'USGS relief  /  Documented corridors with reconstructed alignments  /  Map render, not a game capture',font=font(13),fill='#655239')
         return out
     a.output.mkdir(parents=True,exist_ok=True)
     overview=['chattanooga','ringgold','tunnel-hill','dalton','snake-creek-gap','resaca','calhoun','rome','kingston','cartersville','allatoona','dallas','kennesaw','marietta','vinings','atlanta','jonesborough','lovejoy']
@@ -95,4 +98,5 @@ def main(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('theater','dem','materials','output'):p.add_argument(k,type=Path)
+    p.add_argument('--corridors',type=Path)
     main(p.parse_args())

@@ -1,0 +1,908 @@
+{
+  "sources": {
+    "engineers": "https://www.loc.gov/item/2008628278/",
+    "dalton": "https://www.loc.gov/item/99447330/",
+    "resaca": "https://www.loc.gov/item/2007626730/",
+    "snake-sketch": "https://www.loc.gov/resource/g3924r.cws00101/",
+    "mill": "https://www.georgiahistory.com/ghmi_marker_updated/the-flooded-gap/",
+    "dug": "https://www.georgiahistory.com/ghmi_marker_updated/dug-gap/",
+    "snake": "https://www.georgiahistory.com/ghmi_marker_updated/snake-creek-gap/",
+    "resaca-bridge": "https://home.nps.gov/media/video/view.htm?id=0F696F4E-E5E8-4BF1-A432-5797185A4E9A",
+    "lays": "https://www.georgiahistory.com/ghmi_marker_updated/lays-ferry/",
+    "etowah": "https://www.loc.gov/item/2006459220/",
+    "allatoona": "https://gastateparks.org/allatoonapassbattlefield",
+    "historic-rail": "https://dlg.usg.edu/record/dlg_ggpd_s-ga-bt700-pr4-bm1-b2018-br3-belec-p-btext",
+    "milam": "https://www.georgiahistory.com/ghmi_marker_updated/milams-bridge/",
+    "gillem": "https://www.georgiahistory.com/ghmi_marker_updated/gillems-bridge/",
+    "stilesboro": "https://www.georgiahistory.com/ghmi_marker_updated/the-army-of-the-cumberland-at-stilesboro/",
+    "burnt-hickory": "https://www.georgiahistory.com/ghmi_marker_updated/20th-corps-detours-to-new-hope-church/",
+    "pace": "https://www.georgiahistory.com/ghmi_marker_updated/old-paces-ferry-road/",
+    "isom": "https://irma.nps.gov/DataStore/FileSource/Get/2185528",
+    "bolton": "https://irma.nps.gov/DataStore/FileSource/Get/2191945",
+    "shallow": "https://www.georgiahistory.com/ghmi_marker_updated/mcphersons-troops-at-shallow-ford/",
+    "island": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/USTopo/PDF/GA/GA_Kingston_20140321_TM_geo.pdf",
+    "acworth-1909": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/GA/62500/GA_Acworth_467577_1909_62500_geo.pdf",
+    "cartersville-1890": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/GA/125000/GA_Cartersville_467618_1890_125000_geo.pdf"
+  },
+  "gaps": {
+    "mill-creek-gap": {
+      "route": "mill-road",
+      "source": "mill",
+      "saddle_lonlat": [
+        -85.011613,
+        34.80119
+      ],
+      "terrain": "Mill Creek washes through the Rocky Face Ridge railway/wagon notch. Confederate flooding was temporary."
+    },
+    "dug-gap": {
+      "route": "dug-road",
+      "source": "dug",
+      "saddle_lonlat": [
+        -85.015278,
+        34.741667
+      ],
+      "terrain": "The wagon road climbs sharply to the wooded ridge crest; it is not a creek valley."
+    },
+    "snake-creek-gap": {
+      "route": "snake-road",
+      "source": "snake",
+      "saddle_lonlat": [
+        -85.059948,
+        34.661471
+      ],
+      "terrain": "South of Dug Gap and northwest of Resaca. The approach bends south through a long valley before turning east."
+    },
+    "allatoona": {
+      "route": "historic-w-a",
+      "source": "allatoona",
+      "saddle_lonlat": [
+        -84.715317,
+        34.1141
+      ],
+      "terrain": "Historic railroad cut. Do not substitute the 1940s relocation, or treat the lower-resolution DEM as measuring the narrow cut."
+    }
+  },
+  "roads": {
+    "mill-road": {
+      "name": "Mill Creek Gap wagon road",
+      "source": "dalton",
+      "via": "mill-creek-gap",
+      "path": [
+        [
+          -85.041,
+          34.839
+        ],
+        [
+          -85.0371,
+          34.8223
+        ],
+        [
+          -85.0295,
+          34.8071
+        ],
+        [
+          -85.011613,
+          34.80119
+        ],
+        [
+          -84.993,
+          34.7883
+        ],
+        [
+          -84.9695,
+          34.7712
+        ]
+      ]
+    },
+    "dug-road": {
+      "name": "Dug Gap wagon road",
+      "source": "dug",
+      "via": "dug-gap",
+      "path": [
+        [
+          -85.0504,
+          34.7416
+        ],
+        [
+          -85.0333,
+          34.7438
+        ],
+        [
+          -85.015278,
+          34.741667
+        ],
+        [
+          -85.0001,
+          34.7471
+        ],
+        [
+          -84.9826,
+          34.7537
+        ],
+        [
+          -84.9695,
+          34.7712
+        ]
+      ]
+    },
+    "snake-road": {
+      "name": "Villanow to Resaca via Snake Creek Gap",
+      "source": "snake-sketch",
+      "via": "snake-creek-gap",
+      "path": [
+        [
+          -85.118,
+          34.6737
+        ],
+        [
+          -85.09714,
+          34.67078
+        ],
+        [
+          -85.08015,
+          34.67103
+        ],
+        [
+          -85.066,
+          34.676
+        ],
+        [
+          -85.059948,
+          34.661471
+        ],
+        [
+          -85.0553,
+          34.6489
+        ],
+        [
+          -85.057,
+          34.6313
+        ],
+        [
+          -85.05524,
+          34.62238
+        ],
+        [
+          -85.04548,
+          34.60829
+        ],
+        [
+          -85.03763,
+          34.60346
+        ],
+        [
+          -85.018,
+          34.596
+        ],
+        [
+          -85.002,
+          34.589
+        ],
+        [
+          -84.982,
+          34.581
+        ],
+        [
+          -84.96,
+          34.578
+        ],
+        [
+          -84.9417,
+          34.5809
+        ]
+      ]
+    },
+    "dalton-resaca": {
+      "name": "Dalton–Calhoun road, north of the Oostanaula",
+      "source": "resaca",
+      "path": [
+        [
+          -84.9695,
+          34.7712
+        ],
+        [
+          -84.98,
+          34.724
+        ],
+        [
+          -84.979,
+          34.693
+        ],
+        [
+          -84.971,
+          34.651
+        ],
+        [
+          -84.967,
+          34.619
+        ],
+        [
+          -84.968,
+          34.59
+        ],
+        [
+          -84.9417,
+          34.5809
+        ]
+      ]
+    },
+    "milam-road": {
+      "name": "Milam crossing approach",
+      "source": "stilesboro",
+      "path": [
+        [
+          -84.925,
+          34.156
+        ],
+        [
+          -84.924815,
+          34.137605
+        ],
+        [
+          -84.917,
+          34.123
+        ],
+        [
+          -84.91578,
+          34.10482
+        ]
+      ],
+      "registered_cell_approaches": {
+        "original": [
+          4449,
+          4517,
+          4583
+        ],
+        "bank_checked": [
+          4450,
+          4517,
+          4583
+        ]
+      }
+    },
+    "island-road": {
+      "name": "Kingston–Island Ford–Stilesboro",
+      "source": "stilesboro",
+      "path": [
+        [
+          -84.9459,
+          34.2355
+        ],
+        [
+          -84.95,
+          34.218
+        ],
+        [
+          -84.957999,
+          34.196207
+        ],
+        [
+          -84.958,
+          34.162
+        ],
+        [
+          -84.952,
+          34.146
+        ],
+        [
+          -84.938,
+          34.129
+        ],
+        [
+          -84.91578,
+          34.10482
+        ]
+      ]
+    },
+    "gillem-road": {
+      "name": "Gillem’s Bridge–Stilesboro",
+      "source": "stilesboro",
+      "path": [
+        [
+          -84.932,
+          34.211
+        ],
+        [
+          -84.925,
+          34.188333
+        ],
+        [
+          -84.935,
+          34.162
+        ],
+        [
+          -84.94,
+          34.151
+        ],
+        [
+          -84.934,
+          34.132
+        ],
+        [
+          -84.91578,
+          34.10482
+        ]
+      ]
+    },
+    "burnt-hickory-road": {
+      "name": "Stilesboro–Burnt Hickory–Dallas",
+      "source": "burnt-hickory",
+      "path": [
+        [
+          -84.91578,
+          34.10482
+        ],
+        [
+          -84.895,
+          34.096
+        ],
+        [
+          -84.88,
+          34.075
+        ],
+        [
+          -84.871,
+          34.054
+        ],
+        [
+          -84.854933,
+          34.023417
+        ],
+        [
+          -84.858,
+          34.002
+        ],
+        [
+          -84.853,
+          33.973
+        ],
+        [
+          -84.846,
+          33.944
+        ],
+        [
+          -84.8412,
+          33.9237
+        ]
+      ]
+    },
+    "new-hope-road": {
+      "name": "Burnt Hickory–New Hope Church fork",
+      "source": "burnt-hickory",
+      "path": [
+        [
+          -84.854933,
+          34.023417
+        ],
+        [
+          -84.845,
+          34.01
+        ],
+        [
+          -84.835,
+          33.996
+        ],
+        [
+          -84.82,
+          33.986
+        ],
+        [
+          -84.813,
+          33.969
+        ],
+        [
+          -84.7884,
+          33.9615
+        ]
+      ]
+    },
+    "pace-road": {
+      "name": "Old Pace’s Ferry Road via Buckhead to Decatur",
+      "source": "pace",
+      "path": [
+        [
+          -84.44652,
+          33.86384
+        ],
+        [
+          -84.425,
+          33.859
+        ],
+        [
+          -84.401,
+          33.852
+        ],
+        [
+          -84.38,
+          33.839
+        ],
+        [
+          -84.363,
+          33.823
+        ],
+        [
+          -84.341,
+          33.809
+        ],
+        [
+          -84.32,
+          33.795
+        ],
+        [
+          -84.2963,
+          33.7747
+        ]
+      ]
+    }
+  },
+  "crossings": [
+    {
+      "id": "resaca-rail",
+      "label": "Resaca W&A bridge",
+      "river": "Oostanaula River",
+      "point": [
+        -84.94069,
+        34.57685
+      ],
+      "source": "resaca-bridge",
+      "registration": "structural site",
+      "type": "rail_bridge",
+      "opening": "intact",
+      "allowed": [
+        "rail"
+      ]
+    },
+    {
+      "id": "lays-ferry",
+      "label": "Lay’s Ferry",
+      "river": "Oostanaula River",
+      "point": [
+        -85.00079,
+        34.52734
+      ],
+      "source": "lays",
+      "registration": "approximate, Snake Creek confluence reach",
+      "type": "ferry_pontoon_site",
+      "opening": "requires_engineering",
+      "allowed": [
+        "road"
+      ],
+      "historical_note": "A ferry site, not a permanent army bridge. Federal pontoon operation May 14–15; alternate play does not auto-build it."
+    },
+    {
+      "id": "etowah-rail",
+      "label": "Original Etowah W&A bridge",
+      "river": "Etowah River",
+      "point": [
+        -84.771071,
+        34.154343
+      ],
+      "source": "etowah",
+      "registration": "surviving stone piers",
+      "type": "rail_bridge",
+      "opening": "intact",
+      "allowed": [
+        "rail"
+      ],
+      "historical_note": "Historically destroyed during the Confederate withdrawal May 20; not a scripted destruction."
+    },
+    {
+      "id": "milam",
+      "label": "Milam’s Bridge",
+      "river": "Etowah River",
+      "point": [
+        -84.924815,
+        34.137605
+      ],
+      "source": "milam",
+      "registration": "historic crossing near later bridge",
+      "type": "wagon_bridge",
+      "opening": "intact",
+      "allowed": [
+        "road"
+      ],
+      "historical_note": "Historically burned May 21. Do not use it as a rail crossing."
+    },
+    {
+      "id": "gillem",
+      "label": "Gillem’s Bridge",
+      "river": "Etowah River",
+      "point": [
+        -84.925,
+        34.188333
+      ],
+      "source": "gillem",
+      "registration": "historic covered bridge near Hardin Bridge Road",
+      "type": "wagon_bridge",
+      "opening": "intact",
+      "allowed": [
+        "road"
+      ]
+    },
+    {
+      "id": "island",
+      "label": "Island Ford",
+      "river": "Etowah River",
+      "point": [
+        -84.957999,
+        34.196207
+      ],
+      "source": "island",
+      "registration": "USGS named historic ford",
+      "type": "ford",
+      "opening": "conditional_water_level",
+      "allowed": [
+        "road"
+      ]
+    },
+    {
+      "id": "bolton-rail",
+      "label": "Bolton W&A bridge",
+      "river": "Chattahoochee River",
+      "point": [
+        -84.4633186,
+        33.827104
+      ],
+      "source": "bolton",
+      "registration": "modern rail intersection as proxy for 1864 reach; nearby original wagon bridge not registered",
+      "type": "rail_bridge",
+      "opening": "intact",
+      "allowed": [
+        "rail"
+      ]
+    },
+    {
+      "id": "paces",
+      "label": "Pace’s Ferry",
+      "river": "Chattahoochee River",
+      "point": [
+        -84.44652,
+        33.86384
+      ],
+      "source": "pace",
+      "registration": "approximate historic location, just upstream of modern crossing",
+      "type": "ferry_pontoon_site",
+      "opening": "requires_engineering",
+      "allowed": [
+        "road"
+      ]
+    },
+    {
+      "id": "shallow-ford",
+      "label": "Roswell Shallow Ford",
+      "river": "Chattahoochee River",
+      "point": [
+        -84.35308,
+        34.00422
+      ],
+      "source": "shallow",
+      "registration": "river reach beside historic ford marker, distinct from historic Roswell covered bridge",
+      "type": "ford",
+      "opening": "conditional_water_level",
+      "allowed": [
+        "road"
+      ]
+    }
+  ],
+  "modern_rail_exception": {
+    "line": "Western & Atlantic",
+    "from": [
+      -84.789697,
+      34.155175
+    ],
+    "to": [
+      -84.679548,
+      34.067119
+    ],
+    "via": [
+      [
+        -84.789697,
+        34.155175
+      ],
+      [
+        -84.786797,
+        34.154119
+      ],
+      [
+        -84.782371,
+        34.153225
+      ],
+      [
+        -84.778403,
+        34.153631
+      ],
+      [
+        -84.774816,
+        34.153794
+      ],
+      [
+        -84.771071,
+        34.154343
+      ],
+      [
+        -84.769245,
+        34.154606
+      ],
+      [
+        -84.765505,
+        34.154931
+      ],
+      [
+        -84.763597,
+        34.154606
+      ],
+      [
+        -84.762071,
+        34.153306
+      ],
+      [
+        -84.761384,
+        34.150625
+      ],
+      [
+        -84.760926,
+        34.147781
+      ],
+      [
+        -84.760774,
+        34.145506
+      ],
+      [
+        -84.761384,
+        34.142337
+      ],
+      [
+        -84.76085,
+        34.138762
+      ],
+      [
+        -84.759324,
+        34.135675
+      ],
+      [
+        -84.757797,
+        34.132912
+      ],
+      [
+        -84.755813,
+        34.130069
+      ],
+      [
+        -84.753524,
+        34.126737
+      ],
+      [
+        -84.751311,
+        34.124625
+      ],
+      [
+        -84.750068,
+        34.122206
+      ],
+      [
+        -84.746112,
+        34.120825
+      ],
+      [
+        -84.742586,
+        34.119606
+      ],
+      [
+        -84.739662,
+        34.118875
+      ],
+      [
+        -84.737512,
+        34.118144
+      ],
+      [
+        -84.735534,
+        34.116519
+      ],
+      [
+        -84.732696,
+        34.116031
+      ],
+      [
+        -84.7296,
+        34.116194
+      ],
+      [
+        -84.72659,
+        34.116925
+      ],
+      [
+        -84.723408,
+        34.118063
+      ],
+      [
+        -84.72057,
+        34.118631
+      ],
+      [
+        -84.71842,
+        34.118144
+      ],
+      [
+        -84.717044,
+        34.117087
+      ],
+      [
+        -84.71584,
+        34.115625
+      ],
+      [
+        -84.715317,
+        34.1141
+      ],
+      [
+        -84.71326,
+        34.1127
+      ],
+      [
+        -84.712228,
+        34.111156
+      ],
+      [
+        -84.712056,
+        34.109531
+      ],
+      [
+        -84.712658,
+        34.108312
+      ],
+      [
+        -84.714464,
+        34.107419
+      ],
+      [
+        -84.71584,
+        34.1062
+      ],
+      [
+        -84.716442,
+        34.104981
+      ],
+      [
+        -84.717818,
+        34.104087
+      ],
+      [
+        -84.720226,
+        34.102706
+      ],
+      [
+        -84.721946,
+        34.101163
+      ],
+      [
+        -84.722806,
+        34.099619
+      ],
+      [
+        -84.72315,
+        34.097425
+      ],
+      [
+        -84.724268,
+        34.094744
+      ],
+      [
+        -84.723752,
+        34.092712
+      ],
+      [
+        -84.722376,
+        34.09125
+      ],
+      [
+        -84.719882,
+        34.090112
+      ],
+      [
+        -84.717216,
+        34.089137
+      ],
+      [
+        -84.713862,
+        34.08865
+      ],
+      [
+        -84.71068,
+        34.088406
+      ],
+      [
+        -84.706896,
+        34.088731
+      ],
+      [
+        -84.70337,
+        34.089056
+      ],
+      [
+        -84.699844,
+        34.088731
+      ],
+      [
+        -84.69692,
+        34.087756
+      ],
+      [
+        -84.694254,
+        34.086456
+      ],
+      [
+        -84.692104,
+        34.084181
+      ],
+      [
+        -84.691072,
+        34.081744
+      ],
+      [
+        -84.68961,
+        34.079225
+      ],
+      [
+        -84.68875,
+        34.077031
+      ],
+      [
+        -84.687976,
+        34.075
+      ],
+      [
+        -84.68746,
+        34.072481
+      ],
+      [
+        -84.686342,
+        34.070369
+      ],
+      [
+        -84.684192,
+        34.068744
+      ],
+      [
+        -84.682128,
+        34.067769
+      ],
+      [
+        -84.679548,
+        34.067119
+      ]
+    ],
+    "source": "historic-rail",
+    "registration": "Georeferenced 1890 Cartersville and 1909 Acworth USGS sheets predate the relocation. Digitized at operational scale and tied to surviving piers and cut."
+  },
+  "rail_bank_adjustments": [
+    {
+      "original": [
+        4456,
+        4524,
+        4457,
+        4525,
+        4591
+      ],
+      "bank_checked": [
+        4456,
+        4457,
+        4524,
+        4591
+      ],
+      "reason": "Keep one crossing at the original bridge and remove two shoreline sampling flips."
+    },
+    {
+      "original": [
+        5946,
+        5947,
+        6014
+      ],
+      "bank_checked": [
+        5946,
+        6014
+      ],
+      "reason": "Reject across-and-back edges at a sharp bend; one river intersection on the registered bridge edge."
+    }
+  ]
+}

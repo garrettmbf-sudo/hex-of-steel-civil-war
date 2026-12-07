@@ -1,33 +1,40 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Stage 1: registered theatre survey. This is not a playable Hex of Steel scenario.**
+**Stage 2: geography, route and close-zoom validation. Not yet a playable Hex of Steel scenario.** See the approved [implementation and release plan](DEVELOPMENT_PLAN.md).
 
-**Development directive:** [Implementation and release plan](DEVELOPMENT_PLAN.md) — agreed engine-first scope, map/art requirements, logistics and AI feasibility gates, and acceptance tests for Dotbot. This plan does not change the survey's current playable status.
+## Registered theater
 
+Chattanooga to Lovejoy’s Station: 8,040 north-up hexes, 2,000 yards (1,828.8 m) between centers, UTM Zone 16N. May 7–September 18 is a 135-day design horizon, not a historical fall date. The city label and adjoining railroad junction occupy separate adjacent cells; the railroad routes actually meet at the junction.
 
-A north-up map from Chattanooga to Lovejoy’s Station, with room to leave the Western & Atlantic corridor. The six-direction lattice is laid out in UTM Zone 16N with a measured 2,000-yard center-to-center spacing. It contains **8,040** hex positions, an intentional larger starting grid than Vicksburg; it needs a native performance pass before being frozen for release.
+This pass distinguishes **documented corridors** from exact traces. Ten period road corridors include the three Dalton approaches, the western route via Etowah crossings and Stilesboro, and old Pace’s Ferry Road. Their endpoints and important control points are documented; intermediate bends are operational reconstructions where there is no precise alignment. These are not all the roads in the theater.
 
-## What is actually present
-- USGS 3DEP sampled heights for all cells, 33 settlement or terrain controls, and native-compatible staggered indices.
-- The Western & Atlantic and Macon & Western alignments, selected from modern federal track geometry using the documented historical station sequence. The two meet at a shared Atlanta hex, and their registered cells remain contiguous. Modern segments are *alignment controls*, not a claim that each curve is survey-exact in 1864.
-- Named USGS hydrography drawn as centerlines, not wide modern reservoir surfaces. Period banks, crossings and secondary roads are still to be verified. These illustrations grant no movement or supply rule.
-- First original painted survey plates using the same continuous material sheet as Chickamauga. Woodland and small texture details are interpretive. The northern close-up shows the hexes so the placement of Snake Creek Gap can be checked directly.
-- May 7 opening and September 18 sandbox deadline, **135** inclusive daily slots. This is a design endpoint, not a claim that Atlanta fell in September 18.
+- **Mill Creek Gap:** railway and wagon road use the notch west of Dalton. The 1864 flooding was deliberate, not a natural permanent lake.
+- **Dug Gap:** an ascending ridge crossing southwest of Dalton, not another valley floor.
+- **Snake Creek Gap:** separate from Dug Gap, northwest of Resaca. Its road turns south through the gap and then east toward Resaca, rather than cutting directly over the ridge.
+- **Allatoona:** restored the original W&A alignment through the pass and relocated the railroad’s Etowah crossing to the surviving stone piers. The replacement near the reservoir is not used as a campaign route. The substituted alignment comes from the georeferenced [1890 Cartersville](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/GA/125000/GA_Cartersville_467618_1890_125000_geo.pdf) and [1909 Acworth](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/GA/62500/GA_Acworth_467577_1909_62500_geo.pdf) USGS sheets, prior to the relocation, tied to the cut and bridge.
 
-## References and provenance
-- [Contemporary U.S. Coast Survey map, 1864](https://www.loc.gov/item/80691164/) and [five-sheet U.S. Chief of Engineers Atlanta Campaign atlas](https://www.loc.gov/item/2008628278/): period corridor and place controls. No publisher art or board rules are included.
-- [Western & Atlantic Railroad map](https://www.loc.gov/item/98688854/): documented station sequence, not geographic geometry.
-- [USGS 3DEP](https://www.usgs.gov/3d-elevation-program), [USGS National Hydrography Dataset](https://www.usgs.gov/national-hydrography/national-hydrography-dataset), and [Federal Railroad Administration GIS](https://railroads.dot.gov/rail-network-development/maps-and-data/maps-geographic-information-system/maps-geographic): modern control layers.
-- The newer retained Atlanta Is Ours Forge HTML bundle and its development notes were reviewed for design lessons. The exact November 27 editable ZIP was not found. The alternate Atlanta HTML is not reused as an engine, and its maps and printed combat tables have not been republished. Its computerized tests show why capturing Atlanta alone is a bad benchmark: its adopted tuning won somewhat more often but also produced more collapsed Union armies.
+The atlas registers nine crossing sites with separate types. Resaca, Etowah and Bolton are railroad bridges; Milam’s and Gillem’s are wagon bridges. Island Ford and Roswell Shallow Ford are conditional fords. Lay’s and Pace’s are ferry/pontoon sites, not standing bridges available to armies on May 7. Bolton is a modern-alignment proxy for the correct historical crossing reach, not a surveyed 1864 deck. Its nearby wagon bridge and Power’s/Isom’s ferries are documented but not yet assigned usable edges. The Lay’s Ferry point marks the vicinity of the Snake Creek mouth, not surveyed ferry landings.
 
-## Reproduce
-Unzip the source data archive into a working folder. With Python, NumPy, SciPy, Pillow and pyproj, run:
+For rules work, use **[registered-corridors.json](geography/registered-corridors.json)**. It includes the corrected rail, road, gate and regular river-edge layers. The older `registered-theater.json` retains the modern survey inputs, including uncorrected rail, for comparison; **do not use its rail layer for movement**. No change to the native engine or its movement code is claimed here. The route-graph check rejects extra water crossings introduced by snapping a meandering river to hex centers, and verifies that removing any of the three authorized railroad bridges breaks the through line.
+
+## Terrain and close zoom
+
+- [Dalton and Rocky Face](previews/Atlanta%20-%20Dalton%20and%20Rocky%20Face%20close.jpg), [Snake Creek and Resaca](previews/Atlanta%20-%20Snake%20Creek%20and%20Resaca%20close.jpg), [Etowah and Allatoona](previews/Atlanta%20-%20Etowah%20and%20Allatoona%20close.jpg), and [Chattahoochee and Atlanta](previews/Atlanta%20-%20Chattahoochee%20and%20Atlanta%20close.jpg) are **original-size map renders**, not enlarged overviews or in-game screenshots. They draw about 122–152 pixels per hex and use approximately 26–31 m regional USGS relief inputs where available. Look at the files at 100%. The overview remains a separate rendering scale.
+- All 8,040 cells carry center elevation and the range of seven within-hex elevation samples, with source resolution. Slope and elevation are measured, not painted onto arbitrary hexes. These summaries won't capture narrow cuts, individual banks or small ravines.
+- The modern DEM still includes reservoir-surface elevations and altered ground near Lake Allatoona. The pre-dam rail is restored, but **pre-dam valley relief and submerged stream courses are not yet reconstructed**. In other areas tree cover, fields and minor roads remain interpretive until district-by-district evidence permits more. Do not read a depicted forest as a surveyed 1864 stand.
+- The period U.S. Chief of Engineers sheets, wartime Resaca field sketch, NPS accounts and Georgia Historical Society marker sources are indexed in [period-corridors.json](geography/period-corridors.json). Artwork uses the team’s own continuous Chickamauga materials, not publisher artwork.
+
+## Reproduce and verify
+
+Unzip [the regional survey inputs](source/Atlanta%20-%20Survey%20Inputs.zip) into a working directory. See [close-zoom elevation requests](source/Close%20Zoom%20Inputs.md). With Python, NumPy, SciPy, Pillow and pyproj, run from the repository root:
+
 ```sh
 python atlanta/geography/register.py INPUTS atlanta/geography
+python atlanta/geography/register-corridors.py atlanta/geography/registered-theater.json atlanta/geography/registered-corridors.json INPUTS/atlanta-3dep.tif INPUTS/detail/north.tif INPUTS/detail/mid.tif INPUTS/detail/south.tif
+python atlanta/atlas/paint-detail.py atlanta/geography/registered-theater.json atlanta/geography/registered-corridors.json tools/Art/Painted-Atlas-Source.png atlanta/previews INPUTS/atlanta-3dep.tif INPUTS/detail/north.tif INPUTS/detail/mid.tif INPUTS/detail/south.tif
+python atlanta/atlas/paint-survey.py atlanta/geography/registered-theater.json INPUTS/atlanta-3dep.tif tools/Art/Painted-Atlas-Source.png atlanta/previews --corridors atlanta/geography/registered-corridors.json
 python atlanta/tests/verify-geography.py
-python atlanta/atlas/paint-survey.py atlanta/geography/registered-theater.json INPUTS/atlanta-3dep.tif tools/Art/Painted-Atlas-Source.png atlanta/previews
+python atlanta/tests/verify-corridors.py
 ```
-Original files are modern government data. The development inputs are pinned by hash in the archive.
 
-## Next gate before game packaging
-Register period roads and verify initially usable crossings on both banks; keep options such as Lay’s Ferry distinct from already operating bridges. Build the May 7 division roster from source, not the later Forge deployment, then compile both native sides and verify the same Chattanooga–Dalton–Resaca opening beneath them. A complete theater map is not evidence of a full campaign or a capable Sherman.
+Next release gate: restore the pre-reservoir ground, verify remaining period crossings and dry-bank approaches, then build the May 7 roster and make the native game enforce the tested crossing rules. No Steam playthrough has been performed.
