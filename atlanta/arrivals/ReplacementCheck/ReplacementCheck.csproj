@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+    <NoWarn>SYSLIB0011</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Runtime/EntryRules.cs" Link="EntryRules.cs" />
+    <Compile Include="../Runtime/ArrivalReceipt.cs" Link="ArrivalReceipt.cs" />
+    <Compile Include="../Runtime/RailSupply.cs" Link="RailSupply.cs" />
+    <Compile Include="../Runtime/ReplacementRules.cs" Link="ReplacementRules.cs" />
+  </ItemGroup>
+</Project>

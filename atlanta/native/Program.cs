@@ -103,8 +103,11 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  var g=New("GameData");var map=RuntimeHelpers.GetUninitializedObject(T("Map"));
  Set(g,"map",map);Set(g,"sessionID",Guid.NewGuid());Collection(g,"messages");
  var players=(IList)Collection(g,"listOfPlayers");
- var options=New("GameSettings");Set(g,"gameSettings",options);
- foreach(var opt in new[]{"fogOfWarON","zoneOfControlON","moraleON","prototypesDisabled"})Set(options,opt,true);
+ var options=New("GameSettings");
+ foreach(var opt in new[]{"fogOfWarON","zoneOfControlON","moraleON","prototypesDisabled","manpowerON","finiteManpower","complexSuppliesON"})Set(options,opt,true);
+ // GameSettings is a value type: populate the boxed value before assigning it.
+ Set(g,"gameSettings",options);
+ Verify(B(Get(g,"gameSettings"),"finiteManpower")&&B(Get(g,"gameSettings"),"complexSuppliesON"),"stock setting copy lost faction rules");
  Set(map,"ScenarioName",title);Set(map,"FileName",title);
  Set(map,"ScenarioDescription",J(stage,"Title")+"\n"+J(stage,"Description")+"\n"+
   (human=="us"?"Union: Take and hold "+J(stage,"Deadline")+" at the deadline.":"Confederacy: Hold "+J(stage,"Deadline")+" through the deadline.")+
@@ -112,8 +115,9 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  Set(map,"ScenarioVictoryText",human=="us"?"The Union controls Atlanta at assessment.":"The Confederate rail hub remains in friendly hands at assessment.");
  Set(map,"ScenarioDefeatText",human=="us"?"The Confederate rail hub remains in friendly hands at assessment.":"The Union controls Atlanta at assessment.");
  Set(map,"SizeX",width);Set(map,"SizeY",height);Set(map,"Date",d);
+ Set(map,"InitializedManpower",true);
  Set(map,"NumberOfDaysThatGoesByPerTurn",N(stage,"Days"));Set(map,"NumberOfTurnsToWin",rounds);
- foreach(var k in new[]{"DisablePurchases","DisableResearch","DisableUpkeep","DisableWeather","DisableManpower"})Set(map,k,true);
+ foreach(var k in new[]{"DisablePurchases","DisableResearch","DisableUpkeep","DisableWeather"})Set(map,k,true);
  Set(map,"DamageToWinFaction","Both");Set(map,"TilesToBombFaction","Both");
  Set(map,"WeatherChanceTable",new[]{35,30,35,40,15,8,5,15,35,50,35,40});
  Set(map,"BaseWeatherPredictionAccuracy",100);Set(map,"MaxTurnsPrediction",8);Set(map,"DailyWeatherPredictionAccuracyLoss",10);
@@ -252,6 +256,13 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
    var u=makeUnit.Invoke(utable,new[]{byname[name]});
    Set(u,"ID",++units);Set(u,"OwnerName",P(side));
    Set(u,"CustomName",name.Split(" [")[0].Replace("GOG ",""));Set(u,"ForcedCustomName",true);
+   int expectedMp=type switch{"HQ"=>400,"Infantry"=>4800,"Artillery"=>1200,"Cavalry"=>3600,_=>0};
+   Verify(I(u,"CustomManpowerCost")==expectedMp&&expectedMp>0,"wrong native manpower cost for "+name);
+   if(type=="Infantry"){
+      Set(u,"manpowerCost",expectedMp);
+      Set(u,"CurrHP",11);
+      Verify(I(u,"MaxHP")==12&&(int)unitType.GetMethod("GetResupplyManpowerCost").Invoke(u,new object[]{1})==100,"native unit point replacement price");
+   }
    Set(u,"CurrHP",Get(u,"MaxHP"));Set(u,"CurrMP",Get(u,"MaxMP"));Set(u,"CurrAmmo",Get(u,"MaxAmmo"));
    Set(u,"CurrAutonomy",Get(u,"MaxAutonomy"));Set(u,"ActionPoints",2);Set(u,"Morale",100);
    if(type=="Cavalry")Verify(B(u,"IsCavalry")&&B(u,"IsRecon")==name.EndsWith("[stoneman]")&&
@@ -307,6 +318,24 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  var payload=New("EventAction");Set(payload,"Type","SHOW_MESSAGE");Set(payload,"MessageText",J(stage,"SupplyLedgerOpening"));
  Verify(J(stage,"SupplyLedgerOpening").Split(';').Length==14,"Incomplete opening depot ledger");
  ((IList)Get(record,"EventActions")).Add(payload);events.Add(record);
+ foreach(var side in new[]{"us","cs"}){
+   var player=sideMap[side];
+   int reserve=side=="us"?4800:2600;
+   int fielded=((IEnumerable)Get(player,"ListOfUnits")).Cast<object>().Sum(u=>I(u,"CustomManpowerCost"));
+   Set(player,"BonusManpower",fielded+reserve);
+   Set(player,"ManpowerAvailable",reserve);
+   Verify(I(player,"ManpowerAvailable")==reserve&&B(map,"InitializedManpower"),"native reserve not seeded");
+ }
+ var replacement=RuntimeHelpers.GetUninitializedObject(T("Event"));
+ Set(replacement,"ID",events.Count+1);Set(replacement,"Group","None");
+ Set(replacement,"Name","GOG Ledger: Replacements / 1");Set(replacement,"Chance",100);
+ Set(replacement,"CheckType","TURN_COUNT");Set(replacement,"TurnBasedEvent",true);
+ Set(replacement,"CheckDate",new DateTime(9999,1,1));Set(replacement,"DontCheckBeforeDate",new DateTime(9999,1,1));
+ Set(replacement,"CheckTurnCount",32767);Set(replacement,"DontCheckBeforeTurnCount",32767);
+ Set(replacement,"MaxExecutions",1);Set(replacement,"ExecutionsLeft",1);
+ Collection(replacement,"EventActions");Collection(replacement,"VPsToBeLost");
+ var weekly=New("EventAction");Set(weekly,"Type","SHOW_MESSAGE");Set(weekly,"MessageText","0");
+ ((IList)Get(replacement,"EventActions")).Add(weekly);events.Add(replacement);
  Set(map,"EventIDs",events.Count);
  Directory.CreateDirectory(Path.Combine(mod,"Maps"));
  using var stream=File.Create(Path.Combine(mod,"Maps",title+".sav"));
@@ -347,7 +376,7 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
           (5338,"GOG Wooded Ridge"),(2097,"GOG Woodland Road"),(1429,"GOG Road")})
      Verify(J(cells[cell.ToString()],"Artwork")==art,"historical terrain control "+cell);
  Console.WriteLine("PASS: all 8,040 native tile types and costs, woodland defense values, four works, Roswell ford and registered terrain controls.");
- Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} bridges, {fords} ford, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
+ Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} bridges, {fords} ford, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-2} dated reinforcements and dormant rail/replacement ledgers; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
 }
 
 
