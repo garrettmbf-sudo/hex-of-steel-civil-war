@@ -349,8 +349,9 @@ assert base['places']['atlanta']['cell'] in fed['GOG Confederacy']
 (source/'depots.txt').write_text('\n'.join(f'{i}|{p["name"]}|{heads.get(i,"")}' for i,p in sorted(places.items()))+'\n',encoding='utf8')
 aims={k:base['places'][k]['cell'] for k in ('chattanooga','ringgold','dalton','resaca','cartersville','marietta',
  'east-point','jonesborough','decatur','atlanta')}
-aims.update(snake=base['places']['snake-creek-gap']['cell'],stone=stone)
-assert len(set(aims.values()))==12
+aims.update(snake=base['places']['snake-creek-gap']['cell'],stone=stone,
+            dallas=base['places']['dallas']['cell'],kennesaw=base['places']['kennesaw']['cell'])
+assert len(set(aims.values()))==14
 assert all(cells[i]['Kind']!='River' or cells[i]['Bridge'] for i in aims.values())
 (source/'ai-waypoints.txt').write_text('\n'.join(f'{k}|{i}' for k,i in aims.items())+'\n',encoding='utf8')
 from collections import Counter

@@ -27,9 +27,9 @@ namespace GatesOfGeorgia {
                 targets.Add(t[0],new Target(t[0],i));
             }
             foreach(var id in new[]{"chattanooga","ringgold","dalton","snake","resaca","cartersville","marietta",
-               "east-point","jonesborough","decatur","stone","atlanta"})
+               "east-point","jonesborough","decatur","stone","atlanta","dallas","kennesaw"})
                 if(!targets.ContainsKey(id))throw new InvalidDataException("Missing waypoint "+id);
-            if(targets.Count!=12)throw new InvalidDataException("Unknown Atlanta waypoint");
+            if(targets.Count!=14)throw new InvalidDataException("Unknown Atlanta waypoint");
         }
         public Target Get(string name)=>targets[name];
         static string Key(string name) {
@@ -41,47 +41,57 @@ namespace GatesOfGeorgia {
         static readonly string[] south={"veatch","sweeny","leggett"};
         static readonly string[] east={"cox","hovey","seventeenth-four"};
         static readonly string[] guard={"richard-johnson","baird"};
+        static readonly string[] central={"stanley","newton","wood","davis","williams","geary","butterfield"};
         static readonly string[] northernReserve={"cleburne","bate"};
         static readonly string[] southernReserve={"french","loring","walker"};
         static readonly string[] easternReserve={"stevenson","stewart"};
         public bool Assigned(string name,string side) {
             var k=Key(name);
             return side==DepotBook.Union?
-                western.Contains(k)||south.Contains(k)||east.Contains(k)||guard.Contains(k):
+                western.Contains(k)||south.Contains(k)||east.Contains(k)||guard.Contains(k)||central.Contains(k):
                 side==DepotBook.Confederate&&(northernReserve.Contains(k)||southernReserve.Contains(k)||easternReserve.Contains(k));
         }
         public Target Decide(string name,string side,Func<int,bool> friendly,Func<int,bool> threatened,Func<int,int> distance){
             var k=Key(name);
             if(!Assigned(name,side))return null;
-            Func<string,bool> holds=id=>friendly(Get(id).Cell);
-            Func<string,int> dist=id=>distance(Get(id).Cell);
-            if(side==DepotBook.Union){
-                if(guard.Contains(k))
-                    return Response(new[]{"chattanooga","ringgold","dalton","resaca"},friendly,threatened,distance);
-                if(south.Contains(k)&&holds("marietta")&&dist("east-point")<=12){
-                    if(!holds("east-point"))return Get("east-point");
-                    if(!holds("jonesborough")&&dist("jonesborough")<=12)return Get("jonesborough");
-                    return null;
-                }
-                if(east.Contains(k)&&holds("marietta")&&dist("decatur")<=12){
-                    if(!holds("decatur"))return Get("decatur");
-                    if(!holds("stone")&&dist("stone")<=12)return Get("stone");
-                    return null;
-                }
-                if(!western.Contains(k))return null;
-                if(!holds("resaca")){
-                    // Don't pull divisions back uphill into the gap after they've
-                    // passed it, or route a distant army around the whole theater.
-                    if(!holds("snake")&&dist("snake")<=16&&dist("resaca")>=dist("snake")+3)
-                        return Get("snake");
-                    return dist("resaca")<=15?Get("resaca"):null;
-                }
-                if(!holds("cartersville")&&dist("cartersville")<=15)return Get("cartersville");
-                return null;
-            }
+            if(side==DepotBook.Union)return Federal(name,friendly,threatened,distance,70,_=>0);
             if(northernReserve.Contains(k))return Response(new[]{"resaca","cartersville","marietta"},friendly,threatened,distance);
             if(southernReserve.Contains(k))return Response(new[]{"east-point","jonesborough","atlanta"},friendly,threatened,distance);
             return Response(new[]{"decatur","stone","atlanta"},friendly,threatened,distance);
+        }
+        public Target Federal(string name,Func<int,bool> friendly,Func<int,bool> observedThreat,
+            Func<int,int> distance,int supply,Func<int,int> gain){
+            var k=Key(name);
+            if(!Assigned(name,DepotBook.Union))return null;
+            int D(string id)=>distance(Get(id).Cell);
+            bool Hold(string id)=>friendly(Get(id).Cell);
+            if(guard.Contains(k))
+                return Response(new[]{"chattanooga","ringgold","dalton","resaca","cartersville","marietta"},friendly,observedThreat,distance);
+            // Once Atlanta is taken, don't pull the army off the city for an
+            // intermediate waypoint. Stock tactical and garrison logic remains.
+            if(Hold("atlanta")||supply<35)return null;
+            // Forward support / center restores an actual usable railhead.
+            // The committed western wing doesn't all pivot back to the same town.
+            if(!western.Contains(k)||supply<50){
+                var id=AtlantaApproach.ChooseRail(new[]{"dalton","resaca","cartersville","marietta"}
+                    .Select(Get).Where(t=>distance(t.Cell)>0&&distance(t.Cell)<=6)
+                    .Select(t=>new AtlantaApproach.SupplyGain(t.Cell,distance(t.Cell),gain(t.Cell))),supply);
+                if(id>=0)return targets.Values.Single(t=>t.Cell==id);
+            }
+            if(western.Contains(k)&&D("snake")>0&&D("snake")<=16&&D("resaca")>=D("snake")+3)
+                return Get("snake");
+            // A flank is pressure on Atlanta, not a chain of victories.
+            // Don't send depleted formations on another wide march.
+            if(supply>=55&&western.Contains(k)&&D("dallas")>0&&D("dallas")<=12&&
+               D("atlanta")>=D("dallas")+5&&D("kennesaw")<=15&&observedThreat(Get("kennesaw").Cell))
+                return Get("dallas");
+            if(supply>=55&&D("atlanta")>1){
+                if(south.Contains(k)&&D("east-point")>0&&D("east-point")<=8&&!Hold("east-point")&&
+                    observedThreat(Get("atlanta").Cell))return Get("east-point");
+                if(east.Contains(k)&&D("decatur")>0&&D("decatur")<=8&&!Hold("decatur")&&
+                    observedThreat(Get("atlanta").Cell))return Get("decatur");
+            }
+            return Get("atlanta");
         }
         Target Response(IEnumerable<string> lane,Func<int,bool> own,Func<int,bool> observed,Func<int,int> distance){
             return lane.Select(Get).Where(x=>own(x.Cell)&&distance(x.Cell)>=1&&distance(x.Cell)<=9&&observed(x.Cell))

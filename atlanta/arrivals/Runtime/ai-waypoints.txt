@@ -10,3 +10,5 @@ decatur|6223
 atlanta|6353
 snake|2097
 stone|6096
+dallas|5593
+kennesaw|5270

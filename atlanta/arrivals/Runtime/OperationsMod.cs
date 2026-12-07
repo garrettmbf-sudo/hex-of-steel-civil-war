@@ -9,6 +9,7 @@ using GatesOfGeorgia;
 internal sealed class GatesOperationsMod {
     const string Id="ana.hexofsteel.atlanta.operations.1";
     static RailIntent policy;
+    static EntryRules railway;
     static bool suspended;
     Harmony harmony;
     public void Start(){
@@ -23,6 +24,8 @@ internal sealed class GatesOperationsMod {
                 throw new MissingMethodException("Stock AI goal seam changed");
             using(var s=typeof(GatesOperationsMod).Assembly.GetManifestResourceStream("GatesOfGeorgia.Waypoints"))
             using(var r=new StreamReader(s))policy=new RailIntent(r);
+            using(var s=typeof(GatesOperationsMod).Assembly.GetManifestResourceStream("GatesOfGeorgia.Arrivals"))
+            using(var r=new StreamReader(s))railway=new EntryRules(r);
             suspended=false;
             harmony=new Harmony(Id);
             harmony.Patch(original,postfix:new HarmonyMethod(typeof(GatesOperationsMod),nameof(Suggest)){
@@ -33,7 +36,7 @@ internal sealed class GatesOperationsMod {
             Stop();Debug.Log("Gates of Georgia: native AI kept; operations goals unavailable. "+e.Message);
         }
     }
-    public void Stop(){harmony?.UnpatchAll(Id);harmony=null;policy=null;suspended=false;}
+    public void Stop(){harmony?.UnpatchAll(Id);harmony=null;policy=null;railway=null;suspended=false;}
     static Map Active(){
         var d=GameData.Instance;var m=d?.map;
         return !suspended&&policy!=null&&m!=null&&m.turnCount<=EntryRules.Limit&&
@@ -77,8 +80,29 @@ internal sealed class GatesOperationsMod {
                  ____VPGOfromNeighbourGoal!=null||u.shouldPerformDirectSwap||u.HasAttacked,
                  tactical,immediate,__0.listOfpotentialTiles?.Count>0,
                  Convert.ToInt32(u.GetHPPercent(false)*100),u.CurrAmmo,(int)u.CurrMP,(int)u.SupplyPercentage))return;
-            var aim=policy.Decide(u.Name,army.Country,i=>Owner(At(m,i))==army.Country,
-                i=>EnemyNear(At(m,i),3),i=>Utils.GetHeuristicDistance(origin,At(m,i)));
+            bool Own(int i)=>Owner(At(m,i))==army.Country;
+            bool Threat(int i)=>EnemyNear(At(m,i),3);
+            int Distance(int i)=>Utils.GetHeuristicDistance(origin,At(m,i));
+            RailIntent.Target aim;
+            if(army.Country==DepotBook.Union){
+                int supply=(int)u.SupplyPercentage;
+                var root=new[]{policy.Get("chattanooga").Cell};
+                bool Live(Tile t)=>t!=null&&t.Railroad&&!t.IsBridgeDestroyed&&Passable(t);
+                bool KnownPass(int i){
+                    var t=At(m,i);
+                    return Own(i)&&Live(t)&&
+                        !RailIntent.VisibleEnemy(t.isVisible,()=>t.GroundUnit!=null&&!t.GroundUnit.IsDead&&t.GroundUnit.Country!=army.Country);
+                }
+                var rail=PlayerSettings.Instance.ComplexSupplies&&supply<70?
+                    railway.Connected(root,KnownPass,(a,b)=>true):null;
+                int Gain(int id){
+                    if(rail==null||rail.Count==0)return 0;
+                    var t=At(m,id);
+                    if(t==null||!t.isVisible)return 0;
+                    return AtlantaApproach.TrackGain(railway,root,rail,id,true,Own(id),Live(t),KnownPass);
+                }
+                aim=policy.Federal(u.Name,Own,Threat,Distance,supply,Gain);
+            }else aim=policy.Decide(u.Name,army.Country,Own,Threat,Distance);
             if(aim==null)return;
             var objective=At(m,aim.Cell);
             int now=Utils.GetHeuristicDistance(origin,objective);
