@@ -7,9 +7,48 @@
     "https://www.loc.gov/item/99447330/"
   ],
   "sectors": [
-    {"cell":1362,"key":"Rocky Face","from":"Wooded Ridge","cost":4,"cover":34,"material":"stone","course":"bend","opening":"cheatham","basis":"Existing ridge-crest works north of Mill Creek; Cheatham's formation represents the crest sector rather than exact brigade positions."},
-    {"cell":1296,"key":"Crow Valley","from":"Open Ridge","cost":3,"cover":26,"material":"earth","course":"straight","opening":"stevenson","basis":"Stevenson's connecting line, generalized to the 2,000-yard hex matching the old road crossing and eastern rise."},
-    {"cell":1297,"key":"East Spur","from":"Meadow","cost":2,"cover":22,"material":"earth","course":"return","basis":"Continuation east of the Crow Valley crossing, an approximate sector rather than an exact mapped emplacement."},
-    {"cell":1697,"key":"Dug Gap","from":"Dug Gap","cost":3,"cover":34,"material":"stone","course":"return","basis":"Existing guarded gap, represented as a single fortified sector; no full division is automatically placed in the gap."}
+    {
+      "cell": 1362,
+      "key": "Rocky Face",
+      "from": "Wooded Ridge",
+      "cost": 4,
+      "cover": 34,
+      "material": "stone",
+      "course": "bend",
+      "opening": "cheatham",
+      "basis": "Existing ridge-crest works north of Mill Creek; Cheatham's formation represents the crest sector rather than exact brigade positions."
+    },
+    {
+      "cell": 1296,
+      "key": "Crow Valley",
+      "from": "Open Ridge",
+      "cost": 3,
+      "cover": 26,
+      "material": "earth",
+      "course": "straight",
+      "opening": "stevenson",
+      "basis": "Stevenson's connecting line, generalized to the 2,000-yard hex matching the old road crossing and eastern rise."
+    },
+    {
+      "cell": 1297,
+      "key": "East Spur",
+      "from": "Meadow",
+      "cost": 2,
+      "cover": 22,
+      "material": "earth",
+      "course": "return",
+      "basis": "Approximate sector east of the Crow Valley crossing where the historical marker records artillery on the wooded hill. The corps artillery counter abstracts the sector; this is not a named battery or an exact gun emplacement.",
+      "opening": "hood-guns"
+    },
+    {
+      "cell": 1697,
+      "key": "Dug Gap",
+      "from": "Dug Gap",
+      "cost": 3,
+      "cover": 34,
+      "material": "stone",
+      "course": "return",
+      "basis": "Existing guarded gap, represented as a single fortified sector; no full division is automatically placed in the gap."
+    }
   ]
 }

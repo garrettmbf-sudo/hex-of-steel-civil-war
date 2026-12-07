@@ -319,4 +319,43 @@ foreach(var (tile,percent,loss) in new[]{
 }
 Check(TerrainCover.Loss(20,"GOG Works - Rocky Face",34)>TerrainCover.Loss(20,"GOG Wooded Ridge",24),"works improve native ground cover");
 Check(TerrainCover.Loss(20,"GOG Works - invented",34)==0,"unknown works don't gain cover");
+var observation=new Observation(File.OpenText(args[4]));
+bool LOS(Observation g,int a,int b,int range=2)=>g.CanSee(a/67,a%67,b/67,b%67,range);
+Observation Fixture(params (int i,int height,int screening)[] changes){
+ var rows=Enumerable.Repeat("100|0",8040).ToArray();
+ foreach(var (i,h,s) in changes)rows[i]=h+"|"+s;
+ return new Observation(new StringReader(string.Join("\n",rows)+"\n"));
+}
+int at=20*67+22;
+Check(LOS(Fixture(),at,at+2),"flat ground two hexes");
+Check(!LOS(Fixture(),at,at+2,1),"native gun range still applies");
+Check(!LOS(Fixture(),at,at+3,4),"two-hex field battery limit");
+Check(!LOS(Fixture(),at,at),"no self-targeting");
+Check(!LOS(Fixture(),-1,at),"no projection outside board");
+Check(LOS(Fixture((at+1,100,16)),at,at+1),"adjacent target uses cover, not a hidden intervening hex");
+Check(!LOS(Fixture((at+1,100,16)),at,at+2),"intervening woodland blocks flat exposure");
+Check(!LOS(Fixture((at+1,145,0)),at,at+2),"intervening ridge blocks");
+Check(LOS(Fixture((at,155,0),(at+1,115,16)),at,at+2),"higher battery opens sightline");
+Check(LOS(Fixture((at+1,95,0)),at,at+2),"low plain does not block");
+Check(LOS(Fixture((at+1,145,0)),at,at+67+2),"clear lateral lane remains usable");
+foreach(var(a,b,expected) in new[]{(1022,887,true),(1022,956,false),
+    (1683,1549,true),(1683,1548,false),(1564,1431,true),(1564,1429,false),
+    (1297,1162,true),(1297,1163,true)})
+ Check(LOS(observation,a,b)==expected&&LOS(observation,b,a)==expected,"registered artillery sightline "+a+" -> "+b);
+int clear=0,screened=0,adjacentPairs=0;
+for(int a=0;a<8040;a++){
+ int x=a/67,y=a%67;
+ for(int u=Math.Max(0,x-2);u<=Math.Min(119,x+2);u++)
+ for(int v=Math.Max(0,y-3);v<=Math.Min(66,y+3);v++){
+   int b=u*67+v;if(b<=a)continue;
+   int d=Observation.Distance(x,y,u,v);
+   bool f=LOS(observation,a,b), rev=LOS(observation,b,a);
+   if(d==1){if(!f||!rev)throw new InvalidDataException("adjacent LOS mismatch");adjacentPairs++;}
+   else if(d==2){if(f!=rev)throw new InvalidDataException("asymmetric sightline");if(f)clear++;else screened++;}
+   else if(f||rev)throw new InvalidDataException("out-of-range shot");
+ }
+}
+Check(adjacentPairs==23747,"actual registered neighbor count");
+Check(clear>0&&screened>0,"both blocked and clear shots");
+Console.WriteLine($"PASS: surveyed sightlines, {adjacentPairs} adjacent pairs, {clear} clear and {screened} screened two-hex pairs.");
 Console.WriteLine($"PASS: {n} combined checks including exact economy totals, six stock-debit recovery paths, no duplicate arrivals, and infantry cover arithmetic.");

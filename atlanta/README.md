@@ -1,10 +1,10 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Stage 9: Dalton defensive line.** [Download 0.6.1](dist/Atlanta%201864%20-%20Dalton%20Line%200.6.1.zip) · [Opening defenses and sources](native/DALTON-0.6.1.md) · [Terrain changes and sources](native/TERRAIN-0.6.md) · [Economy and reinforcement audit](native/AUDIT-0.5.2.md) · [Campaign result and deadline fix](arrivals/CAMPAIGN-RETURN.md) · [Operations and AI notes](arrivals/OPERATIONS.md) · [Rail supply and eastern route](arrivals/RAIL-SUPPLY.md) · [Reinforcement rules and provenance](arrivals/README.md) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios with conditional arrivals, rail-fed depots, optional AI objectives and a final campaign return, not a finished or balanced campaign. The map survey below remains the geographic reference.
+**Stage 10: cavalry and artillery observation.** [Download 0.6.2](dist/Atlanta%201864%20-%20Eyes%20and%20Guns%200.6.2.zip) · [Mounted roles and sightline rules](native/OBSERVATION-0.6.2.md) · [Opening defenses and sources](native/DALTON-0.6.1.md) · [Terrain changes and sources](native/TERRAIN-0.6.md) · [Economy and reinforcement audit](native/AUDIT-0.5.2.md) · [Campaign result and deadline fix](arrivals/CAMPAIGN-RETURN.md) · [Operations and AI notes](arrivals/OPERATIONS.md) · [Rail supply and eastern route](arrivals/RAIL-SUPPLY.md) · [Reinforcement rules and provenance](arrivals/README.md) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios with conditional arrivals, rail-fed depots, optional AI objectives and a final campaign return, not a finished or balanced campaign. The map survey below remains the geographic reference.
 
 ## Optional counter and terrain packs
 
-[Command and formation counters](counters/README.md): 43 matching chits with archival headquarters portraits and optional upright rendering. They are included in the 0.6.1 download.
+[Command and formation counters](counters/README.md): 43 matching chits with archival headquarters portraits and optional upright rendering. They are included in the 0.6.2 download.
 
 [Painted Ground add-on](ground/README.md): continuous terrain built for the installed Atlanta scenarios. The art add-on does not change movement or saved state; the native terrain inspector shows the effective rules.
 

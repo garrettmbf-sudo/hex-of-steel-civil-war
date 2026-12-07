@@ -78,6 +78,12 @@ Verify(seam?.ReturnType==tileGO&&ai.GetField("_goingForRepair",ins)?.FieldType==
     "Stock goal seam or preservation fields changed");
 Verify(unitGO.GetField("listOfpotentialTiles",ins)?.FieldType.GetGenericArguments().Single()==tileGO,
     "Native legal-move list no longer matches");
+Verify(unitType.GetMethod("CanAttackUnit",ins,null,new[]{unitGO,typeof(bool),typeof(bool)},null)?.ReturnType==typeof(bool)&&
+       unitGO.GetMethod("AttackUnit",ins,null,new[]{unitGO,typeof(bool),typeof(bool),typeof(bool)},null)?.ReturnType==typeof(void)&&
+       unitGO.GetMethod("CR_SupportAttackedUnit",ins,null,new[]{unitGO},null)?.ReturnType==typeof(IEnumerator)&&
+       unitGO.GetMethod("ShowPotentialTargets",ins,null,Type.EmptyTypes,null)?.ReturnType==typeof(void)&&
+       ai.GetMethod("CanDealDamage",ins,null,new[]{unitGO},null)?.ReturnType==typeof(bool),
+       "Native fire, preview, support and AI artillery contract changed");
 Console.WriteLine("PASS: pinned SDK has expected AI goal seam, stock legal-move list and all three preservation flags.");
 
 var expectedTerrain=new Dictionary<string,(string kind,int mp,int cover)>{
@@ -243,10 +249,13 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
    Set(u,"CustomName",name.Split(" [")[0].Replace("GOG ",""));Set(u,"ForcedCustomName",true);
    Set(u,"CurrHP",Get(u,"MaxHP"));Set(u,"CurrMP",Get(u,"MaxMP"));Set(u,"CurrAmmo",Get(u,"MaxAmmo"));
    Set(u,"CurrAutonomy",Get(u,"MaxAutonomy"));Set(u,"ActionPoints",2);Set(u,"Morale",100);
+   if(type=="Cavalry")Verify(B(u,"IsCavalry")&&B(u,"IsRecon")==name.EndsWith("[stoneman]")&&
+       I(u,"Visibility")== (name.EndsWith("[stoneman]")?4:3), "cavalry reconnaissance and screen role "+name);
+   if(type=="Artillery")Verify(I(u,"Visibility")==1&&I(u,"Range")==2&&B(u,"MoveOrAttack"),"battery range and observation profile");
    Verify(!(bool)unitType.GetMethod("CanMoveOnRivers",ins).Invoke(u,null),"ordinary troops cross water");
    // Prepared ground has its own tile-cover profile. Do not add a
    // second free unit-entrenchment bonus at deployment.
-   if(JB(c,"Works"))Verify(type=="Infantry"&&side=="cs"&&I(u,"EntrenchmentLevel")==0,"Invalid works garrison");
+   if(JB(c,"Works"))Verify((type=="Infantry"||type=="Artillery")&&side=="cs"&&I(u,"EntrenchmentLevel")==0,"Invalid works garrison");
    if(N(r,"Round")>1){
     var e=RuntimeHelpers.GetUninitializedObject(T("Event"));
     Set(e,"ID",events.Count+1);Set(e,"Group","None");Set(e,"Chance",100);Set(e,"CheckDate",d);Set(e,"DontCheckBeforeDate",d);
@@ -298,11 +307,30 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  using var stream=File.Create(Path.Combine(mod,"Maps",title+".sav"));
  using var zip=new DeflateStream(stream,CompressionLevel.Optimal);
  new BinaryFormatter().Serialize(zip,g);
+ var mounted=unitType.GetMethod("CanApplyZoneOfControl",ins,null,new[]{unitType},null);
+ Verify(mounted!=null&&B(options,"zoneOfControlON"),"stock screen contract disabled");
+ foreach(var (who,side,screen) in new[]{("mccook","us",true),("stoneman","us",false),("wheeler","cs",true)}){
+     var unit=((IEnumerable)Get(sideMap[side],"ListOfUnits")).Cast<object>()
+       .Single(u=>((string)Get(u,"Name")).EndsWith("["+who+"]"));
+     string enemySide=side=="us"?"cs":"us";
+     var target=((IEnumerable)Get(sideMap[enemySide],"ListOfUnits")).Cast<object>()
+       .First(u=>(string)Get(u,"Type")=="Infantry"&&!B(u,"IsCommander")&&!B(u,"IsCavalry"));
+     Set(unit,"OwnerPlayer",sideMap[side]);Set(target,"OwnerPlayer",sideMap[enemySide]);
+     Verify((bool)mounted.Invoke(unit,new[]{target})==screen,"native zone of control "+who);
+     var ammo=Get(unit,"CurrAmmo");var hp=Get(unit,"CurrHP");
+     Set(unit,"CurrAmmo",0);
+     Verify(!(bool)mounted.Invoke(unit,new[]{target}),"unarmed troops screened "+who);
+     Set(unit,"CurrAmmo",ammo);Set(unit,"CurrHP",3);
+     Verify(!(bool)mounted.Invoke(unit,new[]{target}),"depleted cavalry screened "+who);
+     Set(unit,"CurrHP",hp);Set(unit,"OwnerPlayer",null);Set(target,"OwnerPlayer",null);
+ }
+ Console.WriteLine("PASS: native cavalry screening tested against hostile infantry, including ammunition and strength limits.");
  Verify(terrainCounts.Count==12&&forts==4,"12 mapped terrain profiles and four works");
  Verify(!JB(cells["2097"],"Works")&&!JB(cells["1429"],"Works"),"detour and main pass not given new works tiles");
  var initial=stage.GetProperty("Units").EnumerateArray().Where(u=>N(u,"Round")==1).ToArray();
  Verify(initial.Single(u=>J(u,"Name").EndsWith("[cheatham]")).GetProperty("Pos").GetString()=="1362","Cheatham starts on the ridge");
  Verify(initial.Single(u=>J(u,"Name").EndsWith("[stevenson]")).GetProperty("Pos").GetString()=="1296","Stevenson starts in Crow Valley");
+ Verify(J(initial.Single(u=>J(u,"Name").EndsWith("[hood-guns]")),"Pos")=="1297","Hood guns on the registered east spur");
  Verify(!initial.Any(u=>J(u,"Pos")=="1697"),"Dug Gap not given free division");
  foreach(int id in new[]{1296,1297,1362,1697})
      Verify(File.Exists(Path.Combine(mod,"Landscape","Works",id+".png")),"Missing Painted Ground works plate");

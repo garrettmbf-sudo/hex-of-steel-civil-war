@@ -10,6 +10,7 @@
     <Reference Include="UnityEngine.CoreModule" HintPath="$(HosSdkReferences)/UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(HosSdkReferences)/UnityEngine.ImageConversionModule.dll" Private="false" />
     <EmbeddedResource Include="arrivals.txt" LogicalName="GatesOfGeorgia.Arrivals" />
+    <EmbeddedResource Include="observation.txt" LogicalName="GatesOfGeorgia.Observation" />
     <EmbeddedResource Include="depots.txt" LogicalName="GatesOfGeorgia.Depots" />
     <EmbeddedResource Include="ai-waypoints.txt" LogicalName="GatesOfGeorgia.Waypoints" />
   </ItemGroup>
