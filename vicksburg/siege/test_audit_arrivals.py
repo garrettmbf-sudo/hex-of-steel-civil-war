@@ -2,9 +2,14 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 
 SCRIPT = Path(__file__).with_name("audit-arrivals.py")
@@ -56,6 +61,60 @@ class ArrivalRouteTests(unittest.TestCase):
         Path(self.schedule.name).write_text("\n".join(rows) + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "other army"):
             AUDIT.audit_schedule(Path(self.schedule.name), self.graph, self.city)
+
+
+class NativePackageTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.root = SCRIPT.parents[2]
+        self.full = self.root / "vicksburg/dist/Vicksburg 1863 - Native Mod 0.5.zip"
+
+    def test_package_checks_both_native_campaigns(self) -> None:
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--full-zip", str(self.full)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["nativeArrivalEventsChecked"], 54)
+
+    def test_packages_with_different_siege_dlls_fail(self) -> None:
+        patch = self.root / "vicksburg/dist/Vicksburg 0.5 - Reinforcement Roads Update.zip"
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp) / "changed.zip"
+            with ZipFile(patch) as source, ZipFile(changed, "w") as target:
+                for item in source.infolist():
+                    payload = source.read(item)
+                    if item.filename == AUDIT.MOD_DLL:
+                        # Keep the MZ signature and valid ZIP CRC, change only the payload.
+                        payload += b"x"
+                    target.writestr(item, payload)
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--full-zip", str(self.full), "--patch-zip", str(changed)],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("full mod and update packages contain different siege DLLs", result.stderr)
+
+    def test_valid_but_wrong_arrival_day_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for relative in ("vicksburg/siege/Siege/arrivals.txt",
+                             "vicksburg/siege/Siege/corridors.txt", "vicksburg/Verification.json"):
+                destination = root / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(self.root / relative, destination)
+            manifest = root / "vicksburg/siege/Siege/arrivals.txt"
+            rows = manifest.read_text().splitlines()
+            row = rows[0].split("|")
+            name = row[0]
+            row[3] = str(int(row[3]) + 1)
+            rows[0] = "|".join(row)
+            manifest.write_text("\n".join(rows) + "\n")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--root", str(root), "--full-zip", str(self.full)],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("native arrival differs for " + name, result.stderr)
 
 
 if __name__ == "__main__":

@@ -20,9 +20,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install pinned native save reader
+        run: python -m pip install --require-hashes --only-binary=:all: -r vicksburg/siege/audit-requirements.txt
       - name: Check Python syntax
         run: python -m py_compile vicksburg/siege/audit-arrivals.py vicksburg/siege/test_audit_arrivals.py
       - name: Run arrival regression tests
         run: python -m unittest discover -s vicksburg/siege -p 'test_*.py' -v
-      - name: Audit Vicksburg 0.5 sources and update package
-        run: python vicksburg/siege/audit-arrivals.py
+      - name: Audit native campaigns and both shipping archives
+        run: >-
+          python vicksburg/siege/audit-arrivals.py
+          --full-zip "vicksburg/dist/Vicksburg 1863 - Native Mod 0.5.zip"
+          --patch-zip "vicksburg/dist/Vicksburg 0.5 - Reinforcement Roads Update.zip"

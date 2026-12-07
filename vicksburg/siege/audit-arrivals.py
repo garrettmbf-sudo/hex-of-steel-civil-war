@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
+import zlib
 from collections import deque
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
@@ -15,6 +17,8 @@ CONFEDERATE = {1956, 357, 3553}
 CITY_ID = 1702
 BOARD_SIZE = 63 * 73
 MOD_DLL = "ANA-Vicksburg/Libraries/Ana.VicksSiege.dll"
+FULL_DLL = "Optional-Harmony/Libraries/Ana.VicksSiege.dll"
+COUNTRIES = {"us": "ANA Union", "cs": "ANA Confederacy"}
 PATCH_FILES = {
     MOD_DLL,
     "ARRIVALS.md",
@@ -105,8 +109,90 @@ def audit_verification(path: Path) -> int:
                 f"wrong map or arrival count in {name}")
         require(row["roads"] == 397 and row["railEdges"] == 61,
                 f"route counts changed in {name}")
-        require(len(row["sha256"]) == 64, f"invalid save digest in {name}")
+        require(re.fullmatch(r"[a-f0-9]{64}", row["sha256"]) is not None, f"invalid save digest in {name}")
     return len(campaigns)
+
+
+def native_field(record: dict, name: str):
+    return record.get(f"<{name}>k__BackingField", record.get(name))
+
+
+def read_native_save(blob: bytes) -> dict:
+    # Parse the NRBF data; never instantiate .NET objects from the save.
+    import nrbf
+
+    original = nrbf._unwrap_collection
+
+    def unwrap(record):
+        # Tile-keyed dictionaries cannot become Python dicts (keys are records).
+        if record.get("__class__", "").startswith("System.Collections.Generic.Dictionary`2"):
+            pairs = record.get("KeyValuePairs", [])
+            if any(isinstance(pair.get("key"), dict) for pair in pairs if isinstance(pair, dict)):
+                return pairs
+        return original(record)
+
+    nrbf._unwrap_collection = unwrap
+    try:
+        return nrbf.loads(zlib.decompress(blob, -15))
+    finally:
+        nrbf._unwrap_collection = original
+
+
+def audit_native_campaigns(
+    full_path: Path, schedule: Path, verification: Path, patch: dict | None,
+) -> int:
+    expected = {
+        name: (COUNTRIES[side], int(due), int(origin))
+        for name, side, origin, due, _ in
+        (line.split("|") for line in schedule.read_text(encoding="utf-8").splitlines() if line)
+    }
+    hashes = json.loads(verification.read_text(encoding="utf-8"))
+    total = 0
+    f = native_field
+    with ZipFile(full_path) as package:
+        require(package.testzip() is None, "full mod archive CRC check failed")
+        if patch is not None:
+            require(hashlib.sha256(package.read(FULL_DLL)).hexdigest() == patch["dllSha256"],
+                    "full mod and update packages contain different siege DLLs")
+        for side in ("Union", "Confederacy"):
+            title = "ANA - Vicksburg 1863 - Campaign - " + (
+                "Union" if side == "Union" else "Confederate"
+            )
+            entry = f"ANA-Vicksburg/Maps/{title}.sav"
+            require(package.namelist().count(entry) == 1, f"{title}: missing or duplicate campaign")
+            blob = package.read(entry)
+            require(hashlib.sha256(blob).hexdigest() == hashes[title]["sha256"],
+                    f"{title}: save digest does not match Verification.json")
+            raw = read_native_save(blob)
+            board = raw["map"]
+            require(f(board, "ScenarioName") == title, f"{title}: native title mismatch")
+            require((f(board, "SizeX"), f(board, "SizeY")) == (63, 73),
+                    f"{title}: native map dimensions changed")
+            humans = [f(player, "Country") for player in raw["listOfPlayers"]
+                      if not f(player, "IsComputer")]
+            require(humans == ["ANA " + side], f"{title}: wrong selectable side")
+            seen = set()
+            for event in f(board, "Events"):
+                actions = f(event, "EventActions")
+                require(len(actions) == 1, f"{title}: expected one action per arrival")
+                action = actions[0]
+                name = f(action, "UnitName")
+                require(name in expected and name not in seen,
+                        f"{title}: foreign or duplicate native arrival: {name}")
+                x, y = f(action, "PosX"), f(action, "PosY")
+                require(0 <= x < 63 and 0 <= y < 73, f"{title}: out-of-bounds arrival: {name}")
+                actual = (f(action, "UnitCountry"), f(event, "CheckTurnCount"), x * 73 + y)
+                require(actual == expected[name],
+                        f"{title}: native arrival differs for {name}: "
+                        f"country, round, hex {actual!r}; expected {expected[name]!r}")
+                require((f(event, "ExecutionsLeft"), f(event, "MaxExecutions"), f(event, "Chance"))
+                        == (1, 1, 100), f"{title}: {name} is not a guaranteed one-shot arrival")
+                require(f(f(action, "Unit"), "Name") == name,
+                        f"{title}: arrival action and unit name disagree for {name}")
+                seen.add(name)
+            require(seen == expected.keys(), f"{title}: missing arrivals: {sorted(expected.keys() - seen)}")
+            total += len(seen)
+    return total
 
 
 def audit_patch(root: Path, patch_path: Path) -> dict[str, object]:
@@ -138,6 +224,8 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=ROOT, help="repository root")
     parser.add_argument("--patch-zip", type=Path,
                         help="optional 0.5 update archive to validate")
+    parser.add_argument("--full-zip", type=Path,
+                        help="validate actual native events in both packaged campaign saves")
     args = parser.parse_args()
     root = args.root.resolve()
     city, depots, graph, edge_count = graph_from(root / "vicksburg/siege/Siege/corridors.txt")
@@ -163,6 +251,11 @@ def main() -> None:
         "arrivals": {"total": 27, **side_counts},
         "campaignSavesChecked": verified_campaigns,
     }
+    if args.full_zip:
+        result["nativeArrivalEventsChecked"] = audit_native_campaigns(
+            args.full_zip.resolve(), root / "vicksburg/siege/Siege/arrivals.txt",
+            root / "vicksburg/Verification.json", package,
+        )
     if package:
         result["updatePackage"] = package
     print(json.dumps(result, indent=2))
@@ -170,4 +263,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
