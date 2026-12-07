@@ -67,10 +67,11 @@ def reachable(graph: dict[int, set[int]], start: int, closed: set[int] | None = 
     return seen
 
 
-def audit_schedule(path: Path, graph: dict[int, set[int]]) -> dict[str, int]:
+def audit_schedule(path: Path, graph: dict[int, set[int]], city: int) -> dict[str, int]:
     rows = [line.split("|") for line in path.read_text(encoding="utf-8").splitlines() if line]
     require(len(rows) == 27, f"expected 27 arrival records, found {len(rows)}")
     require(all(len(row) == 5 for row in rows), "malformed arrival record")
+    city_reachable = reachable(graph, city)
     names: set[str] = set()
     sides = {"us": UNION, "cs": CONFEDERATE}
     for row in rows:
@@ -86,6 +87,8 @@ def audit_schedule(path: Path, graph: dict[int, set[int]]) -> dict[str, int]:
                 f"{name} has an entry belonging to the other army")
         require(all(candidate in graph for candidate in candidates),
                 f"{name} references an entry outside the authored corridor graph")
+        require(all(candidate in city_reachable for candidate in candidates),
+                f"{name} has a landing or muster point without a road path to Vicksburg")
         require(all(graph[candidate] for candidate in candidates),
                 f"{name} has a disconnected entry point")
     counts = {side: sum(row[1] == side for row in rows) for side in sides}
@@ -145,7 +148,7 @@ def main() -> None:
     require(len(exits) == 3, f"expected three registered city exits, found {len(exits)}")
     require(not depots & reachable(graph, city, exits),
             "closing all registered city exits did not isolate the rear depots")
-    side_counts = audit_schedule(root / "vicksburg/siege/Siege/arrivals.txt", graph)
+    side_counts = audit_schedule(root / "vicksburg/siege/Siege/arrivals.txt", graph, city)
     verified_campaigns = audit_verification(root / "vicksburg/Verification.json")
     package = None
     if args.patch_zip:
