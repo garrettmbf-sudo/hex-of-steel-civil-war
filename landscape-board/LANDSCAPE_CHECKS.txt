@@ -1,2 +1,0 @@
-PASS: exact SDK renderer hook and scenario scope; verified 1050 staggered art centers, overlap, and input hash.
-PASS: the installation leaves both existing native saves untouched. Runtime Harmony installation/rendering not exercised.
