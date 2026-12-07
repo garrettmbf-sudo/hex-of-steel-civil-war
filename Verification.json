@@ -14,6 +14,14 @@
       "openingHeadquarters": 22,
       "arrivalEvents": 19,
       "objectives": 11,
+      "deadline": {
+        "rounds": 18,
+        "unionHeld": "Rossville road",
+        "nativeCoordinate": [
+          2,
+          9
+        ]
+      },
       "bridgeTiles": 4,
       "nativeTileGraphicsKeys": [
         "ANA Bridge",
@@ -39,7 +47,7 @@
       ],
       "highGroundHexes": 123,
       "woodedRoadHexes": 50,
-      "sha256": "1a04ed53a3764979aebd220cac18f93176240d91f5b3a84a3aa8cc1f58ea7fdc"
+      "sha256": "5066c09d49dbdd7a71705b82d8baffad085082f3fe33272c4582e4740c1e19c9"
     },
     "ANA - Chickamauga 1863 - Union.sav": {
       "humanFaction": "ANA Union",
@@ -49,6 +57,14 @@
       "openingHeadquarters": 22,
       "arrivalEvents": 19,
       "objectives": 11,
+      "deadline": {
+        "rounds": 18,
+        "unionHeld": "Rossville road",
+        "nativeCoordinate": [
+          2,
+          9
+        ]
+      },
       "bridgeTiles": 4,
       "nativeTileGraphicsKeys": [
         "ANA Bridge",
@@ -74,7 +90,7 @@
       ],
       "highGroundHexes": 123,
       "woodedRoadHexes": 50,
-      "sha256": "e5298f150c35029505dd5beb4af99c4fa6d26ab477e0133d80b75c3db4997cbc"
+      "sha256": "e3bdc05b57ef4b2ec626677581851e95303b3ab31dccd0cfaed9c14444df7499"
     }
   },
   "uncoveredSourceRiverEdges": [],

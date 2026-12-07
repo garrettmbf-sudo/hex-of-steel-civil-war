@@ -56,6 +56,7 @@ int N(JsonElement e,string k)=>e.GetProperty(k).GetInt32();
 var cells=data.GetProperty("Cells").EnumerateArray().ToDictionary(e=>J(e,"id"));
 var dims=(N(data,"Columns"),N(data,"Rows"));
 var required=new HashSet<string>{"Rossville road","Snodgrass Hill","Ringgold road entry","Jay’s Mill"};
+const string corridor="Rossville road";
 var day=new DateTime(1863,9,19);
 const string blue="ANA Union", gray="ANA Confederacy";
 const string union="Army of the Cumberland", confed="Army of Tennessee";
@@ -76,9 +77,11 @@ foreach(var human in new[]{blue,gray}) {
     foreach(var k in new[]{"fogOfWarON","zoneOfControlON","moraleON","prototypesDisabled"})Set(options,k,true);
     Set(map,"SizeX",dims.Item1);Set(map,"SizeY",dims.Item2);Set(map,"Date",day);
     Set(map,"ScenarioName",title);Set(map,"FileName",title);
-    Set(map,"ScenarioDescription","September 1863. Brigade-scale conversion preview. The Union must hold its roads north while contesting the Confederate approaches. The Confederates must break through toward Rossville while protecting their own approaches. Turns are abstract, not clock hours.");
-    Set(map,"ScenarioVictoryText","The army has secured the principal positions.");
-    Set(map,"ScenarioDefeatText","The army has failed to secure the principal positions.");
+    Set(map,"ScenarioDescription",human==blue
+        ?"ARMY OF THE CUMBERLAND\nKeep Rossville Road open through round 18. Snodgrass Hill guards the approach; Kelly Field and the crossings shape the battle, but do not replace the road objective. The Confederates move first. The rounds are abstract, not clock hours."
+        :"ARMY OF TENNESSEE\nTake Rossville Road and hold it at the close of round 18. The approaches through Kelly Field and Snodgrass Hill leave more than one way north. Guard the crossings and your own roads. The rounds are abstract, not clock hours.");
+    Set(map,"ScenarioVictoryText",human==blue?"The army kept its road to Rossville open.":"The army cut the Union road to Rossville.");
+    Set(map,"ScenarioDefeatText",human==blue?"The army lost its road to Rossville.":"The Union kept its road to Rossville open.");
     Set(map,"NumberOfTurnsToWin",18);
     foreach(var k in new[]{"DisablePurchases","DisableResearch","DisableUpkeep","DisableWeather","DisableManpower"})Set(map,k,true);
     Set(map,"DamageToWinFaction","Both");Set(map,"TilesToBombFaction","Both");
@@ -86,6 +89,7 @@ foreach(var human in new[]{blue,gray}) {
     Set(map,"BaseWeatherPredictionAccuracy",100);Set(map,"MaxTurnsPrediction",8);Set(map,"DailyWeatherPredictionAccuracyLoss",10);
     Set(map,"WeatherSeed",18630919);Set(map,"OverlayOpacity",1f);
     foreach(var k in new[]{"listOfVPThatNeedsToBeHeld","listOfUnitsThatNeedToBeKilled","generatedRailroadPairs","Notifications"})Collection(map,k);
+    var held=(IDictionary)Get(map,"listOfVPThatNeedsToBeHeld");
     var events=(IList)Collection(map,"Events");
     var grid=Array.CreateInstance(T("Tile"),dims.Item1,dims.Item2);Set(map,"TilesTable",grid);
     foreach(var country in new[]{gray,blue}) {
@@ -121,11 +125,49 @@ foreach(var human in new[]{blue,gray}) {
             Set(t,"CityName",name.GetString());Set(t,"IsVictoryPoint",true);
             Set(t,"PrimaryObjective",required.Contains(name.GetString()));
             Set(t,"SecondaryObjective",!required.Contains(name.GetString()));
+            if(name.GetString()==corridor){
+                if(J(c,"Owner")!=blue || stock=="River")
+                    throw new InvalidDataException("Rossville must start on the Union bank.");
+                held.Add(t,"Allies");
+            }
         }
         grid.SetValue(t,x,y);
     }
     T("GameData").GetField("_instance",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,g);
     T("Utils").GetMethod("GetAllTilesNeighbours",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,Array.Empty<object>());
+    if(held.Count!=1)throw new InvalidDataException("Native turn limit needs exactly one held objective.");
+    var objective=held.Keys.Cast<object>().Single();
+    int ox=V(objective,"PosX"),oy=V(objective,"PosY");
+    if(!ReferenceEquals(objective,grid.GetValue(ox,oy)))throw new InvalidDataException("Held objective does not refer to the board hex.");
+    Console.WriteLine($"Native deadline: 18 rounds; Union-held {corridor} at {ox},{oy}.");
+    // Evaluate the exact SDK deadline gates using the actual generated Tile key.
+    // Both sides have completed round 18 when the first player (Axis) resumes on round 19.
+    var tm=T("TurnManager");
+    var first=sides.Cast<object>().Single(p=>B(p,"IsPlayingFirst"));
+    var player=sides.Cast<object>().Single(p=>!B(p,"IsComputer"));
+    var blueSide=sides.Cast<object>().Single(p=>(string)Get(p,"Country")==blue);
+    tm.GetField("humanPlayer").SetValue(null,player);
+    tm.GetField("currPlayer").SetValue(null,first);
+    var mapLogic=T("MapGO");
+    string Stock(string method)=>mapLogic.GetMethod(method).Invoke(null,null).ToString();
+    var ownerField=objective.GetType().GetField("ownerPlayer",ins);
+    try {
+        Set(map,"turnCount",18);ownerField.SetValue(objective,blueSide);
+        if(Stock("HasReachedTurnLimit")!="ONGOING" || Stock("CheckEndOfScenarioHoldingVPs")!="ONGOING")
+            throw new InvalidDataException("Deadline ended prematurely.");
+        Set(map,"turnCount",19);
+        if(Stock("HasReachedTurnLimit")!="TURN_LIMIT_REACHED" ||
+           Stock("CheckEndOfScenarioHoldingVPs")!=(human==blue?"VICTORY":"DEFEAT"))
+            throw new InvalidDataException("Incorrect Union-held outcome.");
+        ownerField.SetValue(objective,first);
+        if(Stock("CheckEndOfScenarioHoldingVPs")!=(human==gray?"VICTORY":"DEFEAT"))
+            throw new InvalidDataException("Incorrect Confederate-held outcome.");
+        Console.WriteLine("PASS: stock SDK: playable through round 18; both Rossville ownership outcomes at round rollover.");
+    } finally {
+        Set(map,"turnCount",0);ownerField.SetValue(objective,null);
+        tm.GetField("humanPlayer").SetValue(null,null);tm.GetField("currPlayer").SetValue(null,null);
+    }
+
     var nativeCells=cells.Values.ToDictionary(c=>grid.GetValue(N(c,"X"),N(c,"Y")));
     int totalEdges=0,wrongEdges=0;
     foreach(var c in cells.Values){

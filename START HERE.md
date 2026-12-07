@@ -1,8 +1,9 @@
-# A Nation Asunder · Chickamauga Survey 0.5.0
+# A Nation Asunder · Chickamauga Field Desk 0.6
 
-1. With Hex of Steel closed, back up/remove the old `A-Nation-Asunder` copy and install the complete new folder in the game's local MODS directory. Don't overwrite a live game save.
-2. Enable just this Civil War mod. For the first run, do not copy in the optional Harmony libraries.
-3. Start **ANA - Chickamauga 1863 - Confederate** or **Union** from custom scenarios. If the menu needs to re-register them, open the matching native map in Scenario Editor and save it as a local scenario.
-4. First verify the terrain on the board. Then compare a move on the LaFayette Road with adjoining woodland, try one named bridge and an adjacent unbridged creek hex, and confirm end-of-turn behavior in a fresh game without changing who controls either side.
+1. Exit Hex of Steel. Back up the old mod and install the new enclosing `A-Nation-Asunder` folder in the local MODS directory. Keep existing game saves separate.
+2. For the **new interface**, enable HarmonyCore and copy **only** `Optional-Harmony/Libraries/Ana.FieldDesk.dll` into `A-Nation-Asunder/Libraries/`. Leave other rules DLLs out for the first pass. The latter folder may need to be created.
+3. Start a **fresh** `ANA - Chickamauga 1863 - Union` or `Confederate` from custom scenarios, not an old save. Check Player.log for “ANA Field Desk: battlefield toolbar and inspection-panel art enabled.”
+4. Inspect infantry, a battery, Wilder’s brigade, and an HQ. Check the toolbar, hover card, extra stats, unit history and Field Orders. The infantry should not show an anti-air statistic there. Save/reload, then verify that both sides finish round 18 and the game judges control of Rossville Road.
+5. If the UI fails to load, remove only Ana.FieldDesk.dll and restart. The same two native maps can be played from the unpatched interface, including the new timed objective.
 
-The SDK and file audit passed; this exact build has not yet been verified in the game client. The JPGs show build artifacts, not client screenshots. `README.md` has sources and limitations.
+The package’s art plate is a preview of included assets, not a Steam screenshot. SDK tests are not a native-client playthrough. See README.md for what was changed and what is not converted.

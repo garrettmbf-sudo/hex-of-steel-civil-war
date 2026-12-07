@@ -88,3 +88,27 @@ if(args.Length>3) {
  Assert(Command(assigned,near)&&!Command(assigned,far)&&!Command(dead,near)&&!Command(others,near)&&!Command(wrongOwner,near),"Branch-specific command");
  Console.WriteLine("PASS: scoped Field Rules assembly; assigned living nearby HQ only (SDK radius), bounded march exertion, and no new supply eligibility conferred by the depot rule.");
 }
+
+if(args.Length>4) {
+ var deskAsm=Assembly.LoadFrom(args[4]);var desk=deskAsm.GetType("FieldDeskMod",true);
+ object Call(string name,params object[] a)=>desk.GetMethod(name).Invoke(null,a);
+ void Require(bool pass,string failure){if(!pass)throw new Exception(failure);}
+ Require((bool)Call("InScope","ANA - Chickamauga 1863 - Confederate")&&(bool)Call("InScope","ANA - Chickamauga 1863 - Union")&&
+    !(bool)Call("InScope","Europe 1939")&&!(bool)Call("InScope","ANA - Chickamauga 1863 - Other"),"Field Desk scope");
+ foreach(var player in new[]{"Allies","Axis"})foreach(var held in new[]{"Allies","Axis"}){
+   Require((string)Call("FieldResult",18,18,player,held)=="STOCK","Early deadline");
+   Require((string)Call("FieldResult",19,18,player,held)==(player==held?"VICTORY":"DEFEAT"),"Incorrect deadline victor");
+ }
+ Require((string)Call("FieldResult",19,18,"Allies","Neutral")=="STOCK","Unknown faction should defer");
+ Require((string)Call("BranchGlyph",true,false,false,false)=="staff"&&(string)Call("BranchGlyph",false,true,false,true)=="artillery"&&
+         (string)Call("BranchGlyph",false,false,false,true)=="mounted"&&(string)Call("BranchGlyph",false,false,false,false)=="infantry","Branch icon priority");
+ var glyphs=new[]{"strength","march","ammo","wagon","works","supply","scout","range","infantry","mounted","artillery","staff","return","orders","rank1","rank2","rank3","rank4","rank5"};
+ Require(glyphs.All(n=>deskAsm.GetManifestResourceNames().Contains("FieldDesk."+n+".png")),"Missing icon resource");
+ var uiFlags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+ foreach(var (type,method,parameters) in new[]{("UIManager","Start",Type.EmptyTypes),("UIManager","Update",Type.EmptyTypes),
+  ("SelectedUnitUI","RefreshInfos",Type.EmptyTypes),("HoverUnitUI","Show",new[]{dll.GetType("UnitGO",true)}),
+  ("SelectedUnitExtraStatsUI","RefreshInfos",Type.EmptyTypes),("UnitStatsPanelUI","Open",new[]{dll.GetType("UnitGO",true)})})
+    Require(dll.GetType(type,true).GetMethod(method,uiFlags,null,parameters,null)?.ReturnType==typeof(void),"Missing interface hook "+type+"."+method);
+ Require(dll.GetType("MapGO",true).GetMethod("CheckEndOfScenarioHoldingVPs",flags)?.ReturnType==dll.GetType("GameStates",true),"Missing native deadline hook");
+ Console.WriteLine("PASS: Field Desk scoped to two scenarios; 19 embedded art glyphs; six SDK UI hooks and native deadline hook; correct winners regardless of active side.");
+}

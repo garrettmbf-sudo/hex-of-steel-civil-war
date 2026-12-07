@@ -10,6 +10,15 @@ cells={x['id']:x for x in plan['Cells']}
 units={x['Unit']:x for x in plan['Units']}
 tiles={r['Name']:r for r in csv.DictReader((root/'A-Nation-Asunder/CSV/Tiles.csv').open())}
 assert all((root/'A-Nation-Asunder/Graphics/Tiles/Summer'/f'{x}.png').exists() for x in tiles)
+# nrbf 0.1.2 only unwraps dictionaries with hashable scalar keys.
+# Keep the engine's Tile-keyed objective table as explicit key/value pairs.
+_unwrap=nrbf._unwrap_collection
+def _read_collection(d):
+ if d.get('__class__','').startswith('System.Collections.Generic.Dictionary`2') and any(
+  isinstance(p.get('key'),dict) for p in (d.get('KeyValuePairs') or []) if isinstance(p,dict)):
+  return d['KeyValuePairs']
+ return _unwrap(d)
+nrbf._unwrap_collection=_read_collection
 bridgecount=len(plan['BridgeTiles'])
 assert len(set(plan['BridgeTiles'].values()))==3
 for path in plan['RoadChains'].values():
@@ -28,6 +37,11 @@ for f in sorted((root/'A-Nation-Asunder/Maps').glob('*.sav')):
  d=nrbf.loads(raw);m=d['map'];g=get(m,'TilesTable');w=get(m,'SizeX');h=get(m,'SizeY')
  assert (w,h,len(g))==(plan['Columns'],plan['Rows'],w*h)
  assert get(m,'Date')==expect_date and get(m,'NumberOfTurnsToWin')==18 and get(m,'DisablePurchases')
+ [hold]=m['listOfVPThatNeedsToBeHeld']
+ target=hold['key']; [rc]=[c for c in cells.values() if c.get('Label')=='Rossville road']; ox,oy=rc['X'],rc['Y']
+ assert hold['value']=='Allies' and get(target,'CityName')=='Rossville road'
+ assert 0<=ox<w and 0<=oy<h and target==g[ox*h+oy]
+ assert get(g[ox*h+oy],'OwnerName')=='Army of the Cumberland' and get(g[ox*h+oy],'PrimaryObjective')
  teams=d['listOfPlayers'];assert len(teams)==2
  humans=[p for p in teams if not get(p,'IsComputer')];assert len(humans)==1
  assert get(humans[0],'Country')==('ANA Union' if f.stem.endswith('Union') else 'ANA Confederacy')
@@ -69,7 +83,7 @@ for f in sorted((root/'A-Nation-Asunder/Maps').glob('*.sav')):
   assert get(g[c['X']*h+c['Y']],'GroundUnit') is None
   queued_ids.add(get(u,'ID'))
  assert len(queued_ids)==19 and not (board_ids&queued_ids)
- results[f.name]={'humanFaction':get(humans[0],'Country'),'sourceHexes':len(cells),'nativeTiles':len(g),'openingBrigadesAndBatteries':56,'openingHeadquarters':22,'arrivalEvents':19,'objectives':11,'bridgeTiles':bridgecount,'nativeTileGraphicsKeys':sorted(tiles),'majorObjectivesAtOpening':dict(majors),'brigadeHpValues':sorted(hp),'highGroundHexes':hills,'woodedRoadHexes':covered_roads,'sha256':hashlib.sha256(payload).hexdigest()}
+ results[f.name]={'humanFaction':get(humans[0],'Country'),'sourceHexes':len(cells),'nativeTiles':len(g),'openingBrigadesAndBatteries':56,'openingHeadquarters':22,'arrivalEvents':19,'objectives':11,'deadline':{'rounds':18,'unionHeld':'Rossville road','nativeCoordinate':[ox,oy]},'bridgeTiles':bridgecount,'nativeTileGraphicsKeys':sorted(tiles),'majorObjectivesAtOpening':dict(majors),'brigadeHpValues':sorted(hp),'highGroundHexes':hills,'woodedRoadHexes':covered_roads,'sha256':hashlib.sha256(payload).hexdigest()}
 assert len(results)==2
 summary={'verifiedWithOfficialSDK':{'rosterRows':111,'directedSourceNeighborLinks':5836,'neighborMismatches':0,'arrivalEventTemplatesAcceptedPerVariant':19},'independentNativeFileAudit':results,'uncoveredSourceRiverEdges':plan['BankEdgeExceptions'],'nativeOpeningRelocations':plan['NativeOpeningRelocations'],'continuousRoads':{k:len(v) for k,v in plan['RoadChains'].items()},'railPolicy':plan['RailPolicy'],'unityClientPlaythrough':False}
 print(json.dumps(summary,indent=2))
