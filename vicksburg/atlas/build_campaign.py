@@ -16,9 +16,22 @@ out.mkdir(parents=True,exist_ok=True)
 board=next(b for b in json.loads((src/'source/native-maps.json').read_text()) if b['Key']=='Campaign')
 cells=board['Cells']
 assert (board['Columns'],board['Rows'],board['Yards'],len(cells))==(63,73,2000,4599)
-W,H=2646,1984
+K=2
+W,H=2646*K,1984*K
 S=1828.8/36
 rng=random.Random(18630430)
+class DrawScaled:
+ def __init__(self,pic,mode=None):self.d=ImageDraw.Draw(pic,mode)
+ @staticmethod
+ def pts(points):
+  if isinstance(points[0],(tuple,list,np.ndarray)):return [(x*K,y*K) for x,y in points]
+  return tuple(x*K for x in points)
+ def line(self,p,fill,width=1,joint=None):self.d.line(self.pts(p),fill=fill,width=width*K,joint=joint)
+ def ellipse(self,p,**kw):self.d.ellipse(self.pts(p),**kw)
+ def polygon(self,p,**kw):self.d.polygon(self.pts(p),**kw)
+ def rectangle(self,p,**kw):self.d.rectangle(self.pts(p),**kw)
+ def arc(self,p,start,end,fill,width):self.d.arc(self.pts(p),start,end,fill,width*K)
+
 def pt(c):return (c['x']/S+36,c['y']/S+24)
 xy=np.array([pt(c) for c in cells])
 lookup={(c['q'],c['r']):c for c in cells}
@@ -37,26 +50,26 @@ raw=np.asarray(dem,dtype=np.float32)
 arr=np.empty((H,W),np.float32)
 for y0 in range(0,H,96):
  Y,X=np.mgrid[y0:min(H,y0+96),:W]
- lon,lat=rev.transform(left+(X-36)*S,top-(Y-24)*S)
+ lon,lat=rev.transform(left+(X/K-36)*S,top-(Y/K-24)*S)
  row=np.clip((north-lat)/nor-.5,0,raw.shape[0]-1.001)
  col=np.clip((lon-west)/eas-.5,0,raw.shape[1]-1.001)
  y,x=row.astype(int),col.astype(int)
  u,v=(col-x).astype(np.float32),(row-y).astype(np.float32)
  arr[y0:y0+len(Y)]=(raw[y,x]*(1-u)+raw[y,x+1]*u)*(1-v)+(raw[y+1,x]*(1-u)+raw[y+1,x+1]*u)*v
-arr=gaussian_filter(arr,1.)
-dy,dx=np.gradient(gaussian_filter(arr,2.5))
-ridge=np.clip((gaussian_filter(arr,2)-gaussian_filter(arr,14))/22,-.5,.44)
-landlight=np.clip(.99+(.62*dx-.51*dy)*.077+ridge*.20,.68,1.22)
+arr=gaussian_filter(arr,K*1.)
+dy,dx=[g*K for g in np.gradient(gaussian_filter(arr,K*2.5))]
+ridge=np.clip((gaussian_filter(arr,2*K)-gaussian_filter(arr,14*K))/22,-.5,.44)
+landlight=np.clip(.99+(.62*dx-.51*dy)*.052+ridge*.15,.76,1.16)
 forestmask=np.zeros((H,W),dtype=np.float32)
-forest=Image.new('L',(W,H));fd=ImageDraw.Draw(forest)
+forest=Image.new('L',(W,H));fd=DrawScaled(forest)
 for c in cells:
  x,y=pt(c)
  if c['Kind']=='Forest':fd.ellipse((x-22,y-20,x+22,y+20),fill=255)
-wood=gaussian_filter(np.asarray(forest,np.float32)/255,9)
+wood=gaussian_filter(np.asarray(forest,np.float32)/255,9*K)
 g=np.random.default_rng(1863)
 def noise(a,s):
  n=g.standard_normal(a,dtype=np.float32);return np.asarray(Image.fromarray(n).resize((W,H),Image.Resampling.BICUBIC),dtype=np.float32)*s
-coarse=noise((39,53),.12);fine=noise((241,315),.055)
+coarse=noise((39,53),.12);fine=noise((241,315),.055)+noise((1020,1360),.018)
 cover=np.clip(wood*.82+coarse+fine,0,1)
 low=np.clip((33-arr)/20,0,1)*.60
 rgb=np.empty((H,W,3),np.uint8)
@@ -64,7 +77,7 @@ for k,(plain,green,bottom) in enumerate(zip((178,172,110),(93,115,76),(140,147,1
  base=(plain+(green-plain)*cover)*(1-low)+bottom*low
  rgb[:,:,k]=np.clip(base*landlight+fine*83,0,255)
 im=Image.fromarray(rgb)
-d=ImageDraw.Draw(im,'RGBA')
+d=DrawScaled(im,'RGBA')
 def stroke(pts,col,width):
  d.line(pts,fill=col,width=width,joint='curve')
  pts=list(pts)
@@ -74,11 +87,11 @@ def stroke(pts,col,width):
 
 # Irregular canopy groups, with no identical hex-local tile patterns. Forest
 # gameplay remains the registered cell type, not the trees on the painting.
-for y in range(7,H-7,6):
- for x in range(7,W-7,6):
+for y in range(7,H//K-7,6):
+ for x in range(7,W//K-7,6):
   a,b=x+rng.randrange(6),y+rng.randrange(6)
-  if rng.random()>.42*cover[b,a]**1.45:continue
-  shade=landlight[b,a]
+  if rng.random()>.42*cover[b*K,a*K]**1.45:continue
+  shade=landlight[b*K,a*K]
   r=rng.uniform(.95,2.65)
   col=tuple(int(x*shade) for x in rng.choice(((82,102,58),(107,120,68),(110,124,73),(120,128,72))))
   d.ellipse((a-r+.6,b-r*.7+1,a+r+.6,b+r*.7+1),fill=(47,61,35,100))
@@ -86,8 +99,8 @@ for y in range(7,H-7,6):
   d.ellipse((a-r*.55,b-r*.6,a+r*.23,b+r*.1),fill=(172,167,102,78))
 # Wash for cleared fields. Placement is interpretive and excluded near water/woods.
 for i in range(4600):
- x,y=rng.randrange(9,W-9),rng.randrange(9,H-9)
- if cover[y,x]>.16 or abs(dx[y,x])+abs(dy[y,x])>2:continue
+ x,y=rng.randrange(9,W//K-9),rng.randrange(9,H//K-9)
+ if cover[y*K,x*K]>.16 or abs(dx[y*K,x*K])+abs(dy[y*K,x*K])>2:continue
  if rng.random()<.35:continue
  a,b=rng.uniform(2,9),rng.uniform(2,6)
  pts=[(x-a,y-b*.7),(x+a*.7,y-b),(x+a,y+b*.7),(x-a*.82,y+b)]
@@ -136,11 +149,11 @@ for j,width in enumerate((14,6)):
  else:
   hit=[(i,dist) for i,(dist,_) in enumerate([mainbank.query(p) for p in pts[:min(100,len(pts))]]) if dist < 6]
   if hit: pts=pts[hit[0][0]:]
- wd=ImageDraw.Draw(waterm);wd.line(pts,fill=255,width=width,joint='curve')
+ wd=DrawScaled(waterm);wd.line(pts,fill=255,width=width,joint='curve')
  m=Image.new('L',(W,H))
- ImageDraw.Draw(m).line(pts,fill=255,width=width,joint='curve')
+ DrawScaled(m).line(pts,fill=255,width=width,joint='curve')
  dd=np.asarray(m)>0
- depth=np.minimum(1.,distance_transform_edt(dd)/(width*.55))
+ depth=np.minimum(1.,distance_transform_edt(dd)/(width*K*.55))
  # Bank shading and slow tonal variation; not a striped hex pattern.
  shade=(fine*21+coarse*32)
  ink=np.stack([np.clip(a+(b-a)*depth+shade,0,255) for a,b in zip((95,126,128),(42,82,106))],axis=-1).astype(np.uint8)
@@ -222,7 +235,7 @@ for c in cells:
  placed=[]
  for i in range(180):
   u,v=x+rng.uniform(-11,11),y+rng.uniform(-10,10)
-  if wm[round(v),round(u)] or nettree.query((u,v))[0]<3.4 or any(math.dist((u,v),p)<2.7 for p in placed):continue
+  if wm[round(v*K),round(u*K)] or nettree.query((u,v))[0]<3.4 or any(math.dist((u,v),p)<2.7 for p in placed):continue
   placed.append((u,v));w,h=rng.uniform(1.1,2.6),rng.uniform(.7,1.35)
   d.rectangle((u-w+1,v-h+1,u+w+1,v+h+1),fill=(49,44,29,120))
   d.rectangle((u-w,v-h,u+w,v+h),fill=rng.choice(((127,82,67,255),(167,121,87,255),(108,105,87,255))))
@@ -233,7 +246,7 @@ for c in cells:
  x,y=pt(c)
  d.arc((x-11,y-10,x+11,y+10),290,65,fill='#493c2a',width=3)
  d.arc((x-10,y-11,x+12,y+9),290,65,fill='#bd955d',width=2)
-im.save(out/'Vicksburg Campaign Atlas.jpg',quality=91,subsampling=0,optimize=True)
+im.save(out/'Vicksburg Campaign Atlas HD.jpg',quality=89,subsampling=0,optimize=True)
 print(f'{len(cells):,} mapped cells, {len(water):,} water/crossing cells; {len(edges["R"])} road, {len(edges["L"])} rail edges, crossings: {", ".join(cross)}.')
 
 fontdir=Path('/usr/share/fonts/truetype/dejavu')
@@ -241,10 +254,12 @@ def font(s,b=False):return ImageFont.truetype(str(fontdir/('DejaVuSerif-Bold.ttf
 def proof(bounds,scale,filename,sub):
  a,b,c,d=bounds;w,h=round((c-a)*scale),round((d-b)*scale)
  frame=Image.new('RGB',(w+36,h+130),'#ece1c7')
- frame.paste(im.crop(bounds).resize((w,h),Image.Resampling.LANCZOS),(18,86))
+ frame.paste(im.crop(tuple(v*K for v in bounds)).resize((w,h),Image.Resampling.LANCZOS),(18,86))
  p=ImageDraw.Draw(frame,'RGBA')
  p.text((18,14),'A NATION ASUNDER   /   VICKSBURG 1863',font=font(23,True),fill='#332c20')
  p.text((18,49),sub+'   ·   2,000 yards per hex   ·   Offline map proof',font=font(15),fill='#65543f')
+ p.text((w-19,108),'N',font=font(22,True),fill='#fff1d3',stroke_fill='#332d24',stroke_width=2)
+ p.polygon([(w-11,136),(w-19,156),(w-11,151),(w-3,156)], fill='#fff1d3', outline='#332d24')
  p.rectangle((17,85,w+18,h+86),outline='#594d36',width=2)
  for c in cells:
   if 'Label' not in c and not c['Bridge']:continue
@@ -260,5 +275,5 @@ def proof(bounds,scale,filename,sub):
   p.text((u+vx,v+vy),n,font=font(15 if scale>.8 else 12,True),fill='#fff1d3',stroke_fill='#332d24',stroke_width=2)
  p.text((18,h+99),'Clay roads  /  Dark railroad  /  Pale bridge decking  /  No borders or labels are baked into the in-game texture',font=font(13),fill='#5b4c37')
  frame.save(out/filename,quality=86,optimize=True)
-proof((22,13,2628,1975),.61,'Campaign - the whole theater.jpg','RIVER TO THE REDOUBTS')
-proof((640,525,1660,965),1.23,'Campaign - the Big Black.jpg','VICKSBURG, THE RAILROAD AND THE BIG BLACK')
+proof((22,13,2628,1975),.61,'HD Campaign - north-up.jpg','RIVER TO THE REDOUBTS')
+proof((640,525,1660,965),1.23,'HD Campaign - the Big Black.jpg','VICKSBURG, THE RAILROAD AND THE BIG BLACK')

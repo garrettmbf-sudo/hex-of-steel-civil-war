@@ -2,6 +2,8 @@
 
 **Native private test build 0.7.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
 
+**[0.8: The Readable Map](READABLE-MAP.md)** is a visual test upgrade over 0.7: HD terrain, larger upright chits, restrained overlays and an opt-in north-up camera. [Upgrade from 0.7](dist/Vicksburg%200.8%20-%20Readable%20Map%20Update.zip).
+
 **[0.7: The Quartermaster’s Return](DISPATCH.md)** names the open supply depot and forecasts shortage or recovery. [Download 0.7](dist/Vicksburg%201863%20-%20Native%20Mod%200.7.zip) or [upgrade from 0.6](dist/Vicksburg%200.7%20-%20Quartermaster%20Update.zip).
 
 **[0.6: The First Convoy](RELIEF.md)** makes relief gradual: reopening a road starts deliveries but does not immediately feed an exhausted garrison. [Download 0.6](dist/Vicksburg%201863%20-%20Native%20Mod%200.6.zip) or [upgrade from 0.5](dist/Vicksburg%200.6%20-%20First%20Convoy%20Update.zip).

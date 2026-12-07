@@ -2,7 +2,7 @@ using System;
 
 internal sealed class AtlasGeometry
 {
-    internal const int Size=56, Across=16, PageSize=Across*Across;
+    internal const int Size=96, Across=12, PageSize=Across*Across;
     internal static readonly AtlasGeometry Assaults=new AtlasGeometry("Assaults",60,48,2000,2180,41.56922f,36f);
     internal static readonly AtlasGeometry Campaign=new AtlasGeometry("Campaign",63,73,2646,1984,36f,31.176915f);
     internal readonly string Key,FileName;
@@ -10,7 +10,7 @@ internal sealed class AtlasGeometry
     internal readonly float Spacing,Pitch,Ppu;
     AtlasGeometry(string key,int columns,int rows,int width,int height,float spacing,float pitch) {
         Key=key;FileName="Vicksburg "+key+" Atlas.jpg";
-        Columns=columns;Rows=rows;Width=width;Height=height;Spacing=spacing;Pitch=pitch;Ppu=Spacing/5.1f;
+        Columns=columns;Rows=rows;Width=width;Height=height;Spacing=spacing;Pitch=pitch;Ppu=(Size/56f)*Spacing/5.1f;
     }
     bool Matches(string title,int x,int y) {
         string prefix="ANA - Vicksburg 1863 - "+Key+" - ";

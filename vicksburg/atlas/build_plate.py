@@ -6,7 +6,8 @@ The exported board, not the scenery, controls all gameplay. SVG/PSD not required
 """
 import argparse,json,math
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+import numpy as np
 
 p=argparse.ArgumentParser(description=__doc__)
 for key in ['maps','terrain','waterfront','mod','output']:p.add_argument(key,type=Path)
@@ -21,6 +22,19 @@ source=Image.open(args.terrain).convert('RGB')
 assert source.size==(2000,2180)
 K=2
 pic=source.resize((source.width*K,source.height*K),Image.Resampling.BICUBIC)
+# Supplement the original registered painting with finely shaded ground grain.
+# This is surface art, not additional surveyed relief or movement terrain.
+pic=ImageEnhance.Color(pic).enhance(.85)
+pic=ImageEnhance.Contrast(pic).enhance(.80)
+pic=pic.filter(ImageFilter.UnsharpMask(radius=1.1,percent=75,threshold=4))
+rgb=np.array(pic,dtype=np.uint8)
+rng=np.random.default_rng(18630518)
+grain=np.asarray(Image.fromarray(rng.standard_normal((1229,1111),dtype=np.float32)).resize(pic.size,Image.Resampling.BICUBIC))
+for y in range(0,pic.height,128):
+ strip=rgb[y:y+128].astype(np.float32)
+ land=np.clip((strip[:,:,0]-strip[:,:,2]-3)/42,0,1)
+ rgb[y:y+128]=np.clip(strip+(grain[y:y+128]*land*3.7)[:,:,None],0,255).astype(np.uint8)
+pic=Image.fromarray(rgb)
 draw=ImageDraw.Draw(pic,'RGBA')
 def points(pts):return [(x*K,y*K) for x,y in pts]
 def line(pts,col,width):draw.line(points(pts),col,width=max(1,round(K*width)),joint='curve')
@@ -80,8 +94,8 @@ for name,c in named.items():
  line([g(-6,-5),g(-6,4)],'#a48455',1.7)
 
 args.output.mkdir(exist_ok=True,parents=True)
-sheet=pic.resize(source.size,Image.Resampling.LANCZOS)
-sheet.save(args.output/'Vicksburg Assaults Atlas.jpg',quality=92,subsampling=0,optimize=True)
+sheet=pic
+sheet.save(args.output/'Vicksburg Assaults Atlas HD.jpg',quality=89,subsampling=0,optimize=True)
 # Source-art render demonstrating the registration at overview and close scale.
 # Unit positions, counters and names come from the exported native scenario.
 fontpath='/usr/share/fonts/truetype/dejavu/'
@@ -89,7 +103,7 @@ def font(s,b=False):return ImageFont.truetype(fontpath+('DejaVuSerif-Bold.ttf' i
 def proof(bounds,scale,caption,filename,show_units):
  a,b,c,d=bounds;w,h=round((c-a)*scale),round((d-b)*scale)
  out=Image.new('RGB',(w+40,h+110),'#e8dcc1')
- out.paste(sheet.crop(bounds).resize((w,h),Image.Resampling.LANCZOS),(20,88))
+ out.paste(sheet.crop(tuple(v*K for v in bounds)).resize((w,h),Image.Resampling.LANCZOS),(20,88))
  dd=ImageDraw.Draw(out,'RGBA')
  def pt(x,y):return 20+(x-a)*scale,88+(y-b)*scale
  overlays=Image.new('RGBA',(w,h));gl=ImageDraw.Draw(overlays,'RGBA')
@@ -105,8 +119,11 @@ def proof(bounds,scale,caption,filename,show_units):
    t=byid[unit['Pos']];x,y=t['x'],t['y']
    if unit['Round']!=1 or not(a+20<x<c-20 and b+20<y<d-20):continue
    side='ANA Union' if unit['Side']=='us' else 'ANA Confederacy'
-   icon=Image.open(args.mod/'Graphics'/'Units'/side/(unit['Name']+'.png')).convert('RGBA')
-   m=round(34*scale);icon.thumbnail((m,m),Image.Resampling.LANCZOS)
+   path=args.mod/'Graphics'/'Units'/side/(unit['Name']+'.png')
+   if not path.is_file():continue
+   icon=Image.open(path).convert('RGBA')
+   icon=icon.crop(icon.getbbox())
+   m=round(29*scale);icon.thumbnail((m,m),Image.Resampling.LANCZOS)
    u,v=pt(x,y);out.paste(icon,(round(u-icon.width/2),round(v-icon.height/2)),icon)
  for t in cells:
   name=t.get('Label');x,y=t['x'],t['y']
@@ -118,9 +135,11 @@ def proof(bounds,scale,caption,filename,show_units):
   dd.text((u+dx,v+dy),name,font=font(13 if scale<1 else 16,True),fill='#fbefd3',stroke_width=2,stroke_fill='#362d23')
  dd.text((20,15),'A NATION ASUNDER   /   VICKSBURG 1863',font=font(23,True),fill='#2a2b23')
  dd.text((20,52),caption,font=font(15),fill='#584b39')
+ dd.text((w-12,106),'N',font=font(23,True),fill='#fff0cf',stroke_fill='#332d24',stroke_width=2)
+ dd.polygon([(w-3,135),(w-11,154),(w-3,150),(w+5,154)],fill='#fff0cf',outline='#332d24')
  dd.rectangle((19,87,w+20,h+88),outline='#534b36',width=2)
  out.save(args.output/filename,quality=87,optimize=True)
-proof((0,0,2000,2180),.65,'THE ASSAULTS   ·   450 yards per hex   ·   Registered art proof, not a Steam screenshot','Assaults - whole board.jpg',False)
-proof((825,560,1685,1190),1.53,'THE CITY AND EASTERN WORKS   ·   Native opening counters   ·   Offline art proof','Assaults - city and works.jpg',True)
-proof((1060,590,1580,975),2.20,'BLUFFS AND PARAPETS   ·   Terrain and work silhouettes without counters','Assaults - parapet detail.jpg',False)
+proof((0,0,2000,2180),.65,'THE ASSAULTS   ·   450 yards per hex   ·   Registered art proof, not a Steam screenshot','HD Assaults - north-up.jpg',False)
+proof((825,560,1685,1190),1.53,'THE CITY AND EASTERN WORKS   ·   Native opening counters   ·   Offline art proof','HD Assaults - city and works.jpg',True)
+proof((1060,590,1580,975),2.20,'BLUFFS AND PARAPETS   ·   Terrain and work silhouettes without counters','HD Assaults - parapet detail.jpg',False)
 print('Registered 2,850 cells, 40 defended hexes, nine named works;',len(art['homes']),'structures and',len(art['piers']),'wharves.')

@@ -6,7 +6,7 @@ using HarmonyLib;
 using UnityEngine;
 using static AtlasGeometry;
 
-public sealed class VicksAtlas : GameModification
+public sealed partial class VicksAtlas : GameModification
 {
     const string Id="ana.hexofsteel.vicksburg.atlas";
     const string SpritePrefix="ANA Vicks Plate ";
@@ -14,6 +14,7 @@ public sealed class VicksAtlas : GameModification
     static AtlasGeometry active;
     static readonly HashSet<AtlasGeometry> failed=new HashSet<AtlasGeometry>();
     static Color32[] sheet;
+    static int sheetScale=1;
     static FieldInfo field;
     static bool[] mask;
     static readonly Dictionary<int, Sprite[]> pages=new Dictionary<int, Sprite[]>();
@@ -33,8 +34,26 @@ public sealed class VicksAtlas : GameModification
         }
         failed.Clear();
         patch=new Harmony(Id);
-        try { patch.Patch(target,postfix:new HarmonyMethod(typeof(VicksAtlas),nameof(Repaint))); }
-        catch(Exception e) { OnModUnloaded();Log(e.Message); }
+        try {
+            patch.Patch(target,postfix:new HarmonyMethod(typeof(VicksAtlas),nameof(Repaint)));
+            var facing=AccessTools.Method(typeof(UnitGO),"SetUnitRotation",Type.EmptyTypes);
+            if(facing?.ReturnType==typeof(void))
+                patch.Patch(facing,postfix:new HarmonyMethod(typeof(VicksAtlas),nameof(KeepCounterUpright)));
+            else Log("Compatible counter orientation hook not available.");
+            InstallPresentationHooks(patch);
+        } catch(Exception e) { OnModUnloaded();Log(e.Message); }
+    }
+    static AtlasGeometry LiveBoard() {
+        var g=GameData.Instance;var m=g?.map;
+        if(m==null||g.isPBEM||g.offlinePBEM||g.isFromMapEditor||MultiplayerManager.IsRealtimeMultiplayer())return null;
+        return Select(m.ScenarioName,m.SizeX,m.SizeY);
+    }
+    static void KeepCounterUpright(UnitGO __instance) {
+        // These are printed chits, not the native rotating stock unit art.
+        // Only the sprite is reset. Facing, movement and attack state stay native.
+        if(__instance?.unitSprite==null||__instance.unit?.Name?.StartsWith("ANA ",StringComparison.Ordinal)!=true)return;
+        if(LiveBoard()==null)return;
+        __instance.unitSprite.transform.rotation=BoardRoll;
     }
     static void Log(string s)=>Debug.Log("ANA Vicksburg Atlas: "+s);
     static bool[] MakeMask(){
@@ -44,19 +63,29 @@ public sealed class VicksAtlas : GameModification
     }
     static void Load(){
         if(sheet!=null)return;
-        string file=Path.Combine(folder,active.FileName);
+        var hd=Path.Combine(folder,"Vicksburg "+active.Key+" Atlas HD.jpg");
+        sheetScale=1;
+        if(File.Exists(hd)&&Math.Max(active.Width,active.Height)*2<=SystemInfo.maxTextureSize) {
+            try { sheet=ReadSheet(hd,2);sheetScale=2;return; }
+            catch(Exception e){Log("HD sheet unavailable; using the standard plate: "+e.Message);}
+        }
+        sheet=ReadSheet(Path.Combine(folder,active.FileName),1);
+    }
+    static Color32[] ReadSheet(string file,int scale) {
+        var info=new FileInfo(file);
+        if(!info.Exists||info.Length>16*1024*1024)throw new InvalidDataException("Invalid art file size.");
         var t=new Texture2D(2,2,TextureFormat.RGB24,false);
         try {
-            var info=new FileInfo(file);
-            if(info.Length>6*1024*1024 || !ImageConversion.LoadImage(t,File.ReadAllBytes(file),false)
-               || t.width!=active.Width || t.height!=active.Height)
+            if(!ImageConversion.LoadImage(t,File.ReadAllBytes(file),false)
+               ||t.width!=active.Width*scale||t.height!=active.Height*scale)
                 throw new InvalidDataException("Invalid "+active.Key+" plate dimensions.");
-            sheet=t.GetPixels32();
+            return t.GetPixels32();
         } finally { UnityEngine.Object.Destroy(t); }
     }
     static int Lerp(int a,int b,float t)=>(int)(a+(b-a)*t+.5f);
     static Color32 Sample(float east,float south,bool alpha){
-        int Width=active.Width,Height=active.Height;
+        int Width=active.Width*sheetScale,Height=active.Height*sheetScale;
+        east*=sheetScale;south*=sheetScale;
         float x=Math.Max(0f,Math.Min(Width-1,east-.5f));
         float y=Math.Max(0f,Math.Min(Height-1,Height-.5f-south));
         int ix=(int)x,iy=(int)y,jx=Math.Min(ix+1,Width-1),jy=Math.Min(iy+1,Height-1);
@@ -103,10 +132,7 @@ public sealed class VicksAtlas : GameModification
         if(__instance==null)return;
         AtlasGeometry board=null;
         try {
-            var g=GameData.Instance;
-            var m=g?.map;
-            if(m==null||g.isPBEM||g.isFromMapEditor||MultiplayerManager.IsRealtimeMultiplayer())return;
-            board=Select(m.ScenarioName,m.SizeX,m.SizeY);
+            board=LiveBoard();
             if(board!=null&&failed.Contains(board))return;
             if(board!=active){
                 Clear();active=board;
@@ -140,7 +166,7 @@ public sealed class VicksAtlas : GameModification
         foreach(var page in pages.Values)foreach(var s in page)if(s!=null)UnityEngine.Object.Destroy(s);
         pages.Clear();
         foreach(var t in textures)if(t!=null)UnityEngine.Object.Destroy(t);
-        textures.Clear();sheet=null;mask=null;active=null;
+        textures.Clear();sheet=null;sheetScale=1;mask=null;active=null;
     }
-    public override void OnModUnloaded(){patch?.UnpatchAll(Id);patch=null;Clear();}
+    public override void OnModUnloaded(){patch?.UnpatchAll(Id);patch=null;RestorePresentation();Clear();}
 }
