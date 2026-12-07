@@ -1,0 +1,28 @@
+name: Vicksburg arrival audit
+
+on:
+  pull_request:
+  push:
+    branches:
+      - vicksburg-native
+      - codex/vicksburg-offline-arrival-audit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arrivals:
+    name: Route, schedule, and update checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile vicksburg/siege/audit-arrivals.py vicksburg/siege/test_audit_arrivals.py
+      - name: Run arrival regression tests
+        run: python -m unittest discover -s vicksburg/siege -p 'test_*.py' -v
+      - name: Audit Vicksburg 0.5 sources and update package
+        run: python vicksburg/siege/audit-arrivals.py --patch-zip "dist/Vicksburg 0.5 - Reinforcement Roads Update.zip"
