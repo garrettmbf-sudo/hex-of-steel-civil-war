@@ -309,4 +309,14 @@ Check(TerrainCover.Loss(20,"GOG Woodland",20)==4,"woods absorb as published");
 Check(TerrainCover.Loss(10,"GOG Ridge",12)==0,"old scenario terrain unchanged");
 Check(TerrainCover.Loss(10,"GOG Meadow",0)==0,"open ground has no cover");
 Check(TerrainCover.Loss(10,"ANA Woods",20)==0,"unrelated campaign terrain untouched");
+foreach(var (tile,percent,loss) in new[]{
+    ("GOG Works - Rocky Face",34,7),("GOG Works - Crow Valley",26,5),
+    ("GOG Works - East Spur",22,4),("GOG Works - Dug Gap",34,7)}) {
+ Check(TerrainCover.Accepts(tile,percent),"fortified cover profile "+tile);
+ Check(TerrainCover.Loss(20,tile,percent)==loss,"no duplicate cover bonus "+tile);
+ Check(TerrainCover.Loss(0,tile,percent)==0,"zero-damage attack unchanged "+tile);
+ Check(TerrainCover.Loss(20,tile,percent+1)==0,"nonstandard profile left alone "+tile);
+}
+Check(TerrainCover.Loss(20,"GOG Works - Rocky Face",34)>TerrainCover.Loss(20,"GOG Wooded Ridge",24),"works improve native ground cover");
+Check(TerrainCover.Loss(20,"GOG Works - invented",34)==0,"unknown works don't gain cover");
 Console.WriteLine($"PASS: {n} combined checks including exact economy totals, six stock-debit recovery paths, no duplicate arrivals, and infantry cover arithmetic.");

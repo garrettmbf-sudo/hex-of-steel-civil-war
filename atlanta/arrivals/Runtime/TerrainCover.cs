@@ -8,6 +8,10 @@ namespace GatesOfGeorgia {
             "GOG Woodland" => percent==20,
             "GOG Wooded Ridge" => percent==24,
             "GOG Dug Gap" => percent==24,
+            "GOG Works - Rocky Face" => percent==34,
+            "GOG Works - Dug Gap" => percent==34,
+            "GOG Works - Crow Valley" => percent==26,
+            "GOG Works - East Spur" => percent==22,
             _ => false
         };
         internal static int Loss(int damage, string tile, int percent) {

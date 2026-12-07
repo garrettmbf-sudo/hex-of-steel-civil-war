@@ -84,7 +84,9 @@ var expectedTerrain=new Dictionary<string,(string kind,int mp,int cover)>{
  ["GOG Meadow"]=("PLAIN",2,0),["GOG Road"]=("PLAIN",1,0),
  ["GOG Open Ridge"]=("HILL",3,12),["GOG Woodland"]=("FOREST",3,20),
  ["GOG Wooded Ridge"]=("HILL",4,24),["GOG Woodland Road"]=("PLAIN",1,12),
- ["GOG Dug Gap"]=("HILL",3,24)
+ ["GOG Dug Gap"]=("HILL",3,24),
+ ["GOG Works - Rocky Face"]=("HILL",4,34),["GOG Works - Crow Valley"]=("HILL",3,26),
+ ["GOG Works - East Spur"]=("PLAIN",2,22),["GOG Works - Dug Gap"]=("HILL",3,34)
 };
 var coverSeam=unitType.GetMethod("ApplyTerrainDamageModifier",ins,null,new[]{T("BattleContext")},null);
 Verify(coverSeam?.ReturnType==typeof(void)&&unitType.GetField("terrainBreakdown",ins)?.FieldType==typeof(int),"Stock cover contract changed.");
@@ -242,7 +244,9 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
    Set(u,"CurrHP",Get(u,"MaxHP"));Set(u,"CurrMP",Get(u,"MaxMP"));Set(u,"CurrAmmo",Get(u,"MaxAmmo"));
    Set(u,"CurrAutonomy",Get(u,"MaxAutonomy"));Set(u,"ActionPoints",2);Set(u,"Morale",100);
    Verify(!(bool)unitType.GetMethod("CanMoveOnRivers",ins).Invoke(u,null),"ordinary troops cross water");
-   if(type!="HQ"&&JB(c,"Works")){int level=JB(c,"MajorWork")?3:2;Set(u,"EntrenchmentLevel",level);Set(u,"EntrenchmentLevelOnStart",(byte)level);}
+   // Prepared ground has its own tile-cover profile. Do not add a
+   // second free unit-entrenchment bonus at deployment.
+   if(JB(c,"Works"))Verify(type=="Infantry"&&side=="cs"&&I(u,"EntrenchmentLevel")==0,"Invalid works garrison");
    if(N(r,"Round")>1){
     var e=RuntimeHelpers.GetUninitializedObject(T("Event"));
     Set(e,"ID",events.Count+1);Set(e,"Group","None");Set(e,"Chance",100);Set(e,"CheckDate",d);Set(e,"DontCheckBeforeDate",d);
@@ -294,11 +298,19 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  using var stream=File.Create(Path.Combine(mod,"Maps",title+".sav"));
  using var zip=new DeflateStream(stream,CompressionLevel.Optimal);
  new BinaryFormatter().Serialize(zip,g);
- Verify(terrainCounts.Count==9&&terrainCounts.GetValueOrDefault("GOG Dug Gap")==1,"all nine mapped profiles");
- foreach(var (cell,art) in new[]{(1697,"GOG Dug Gap"),(5394,"GOG Woodland Road"),(5329,"GOG Woodland"),
+ Verify(terrainCounts.Count==12&&forts==4,"12 mapped terrain profiles and four works");
+ Verify(!JB(cells["2097"],"Works")&&!JB(cells["1429"],"Works"),"detour and main pass not given new works tiles");
+ var initial=stage.GetProperty("Units").EnumerateArray().Where(u=>N(u,"Round")==1).ToArray();
+ Verify(initial.Single(u=>J(u,"Name").EndsWith("[cheatham]")).GetProperty("Pos").GetString()=="1362","Cheatham starts on the ridge");
+ Verify(initial.Single(u=>J(u,"Name").EndsWith("[stevenson]")).GetProperty("Pos").GetString()=="1296","Stevenson starts in Crow Valley");
+ Verify(!initial.Any(u=>J(u,"Pos")=="1697"),"Dug Gap not given free division");
+ foreach(int id in new[]{1296,1297,1362,1697})
+     Verify(File.Exists(Path.Combine(mod,"Landscape","Works",id+".png")),"Missing Painted Ground works plate");
+ foreach(var (cell,art) in new[]{(1697,"GOG Works - Dug Gap"),(1362,"GOG Works - Rocky Face"),
+          (1296,"GOG Works - Crow Valley"),(1297,"GOG Works - East Spur"),(5394,"GOG Woodland Road"),(5329,"GOG Woodland"),
           (5338,"GOG Wooded Ridge"),(2097,"GOG Woodland Road"),(1429,"GOG Road")})
      Verify(J(cells[cell.ToString()],"Artwork")==art,"historical terrain control "+cell);
- Console.WriteLine("PASS: all 8,040 native tile types and costs, woodland defense values, six registered terrain/route controls.");
+ Console.WriteLine("PASS: all 8,040 native tile types and costs, woodland defense values, four works and nine registered terrain/route controls.");
  Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
 }
 

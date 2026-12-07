@@ -2,20 +2,67 @@
   "cells": 8040,
   "terrain_profiles": {
     "GOG Bridge": 5,
-    "GOG Dug Gap": 1,
-    "GOG Meadow": 5174,
-    "GOG Open Ridge": 185,
+    "GOG Meadow": 5173,
+    "GOG Open Ridge": 184,
     "GOG Road": 77,
     "GOG Water": 254,
-    "GOG Wooded Ridge": 935,
+    "GOG Wooded Ridge": 934,
     "GOG Woodland": 1394,
-    "GOG Woodland Road": 15
+    "GOG Woodland Road": 15,
+    "GOG Works - Crow Valley": 1,
+    "GOG Works - Dug Gap": 1,
+    "GOG Works - East Spur": 1,
+    "GOG Works - Rocky Face": 1
   },
+  "opening_works": [
+    {
+      "cell": 1362,
+      "key": "Rocky Face",
+      "from": "Wooded Ridge",
+      "cost": 4,
+      "cover": 34,
+      "material": "stone",
+      "course": "bend",
+      "opening": "cheatham",
+      "basis": "Existing ridge-crest works north of Mill Creek; Cheatham's formation represents the crest sector rather than exact brigade positions."
+    },
+    {
+      "cell": 1296,
+      "key": "Crow Valley",
+      "from": "Open Ridge",
+      "cost": 3,
+      "cover": 26,
+      "material": "earth",
+      "course": "straight",
+      "opening": "stevenson",
+      "basis": "Stevenson's connecting line, generalized to the 2,000-yard hex matching the old road crossing and eastern rise."
+    },
+    {
+      "cell": 1297,
+      "key": "East Spur",
+      "from": "Meadow",
+      "cost": 2,
+      "cover": 22,
+      "material": "earth",
+      "course": "return",
+      "basis": "Continuation east of the Crow Valley crossing, an approximate sector rather than an exact mapped emplacement."
+    },
+    {
+      "cell": 1697,
+      "key": "Dug Gap",
+      "from": "Dug Gap",
+      "cost": 3,
+      "cover": 34,
+      "material": "stone",
+      "course": "return",
+      "basis": "Existing guarded gap, represented as a single fortified sector; no full division is automatically placed in the gap."
+    }
+  ],
   "period_cover_cells": {
     "5394": "GOG Woodland Road",
     "5329": "GOG Woodland",
     "5338": "GOG Wooded Ridge",
-    "1697": "GOG Dug Gap"
+    "1697": "GOG Works - Dug Gap"
   },
   "forest_threshold": 72,
   "ai_waypoint_count": 12,
