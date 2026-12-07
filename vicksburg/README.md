@@ -1,25 +1,29 @@
 # A Nation Asunder · Vicksburg 1863 for Hex of Steel
 
-**Native private test build 0.1.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
+**Native private test build 0.2.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
+
+**[0.2: The Siege Line](SIEGE.md)** adds a finite magazine, blockade and relief routes, alternate Union landings, and a field-army return. [Update your existing 0.1 install](dist/Vicksburg%200.2%20-%20Siege%20Line%20Update.zip) or [download 0.2](dist/Vicksburg%201863%20-%20Native%20Mod%200.2.zip).
 
 ## Play
 
-1. Download **Vicksburg 1863 - Native Mod 0.1.zip** and extract it. In Hex of Steel open the local MODS folder, then close the game before copying `ANA-Vicksburg` into it.
+1. Download **Vicksburg 1863 - Native Mod 0.2.zip** and extract it. In Hex of Steel open the local MODS folder, then close the game before copying `ANA-Vicksburg` into it.
 2. Enable A Nation Asunder • Vicksburg 1863. For the first test, **disable Chickamauga and other faction mods**. Both ANA titles use the same faction keys, and simultaneous activation is not verified.
-3. For the full conversion, separately enable [HarmonyCore](https://steamcommunity.com/sharedfiles/filedetails/?id=3574617535) and copy the three DLLs under `Optional-Harmony/Libraries` into `ANA-Vicksburg/Libraries`. The unpatched native scenarios remain available without them.
+3. For the full conversion, separately enable [HarmonyCore](https://steamcommunity.com/sharedfiles/filedetails/?id=3574617535) and copy the four DLLs under `Optional-Harmony/Libraries` into `ANA-Vicksburg/Libraries`. The unpatched native scenarios remain available without them.
 4. Open Custom Scenarios. Choose **Campaign** or **Assaults**, then **Union** or **Confederate**. Start fresh. Use Complex Supplies with infinite ammo/fuel off; leave native rail transport enabled if you want to test rail transfer. No old Chickamauga or browser saves are imported.
 
 ## Campaign · River to the Redoubts
 
 This is one continuous, 4,599-hex operational map, not a sequence of battle restarts. It starts **April 30, 1863**, with the first Union troops ashore at Bruinsburg, and gives both armies 70 daily rounds through **July 8** unless stock victory rules end it earlier. It runs from the west-bank staging area to the east-bank landing, Port Gibson, Raymond, Jackson, Champion Hill, Big Black and Vicksburg. It covers the decisive inland operation and siege window, **not** the earlier canal attempts or ship combat. Native combat happens where the two armies meet, not in scripted historical battles.
 
-There are 21 opening counters and 27 dated follow-on entries on the same map. Occupied or enemy-held entry hexes defer an arrival with the optional rules enabled. Johnston's later forces arrive outside the citadel and must travel and fight on the board; they do not automatically relieve Vicksburg. Seven capturable supply sites give finite-cost resupply and daily receipts. The lowest-level victory test is whether the city holds at the deadline; it does not yet evaluate survival of the Confederate field army separately. Native purchases and research are disabled. Siege after isolation uses native supply and pressure, not a modeled ration/surrender system.
+There are 21 opening counters and 27 dated follow-on entries on the same map. Occupied or enemy-held entry hexes defer an arrival with the optional rules enabled. Johnston's later forces arrive outside the citadel and must travel and fight on the board; they do not automatically relieve Vicksburg. Seven capturable supply sites give finite-cost resupply and daily receipts. Control of the city remains the native victory test. With the 0.2 siege add-on enabled, the final report also records the fate of the field army and surviving garrison separately. Native purchases and research are disabled. The finite magazine and the road network matter, but there is no automatic surrender.
 
 ## Assaults · brigade battle
 
 The separate **450-yard** map keeps 2,850 registered geographical hexes, all nine named works, 31 connecting works hexes, and the May 18 opening. It fields 37 maneuver formations, 15 batteries and 15 headquarters. Brigades have native terrain cover and starting entrenchment where deployed in the works. The battle has 20 **abstract** rounds, not 20 days or verified hourly turns. Separate unit names and covers are modeled; on-map command art is representative, not a set of verified officer likenesses. The tactical map **does not load or write back** campaign positions or casualties.
 
 ## Full profile
+
+- **Vicks Siege:** campaign-only finite stores, blockade and relief tracing, alternate Federal landings and a field-army return.
 
 - **Vicks Desk:** the Chickamauga-style engraved icons and era cleanup, native input controls, and a deadline fix that judges objective control from either player's perspective.
 - **Vicks Rules:** local scenario only. Named brigades in Assaults can benefit from their own active and nearby commander, not a neighboring division HQ. Army-level command on the Campaign map does not apply this brigade bonus. Also adds retry gates to the existing campaign arrivals.
@@ -35,4 +39,4 @@ The official [authoring SDK](https://github.com/acorsicanfrog/Example-Mod-Harmon
 
 ## Developer reproduction
 
-The private **Vicksburg 0.1 source.zip** contains the authored geographical inputs, conversion tools and reference build checks. Extract it alongside the native package, then copy the package's `ANA-Vicksburg` directory to `A-Nation-Asunder` within the source checkout before rebuilding. Use Python 3 with Pillow, NumPy, SciPy and pyproj; read-back uses nrbf 0.1.2. Build native maps with `dotnet run --project tools/NativeCompiler/Build.csproj -c Release -- PATH_TO_SDK_LIBRARIES PATH_TO_SOURCE_ROOT`; then run `python source/verify.py`. Build each optional plugin with the pinned SDK references using `dotnet build -c Release -p:HosSdkReferences=PATH_TO_SDK_LIBRARIES`. Nothing in these downloads redistributes Hex of Steel binaries or HarmonyCore.
+The private **Vicksburg 0.1 source.zip** contains the authored geographical inputs and base conversion tools. The repository’s `siege/` directory contains the new code and 0.2 managed tests. Extract it alongside the native package, then copy the package's `ANA-Vicksburg` directory to `A-Nation-Asunder` within the source checkout before rebuilding. Use Python 3 with Pillow, NumPy, SciPy and pyproj; read-back uses nrbf 0.1.2. Build native maps with `dotnet run --project tools/NativeCompiler/Build.csproj -c Release -- PATH_TO_SDK_LIBRARIES PATH_TO_SOURCE_ROOT`; then run `python source/verify.py`. Build each optional plugin with the pinned SDK references using `dotnet build -c Release -p:HosSdkReferences=PATH_TO_SDK_LIBRARIES`. Nothing in these downloads redistributes Hex of Steel binaries or HarmonyCore.

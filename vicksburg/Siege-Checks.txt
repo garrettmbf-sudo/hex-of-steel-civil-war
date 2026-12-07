@@ -1,0 +1,1 @@
+PASS: 43 checks; actual board has 385 route nodes and 3 exits. Ration ledger, returning convoy, redirected arrivals and native event round-trip verified. Windows Steam not exercised.
