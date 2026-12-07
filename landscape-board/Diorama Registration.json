@@ -1,0 +1,83 @@
+{
+  "nativeColumns": 35,
+  "nativeRows": 30,
+  "registeredHexes": 1015,
+  "imagePixels": [
+    4713,
+    4682
+  ],
+  "pixelsPerUnityUnit": 30.0,
+  "worldLowerLeft": [
+    -3.4,
+    -2.8
+  ],
+  "worldUpperRight": [
+    153.7,
+    153.26666666666665
+  ],
+  "roadChains": 9,
+  "roadPaintSections": 12,
+  "crossings": [
+    [
+      "18:14",
+      "18:15"
+    ],
+    [
+      "10:26"
+    ],
+    [
+      "-3:33"
+    ]
+  ],
+  "crossingCenterlineProbes": 480,
+  "bridgeHexes": 4,
+  "crownCount": 9261,
+  "interpretiveFieldPatches": 29,
+  "artSHA256": "857ad066532a6b3b14b09cac0dde333981a5a4c1842f0e91cb1343262fb9912c",
+  "namedPositions": {
+    "Rossville road": [
+      367.2,
+      3144.5
+    ],
+    "McFarland\u2019s Gap": [
+      1428.0,
+      3603.5
+    ],
+    "Reed\u2019s Bridge": [
+      1825.8,
+      926.0
+    ],
+    "Ringgold road entry": [
+      1825.8,
+      467.0
+    ],
+    "Kelly Field": [
+      2356.2,
+      2303.0
+    ],
+    "Jay\u2019s Mill": [
+      2356.2,
+      1232.0
+    ],
+    "Snodgrass Hill": [
+      2488.8,
+      2532.5
+    ],
+    "Brotherton Field": [
+      3019.2,
+      2379.5
+    ],
+    "Alexander\u2019s Bridge": [
+      3417.0,
+      1232.0
+    ],
+    "Viniard Field": [
+      3682.2,
+      2303.0
+    ],
+    "Lee and Gordon\u2019s Mills": [
+      4345.2,
+      2532.5
+    ]
+  }
+}

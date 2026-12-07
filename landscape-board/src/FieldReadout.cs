@@ -57,6 +57,8 @@ public sealed partial class LandscapeMod
         if(__instance==null||__result!=__instance.Name||!LocalBoard())return;
         __result=DisplayName(__result);
     }
+    public static int SurveyHeight(int x,int y) => x<0||y<0||x>=Cols||y>=Rows
+        ?0:GroundElevation[x*Rows+y];
     static void SelectedGround(UnitGO __instance) {
         if(!LocalBoard()||__instance==null||__instance!=MapGO.selectedUnitGO||
            __instance.tileGO?.isInFogOfWar!=false||TurnManager.humanPlayer==null||
@@ -68,6 +70,8 @@ public sealed partial class LandscapeMod
         var where=GroundName(t.Name,t.Type,t.Bridge,t.IsBridgeDestroyed);
         string details=t.IsBridgeDestroyed?"Crossing unavailable":
             $"{t.MPCost} base move cost"+(t.DamageModificator==0?"":$" · terrain protection {t.DamageModificator}");
+        int elevation=SurveyHeight(t.PosX,t.PosY);
+        if(elevation>0)details+=$" · {elevation} ft terrain";
         UIManager.ShowMessage($"{__instance.unit.GetUnitName()}  |  {where} · {details}",3.8f);
     }
     static void CounterFooting(UnitGO __instance) {

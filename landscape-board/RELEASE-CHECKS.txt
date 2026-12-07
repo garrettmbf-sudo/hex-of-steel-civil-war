@@ -1,0 +1,7 @@
+Chickamauga Diorama Ground
+Pinned registered source: git blob 11bffbbf1b96cd2b0047632d1823ffbb02e1657f.
+1,015 terrain elevations match; 158 road-chain edges, 97 unit keys, four bridge cells; 480 crossing centerline probes.
+Native move costs and wood protection unchanged. Both plate sizes and HD hash verified.
+Unity/Harmony extension builds against the pinned official game SDK: 0 errors (one framework reference version warning).
+HD/SD updater archives contain only the assembly, one texture and install notes, not native save or data files.
+Not a Steam playtest.

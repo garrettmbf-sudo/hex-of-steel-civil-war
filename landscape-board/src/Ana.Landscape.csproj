@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework><AssemblyName>Ana.Landscape</AssemblyName>
+    <TargetFramework>netstandard2.1</TargetFramework><AssemblyName>Ana.Landscape</AssemblyName>
     <LangVersion>latest</LangVersion><DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>

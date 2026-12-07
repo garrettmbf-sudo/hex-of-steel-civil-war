@@ -1,5 +1,7 @@
 # Chickamauga · Registered Ground add-on for 0.9.1
 
+**New optional art: [Diorama Ground](DIORAMA-GROUND.md).** [Download HD](../dist/Chickamauga%20Diorama%20Ground%20-%20HD.zip) or [SD](../dist/Chickamauga%20Diorama%20Ground%20-%20SD.zip) for the same two native scenarios. [Angled war table](Chickamauga%20-%20Angled%20War%20Table.jpg) · [Registered play-view detail](Chickamauga%20-%20Registered%20Ground%20Detail.jpg).
+
 This is a HarmonyCore visual update for the two local ANA Chickamauga scenarios. It is not a new battle or a counter replacement.
 
 1. Start from the full Chickamauga 0.9.1 mod with HarmonyCore enabled. Close Hex of Steel.

@@ -12,7 +12,7 @@ public sealed partial class LandscapeMod : GameModification
     const float Ppu = 30f, X0 = -3.4f, Y0 = -2.8f;
     const string Prefix = "ANA - Chickamauga 1863 - ";
     const string FileName = "Chickamauga Landscape.jpg";
-    static string imagePath, hdPath;
+    static string imagePath, hdPath, dioramaHD, dioramaSD;
     static bool markGrid;
     public static float WorldPixelX(int x,float density)=>(NativeX(x)-X0)*density;
     public static float WorldPixelY(int x,int y,float density)=>(NativeY(x,y)-Y0)*density;
@@ -52,8 +52,10 @@ public sealed partial class LandscapeMod : GameModification
         var dir=Path.Combine(mod.InstallLocation,"Landscape");
         imagePath = Path.Combine(dir,FileName);
         hdPath=Path.Combine(dir,"Chickamauga Registered HD.jpg");
+        dioramaHD=Path.Combine(dir,"Chickamauga Diorama HD.jpg");
+        dioramaSD=Path.Combine(dir,"Chickamauga Diorama SD.jpg");
         markGrid=File.Exists(Path.Combine(dir,"ShowHexGrid.option"));
-        if (!File.Exists(hdPath)&&!File.Exists(imagePath)) { Log("art file missing; original tile artwork kept."); return; }
+        if (!File.Exists(hdPath)&&!File.Exists(imagePath)&&!File.Exists(dioramaHD)&&!File.Exists(dioramaSD)) { Log("art file missing; original tile artwork kept."); return; }
         failed = false;
         patches = new Harmony(PatchId);
         try {
@@ -72,14 +74,19 @@ public sealed partial class LandscapeMod : GameModification
         if (pieces.Count == Cols * Rows) return;
         var incoming = new Texture2D(2,2,TextureFormat.RGB24,false);
         try {
-            bool hd=File.Exists(hdPath)&&Math.Max(HDWidth,HDHeight)<=SystemInfo.maxTextureSize;
-            if(hd) {
-                try { ReadImage(incoming,hdPath,HDWidth,HDHeight); }
-                catch(Exception e) { hd=false;Log("HD plate not available: "+e.Message); }
+            var limit=SystemInfo.maxTextureSize;
+            float density=0;
+            foreach(var p in new[]{(dioramaHD,HDWidth,HDHeight,30f),(dioramaSD,Width,Height,20f),
+                                    (hdPath,HDWidth,HDHeight,30f),(imagePath,Width,Height,20f)}) {
+                if(limit<Math.Max(p.Item2,p.Item3)||!File.Exists(p.Item1))continue;
+                try {
+                    ReadImage(incoming,p.Item1,p.Item2,p.Item3);
+                    density=p.Item4;
+                    break;
+                } catch(Exception e) { Log("Skipping "+Path.GetFileName(p.Item1)+": "+e.Message); }
             }
-            if(!hd)ReadImage(incoming,imagePath,Width,Height);
+            if(density==0)throw new InvalidDataException("No compatible ground plate.");
             int w=incoming.width,h=incoming.height;
-            float density=hd?30f:20f;
             var sample = incoming.GetPixels32();
             var mask = new bool[TilePixels * TilePixels];
             for(int y=0;y<TilePixels;y++)for(int x=0;x<TilePixels;x++)mask[y*TilePixels+x]=InsidePiece(x,y);
