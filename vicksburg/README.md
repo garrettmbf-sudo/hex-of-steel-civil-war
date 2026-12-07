@@ -1,14 +1,16 @@
 # A Nation Asunder · Vicksburg 1863 for Hex of Steel
 
-**Native private test build 0.2.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
+**Native private test build 0.3.** No browser game and no stock or commercial game artwork. Both armies are playable; the other uses Hex of Steel's native AI.
+
+**[0.3: The Bluff Atlas](ATLAS.md)** adds one continuous, registered 450-yard battlefield texture for the two Assaults scenarios. [Download 0.3](dist/Vicksburg%201863%20-%20Native%20Mod%200.3.zip) or [add the atlas to a 0.2 install](dist/Vicksburg%200.3%20-%20Bluff%20Atlas%20Update.zip).
 
 **[0.2: The Siege Line](SIEGE.md)** adds a finite magazine, blockade and relief routes, alternate Union landings, and a field-army return. [Update your existing 0.1 install](dist/Vicksburg%200.2%20-%20Siege%20Line%20Update.zip) or [download 0.2](dist/Vicksburg%201863%20-%20Native%20Mod%200.2.zip).
 
 ## Play
 
-1. Download **Vicksburg 1863 - Native Mod 0.2.zip** and extract it. In Hex of Steel open the local MODS folder, then close the game before copying `ANA-Vicksburg` into it.
+1. Download **Vicksburg 1863 - Native Mod 0.3.zip** and extract it. In Hex of Steel open the local MODS folder, then close the game before copying `ANA-Vicksburg` into it.
 2. Enable A Nation Asunder • Vicksburg 1863. For the first test, **disable Chickamauga and other faction mods**. Both ANA titles use the same faction keys, and simultaneous activation is not verified.
-3. For the full conversion, separately enable [HarmonyCore](https://steamcommunity.com/sharedfiles/filedetails/?id=3574617535) and copy the four DLLs under `Optional-Harmony/Libraries` into `ANA-Vicksburg/Libraries`. The unpatched native scenarios remain available without them.
+3. For the full conversion, separately enable [HarmonyCore](https://steamcommunity.com/sharedfiles/filedetails/?id=3574617535) and copy the five DLLs under `Optional-Harmony/Libraries` into `ANA-Vicksburg/Libraries`. The unpatched native scenarios remain available without them.
 4. Open Custom Scenarios. Choose **Campaign** or **Assaults**, then **Union** or **Confederate**. Start fresh. Use Complex Supplies with infinite ammo/fuel off; leave native rail transport enabled if you want to test rail transfer. No old Chickamauga or browser saves are imported.
 
 ## Campaign · River to the Redoubts
@@ -23,6 +25,8 @@ The separate **450-yard** map keeps 2,850 registered geographical hexes, all nin
 
 ## Full profile
 
+- **Vicks Atlas:** continuous Assaults relief, 1863 river channel, town, wharves and the documented perimeter, without changing any authored hex or game rule. The operational map is unchanged.
+
 - **Vicks Siege:** campaign-only finite stores, blockade and relief tracing, alternate Federal landings and a field-army return.
 
 - **Vicks Desk:** the Chickamauga-style engraved icons and era cleanup, native input controls, and a deadline fix that judges objective control from either player's perspective.
@@ -35,8 +39,9 @@ The tactical artwork and registration reuse our standalone Vicksburg Foundry. Th
 
 The official [authoring SDK](https://github.com/acorsicanfrog/Example-Mod-Harmony/tree/c8895ff16f10d4131004b60fc0251f8e6cc28190) and independent NRBF read-back checked the four native saves, date intervals, unit uniqueness, both sides, all declared assets, deployment and reinforcement coordinates, objective outcomes, bridges and supply eligibility. The network audit reached every inland campaign objective from Bruinsburg, traced the railroad from Vicksburg to Canton, and found no Big Black land route after all three registered crossings were removed. Managed rules checks exercised 32,614 directed tactical sight lines, blocked arrival fixtures and the four exact map scopes.
 
-**Not yet verified:** a Windows Steam install, patch coexistence, AI balance, or a played campaign from landing to verdict. The two map plates are drawn from the native export and are **not** Steam screenshots. Next acceptance run: both sides launch, one crossing move, one rail transfer, one blocked arrival/retry across save/reload, one entrenched and screened gun engagement, then a full campaign and its ending.
+**Not yet verified:** a Windows Steam install, patch coexistence, AI balance, or a played campaign from landing to verdict. The map plates are drawn from the native export and are **not** Steam screenshots. Next acceptance run: both sides launch, one crossing move, one rail transfer, one blocked arrival/retry across save/reload, one entrenched and screened gun engagement, then a full campaign and its ending.
 
 ## Developer reproduction
 
 The private **Vicksburg 0.1 source.zip** contains the authored geographical inputs and base conversion tools. The repository’s `siege/` directory contains the new code and 0.2 managed tests. Extract it alongside the native package, then copy the package's `ANA-Vicksburg` directory to `A-Nation-Asunder` within the source checkout before rebuilding. Use Python 3 with Pillow, NumPy, SciPy and pyproj; read-back uses nrbf 0.1.2. Build native maps with `dotnet run --project tools/NativeCompiler/Build.csproj -c Release -- PATH_TO_SDK_LIBRARIES PATH_TO_SOURCE_ROOT`; then run `python source/verify.py`. Build each optional plugin with the pinned SDK references using `dotnet build -c Release -p:HosSdkReferences=PATH_TO_SDK_LIBRARIES`. Nothing in these downloads redistributes Hex of Steel binaries or HarmonyCore.
+

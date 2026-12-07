@@ -1,0 +1,7 @@
+2,850 centers and unique atlas slots match native authoring data. 40 works, 1033 forest and 428 water cells.
+468,000 software raster coverage probes passed, including joins and triple junctions.
+Only the two 60×48 Assaults titles match. North-up art maps onto the native axes.
+Extension build: net48, developer SDK c8895ff, zero warnings or errors.
+All files inherited from 0.2, apart from the updated start guide, are byte-identical.
+All four native scenarios, four previous Harmony DLLs, and the siege and campaign data are unchanged.
+Offline art proofs visually reviewed. Windows Steam launch not verified.
