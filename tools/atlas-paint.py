@@ -16,7 +16,11 @@ data=json.loads(DATA.read_text()); cells={c['id']:c for c in data['Cells']}
 at={(c['X'],c['Y']):c for c in cells.values()}
 n=512
 X,Y=np.meshgrid(np.arange(n),np.arange(n))
-frame=[(4,256),(129,39),(383,39),(508,256),(383,473),(129,473)]
+# SDK tile pitch: 4.42 X / 5.10 Y, sprite: 2048/330 world units.
+# An exact opaque cell can open pinholes when reduced and rounded independently.
+# Extend ink underneath adjacent cells; centers, route registration and click
+# targets stay in the original native lattice.
+frame=[(0,256),(122,28),(390,28),(511,256),(390,484),(122,484)]
 ports=[(256,39),(445,148),(445,364),(256,473),(67,364),(67,148)]
 steps=[(0,2),(1,1),(1,-1),(0,-2),(-1,-1),(-1,1)]
 index={xy:i for i,xy in enumerate(steps)}
@@ -128,14 +132,14 @@ def water(dry,bridge=False):
  return Image.fromarray(np.uint8(np.clip(r,0,255))).convert('RGBA')
 def export(key,origin,img):
  img.putalpha(alpha)
- # The native loader fixes world scale using the original 2000px file width,
+ # The native loader fixes world scale using the original 2048px file width,
  # then samples down to 512px. An indexed raster keeps the palette sharp.
  rgb=img.convert('RGB').resize((438,438),Image.Resampling.LANCZOS).quantize(colors=106,dither=Image.Dither.NONE)
  mask=np.asarray(alpha.resize((438,438),Image.Resampling.NEAREST))
  indices=np.array(rgb);indices[mask==0]=106
  indexed=Image.fromarray(indices,'P')
  indexed.putpalette(rgb.getpalette()[:318]+[0,0,0])
- indexed.resize((2000,2000),Image.Resampling.NEAREST).save(OUT/(key+'.png'),optimize=True,transparency=106)
+ indexed.resize((2000,2000),Image.Resampling.NEAREST).resize((2048,2048),Image.Resampling.NEAREST).save(OUT/(key+'.png'),optimize=True,transparency=106)
  r=origin.copy();r['Name']=key;records[key]=r
 def bare(key,base,phase=0,shade=1):
  export(key,old[key],Image.fromarray(ground(base,phase,shade)).convert('RGBA'))
@@ -170,5 +174,5 @@ with TILES.open('w',newline='') as f:
  w=csv.DictWriter(f,columns);w.writeheader();w.writerows(records.values())
 DATA.write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False)+'\n')
 (ROOT/'tools/Data/PaintedAtlas.json').write_text(json.dumps({'artVariants':len(records),'occupiedArtKeys':len(usages),
- 'sourceHexes':len(cells),'roadAndBridgeHexes':151,'approachCalibration':'Existing source elevations in feet; neighboring slope, aspect and high/low band affect paint only.','source':'tools/Art/Painted-Atlas-Source.png','normalZoomPixels':512,'sourcePNGSide':2000},indent=2)+'\n')
+ 'sourceHexes':len(cells),'roadAndBridgeHexes':151,'approachCalibration':'Existing source elevations in feet; neighboring slope, aspect and high/low band affect paint only.','source':'tools/Art/Painted-Atlas-Source.png','normalZoomPixels':512,'sourcePNGSide':2048,'seamBleed':'Opaque overlap under adjacent cells; no change to hex registration.'},indent=2)+'\n')
 print(len(records),'native art keys;',len(usages),'used in registered board')

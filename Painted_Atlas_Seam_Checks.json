@@ -1,0 +1,20 @@
+{
+  "nativeCellPitch": [
+    4.42,
+    5.1
+  ],
+  "registeredTileFootprints": 114,
+  "interiorUnderfillPixelsBefore": {
+    "4.82": 40420,
+    "8.88": 43306,
+    "19": 428,
+    "29": 0
+  },
+  "interiorUnderfillPixelsAfter": {
+    "4.82": 0,
+    "8.88": 0,
+    "19": 0,
+    "29": 0
+  },
+  "nativeClientObserved": false
+}

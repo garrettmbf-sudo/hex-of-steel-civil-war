@@ -4,6 +4,8 @@
 **Install the Field Desk extension to see the new interface inside Hex of Steel.** This is a native mod, not a separate game or a reskin of all Hex of Steel. Steam 8.5.2 launched an older 0.4 build. This package passed authoring SDK and independent native-save checks; the new interface has not yet been inspected in Steam.
 
 ### Painted Atlas 0.8
+**Use the [seam-corrected terrain packs](dist/Painted%20Atlas%200.8%20seam%20fix.md).** The paint now overlaps neighboring hex edges to prevent dark screen-space gaps at small zooms. No save reset or rules change is required if upgrading from the original 0.8 art.
+
 - The existing 450-yard terrain is repainted with original watercolor-and-ink atlas textures. The shaded limestone slopes are selected from the registered elevation samples and the direction of change between neighboring hexes. Layered oak-and-hickory canopy, painted stubble, warm creek banks, wheel tracks and timber planks replace the previous flat terrain textures.
 - The map retains the same brush-sized markers, 151 registered road/bridge hexes, three named crossings and all location and unit assignments. The creek’s defended water hexes are the original game abstraction; the artwork is not a surveyed sub-hex bank or historical field boundary map.
 - The optional Field Desk uses the ANA frame without the second stock backing where the native renderer confirms it has loaded the custom sprite. It does not alter the configured unit size, health or activation indicators. The asset check tested all counter alpha bounds against the engine hex size at the larger stock default scale.

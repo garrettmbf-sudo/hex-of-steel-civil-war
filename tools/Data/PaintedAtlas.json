@@ -6,5 +6,6 @@
   "approachCalibration": "Existing source elevations in feet; neighboring slope, aspect and high/low band affect paint only.",
   "source": "tools/Art/Painted-Atlas-Source.png",
   "normalZoomPixels": 512,
-  "sourcePNGSide": 2000
+  "sourcePNGSide": 2048,
+  "seamBleed": "Opaque overlap under adjacent cells; no change to hex registration."
 }

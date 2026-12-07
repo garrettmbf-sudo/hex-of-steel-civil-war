@@ -24,7 +24,7 @@ def panel(base,data,w,h,scale,mid,show_units=False,show_names=False):
  cells={c['id']:c for c in data['Cells']}; screen={}
  def pos(c):
   x,y=coord(c);return round((x-mid[0])*scale+w/2),round((y-mid[1])*scale+h/2)
- k=round(scale*2000/330)
+ with Image.open(base/'A-Nation-Asunder/Graphics/Tiles/Summer/ANA Meadow.png') as sample: k=round(scale*sample.width/330)
  for c in cells.values():
   x,y=pos(c);screen[c['id']]=(x,y)
   if -k<x<w+k and -k<y<h+k:result.alpha_composite(image(base,art(c),k),(x-k//2,y-k//2))

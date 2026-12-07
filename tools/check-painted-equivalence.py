@@ -36,9 +36,9 @@ assert len(states)==2
 arts=list((root/'A-Nation-Asunder/Graphics/Tiles/Summer').glob('ANA *.png'))
 for p in arts:
  with Image.open(p) as i:
-  assert i.size==(2000,2000)
+  assert i.size==(2048,2048)
   m=i.convert('RGBA').getchannel('A');assert m.getextrema()==(0,255)
-  assert m.getpixel((1000,1000))==255 and m.getpixel((0,0))==0
+  assert m.getpixel((1024,1024))==255 and m.getpixel((0,0))==0
 sp=list((root/'A-Nation-Asunder/Graphics/Units').glob('*/*.png'))
 diags=[]
 for p in sp:
