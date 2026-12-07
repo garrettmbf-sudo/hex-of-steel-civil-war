@@ -1,5 +1,11 @@
 # A Nation Asunder for Hex of Steel
 
+## Chickamauga 0.9.1 · officers and batteries
+
+**[Download the full private 0.9.1 package](https://github.com/garrettmbf-sudo/hex-of-steel-civil-war/archive/efe3ce944be438d237602e3341c8acbe6a5da3b3.zip)** · [Upgrade an existing 0.9 install](dist/Chickamauga%200.9.1%20-%20Combat%20Update.zip) · [Rules and verification](dist/Chickamauga%200.9.1%20combat%20update.md)
+
+Named infantry now receives a meaningful bonus from its own headquarters. Artillery support uses distance from the gun and honors native movement counters. Both changes are scoped to local Chickamauga with HarmonyCore; no new maps or saved state. The SDK and package checks passed; the combined Windows Steam client pass is still open.
+
 ## Chickamauga 0.9 · integrated PC test build
 
 **[Download the complete test package](https://github.com/garrettmbf-sudo/hex-of-steel-civil-war/archive/f56601a85f00aa4876218dd0989df4921526b66a.zip)** · [Install and Steam checklist](dist/Chickamauga%200.9%20install.md) · [Packaging verification](dist/Chickamauga%200.9%20assembly%20checks.md)

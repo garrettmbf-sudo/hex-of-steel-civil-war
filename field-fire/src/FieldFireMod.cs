@@ -25,7 +25,16 @@ public sealed class FieldFireMod : GameModification
         using(var reader=new StreamReader(stream))return new SightBoard(reader);
     }
 
-    public static bool Blocks(string screen) => screen=="ridge" || screen=="woods" || screen=="ridge and woods";
+    public static bool Blocks(string screen) => screen!="stock" && screen!="clear";
+
+    public static string BatteryOrder(int distance,int range,bool moveOrFire,
+        int pathsMoved,int hexesMoved,bool onTransport,int ammunition) {
+        if(onTransport) return "guns are in transport";
+        if(ammunition==0) return "no ammunition";
+        if(distance<=0 || distance>range) return "target is outside battery range";
+        if(moveOrFire && (pathsMoved>0 || hexesMoved>0)) return "guns are not deployed after moving";
+        return "clear";
+    }
 
     public override void OnModInitialization(Mod mod){
         if(harmony!=null)return;
@@ -70,7 +79,12 @@ public sealed class FieldFireMod : GameModification
     static string ScreenFrom(UnitGO gun,Tile target){
         var start=gun?.tileGO?.tile;
         if(start==null || target==null || !Scope(gun.unit))return "stock";
-        return survey.FireScreen(start.PosX,start.PosY,target.PosX,target.PosY);
+        var u=gun.unit;
+        // Native support eligibility measures from the defended hex, not this gun.
+        // Recheck from the battery and use saved movement counters (including swaps).
+        var order=BatteryOrder(Utils.GetHeuristicDistance(start,target),u.Range,u.MoveOrAttack,
+            u.NumberOfTimesTheUnitMoved,u.NumberOfTilesMovedDuringCurrentTurn,u.IsOnBoat||u.IsTrain,u.CurrAmmo);
+        return Blocks(order) ? order : survey.FireScreen(start.PosX,start.PosY,target.PosX,target.PosY);
     }
     static void CanFire(Unit __instance,UnitGO __0,ref bool __result) {
         // Preserve every native restriction, including range, ammunition and stock fog.
@@ -106,7 +120,8 @@ public sealed class FieldFireMod : GameModification
         if(!Blocks(reason))return true;
         if(__instance.targetedUnitGO==__0)__instance.targetedUnitGO=null;
         if(__instance.unit.OwnerPlayer?.IsComputer==false)
-            UIManager.ShowMessage("Battery cannot see the target through the "+reason+".",2f);
+            UIManager.ShowMessage(reason=="ridge"||reason=="woods"||reason=="ridge and woods"
+                ? "Battery's view is blocked by "+reason+"." : "Battery cannot fire: "+reason+".",2f);
         return false; // before sound, AP, ammo, attack animation or damage
     }
     static bool BeforeSupport(UnitGO __instance,UnitGO __0,ref IEnumerator __result){

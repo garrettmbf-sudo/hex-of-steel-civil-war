@@ -25,6 +25,8 @@
     "both sides obstructed",
     "out-of-area falls back"
   ],
+  "nativeSupportRangeTriangles": 910,
+  "rangeAndDeploymentFixtures": 8,
   "existingSavesUnmodified": true,
   "steamHarmonyRuntimeVerified": false
 }

@@ -28,7 +28,7 @@ public sealed class FieldRulesMod : GameModification
             harmony.Patch(exertion, postfix: Hook(nameof(ExertionPostfix)));
             harmony.Patch(supply, postfix: Hook(nameof(SupplyPostfix)));
             harmony.Patch(arrivals, prefix: Hook(nameof(ArrivalPrefix)));
-            Log("ANA field rules: command, marching exertion, supply and arrival hooks registered.");
+            Log("ANA field rules: assigned HQ coordination, marching exertion, supply and arrival hooks registered.");
         } catch (Exception e) {
             OnModUnloaded(); Log("ANA field rules: stock rules kept: " + e.Message);
         }
@@ -44,7 +44,13 @@ public sealed class FieldRulesMod : GameModification
         harmony = null;
     }
     public static bool InScope(string title) => title == ScenarioPrefix+"Union" || title == ScenarioPrefix+"Confederate";
-    static bool Active() => InScope(GameData.Instance?.map?.ScenarioName);
+    public static bool LocalScenario(bool pbem, bool editor, bool realtime) =>
+        !pbem && !editor && !realtime;
+    static bool Active() {
+        var data=GameData.Instance;
+        return data?.map!=null && InScope(data.map.ScenarioName) &&
+            LocalScenario(data.isPBEM,data.isFromMapEditor,MultiplayerManager.IsRealtimeMultiplayer());
+    }
     static bool Faction(string s) => s == "ANA Union" || s == "ANA Confederacy";
     public static string ParentCommand(string unitName, bool headquarters) {
         if (unitName == null || !unitName.StartsWith("ANA ",StringComparison.Ordinal) || !unitName.EndsWith("]",StringComparison.Ordinal))return null;
@@ -56,20 +62,31 @@ public sealed class FieldRulesMod : GameModification
         return dash>0?key.Substring(0,dash):null;
     }
     public static bool HasAssignedCommander(Unit unit, Tile at, IEnumerable<Unit> corps, Func<Unit,Tile> locate) {
-        string parent=ParentCommand(unit.Name,false);
-        if(at==null || parent==null || corps==null)return false;
+        string parent=ParentCommand(unit?.Name,false);
+        if(at==null || parent==null || corps==null || locate==null)return false;
         return corps.Any(hq=>{
-            if(hq==null || !hq.IsCommander || hq.IsDead || hq.CurrHP<=0 || hq.Country!=unit.Country ||
-               hq.OwnerName!=unit.OwnerName || ParentCommand(hq.Name,true)!=parent)return false;
+            if(hq==null || !hq.IsCommander || hq.IsDead || !Operational(hq.CurrHP,hq.MaxHP) ||
+               hq.Country!=unit.Country || hq.OwnerName!=unit.OwnerName || hq.IsOnBoat || hq.IsTrain ||
+               ParentCommand(hq.Name,true)!=parent)return false;
             var position=locate(hq);
             return position!=null && Utils.IsTileInsideRadiusSimplified(at,position,hq.Range);
         });
     }
-    public static bool CommandPrefix(Unit __instance) {
-        if(!Active() || !Faction(__instance.Country) || __instance.IsCommander || __instance.FilterType!="FilterInfantry" ||
-           ParentCommand(__instance.Name,false)==null || __instance.OwnerPlayer==null || __instance.unitGO?.tileGO?.tile==null)return true;
-        if(HasAssignedCommander(__instance,__instance.unitGO.tileGO.tile,__instance.OwnerPlayer.ListOfUnits,hq=>hq.unitGO?.tileGO?.tile))return true;
-        __instance.generalBreakdown=0;
+    static bool Operational(int current, int maximum) => maximum>0 && current>0 && 2L*current>=maximum;
+    // Native HQ combat values are 0: staff should not be able to fight as a brigade.
+    // Use an explicit coordination pip rather than arming the HQ to feed stock aura.
+    public static int CoordinationPip(int damage,int current,int maximum,bool inCommand) =>
+        damage>0 && damage<int.MaxValue && inCommand && Operational(current,maximum) ? 1 : 0;
+    public static bool CommandPrefix(Unit __instance, BattleContext __0) {
+        if(!Active() || !Faction(__instance.Country) || __instance.IsCommander ||
+           __instance.FilterType!="FilterInfantry" || ParentCommand(__instance.Name,false)==null ||
+           __instance.OwnerPlayer==null || __instance.unitGO?.tileGO?.tile==null || __0==null)return true;
+        var own=__instance.unitGO.tileGO.tile;
+        int pip=CoordinationPip(__instance.FinalDamage,__instance.CurrHP,__instance.MaxHP,
+            !__instance.IsDead && !__instance.IsOnBoat && !__instance.IsTrain &&
+            HasAssignedCommander(__instance,own,__instance.OwnerPlayer.ListOfUnits,hq=>hq.unitGO?.tileGO?.tile));
+        __instance.FinalDamage+=pip;
+        __instance.generalBreakdown+=pip;
         return false;
     }
     // Only this turn's march is charged. No new persistence or random roll.

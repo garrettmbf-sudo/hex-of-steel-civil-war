@@ -86,7 +86,7 @@ if(args.Length>3) {
  var ut=dll.GetType("Unit",true);var tt=dll.GetType("Tile",true);
  object Unit(string name, bool commander, int hp, string owner){
   var u=Activator.CreateInstance(ut);
-  foreach(var (k,v) in new (string, object)[]{("Name",name),("Country","ANA Union"),("OwnerName",owner),("IsCommander",commander),("CurrHP",hp),("Range",(byte)2)})ut.GetProperty(k).SetValue(u,v);
+  foreach(var (k,v) in new (string, object)[]{("Name",name),("Country","ANA Union"),("OwnerName",owner),("IsCommander",commander),("CurrHP",hp),("MaxHP",6),("Range",(byte)2)})ut.GetProperty(k).SetValue(u,v);
   return u;
  }
  object Tile(int x,int y){var t=Activator.CreateInstance(tt);tt.GetField("PosX").SetValue(t,(short)x);tt.GetField("PosY").SetValue(t,(short)y);return t;}

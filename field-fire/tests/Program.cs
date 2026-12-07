@@ -18,6 +18,17 @@ Assert(unitGO.GetMethod("CR_SupportAttackedUnit",all,null,new[]{unitGO},null)?.R
 bool Scope(string name,int x=35,int y=30)=>(bool)api.GetMethod("ScenarioAllowed")!.Invoke(null,new object[]{name,x,y})!;
 Assert(Scope("ANA - Chickamauga 1863 - Confederate")&&Scope("ANA - Chickamauga 1863 - Union"),"both native variants");
 Assert(!Scope("ANA - Chickamauga 1863 - Union",35,31)&&!Scope("Europe 1940"),"don't change unrelated scenarios");
+var fireOrder=api.GetMethod("BatteryOrder")!;
+string Order(int distance,int range=2,bool moveOrFire=true,int moves=0,int hexes=0,bool transport=false,int ammo=3)
+    =>(string)fireOrder.Invoke(null,new object[]{distance,range,moveOrFire,moves,hexes,transport,ammo})!;
+Assert(Order(2)=="clear"&&Order(1)=="clear","stationary guns fire at one or two hexes");
+Assert(Order(3)=="target is outside battery range"&&Order(2,range:1)=="target is outside battery range",
+  "measure battery-to-target range rather than defender-to-target");
+Assert(Order(2,moves:1)=="guns are not deployed after moving","ordinary move or swap consumes deployment");
+Assert(Order(2,hexes:1)=="guns are not deployed after moving","saved marched-hex state consumes deployment");
+Assert(Order(1,moves:1)=="guns are not deployed after moving","no adjacent fire from a moved battery");
+Assert(Order(2,moveOrFire:false,moves:1)=="clear","no new deployment rule for a unit without move-or-fire");
+Assert(Order(2,transport:true)=="guns are in transport"&&Order(2,ammo:0)=="no ammunition","transport and ammo");
 var original=api.GetMethod("LoadSurvey")!.Invoke(null,null)!;
 Assert((int)boardType.GetProperty("Count")!.GetValue(original)! == 1015,"survey");
 var fn=boardType.GetMethod("FireScreen")!;
@@ -27,6 +38,29 @@ int Dist(int[] a,int[] b){int q=a[2]-b[2],r=a[3]-b[3];return (Math.Abs(q)+Math.A
 var byCell=rows.ToDictionary(r=>(r[0],r[1]));
 var axial=rows.ToDictionary(r=>(r[2],r[3]));
 var offsets=new[]{(2,0),(2,-1),(2,-2),(1,-2),(0,-2),(-1,-1),(-2,0),(-2,1),(-2,2),(-1,2),(0,2),(1,1)};
+var tileType=native.GetType("Tile",true)!;
+var gameType=native.GetType("GameData",true)!;
+var mapType=native.GetType("Map",true)!;
+var game=Activator.CreateInstance(gameType);
+gameType.GetField("map")!.SetValue(game,System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(mapType));
+gameType.GetField("_instance",BindingFlags.NonPublic|BindingFlags.Static)!.SetValue(null,game);
+var tiles=rows.ToDictionary(r=>(r[2],r[3]),r=>{
+  var t=Activator.CreateInstance(tileType)!;
+  tileType.GetField("PosX")!.SetValue(t,(short)r[0]);
+  tileType.GetField("PosY")!.SetValue(t,(short)r[1]);
+  return t;
+});
+var distance=native.GetType("Utils",true)!.GetMethod("GetHeuristicDistance",new[]{tileType,tileType})!;
+int NativeDistance(int[] a,int[] b)=>(int)distance.Invoke(null,new[]{tiles[(a[2],a[3])],tiles[(b[2],b[3])]})!;
+var triangles=0;
+foreach(var gun in rows) {
+  if(!axial.TryGetValue((gun[2]+1,gun[3]),out var defender)||
+     !axial.TryGetValue((gun[2]+3,gun[3]),out var attacker))continue;
+  Assert(Order(NativeDistance(defender,attacker))=="clear","stock defender-relative check would permit");
+  Assert(Order(NativeDistance(gun,attacker))=="target is outside battery range","battery-relative range rejects");
+  triangles++;
+}
+Assert(triangles>500,"range fix covers registered board");
 var cases=new Dictionary<string,int>();
 var samples=new Dictionary<string,string>();
 int adjacent=0;
@@ -67,4 +101,4 @@ Console.WriteLine(JsonSerializer.Serialize(new{sdkHooksVerified=4,sourceHexes=ro
     directedTwoHexChecks=cases.Values.Sum(),terrainResults=cases,representativeNativeCoordinates=samples,
     fixtures=new[]{"flat clear","ridge blocked","woods blocked","high ground clears woods","adjacent uses original",
        "one side of border clear","both sides obstructed","out-of-area falls back"},
-    existingSavesUnmodified=true,steamHarmonyRuntimeVerified=false},new JsonSerializerOptions{WriteIndented=true}));
+    nativeSupportRangeTriangles=triangles,rangeAndDeploymentFixtures=8,existingSavesUnmodified=true,steamHarmonyRuntimeVerified=false},new JsonSerializerOptions{WriteIndented=true}));
