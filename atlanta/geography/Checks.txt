@@ -1,0 +1,3 @@
+PASS: 8,040 hex centers, 33 labeled controls, 185 consecutive rail transitions and a shared Atlanta junction.
+PASS: Snake Creek Gap is northwest of Resaca; Mill Creek and Dug Gap remain distinct.
+PASS: May 7 to Sep 18 inclusive is 135 daily slots. No native game or rules tested.
