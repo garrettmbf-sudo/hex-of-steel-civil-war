@@ -1,0 +1,12 @@
+{
+  "openingStores": {
+    "ANA Union": 180,
+    "ANA Confederacy": 145
+  },
+  "sites": [
+    {"id": "9:1", "country": "ANA Union", "label": "Rossville Wagon Park", "receipts": 54},
+    {"id": "0:11", "country": "ANA Union", "label": "McFarland’s Gap Depot", "receipts": 40},
+    {"id": "21:14", "country": "ANA Confederacy", "label": "Ringgold Road Depot", "receipts": 46},
+    {"id": "-1:34", "country": "ANA Confederacy", "label": "Mills Wagon Park", "receipts": 39}
+  ]
+}

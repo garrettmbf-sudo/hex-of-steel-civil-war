@@ -13,7 +13,13 @@
       "openingBrigadesAndBatteries": 56,
       "openingHeadquarters": 22,
       "arrivalEvents": 19,
-      "objectives": 11,
+      "scoredObjectives": 11,
+      "depotSites": {
+        "9:1": 54,
+        "0:11": 40,
+        "21:14": 46,
+        "-1:34": 39
+      },
       "deadline": {
         "rounds": 18,
         "unionHeld": "Rossville road",
@@ -153,7 +159,7 @@
       ],
       "highGroundHexes": 123,
       "woodedRoadHexes": 50,
-      "sha256": "5d1388e99ebd1903acece2c51a5935f31c5de0a54d77f183f3e74266ff4659e2"
+      "sha256": "797c0354f4a95e68d6088cd1601fd5e0962fdc7f9ca763ef4d614d9f7246f725"
     },
     "ANA - Chickamauga 1863 - Union.sav": {
       "humanFaction": "ANA Union",
@@ -162,7 +168,13 @@
       "openingBrigadesAndBatteries": 56,
       "openingHeadquarters": 22,
       "arrivalEvents": 19,
-      "objectives": 11,
+      "scoredObjectives": 11,
+      "depotSites": {
+        "9:1": 54,
+        "0:11": 40,
+        "21:14": 46,
+        "-1:34": 39
+      },
       "deadline": {
         "rounds": 18,
         "unionHeld": "Rossville road",
@@ -302,7 +314,7 @@
       ],
       "highGroundHexes": 123,
       "woodedRoadHexes": 50,
-      "sha256": "8fae8bd07e6c039bf5580a8142173eb5eda988fed70971926c078c8738caadb0"
+      "sha256": "3fb81906fb036261cc2c51b14636971eed1019dc10298b4f9c925698af1d3da2"
     }
   },
   "uncoveredSourceRiverEdges": [],

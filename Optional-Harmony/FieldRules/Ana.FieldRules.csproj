@@ -4,6 +4,7 @@
     <LangVersion>latest</LangVersion><DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="PhotonUnityNetworking" HintPath="$(HosSdkReferences)/PhotonUnityNetworking.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(HosSdkReferences)/0Harmony.dll" Private="false" />
     <Reference Include="Assembly-CSharp" HintPath="$(HosSdkReferences)/Assembly-CSharp.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(HosSdkReferences)/UnityEngine.CoreModule.dll" Private="false" />

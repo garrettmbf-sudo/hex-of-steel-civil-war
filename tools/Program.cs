@@ -73,6 +73,16 @@ if(args.Length>3) {
  Assert((int)Call("ExertionPenalty",1,8)==0&&(int)Call("ExertionPenalty",3,8)>0&&(int)Call("ExertionPenalty",8,2)==1,"Exertion cap");
  Assert(!(bool)Call("SupplyAllowed",true,true,"Kelly Field",false)&&(bool)Call("SupplyAllowed",true,true,"Rossville road",false)&&
       !(bool)Call("SupplyAllowed",false,true,"Rossville road",false)&&(bool)Call("SupplyAllowed",true,true,"Kelly Field",true),"Supply eligibility");
+ Assert((bool)Call("ArrivalGate",false,false,false,true,true),"Early arrival must defer to original engine");
+ Assert(!(bool)Call("ArrivalGate",true,false,true,true,false),"Enemy control blocks arrivals");
+ Assert(!(bool)Call("ArrivalGate",true,false,true,false,true),"Occupied entry delays arrivals");
+ Assert(!(bool)Call("ArrivalGate",true,false,false,false,false),"Invalid entry coordinates never spawn");
+ Assert((bool)Call("ArrivalGate",true,false,true,false,false),"Open entry resumes existing event");
+ Assert((bool)Call("ArrivalGate",true,true,true,true,true),"Already processed event stays under stock handling");
+ Assert((bool)Call("SupplyAllowed",true,true,"Mills Wagon Park",false),"Added wagon depots survive Field Rules");
+ var events=dll.GetType("TurnManager",true).GetMethod("ProcessSingleEvent",new[]{dll.GetType("Event",true),dll.GetType("EventData",true)});
+ Assert(events?.ReturnType==typeof(void),"Native engine arrival hook signature");
+ Console.WriteLine("PASS: optional arrival gate refuses closed entries; an open entry uses the original saved one-shot event.");
  var ut=dll.GetType("Unit",true);var tt=dll.GetType("Tile",true);
  object Unit(string name, bool commander, int hp, string owner){
   var u=Activator.CreateInstance(ut);

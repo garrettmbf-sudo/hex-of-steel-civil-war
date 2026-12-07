@@ -41,6 +41,8 @@ object Collection(object o,string n) {
     var c=Activator.CreateInstance(t??throw new InvalidDataException(n));Set(o,n,c);return c;
 }
 var data=JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"tools","Data","Chickamauga.json"))).RootElement;
+var logistics=JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"tools","Data","ChickamaugaLogistics.json"))).RootElement;
+var depotSites=logistics.GetProperty("sites").EnumerateArray().ToDictionary(j=>j.GetProperty("id").GetString());
 var mod=Path.Combine(root,"A-Nation-Asunder");
 var tables=T("CSVTables");var utable=tables.GetField("Units").GetValue(null);
 object[] csvArgs={File.ReadAllText(Path.Combine(mod,"CSV","Units.csv")),"Units.csv",null};
@@ -78,8 +80,8 @@ foreach(var human in new[]{blue,gray}) {
     Set(map,"SizeX",dims.Item1);Set(map,"SizeY",dims.Item2);Set(map,"Date",day);
     Set(map,"ScenarioName",title);Set(map,"FileName",title);
     Set(map,"ScenarioDescription",human==blue
-        ?"ARMY OF THE CUMBERLAND\nKeep Rossville Road open through round 18. Snodgrass Hill guards the approach; Kelly Field and the crossings shape the battle, but do not replace the road objective. The Confederates move first. The rounds are abstract, not clock hours."
-        :"ARMY OF TENNESSEE\nTake Rossville Road and hold it at the close of round 18. The approaches through Kelly Field and Snodgrass Hill leave more than one way north. Guard the crossings and your own roads. The rounds are abstract, not clock hours.");
+        ?"ARMY OF THE CUMBERLAND\nKeep Rossville Road open through round 18. Snodgrass Hill guards the approach; Kelly Field and the crossings shape the battle, but do not replace the road objective. The Confederates move first. Guard the marked wagon depots to sustain ammunition and marching supplies. The rounds are abstract, not clock hours."
+        :"ARMY OF TENNESSEE\nTake Rossville Road and hold it at the close of round 18. The approaches through Kelly Field and Snodgrass Hill leave more than one way north. Guard the crossings and your own roads. Guard the marked wagon depots to sustain ammunition and marching supplies. The rounds are abstract, not clock hours.");
     Set(map,"ScenarioVictoryText",human==blue?"The army kept its road to Rossville open.":"The army cut the Union road to Rossville.");
     Set(map,"ScenarioDefeatText",human==blue?"The army lost its road to Rossville.":"The Union kept its road to Rossville open.");
     Set(map,"NumberOfTurnsToWin",18);
@@ -90,13 +92,14 @@ foreach(var human in new[]{blue,gray}) {
     Set(map,"WeatherSeed",18630919);Set(map,"OverlayOpacity",1f);
     foreach(var k in new[]{"listOfVPThatNeedsToBeHeld","listOfUnitsThatNeedToBeKilled","generatedRailroadPairs","Notifications"})Collection(map,k);
     var held=(IDictionary)Get(map,"listOfVPThatNeedsToBeHeld");
+    var depots=new List<object>();
     var events=(IList)Collection(map,"Events");
     var grid=Array.CreateInstance(T("Tile"),dims.Item1,dims.Item2);Set(map,"TilesTable",grid);
     foreach(var country in new[]{gray,blue}) {
         string name=Army(country),enemy=Army(country==blue?gray:blue);
         var p=New("Player",name);
         sides.Add(p);
-        Set(p,"Country",country);Set(p,"Faction",country==blue?"Allies":"Axis");
+        Set(p,"Country",country);Set(p,"MoneyAmount",logistics.GetProperty("openingStores").GetProperty(country).GetInt32());Set(p,"Faction",country==blue?"Allies":"Axis");
         Set(p,"IsPlaying",country==gray);Set(p,"IsPlayingFirst",country==gray);Set(p,"IsComputer",country!=human);
         ((HashSet<string>)Collection(p,"PlayersAtWar")).Add(enemy);
         Collection(p,"AlliedPlayers");
@@ -133,6 +136,13 @@ foreach(var human in new[]{blue,gray}) {
                 held.Add(t,"Allies");
             }
         }
+        if(depotSites.TryGetValue(J(c,"id"),out var site)){
+            if(stock!="Road"||c.TryGetProperty("Label",out _)||J(c,"Owner")!=J(site,"country"))
+                throw new InvalidDataException("Depot shall be on a separate friendly road hex: "+J(c,"id"));
+            Set(t,"CityName",J(site,"label"));Set(t,"IsVictoryPoint",true);Set(t,"IsReinforcementTile",true);
+            Set(t,"MoneyProductionPerTurn",N(site,"receipts"));Set(t,"OccupiedMoneyProductionPerTurn",0);
+            depots.Add(t);
+        }
         grid.SetValue(t,x,y);
     }
     T("GameData").GetField("_instance",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,g);
@@ -147,6 +157,25 @@ foreach(var human in new[]{blue,gray}) {
             throw new InvalidDataException("SDK water-passability classification changed: "+J(c,"id"));
     }
     Console.WriteLine("PASS: all four crossing hexes classify as native passable bridge terrain (2 MP); remaining creek hexes are native river.");
+    if(depots.Count!=4)throw new InvalidDataException("Expected four rear supply sites.");
+    var tileSdk=T("Tile");var supplied=tileSdk.GetMethod("IsValidSupplySource",ins);
+    var stockOwner=tileSdk.GetField("ownerPlayer",ins);
+    foreach(var depot in depots) {
+        var owner=sides.Cast<object>().Single(p=>Get(p,"Name").Equals(Get(depot,"OwnerName")));
+        stockOwner.SetValue(depot,owner);
+        try {
+            Set(owner,"isAlliedWithGivenPlayer",true);
+            if(!(bool)supplied.Invoke(depot,null))throw new InvalidDataException("Friendly depot not recognized.");
+            Set(owner,"isAlliedWithGivenPlayer",false);
+            if((bool)supplied.Invoke(depot,null))throw new InvalidDataException("Enemy depot supplies the wrong army.");
+        } finally {
+            Set(owner,"isAlliedWithGivenPlayer",false);stockOwner.SetValue(depot,null);
+        }
+        if(!B(depot,"Capturable")||B(depot,"PrimaryObjective")||B(depot,"SecondaryObjective")||V(depot,"OccupiedMoneyProductionPerTurn")!=0)
+            throw new InvalidDataException("A depot changed victory scoring or grants captured receipts.");
+    }
+    Console.WriteLine("PASS: four native supply sources accept friendly ownership, reject enemy ownership and grant no captured receipts.");
+
     if(held.Count!=1)throw new InvalidDataException("Native turn limit needs exactly one held objective.");
     var objective=held.Keys.Cast<object>().Single();
     int ox=V(objective,"PosX"),oy=V(objective,"PosY");

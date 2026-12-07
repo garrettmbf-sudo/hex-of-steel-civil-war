@@ -9,7 +9,8 @@ public sealed class FieldRulesMod : GameModification
     const string PatchId = "ana.hexofsteel.chickamauga.fieldrules";
     const string ScenarioPrefix = "ANA - Chickamauga 1863 - ";
     static readonly HashSet<string> Depots = new HashSet<string>(StringComparer.Ordinal)
-    { "Rossville road", "McFarland’s Gap", "Ringgold road entry", "Lee and Gordon’s Mills" };
+    { "Rossville road", "McFarland’s Gap", "Ringgold road entry", "Lee and Gordon’s Mills",
+      "Rossville Wagon Park", "McFarland’s Gap Depot", "Ringgold Road Depot", "Mills Wagon Park" };
     Harmony harmony;
     public FieldRulesMod(Mod mod) : base(mod) {}
     public override void OnModInitialization(Mod mod) {
@@ -17,7 +18,8 @@ public sealed class FieldRulesMod : GameModification
         var cmd = Find(typeof(Unit), "ApplyCommanderDamageModifier", typeof(void), typeof(BattleContext));
         var exertion = Find(typeof(Unit), "ApplyMoraleDamageModifier", typeof(void), typeof(BattleContext));
         var supply = Find(typeof(Tile), "IsValidSupplySource", typeof(bool));
-        if (cmd == null || exertion == null || supply == null) {
+        var arrivals = Find(typeof(TurnManager), "ProcessSingleEvent", typeof(void), typeof(Event), typeof(EventData));
+        if (cmd == null || exertion == null || supply == null || arrivals == null) {
             Log("ANA field rules: incompatible game hooks; stock rules kept."); return;
         }
         harmony = new Harmony(PatchId);
@@ -25,7 +27,8 @@ public sealed class FieldRulesMod : GameModification
             harmony.Patch(cmd, prefix: Hook(nameof(CommandPrefix)));
             harmony.Patch(exertion, postfix: Hook(nameof(ExertionPostfix)));
             harmony.Patch(supply, postfix: Hook(nameof(SupplyPostfix)));
-            Log("ANA field rules: command, marching exertion and supply-location hooks registered.");
+            harmony.Patch(arrivals, prefix: Hook(nameof(ArrivalPrefix)));
+            Log("ANA field rules: command, marching exertion, supply and arrival hooks registered.");
         } catch (Exception e) {
             OnModUnloaded(); Log("ANA field rules: stock rules kept: " + e.Message);
         }
@@ -40,7 +43,7 @@ public sealed class FieldRulesMod : GameModification
         harmony.UnpatchAll(PatchId);
         harmony = null;
     }
-    public static bool InScope(string title) => title != null && title.StartsWith(ScenarioPrefix,StringComparison.Ordinal);
+    public static bool InScope(string title) => title == ScenarioPrefix+"Union" || title == ScenarioPrefix+"Confederate";
     static bool Active() => InScope(GameData.Instance?.map?.ScenarioName);
     static bool Faction(string s) => s == "ANA Union" || s == "ANA Confederacy";
     public static string ParentCommand(string unitName, bool headquarters) {
@@ -87,5 +90,31 @@ public sealed class FieldRulesMod : GameModification
     public static void SupplyPostfix(Tile __instance, ref bool __result) {
         if(!Active() || !__result)return;
         __result=SupplyAllowed(true,__instance.IsVictoryPoint,__instance.CityName,__instance.GroundUnit?.IsSupplyDepot==true);
+    }
+
+    // Preserve native retries and serializable events, but do not enter behind
+    // enemy control or spend executions while a registered entry tile is closed.
+    public static bool ArrivalGate(bool isDue,bool isProcessed,bool tileExists,bool hostile,bool occupied) =>
+        !isDue || isProcessed || (tileExists && !hostile && !occupied);
+
+    public static bool ArrivalPrefix(Event __0) {
+        var data=GameData.Instance;
+        var map=data?.map;
+        if (map==null || !InScope(map.ScenarioName) || data.isPBEM || data.isFromMapEditor ||
+            MultiplayerManager.IsRealtimeMultiplayer() || __0==null ||
+            __0.Name?.StartsWith("Arrival: ",StringComparison.Ordinal)!=true ||
+            __0.CheckType!=CheckTypes.TURN_COUNT || __0.EventActions?.Count!=1) return true;
+        var action=__0.EventActions[0];
+        if (action==null || action.Type!=ActionTypes.SPAWN_UNIT || !Faction(action.UnitCountry)) return true;
+        bool due=map.turnCount>=__0.CheckTurnCount && map.turnCount>=__0.DontCheckBeforeTurnCount;
+        if (!due || action.Processed) return true;
+        if (!data.TryFindPlayerByName(action.TargetPlayerName1,out var owner) || owner==null) return true;
+        if (!map.FindTile(action.PosX,action.PosY,out var tile) || tile==null) return false;
+        var controller=tile.IsVictoryPoint ? tile.ownerPlayer : tile.terrainOwner;
+        bool hostile=controller!=null
+          ? !owner.IsAlliedWith(controller) && controller!=owner
+          : !string.IsNullOrEmpty(tile.OwnerName) && tile.OwnerName!=owner.Name;
+        bool occupied=tile.GroundUnit!=null || tile.tileGO?.groundUnitGO!=null;
+        return ArrivalGate(true,false,true,hostile,occupied);
     }
 }

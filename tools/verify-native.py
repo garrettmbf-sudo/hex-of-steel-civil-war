@@ -7,6 +7,8 @@ import csv, json, zlib, nrbf, hashlib, wave
 
 root=Path(__file__).resolve().parents[1]
 plan=json.loads((root/'tools/Data/Chickamauga.json').read_text())
+logistics=json.loads((root/'tools/Data/ChickamaugaLogistics.json').read_text())
+depot_sites={a['id']:a for a in logistics['sites']}
 cells={x['id']:x for x in plan['Cells']}
 units={x['Unit']:x for x in plan['Units']}
 tiles={r['Name']:r for r in csv.DictReader((root/'A-Nation-Asunder/CSV/Tiles.csv').open())}
@@ -84,6 +86,8 @@ for f in sorted((root/'A-Nation-Asunder/Maps').glob('*.sav')):
  assert 0<=ox<w and 0<=oy<h and target==g[ox*h+oy]
  assert get(g[ox*h+oy],'OwnerName')=='Army of the Cumberland' and get(g[ox*h+oy],'PrimaryObjective')
  teams=d['listOfPlayers'];assert len(teams)==2
+ assert {get(p,'Country'):get(p,'MoneyAmount') for p in teams}==logistics['openingStores']
+ observed_depots={}
  humans=[p for p in teams if not get(p,'IsComputer')];assert len(humans)==1
  assert get(humans[0],'Country')==('ANA Union' if f.stem.endswith('Union') else 'ANA Confederacy')
  board_ids=set();queued_ids=set();goals=bridge=0; majors=Counter();hills=0; covered_roads=0; hp=set(); hq=0
@@ -91,6 +95,12 @@ for f in sorted((root/'A-Nation-Asunder/Maps').glob('*.sav')):
   x,y=divmod(i,h);assert get(t,'Name') in tiles and get(t,'Type')==tiles[get(t,'Name')]['Type'] and not get(t,'Railroad');goals+=get(t,'IsVictoryPoint');bridge+=get(t,'Bridge')
   if get(t,'Bridge'):assert get(t,'Type')=='Bridge' and get(t,'MPCost')==2
   elif get(t,'Type')=='River':assert get(t,'MPCost')==4
+  if get(t,'IsReinforcementTile'):
+   cid=position[(x,y)]['id']; spec=depot_sites[cid]
+   assert get(t,'IsVictoryPoint') and get(t,'CityName')==spec['label'] and get(t,'OriginalCountryOwner')==spec['country']
+   assert get(t,'Capturable') and get(t,'MoneyProductionPerTurn')==spec['receipts'] and get(t,'OccupiedMoneyProductionPerTurn')==0
+   assert not get(t,'PrimaryObjective') and not get(t,'SecondaryObjective')
+   observed_depots[cid]=spec['receipts']
   if get(t,'PrimaryObjective'):majors[get(t,'OwnerName')]+=1
   hills+=get(t,'Type')=='Hill'
   covered_roads+=get(t,'Type')=='Road' and get(t,'DamageModificator')>0
@@ -114,7 +124,8 @@ for f in sorted((root/'A-Nation-Asunder/Maps').glob('*.sav')):
    if get(u,'Type')=='Artillery':assert get(u,'MoveOrAttack')
    else:hp.add(get(u,'MaxHP'))
   board_ids.add(get(u,'ID'))
- assert len(board_ids)==78 and goals==11 and bridge==bridgecount
+ assert observed_depots=={k:v['receipts'] for k,v in depot_sites.items()}
+ assert len(board_ids)==78 and goals==15 and bridge==bridgecount
  assert majors=={"Army of Tennessee":2,"Army of the Cumberland":2} and hq==22 and len(hp)>=4 and hills>0 and covered_roads>0
  for p in teams:
   own=[u for u in get(p,'ListOfUnits')]
@@ -125,10 +136,10 @@ for f in sorted((root/'A-Nation-Asunder/Maps').glob('*.sav')):
   assert (get(a,'PosX'),get(a,'PosY'))==(c['X'],c['Y'])
   assert get(e,'CheckTurnCount')==p['Turn'] and get(e,'MasterPlayer')==p['Country']
   assert get(a,'UnitCountry')==p['Country'] and get(a,'TargetPlayerName1')==get(u,'OwnerName')
-  assert get(g[c['X']*h+c['Y']],'GroundUnit') is None
+  assert get(g[c['X']*h+c['Y']],'GroundUnit') is None and c['Owner']==p['Country']
   queued_ids.add(get(u,'ID'))
  assert len(queued_ids)==19 and not (board_ids&queued_ids)
- results[f.name]={'humanFaction':get(humans[0],'Country'),'sourceHexes':len(cells),'nativeTiles':len(g),'openingBrigadesAndBatteries':56,'openingHeadquarters':22,'arrivalEvents':19,'objectives':11,'deadline':{'rounds':18,'unionHeld':'Rossville road','nativeCoordinate':[ox,oy]},'bridgeTiles':bridgecount,'nativeTileGraphicsKeys':sorted(tiles),'majorObjectivesAtOpening':dict(majors),'brigadeHpValues':sorted(hp),'highGroundHexes':hills,'woodedRoadHexes':covered_roads,'sha256':hashlib.sha256(payload).hexdigest()}
+ results[f.name]={'humanFaction':get(humans[0],'Country'),'sourceHexes':len(cells),'nativeTiles':len(g),'openingBrigadesAndBatteries':56,'openingHeadquarters':22,'arrivalEvents':19,'scoredObjectives':11,'depotSites':observed_depots,'deadline':{'rounds':18,'unionHeld':'Rossville road','nativeCoordinate':[ox,oy]},'bridgeTiles':bridgecount,'nativeTileGraphicsKeys':sorted(tiles),'majorObjectivesAtOpening':dict(majors),'brigadeHpValues':sorted(hp),'highGroundHexes':hills,'woodedRoadHexes':covered_roads,'sha256':hashlib.sha256(payload).hexdigest()}
 assert len(results)==2
 summary={'verifiedWithOfficialSDK':{'rosterRows':111,'directedSourceNeighborLinks':5836,'neighborMismatches':0,'arrivalEventTemplatesAcceptedPerVariant':19},'independentNativeFileAudit':results,'uncoveredSourceRiverEdges':plan['BankEdgeExceptions'],'nativeOpeningRelocations':plan['NativeOpeningRelocations'],'continuousRoads':{k:len(v) for k,v in plan['RoadChains'].items()},'roadOrBridgeHexesWithRegisteredArtwork':len(ends),'periodSoundClips':len(sound_inventory),'namedCommanderCounters':len(named),'handoffCommanderPortraits':len(record['portraits']),'railPolicy':plan['RailPolicy'],'unityClientPlaythrough':False}
 print(json.dumps(summary,indent=2))
