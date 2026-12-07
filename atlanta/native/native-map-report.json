@@ -5,7 +5,8 @@
     "GOG Meadow": 5173,
     "GOG Open Ridge": 184,
     "GOG Road": 77,
-    "GOG Water": 254,
+    "GOG Roswell Shallow Ford": 1,
+    "GOG Water": 253,
     "GOG Wooded Ridge": 934,
     "GOG Woodland": 1394,
     "GOG Woodland Road": 15,
@@ -59,6 +60,23 @@
       "basis": "Existing guarded gap, represented as a single fortified sector; no full division is automatically placed in the gap."
     }
   ],
+  "ford_opening": {
+    "key": "shallow-ford",
+    "name": "Roswell Shallow Ford",
+    "edge": [
+      5148,
+      5216
+    ],
+    "cell": 5148,
+    "movement": 4,
+    "availability": "passable water levels in this scenario",
+    "sources": [
+      "https://www.nps.gov/parkhistory/online_books/chat/hrs_2007.pdf#page=110",
+      "https://dlg.usg.edu/record/dlg_ghm_garrards-cav",
+      "https://irma.nps.gov/DataStore/FileSource/Get/2191945?filename=Brown1980_HRSChattaNRARvr.pdf#page=30"
+    ],
+    "note": "An existing ford downstream of the separate covered bridge at Roswell, represented as an operational-scale non-rail crossing. No forced July opening, no pontoon, no river-stage subsystem."
+  },
   "period_cover_cells": {
     "5394": "GOG Woodland Road",
     "5329": "GOG Woodland",
@@ -66,7 +84,7 @@
     "1697": "GOG Works - Dug Gap"
   },
   "forest_threshold": 72,
-  "ai_waypoint_count": 12,
+  "ai_waypoint_count": 14,
   "georgia_branch_cells": 15,
   "georgia_branch_route": [
     6353,
@@ -96,7 +114,7 @@
   "rome_branch_cells": 15,
   "roads": 96,
   "rails": 211,
-  "water": 254,
+  "water": 253,
   "bridge_tiles": {
     "2505": "resaca-rail",
     "4315": "gillem",
@@ -107,8 +125,7 @@
   "blocked_conditional_crossings": [
     "lays-ferry",
     "island",
-    "paces",
-    "shallow-ford"
+    "paces"
   ],
   "native_etowah_approach_adjustment": {
     "survey_cell": 4456,

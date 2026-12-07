@@ -1,12 +1,13 @@
 PASS: pinned SDK has expected AI goal seam, stock legal-move list and all three preservation flags.
 GOG - Atlanta 1864 - Campaign Return Preview - Union: opening resupply credits 72 Federal / 48 Confederate; native depot income 57/35 before damage or occupation.
 PASS: native cavalry screening tested against hostile infantry, including ammunition and strength limits.
-PASS: all 8,040 native tile types and costs, woodland defense values, four works and nine registered terrain/route controls.
-GOG - Atlanta 1864 - Campaign Return Preview - Union: 8040 hexes; 47494 native links; 254 water, 5 crossings, 211 railroad, 4 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
+PASS: all 8,040 native tile types and costs, woodland defense values, four works, Roswell ford and registered terrain controls.
+GOG - Atlanta 1864 - Campaign Return Preview - Union: 8040 hexes; 47494 native links; 253 water, 5 bridges, 1 ford, 211 railroad, 4 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
 GOG - Atlanta 1864 - Campaign Return Preview - Confederate: opening resupply credits 72 Federal / 48 Confederate; native depot income 57/35 before damage or occupation.
 PASS: native cavalry screening tested against hostile infantry, including ammunition and strength limits.
-PASS: all 8,040 native tile types and costs, woodland defense values, four works and nine registered terrain/route controls.
-GOG - Atlanta 1864 - Campaign Return Preview - Confederate: 8040 hexes; 47494 native links; 254 water, 5 crossings, 211 railroad, 4 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
+PASS: all 8,040 native tile types and costs, woodland defense values, four works, Roswell ford and registered terrain controls.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate: 8040 hexes; 47494 native links; 253 water, 5 bridges, 1 ford, 211 railroad, 4 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
+PASS: 41 Atlanta objective checks: alternative routes, native legal steps, closed/repaired-route regression and the actual Chattanooga–Dalton–Resaca rail graph.
 PASS: 128 entry-rule checks, 210 registered rail edges, all six formations delivered once in a 135-round closure/reopen exercise.
 PASS: 304 combined reinforcement and supply checks; both Atlanta feeder cuts, alternate route, six-day depletion, stored state, capture and three-day restoration.
 PASS: 307 total offline checks including authored opening reserve ledger and mapped opening ownership.
@@ -14,8 +15,30 @@ PASS: 346 combined offline checks, including actual May 7 waypoints, paired rail
 PASS: 378 combined offline checks, including full campaign diaries, save snapshots, recapture, costly vs durable outcomes, and stock caption preservation.
 PASS: surveyed sightlines, 23747 adjacent pairs, 31278 clear and 15593 screened two-hex pairs.
 PASS: 483 combined checks including exact economy totals, six stock-debit recovery paths, no duplicate arrivals, and infantry cover arithmetic.
-PASS: 0.6.1 GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: actual serialized treasury, native map and all six events.
-PASS: 0.6.1 GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: actual serialized treasury, native map and all six events.
-PASS: 0.6.2 GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: actual serialized treasury, native map and all six events, three mounted profiles, four batteries and preserved terrain.
-PASS: 0.6.2 GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: actual serialized treasury, native map and all six events, three mounted profiles, four batteries and preserved terrain.
-ZIP integrity and all 43 counters verified. No live game client was launched.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 2505, detour estimate increases 135 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 4315, detour estimate increases 11 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 4457, detour estimate increases 29 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 4517, detour estimate increases 9 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 6014, detour estimate increases beyond search budget.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: actual native board, rail-and-wagon crossings and reachable Atlanta.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 2505, detour estimate increases 135 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 4315, detour estimate increases 11 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 4457, detour estimate increases 29 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 4517, detour estimate increases 9 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 6014, detour estimate increases beyond search budget.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: actual native board, rail-and-wagon crossings and reachable Atlanta.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: Roswell bank-to-bank cost 6 MP; Marietta to Atlanta with Bolton closed: no route within 320 MP -> 59 MP.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 2505, detour estimate increases 135 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 4315, detour estimate increases 11 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 4457, detour estimate increases 29 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 4517, detour estimate increases 9 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: crossing hex 6014, detour estimate increases 54 movement points.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: actual native board, rail-and-wagon crossings and reachable Atlanta.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: Roswell bank-to-bank cost 6 MP; Marietta to Atlanta with Bolton closed: no route within 320 MP -> 59 MP.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 2505, detour estimate increases 135 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 4315, detour estimate increases 11 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 4457, detour estimate increases 29 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 4517, detour estimate increases 9 movement points.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: crossing hex 6014, detour estimate increases 54 movement points.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: actual native board, rail-and-wagon crossings and reachable Atlanta.
+Packaged ZIP integrity verified. No live game client was run.

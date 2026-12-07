@@ -29,6 +29,7 @@ reinforcements=json.loads(Path(__file__).with_name('reinforcements.json').read_t
 rome_line=json.loads(Path(__file__).with_name('rome-rail.json').read_text())
 east_line=json.loads(Path(__file__).with_name('georgia-rail.json').read_text())
 opening=json.loads(Path(__file__).with_name('opening.json').read_text())
+ford=json.loads(Path(__file__).with_name('roswell-ford.json').read_text())
 works_book=json.loads(Path(__file__).with_name('dalton-works.json').read_text())
 assert works_book['date']=='1864-05-07'
 works={w['cell']:w for w in works_book['sectors']}
@@ -78,6 +79,14 @@ for i,work in works.items():
         im=base_art.convert('RGBA').resize(plate.size,Image.Resampling.LANCZOS)
     im.alpha_composite(plate)
     im.save(mod/'Graphics/Tiles/Summer'/f'{name}.png',optimize=True)
+ford_key=prefix+ford['name']
+rows.append({**templates['ANA Meadow'],'Name':ford_key,'MPCost':ford['movement'],'DamageModificator':0})
+ford_plate=works_art.ford_plate()
+ford_plate.save(works_art_dir/f"{ford['cell']}.png",optimize=True)
+with Image.open(mod/'Graphics/Tiles/Summer'/'GOG Water.png') as base_art:
+    ford_art=base_art.convert('RGBA').resize(ford_plate.size,Image.Resampling.LANCZOS)
+ford_art.alpha_composite(ford_plate)
+ford_art.save(mod/'Graphics/Tiles/Summer'/f'{ford_key}.png',optimize=True)
 save_csv(mod/'CSV/Tiles.csv',fields,rows)
 save_csv(mod/'CSV/Countries.csv',['Country'],[{'Country':c} for c in countries.values()])
 for side,new in countries.items():
@@ -85,7 +94,7 @@ for side,new in countries.items():
     (mod/'Graphics/Units'/new).mkdir(exist_ok=True)
     shutil.copytree(art/'Graphics/Flags'/old,mod/'Graphics/Flags'/new,dirs_exist_ok=True)
 shutil.copytree(art/'Sounds',mod/'Sounds',dirs_exist_ok=True)
-(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.6.2','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native campaign preview with the opening Dalton works, surveyed theatre and provisional balance. HarmonyCore enables conditional arrivals, rail supply, campaign returns and infantry terrain cover.'},indent=2)+'\n')
+(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.6.3','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native campaign preview with the Roswell ford, Dalton works and crossing-aware Union planning. HarmonyCore enables conditional arrivals, rail supply, campaign returns and infantry terrain cover.'},indent=2)+'\n')
 roads={i for r in atlas['roads'].values() for i in r['cells']}
 rail_sequences={k:list(v['cells']) for k,v in atlas['rail'].items()}
 # A triangle in the native Etowah raster would let units bypass the bridge
@@ -104,7 +113,10 @@ for r in rail_sequences.values():
 gates=atlas['crossings']
 wet={(min(a,b),max(a,b)):list(names) for a,b,names in atlas['river_edges']}
 open_edges={tuple(g['edge']):g['id'] for g in gates.values() if g['opening']=='intact'}
-closed_edges=set(wet)-set(open_edges)
+ford_edge=tuple(ford['edge'])
+assert tuple(gates[ford['key']]['edge'])==ford_edge and ford_edge in wet and ford['cell'] in ford_edge
+assert wet[ford_edge]==['Chattahoochee River'] and ford_edge not in open_edges
+closed_edges=set(wet)-set(open_edges)-{ford_edge}
 neighbors=defaultdict(set)
 for a,b in closed_edges:neighbors[a].add(b);neighbors[b].add(a)
 labels={'chattanooga':('us',54),'ringgold':('us',3),'dalton':('cs',2),'resaca':('cs',2),'rome':('cs',2),'kingston':('cs',2),'cartersville':('cs',2),'marietta':('cs',3),'atlanta':('cs',8),'east-point':('cs',3),'jonesborough':('cs',3),'lovejoy':('cs',3)}
@@ -182,7 +194,7 @@ labels['decatur']=('cs',2)
 places={v['cell']:{'name':v['name'],'owner':labels[k][0],'value':labels[k][1], 'primary':False} for k,v in base['places'].items() if k in labels}
 places[stone]={'name':'Stone Mountain Station','owner':'cs','value':3,'primary':False}
 forced=rails|set(places)
-open_banks={i for e in open_edges for i in e}
+open_banks={i for e in open_edges for i in e}|set(ford_edge)
 forced|=open_banks
 blocked=set()
 # Block a cell on each ordinary river edge, preferring a low, non-road,
@@ -217,6 +229,9 @@ for i,loc in enumerate(xy):
         'Hill':'Wooded Ridge' if wooded else 'Open Ridge',
         'Plain':'Woodland' if wooded else 'Meadow'
     }[kind]
+    if i==ford['cell']:
+        assert i not in rails|set(places)|set(bridge_by_cell)|blocked
+        kind,paint='Ford',ford['name']
     if paint=='Woodland':kind='Woods'
     if period_cover.get(i,{}).get('classification')=='rugged-pass':
         assert kind=='Road' and i not in rails and relief>=85
@@ -225,6 +240,7 @@ for i,loc in enumerate(xy):
         assert paint==works[i]['from'] and i not in rails|set(places)|blocked|set(bridge_by_cell) and (i not in roads or paint=='Dug Gap'), (i,paint)
         paint='Works - '+works[i]['key']
     c={'id':str(i),'X':x,'Y':y,'q':y-(x+1)//2,'r':x,'Kind':kind,'Artwork':prefix+paint,'Rail':i in rails,'Bridge':i in bridge_by_cell,'HeightM':atlas['terrain'][i][0],'ReliefM':relief}
+    if kind=='Ford':c['Ford']=True
     if i not in blocked:c['Owner']='us' if loc[1]>=min(3859500,3832400+.85*(loc[0]-645000)) else 'cs'
     if i in places:
         p=places[i];c.update(Label=p['name'],Owner=p['owner'],Depot=p['value'],Primary=p['primary'])
@@ -308,7 +324,7 @@ for side,id,label,parent,typ,lon,lat in all_formations:
         im.save(dest)
 save_csv(mod/'CSV/Units.csv',uf,rules)
 date='1864-05-07'
-scenario={'Key':'Campaign Return Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Atlanta decides the campaign at the deadline. Its capture alone does not end the game. Full theater, first-pass May 7 assembly areas. Dalton opens with four mapped sectors of the works at Rocky Face, Crow Valley and Dug Gap. Cheatham and Stevenson hold the northern line, with Hood’s guns on its eastern spur. Dug Gap begins unoccupied at division scale. Stoneman is the long-range scout; McCook and Wheeler can screen with stock Zone of Control. Use HarmonyCore for artillery sightlines: keep batteries where the ground gives them a clear view and let forward troops spot at range. Wood boundaries outside three documented battlefield anchors are a conservative modern proxy, not a historical vegetation survey. HarmonyCore lets infantry benefit from terrain cover against other infantry. No historical battle is forced. HarmonyCore enables the railhead depot rules and six conditional reinforcement arrivals and the final campaign report; without it those units stay off-board. Use this as a development preview, not a balanced release.',
+scenario={'Key':'Campaign Return Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Atlanta decides the campaign at the deadline. Its capture alone does not end the game. Full theater, first-pass May 7 assembly areas. Dalton opens with four mapped sectors of the works at Rocky Face, Crow Valley and Dug Gap. Cheatham and Stevenson hold the northern line, with Hood’s guns on its eastern spur. Dug Gap begins unoccupied at division scale. Roswell Shallow Ford is a slow non-rail crossing; this scenario assumes passable water levels. Stoneman is the long-range scout; McCook and Wheeler can screen with stock Zone of Control. Use HarmonyCore for artillery sightlines: keep batteries where the ground gives them a clear view and let forward troops spot at range. Wood boundaries outside three documented battlefield anchors are a conservative modern proxy, not a historical vegetation survey. HarmonyCore lets infantry benefit from terrain cover against other infantry. No historical battle is forced. HarmonyCore enables the railhead depot rules and six conditional reinforcement arrivals and the final campaign report; without it those units stay off-board. Use this as a development preview, not a balanced release.',
     'Date':date,'Columns':base['width'],'Rows':base['height'],'Days':1,'Turns':135,'First':'us','Deadline':'Atlanta','Stores':{'us':72,'cs':48},'RailStart':chatt, 'RailEnd':rail_sequences['Macon & Western'][-1], 'RailBridges':[i for i,k in bridge_by_cell.items() if gates[k]['type']=='rail_bridge'],'Cells':cells,'Units':deployed}
 def observation_screen(i,c):
     # Relief within a hex is a blocker only where the registered profile
@@ -358,7 +374,7 @@ from collections import Counter
 assert all(cells[i]['Artwork'] in ('GOG Woodland','GOG Wooded Ridge','GOG Woodland Road','GOG Works - Dug Gap') for i in period_cover), [
     (i,cells[i]['Artwork']) for i in period_cover]
 report={'cells':n,'terrain_profiles':dict(sorted(Counter(c['Artwork'] for c in cells).items())),
- 'opening_works':list(works.values()), 'period_cover_cells':dict((i,cells[i]['Artwork']) for i in period_cover), 'forest_threshold':72,'ai_waypoint_count':len(aims),'georgia_branch_cells':len(east_route),'georgia_branch_route':east_route,'depot_count':len(places),'rail_sources':heads,'opening_formations':len(used),'later_formations':len(records),'rome_branch_cells':len(route),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact'],
+ 'opening_works':list(works.values()), 'ford_opening':ford, 'period_cover_cells':dict((i,cells[i]['Artwork']) for i in period_cover), 'forest_threshold':72,'ai_waypoint_count':len(aims),'georgia_branch_cells':len(east_route),'georgia_branch_route':east_route,'depot_count':len(places),'rail_sources':heads,'opening_formations':len(used),'later_formations':len(records),'rome_branch_cells':len(route),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact' and g['id']!=ford['key']],
  'native_etowah_approach_adjustment':{'survey_cell':4456,'native_cell':4390}, 'bank_approximation_edges':[{'a':a,'b':b,'rivers':wet[a,b]} for a,b in sorted(uncovered)],
  'source_note':'Tile based approximation; uncovered edges are known differences from geographic bank control. See native README.'}
 (source/'native-map-report.json').write_text(json.dumps(report,indent=2)+'\n')

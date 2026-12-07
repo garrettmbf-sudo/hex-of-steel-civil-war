@@ -10,7 +10,7 @@ internal sealed class GatesWorksArt {
     const string Id="ana.hexofsteel.atlanta.works-art.1";
     static readonly Dictionary<int,string> Keys=new Dictionary<int,string>{
         {1362,"GOG Works - Rocky Face"},{1296,"GOG Works - Crow Valley"},
-        {1297,"GOG Works - East Spur"},{1697,"GOG Works - Dug Gap"}
+        {1297,"GOG Works - East Spur"},{1697,"GOG Works - Dug Gap"},{5148,"GOG Roswell Shallow Ford"}
     };
     static readonly Dictionary<int,(SpriteRenderer layer,Texture2D texture,Sprite sprite)> Layers=
         new Dictionary<int,(SpriteRenderer,Texture2D,Sprite)>();

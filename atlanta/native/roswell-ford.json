@@ -1,0 +1,14 @@
+{
+  "key": "shallow-ford",
+  "name": "Roswell Shallow Ford",
+  "edge": [5148, 5216],
+  "cell": 5148,
+  "movement": 4,
+  "availability": "passable water levels in this scenario",
+  "sources": [
+    "https://www.nps.gov/parkhistory/online_books/chat/hrs_2007.pdf#page=110",
+    "https://dlg.usg.edu/record/dlg_ghm_garrards-cav",
+    "https://irma.nps.gov/DataStore/FileSource/Get/2191945?filename=Brown1980_HRSChattaNRARvr.pdf#page=30"
+  ],
+  "note": "An existing ford downstream of the separate covered bridge at Roswell, represented as an operational-scale non-rail crossing. No forced July opening, no pontoon, no river-stage subsystem."
+}

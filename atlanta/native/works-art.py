@@ -35,3 +35,22 @@ def works_plate(row):
                               [(192,153,99,240),(113,76,41,230),(154,110,61,218)])
             d.ellipse((x-w,y-h,x+w,y+h),fill=colour)
     return im
+
+
+def ford_plate():
+    """An old ford marked by a low, broken line of gravel and shallows."""
+    im = Image.new('RGBA', (512, 512))
+    d = ImageDraw.Draw(im)
+    path = [(106,333),(170,305),(216,276),(265,253),(317,230),(373,195),(405,173)]
+    d.line(path,fill=(119,156,152,145),width=65,joint='curve')
+    d.line(path,fill=(173,172,124,205),width=28,joint='curve')
+    rng=random.Random(5148)
+    for a,b in zip(path,path[1:]):
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        for t in range(2,20):
+            x=round(a[0]+dx*t/20)+rng.randint(-10,10)
+            y=round(a[1]+dy*t/20)+rng.randint(-8,8)
+            w,h=rng.randint(2,5),rng.randint(1,3)
+            d.ellipse((x-w,y-h,x+w,y+h),fill=rng.choice([(209,193,146,205),
+                       (166,150,112,230),(107,100,75,210),(232,217,177,180)]))
+    return im

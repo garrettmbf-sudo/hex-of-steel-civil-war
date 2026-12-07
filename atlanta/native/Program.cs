@@ -90,7 +90,7 @@ var expectedTerrain=new Dictionary<string,(string kind,int mp,int cover)>{
  ["GOG Meadow"]=("PLAIN",2,0),["GOG Road"]=("PLAIN",1,0),
  ["GOG Open Ridge"]=("HILL",3,12),["GOG Woodland"]=("FOREST",3,20),
  ["GOG Wooded Ridge"]=("HILL",4,24),["GOG Woodland Road"]=("PLAIN",1,12),
- ["GOG Dug Gap"]=("HILL",3,24),
+ ["GOG Dug Gap"]=("HILL",3,24),["GOG Roswell Shallow Ford"]=("PLAIN",4,0),
  ["GOG Works - Rocky Face"]=("HILL",4,34),["GOG Works - Crow Valley"]=("HILL",3,26),
  ["GOG Works - East Spur"]=("PLAIN",2,22),["GOG Works - Dug Gap"]=("HILL",3,34)
 };
@@ -154,7 +154,7 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  game.SetValue(null,g);
  solve.Invoke(null,Array.Empty<object>());
  var ownerField=tileType.GetField("ownerPlayer",ins);
- var links=0;var bridges=0;var rails=0;var river=0;var forts=0;
+ var links=0;var bridges=0;var rails=0;var river=0;var forts=0;var fords=0;
  var terrainCounts=new Dictionary<string,int>();
  foreach(var (tile,c) in index){
   tileType.GetMethod("SetRuntimeOptimizations").Invoke(tile,null);
@@ -171,6 +171,11 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
   if(J(c,"Kind")=="River"){
    if(JB(c,"Bridge")){Verify(Get(tile,"enumType").ToString()=="PLAIN"&&I(tile,"MPCost")==2,"bridge "+J(c,"id"));bridges++;}
    else{Verify(Get(tile,"enumType").ToString()=="RIVER","river blocked "+J(c,"id"));river++;}
+  }
+  if(JB(c,"Ford")){
+     Verify(J(c,"id")=="5148"&&!B(tile,"Bridge")&&!B(tile,"Railroad")&&!B(tile,"IsVictoryPoint")
+         &&I(tile,"MPCost")==4&&Get(tile,"enumType").ToString()=="PLAIN","ford is slow land access only");
+     fords++;
   }
   if(JB(c,"Rail"))rails++;
   if(JB(c,"Works"))forts++;
@@ -325,21 +330,24 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
      Set(unit,"CurrHP",hp);Set(unit,"OwnerPlayer",null);Set(target,"OwnerPlayer",null);
  }
  Console.WriteLine("PASS: native cavalry screening tested against hostile infantry, including ammunition and strength limits.");
- Verify(terrainCounts.Count==12&&forts==4,"12 mapped terrain profiles and four works");
+ Verify(terrainCounts.Count==13&&forts==4&&fords==1,"13 mapped profiles, four works, one ford");
+ Verify(((IEnumerable)Get(Cell(5148),"neighbours")).Cast<object>().Contains(Cell(5216))&&
+      Get(Cell(5215),"enumType").ToString()=="RIVER"&&Get(Cell(5149),"enumType").ToString()=="RIVER",
+      "Roswell outlet edge or adjacent blocked banks moved");
  Verify(!JB(cells["2097"],"Works")&&!JB(cells["1429"],"Works"),"detour and main pass not given new works tiles");
  var initial=stage.GetProperty("Units").EnumerateArray().Where(u=>N(u,"Round")==1).ToArray();
  Verify(initial.Single(u=>J(u,"Name").EndsWith("[cheatham]")).GetProperty("Pos").GetString()=="1362","Cheatham starts on the ridge");
  Verify(initial.Single(u=>J(u,"Name").EndsWith("[stevenson]")).GetProperty("Pos").GetString()=="1296","Stevenson starts in Crow Valley");
  Verify(J(initial.Single(u=>J(u,"Name").EndsWith("[hood-guns]")),"Pos")=="1297","Hood guns on the registered east spur");
  Verify(!initial.Any(u=>J(u,"Pos")=="1697"),"Dug Gap not given free division");
- foreach(int id in new[]{1296,1297,1362,1697})
+ foreach(int id in new[]{1296,1297,1362,1697,5148})
      Verify(File.Exists(Path.Combine(mod,"Landscape","Works",id+".png")),"Missing Painted Ground works plate");
  foreach(var (cell,art) in new[]{(1697,"GOG Works - Dug Gap"),(1362,"GOG Works - Rocky Face"),
           (1296,"GOG Works - Crow Valley"),(1297,"GOG Works - East Spur"),(5394,"GOG Woodland Road"),(5329,"GOG Woodland"),
           (5338,"GOG Wooded Ridge"),(2097,"GOG Woodland Road"),(1429,"GOG Road")})
      Verify(J(cells[cell.ToString()],"Artwork")==art,"historical terrain control "+cell);
- Console.WriteLine("PASS: all 8,040 native tile types and costs, woodland defense values, four works and nine registered terrain/route controls.");
- Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
+ Console.WriteLine("PASS: all 8,040 native tile types and costs, woodland defense values, four works, Roswell ford and registered terrain controls.");
+ Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} bridges, {fords} ford, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
 }
 
 
