@@ -10,7 +10,8 @@ namespace GatesOfGeorgia {
         public readonly struct Worker {
             public readonly int Unit;
             public readonly char Side;
-            public Worker(int unit,char side){Unit=unit;Side=side;}
+            public readonly bool Engineer;
+            public Worker(int unit,char side,bool engineer=false){Unit=unit;Side=side;Engineer=engineer;}
             public bool Present=>Unit>0&&(Side=='U'||Side=='C');
         }
         public sealed class Site {
@@ -76,7 +77,7 @@ namespace GatesOfGeorgia {
                 if(!w.Present)continue;
                 bool ready=previous.Day+1==day&&previous.Work.TryGetValue(site.Cell,out var former)&&
                     former.Unit==w.Unit&&former.Side==w.Side;
-                if(ready&&build(site))complete.Add(site.Cell);
+                if((ready||w.Engineer)&&build(site))complete.Add(site.Cell);
                 else work.Add(site.Cell,w);
             }
             return new Ledger(day,work,complete);

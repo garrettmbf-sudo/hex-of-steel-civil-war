@@ -21,6 +21,9 @@ import importlib.util
 art_spec=importlib.util.spec_from_file_location('works_art',Path(__file__).with_name('works-art.py'))
 works_art=importlib.util.module_from_spec(art_spec)
 art_spec.loader.exec_module(works_art)
+engineer_spec=importlib.util.spec_from_file_location('engineer_art',Path(__file__).with_name('engineer-art.py'))
+engineer_art=importlib.util.module_from_spec(engineer_spec)
+engineer_spec.loader.exec_module(engineer_art)
 
 root, art, out = (Path(a).resolve() for a in sys.argv[1:])
 atlas=json.loads((root/'geography/registered-corridors.json').read_text())
@@ -29,6 +32,7 @@ reinforcements=json.loads(Path(__file__).with_name('reinforcements.json').read_t
 rome_line=json.loads(Path(__file__).with_name('rome-rail.json').read_text())
 east_line=json.loads(Path(__file__).with_name('georgia-rail.json').read_text())
 opening=json.loads(Path(__file__).with_name('opening.json').read_text())
+engineers=json.loads(Path(__file__).with_name('engineer-opening.json').read_text())
 ford=json.loads(Path(__file__).with_name('roswell-ford.json').read_text())
 future_works=json.loads(Path(__file__).with_name('later-works.json').read_text())['sites']
 assert len({w['cell'] for w in future_works})==6
@@ -104,6 +108,10 @@ for work in future_works:
     im.alpha_composite(plate)
     im.save(mod/'Graphics/Tiles/Summer'/f'{name}.png',optimize=True)
 (source/'fieldworks.txt').write_text('\n'.join(fieldwork_resources)+'\n',encoding='utf8')
+# The stock editor action appends this suffix, and Unity loads this asset.
+# A destroyed span keeps the same terrain classification and bridge flag.
+with Image.open(mod/'Graphics/Tiles/Summer'/'GOG Bridge.png') as span, Image.open(mod/'Graphics/Tiles/Summer'/'GOG Water.png') as water:
+    engineer_art.broken_span(span,water).save(mod/'Graphics/Tiles/Summer'/'GOG Bridge destroyed.png',optimize=True)
 save_csv(mod/'CSV/Tiles.csv',fields,rows)
 save_csv(mod/'CSV/Countries.csv',['Country'],[{'Country':c} for c in countries.values()])
 for side,new in countries.items():
@@ -111,7 +119,7 @@ for side,new in countries.items():
     (mod/'Graphics/Units'/new).mkdir(exist_ok=True)
     shutil.copytree(art/'Graphics/Flags'/old,mod/'Graphics/Flags'/new,dirs_exist_ok=True)
 shutil.copytree(art/'Sounds',mod/'Sounds',dirs_exist_ok=True)
-(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.6.5','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native campaign preview with the Roswell ford, Dalton works and crossing-aware Union planning. HarmonyCore enables conditional arrivals, rail supply, campaign returns and infantry terrain cover.'},indent=2)+'\n')
+(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.6.6','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native campaign preview with the Roswell ford, Dalton works and crossing-aware Union planning. HarmonyCore enables conditional arrivals, rail supply, campaign returns and infantry terrain cover.'},indent=2)+'\n')
 roads={i for r in atlas['roads'].values() for i in r['cells']}
 rail_sequences={k:list(v['cells']) for k,v in atlas['rail'].items()}
 # A triangle in the native Etowah raster would let units bypass the bridge
@@ -273,9 +281,10 @@ for work in future_works:
 uf,units=load_csv(art/'CSV/Units.csv')
 if 'CustomManpowerCost' not in uf:uf.append('CustomManpowerCost')
 rules=[]; deployed=[]; used=set()
-profile={'HQ':(7,1,6,4),'Infantry':(12,5,5,6),'Artillery':(8,6,4,5),'Cavalry':(9,4,7,5)}
+profile={'HQ':(7,1,6,4),'Infantry':(12,5,5,6),'Artillery':(8,6,4,5),'Cavalry':(9,4,7,5),'Engineer':(5,2,4,4)}
 def role(u):
     if u['IsCommander']=='true':return 'HQ'
+    if u['IsEngineers']=='true':return 'Engineer'
     return 'Cavalry' if u['IsCavalry']=='true' else u['Type']
 def generic_art(folder, typ, country, row):
     # Starter artwork is a representative uniform, never an invented likeness.
@@ -291,7 +300,7 @@ gate_cells={'rome':rome,'kingston':kingston, 'chattanooga':union_start,'ringgold
 assert all(gate_cells[k] in rails and gate_cells[k] not in blocked for k in gate_cells),[(k,v,v in rails,v in blocked,v in places) for k,v in gate_cells.items()]
 assert all(gate_cells[k] in places for k in gate_cells)
 staged={}; records=[]
-all_formations=list(opening['formations'])
+all_formations=list(opening['formations'])+engineers['formations']
 start=date.fromisoformat(reinforcements['opening'])
 for wave in reinforcements['groups']:
     due=(date.fromisoformat(wave['available'])-start).days+1
@@ -305,13 +314,14 @@ for side,id,label,parent,typ,lon,lat in all_formations:
     row=next(u for u in units if u['Country']==old and role(u)==typ)
     key=prefix+label+' ['+id+']'
     hp,dmg,mp,ammo=profile[typ]
-    profile_patch={'CustomManpowerCost':{'HQ':400,'Infantry':4800,'Artillery':1200,'Cavalry':3600}[typ]}
+    profile_patch={'CustomManpowerCost':{'HQ':400,'Infantry':4800,'Artillery':1200,'Cavalry':3600,'Engineer':1200}[typ]}
     if typ=='Cavalry':
         # Stoneman is the Union's scouting specialist. All mounted units have
         # longer view than infantry; the two non-recon profiles can exert ZoC.
         recon=id=='stoneman'
         profile_patch.update(IsRecon=str(recon).lower(),Visibility=4 if recon else 3)
     if typ=='Artillery':profile_patch.update(Visibility=1)
+    if typ=='Engineer':profile_patch.update(IsEngineers='true',NoCapture='true')
     rules.append({**row,**profile_patch,'Name':key,'Country':country,'MaxHP':hp,'SoftDamage':dmg,'MaxMP':mp,'MaxAmmo':ammo,'Range':2 if typ=='Artillery' else 1})
     if id in staged:
         due,ix,alt=staged[id];error=0
@@ -333,7 +343,9 @@ for side,id,label,parent,typ,lon,lat in all_formations:
     deployed.append({'Name':key,'Pos':str(ix),'Side':side,'Type':typ,'Round':due,'Formation':parent,'AssemblyErrorM':round(error)})
     folder=art/'Graphics/Units'/old
     dest=mod/'Graphics/Units'/country/(key+'.png')
-    if typ!='HQ':
+    if typ=='Engineer':
+        engineer_art.counter(side).save(dest,optimize=True)
+    elif typ!='HQ':
         shutil.copyfile(generic_art(folder,typ,country,row),dest)
     else:
         # No recycled portrait of a different commander. A unique neutral HQ
@@ -346,7 +358,7 @@ for side,id,label,parent,typ,lon,lat in all_formations:
         im.save(dest)
 save_csv(mod/'CSV/Units.csv',uf,rules)
 date='1864-05-07'
-scenario={'Key':'Campaign Return Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Atlanta decides the campaign at the deadline. Its capture alone does not end the game. Full theater, first-pass May 7 assembly areas. Dalton opens with four mapped sectors of the works at Rocky Face, Crow Valley and Dug Gap. Cheatham and Stevenson hold the northern line, with Hood’s guns on its eastern spur. Dug Gap begins unoccupied at division scale. Roswell Shallow Ford is a slow non-rail crossing; this scenario assumes passable water levels. Stoneman is the long-range scout; McCook and Wheeler can screen with stock Zone of Control. Use HarmonyCore for artillery sightlines: keep batteries where the ground gives them a clear view and let forward troops spot at range. Wood boundaries outside three documented battlefield anchors are a conservative modern proxy, not a historical vegetation survey. HarmonyCore lets infantry benefit from terrain cover against other infantry. No historical battle is forced. HarmonyCore enables the railhead depot rules and six conditional reinforcement arrivals and the final campaign report; without it those units stay off-board. Enable Manpower and Finite Manpower with HarmonyCore: replacements come from starting reserves and finite weekly receipts. Supplied infantry can make lasting fieldworks at six later campaign sectors by holding its prepared position. Use as a development preview, not a balanced release.',
+scenario={'Key':'Campaign Return Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Atlanta decides the campaign at the deadline. Its capture alone does not end the game. Full theater, first-pass May 7 assembly areas. Dalton opens with four mapped sectors of the works at Rocky Face, Crow Valley and Dug Gap. Cheatham and Stevenson hold the northern line, with Hood’s guns on its eastern spur. Dug Gap begins unoccupied at division scale. Roswell Shallow Ford is a slow non-rail crossing; this scenario assumes passable water levels. Stoneman is the long-range scout; McCook and Wheeler can screen with stock Zone of Control. Use HarmonyCore for artillery sightlines: keep batteries where the ground gives them a clear view and let forward troops spot at range. Wood boundaries outside three documented battlefield anchors are a conservative modern proxy, not a historical vegetation survey. HarmonyCore lets infantry benefit from terrain cover against other infantry. No historical battle is forced. HarmonyCore enables the railhead depot rules and six conditional reinforcement arrivals and the final campaign report; without it those units stay off-board. Enable Manpower and Finite Manpower with HarmonyCore: replacements come from starting reserves and finite weekly receipts. Engineer details can repair or demolish the five standing bridges through the stock bridge action. Supplied infantry can make lasting fieldworks at six later campaign sectors by holding its prepared position. Use as a development preview, not a balanced release.',
     'Date':date,'Columns':base['width'],'Rows':base['height'],'Days':1,'Turns':135,'First':'us','Deadline':'Atlanta','Stores':{'us':72,'cs':48},'RailStart':chatt, 'RailEnd':rail_sequences['Macon & Western'][-1], 'RailBridges':[i for i,k in bridge_by_cell.items() if gates[k]['type']=='rail_bridge'],'Cells':cells,'Units':deployed}
 def observation_screen(i,c):
     # Relief within a hex is a blocker only where the registered profile
@@ -396,7 +408,7 @@ from collections import Counter
 assert all(cells[i]['Artwork'] in ('GOG Woodland','GOG Wooded Ridge','GOG Woodland Road','GOG Works - Dug Gap') for i in period_cover), [
     (i,cells[i]['Artwork']) for i in period_cover]
 report={'cells':n,'terrain_profiles':dict(sorted(Counter(c['Artwork'] for c in cells).items())),
- 'opening_works':list(works.values()), 'ford_opening':ford, 'later_fieldwork_sites':future_works, 'period_cover_cells':dict((i,cells[i]['Artwork']) for i in period_cover), 'forest_threshold':72,'ai_waypoint_count':len(aims),'georgia_branch_cells':len(east_route),'georgia_branch_route':east_route,'depot_count':len(places),'rail_sources':heads,'opening_formations':len(used),'later_formations':len(records),'rome_branch_cells':len(route),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact' and g['id']!=ford['key']],
+ 'opening_works':list(works.values()), 'engineer_details':engineers, 'ford_opening':ford, 'later_fieldwork_sites':future_works, 'period_cover_cells':dict((i,cells[i]['Artwork']) for i in period_cover), 'forest_threshold':72,'ai_waypoint_count':len(aims),'georgia_branch_cells':len(east_route),'georgia_branch_route':east_route,'depot_count':len(places),'rail_sources':heads,'opening_formations':len(used),'later_formations':len(records),'rome_branch_cells':len(route),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact' and g['id']!=ford['key']],
  'native_etowah_approach_adjustment':{'survey_cell':4456,'native_cell':4390}, 'bank_approximation_edges':[{'a':a,'b':b,'rivers':wet[a,b]} for a,b in sorted(uncovered)],
  'source_note':'Tile based approximation; uncovered edges are known differences from geographic bank control. See native README.'}
 (source/'native-map-report.json').write_text(json.dumps(report,indent=2)+'\n')

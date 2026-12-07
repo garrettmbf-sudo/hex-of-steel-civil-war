@@ -32,7 +32,7 @@ internal sealed class GatesFieldworkMod {
            u.IsPartisans||u.IsReserve||u.IsOnBoat||u.IsTrain||u.HasMoved||
            u.EntrenchmentLevel<2||u.SupplyPercentage<40||
            (t.terrainOwner?.Country??t.ownerPlayer?.Country)!=u.Country)return default;
-        return new FieldworkRules.Worker(u.ID,DepotBook.Side(u.Country));
+        return new FieldworkRules.Worker(u.ID,DepotBook.Side(u.Country),u.IsEngineers&&EngineeringRules.IsDetail(u.Name,u.Country));
     }
     static void Dawn(){
         var d=GameData.Instance;var m=d?.map;

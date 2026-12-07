@@ -1,0 +1,12 @@
+{
+  "scale": "Two small playable detachments, not full regiments or day-by-day placement claims.",
+  "formations": [
+    ["us","michigan-engineers","1st Michigan Engineers Detachment","Military Division of the Mississippi","Engineer",-85.3097,35.0475],
+    ["cs","presstman-engineers","Presstman’s Engineer Detachment","Army of Tennessee","Engineer",-84.9695,34.7712]
+  ],
+  "sources": [
+    "https://www.nps.gov/civilwar/search-battle-units-detail.htm?battleUnitCode=UMI0001RE",
+    "https://www.nps.gov/kemo/learn/historyculture/confederate-order-of-battle.htm",
+    "https://www.civilwar.com/battles/987-official-record/series/volume/campaign/the-atlanta-campaign-part-v/219480-930-series-i-volume-xxxviii-v-serial-76-the-atlanta-campaign-part-v.html"
+  ]
+}

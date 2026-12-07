@@ -256,7 +256,7 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
    var u=makeUnit.Invoke(utable,new[]{byname[name]});
    Set(u,"ID",++units);Set(u,"OwnerName",P(side));
    Set(u,"CustomName",name.Split(" [")[0].Replace("GOG ",""));Set(u,"ForcedCustomName",true);
-   int expectedMp=type switch{"HQ"=>400,"Infantry"=>4800,"Artillery"=>1200,"Cavalry"=>3600,_=>0};
+   int expectedMp=type switch{"HQ"=>400,"Infantry"=>4800,"Artillery"=>1200,"Cavalry"=>3600,"Engineer"=>1200,_=>0};
    Verify(I(u,"CustomManpowerCost")==expectedMp&&expectedMp>0,"wrong native manpower cost for "+name);
    if(type=="Infantry"){
       Set(u,"manpowerCost",expectedMp);
@@ -265,6 +265,8 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
    }
    Set(u,"CurrHP",Get(u,"MaxHP"));Set(u,"CurrMP",Get(u,"MaxMP"));Set(u,"CurrAmmo",Get(u,"MaxAmmo"));
    Set(u,"CurrAutonomy",Get(u,"MaxAutonomy"));Set(u,"ActionPoints",2);Set(u,"Morale",100);
+   if(type=="Engineer")Verify(B(u,"IsEngineers")&&B(u,"NoCapture")&&!B(u,"IsRecon")&&!B(u,"IsPartisans")&&
+       I(u,"MaxHP")==5&&I(u,"MaxMP")==4&&I(u,"SoftDamage")==2,"native engineer role "+name);
    if(type=="Cavalry")Verify(B(u,"IsCavalry")&&B(u,"IsRecon")==name.EndsWith("[stoneman]")&&
        I(u,"Visibility")== (name.EndsWith("[stoneman]")?4:3), "cavalry reconnaissance and screen role "+name);
    if(type=="Artillery")Verify(I(u,"Visibility")==1&&I(u,"Range")==2&&B(u,"MoveOrAttack"),"battery range and observation profile");
@@ -304,7 +306,7 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
     Set(tile,"GroundUnit",u);((IList)Get(sideMap[side],"ListOfUnits")).Add(u);opening++;
    }
  }
- Verify(opening==37&&events.Count==6,"Opening roster or arrivals truncated");
+ Verify(opening==39&&events.Count==6,"Opening roster or arrivals truncated");
  // An unreachable native event carries the versioned supply snapshot. No
  // client hook calls into it when the add-on is absent.
  var record=RuntimeHelpers.GetUninitializedObject(T("Event"));
@@ -396,6 +398,11 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
           (1296,"GOG Works - Crow Valley"),(1297,"GOG Works - East Spur"),(5394,"GOG Woodland Road"),(5329,"GOG Woodland"),
           (5338,"GOG Wooded Ridge"),(2097,"GOG Woodland Road"),(1429,"GOG Road")})
      Verify(J(cells[cell.ToString()],"Artwork")==art,"historical terrain control "+cell);
+ Verify(File.Exists(Path.Combine(mod,"Graphics","Tiles","Summer","GOG Bridge destroyed.png")),"stock destroyed bridge sprite missing");
+ Verify(T("UIManager").GetMethod("BlowUpRepairBridge",ins,null,Type.EmptyTypes,null)?.ReturnType==typeof(void)&&
+        ai.GetMethod("RepairOrBlowupBridge",ins,null,new[]{unitGO},null)?.ReturnType==typeof(void),
+        "native bridge action contracts changed");
+ Console.WriteLine("PASS: both native engineer detachments, stock bridge UI and AI entry points, distinct destroyed span sprite.");
  Console.WriteLine("PASS: all 8,040 native tile types and costs, woodland defense values, four works, Roswell ford and registered terrain controls.");
  Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} bridges, {fords} ford, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-3} dated reinforcements and dormant rail/replacement/fieldwork ledgers; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
 }

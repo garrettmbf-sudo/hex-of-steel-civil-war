@@ -64,11 +64,12 @@ internal sealed class GatesOperationsMod {
         if(t?.neighbours==null)yield break;
         foreach(var n in t.neighbours)if(n!=null)yield return IdOf(n);
     }
-    static int RoutePick(Map m,int from,int goal,List<RailIntent.Step> candidates,Player army){
+    static int RoutePick(Map m,int from,int goal,List<RailIntent.Step> candidates,Player army,bool repairAtGoal=false){
         var required=candidates.Where(s=>!s.Threatened).Select(s=>s.Id).Append(from);
         int Cost(int cell){
             var t=At(m,cell);
-            if(!Passable(t)||t.enumType==TileTypes.MOUNTAIN||t.enumType==TileTypes.MARSH)return -1;
+            if(!Passable(t)&&!(repairAtGoal&&cell==goal&&t?.Bridge==true&&t.IsBridgeDestroyed))return -1;
+            if(t.enumType==TileTypes.MOUNTAIN||t.enumType==TileTypes.MARSH)return -1;
             // A known enemy inside an objective does not erase the objective;
             // the stock AI must still resolve contact. Other visible enemies
             // interrupt this forecast. Never consult hidden occupiers.
@@ -80,13 +81,55 @@ internal sealed class GatesOperationsMod {
             i=>NeighborIds(At(m,i)),Cost);
         return RouteProgress.Pick(from,costs,candidates);
     }
+    static TileGO RepairStep(Map m,UnitGO go,Player army,Tile origin){
+        var u=go.unit;
+        if(origin.IsBridgeDestroyed||u.ActionPoints<1||u.CurrMP<=0||u.CurrHP*2<u.MaxHP||
+           u.SupplyPercentage<35||EnemyNear(origin,2)||go.listOfpotentialTiles==null)return null;
+        bool Friendly(Tile spot)=>Owner(spot)==army.Country;
+        var jobs=new List<EngineeringRules.Job>();
+        foreach(int id in EngineeringRules.Crossings){
+            var t=At(m,id);
+            if(t==null||!t.Bridge||!t.isVisible)continue;
+            bool approach=Friendly(t)||NeighborIds(t).Any(i=>Friendly(At(m,i)));
+            jobs.Add(new EngineeringRules.Job(id,Utils.GetHeuristicDistance(origin,t),t.Railroad,true,
+                t.IsBridgeDestroyed,approach,t.GroundUnit!=null&&!t.GroundUnit.IsDead,EnemyNear(t,1)));
+        }
+        foreach(var job in EngineeringRules.NearbyWorks(jobs)){
+            var moves=new Dictionary<int,TileGO>();var steps=new List<RailIntent.Step>();
+            foreach(var item in go.listOfpotentialTiles){
+                var t=item?.tile;if(t==null||t==origin||t.unreachable)continue;
+                int id=IdOf(t);
+                // Broken deck can be an engineer destination, never a through link.
+                if((!Passable(t)&&id!=job.Cell)||(t.isVisible&&t.GroundUnit!=null)||moves.ContainsKey(id))continue;
+                moves.Add(id,item);
+                steps.Add(new RailIntent.Step(id,0,t.MPCost,t.Type=="Road"||t.Railroad,false,EnemyNear(t,1)));
+            }
+            int step=RoutePick(m,IdOf(origin),job.Cell,steps,army,true);
+            if(step>=0&&moves.TryGetValue(step,out var target))return target;
+        }
+        return null;
+    }
     static void Suggest(UnitGO __0,ref TileGO __result,bool ____goingForRepair,
         bool ____ignoreOrder,TileGO ____VPGOfromNeighbourGoal) {
         var native=__result;
         var army=TurnManager.currPlayer;
         var u=__0?.unit;var origin=__0?.tileGO?.tile;
-        // Only assigned AI infantry. Never resurrect a null or stay-put native
-        // order, interfere with a planned swap, or touch another unit class.
+        // Preserve stock repairs and combat. A named engineer may select a
+        // nearby real worksite from stock reachable destinations; no state change.
+        if(u!=null&&origin!=null&&u.IsEngineers&&army!=null&&army.IsComputer&&
+           u.OwnerPlayer==army&&!u.IsDead&&!u.IsReserve&&!u.IsOnBoat&&!u.IsTrain&&
+           EngineeringRules.IsDetail(u.Name,army.Country)){
+            var workMap=Active();
+            if(workMap!=null&&!____goingForRepair&&!____ignoreOrder&&____VPGOfromNeighbourGoal==null&&
+               !u.shouldPerformDirectSwap&&!u.HasAttacked){
+                try{
+                    var work=RepairStep(workMap,__0,army,origin);
+                    if(work!=null)__result=work;
+                }catch(Exception e){Debug.Log("Atlanta engineer retained stock goal: "+e.Message);}
+            }
+            return;
+        }
+        // Only assigned line infantry use the wider operational planner.
         if(native==null||origin==null||native==__0.tileGO||u==null||
            army==null||!army.IsComputer||u.OwnerPlayer!=army||
            u.IsDead||u.IsReserve||u.IsTrain||u.IsOnBoat||u.IsCommander||
