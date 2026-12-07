@@ -1,0 +1,40 @@
+{
+  "verifiedWithOfficialSDK": {
+    "rosterRows": 111,
+    "directedSourceNeighborLinks": 5836,
+    "neighborMismatches": 0,
+    "arrivalEventTemplatesAcceptedPerVariant": 19
+  },
+  "independentNativeFileAudit": {
+    "ANA - Chickamauga 1863 - Confederate.sav": {
+      "humanFaction": "ANA Confederacy",
+      "sourceHexes": 1015,
+      "nativeTiles": 1050,
+      "openingBrigadesAndBatteries": 56,
+      "openingHeadquarters": 22,
+      "arrivalEvents": 19,
+      "objectives": 11,
+      "bridgeTiles": 3,
+      "sha256": "df859c31777f8b350d67d0976c523e02d6cd62e1208ff0969746269afdb40b1b"
+    },
+    "ANA - Chickamauga 1863 - Union.sav": {
+      "humanFaction": "ANA Union",
+      "sourceHexes": 1015,
+      "nativeTiles": 1050,
+      "openingBrigadesAndBatteries": 56,
+      "openingHeadquarters": 22,
+      "arrivalEvents": 19,
+      "objectives": 11,
+      "bridgeTiles": 3,
+      "sha256": "cdec8a96d1a42cae518bfd96a6f40eae06ec01ca7a6d2a70f8592af5e8ba7d8f"
+    }
+  },
+  "uncoveredSourceRiverEdges": [],
+  "nativeOpeningRelocations": {
+    "ANA Gist Brigade [gists-1]": [
+      "16:17",
+      "16:18"
+    ]
+  },
+  "unityClientPlaythrough": false
+}

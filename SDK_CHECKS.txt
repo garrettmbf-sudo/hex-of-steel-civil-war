@@ -1,0 +1,4 @@
+Game SDK initialized all 5836 directed source neighbor links without a mismatch.
+Generated ANA - Chickamauga 1863 - Union – 97 formations and 19 native arrival events
+Game SDK initialized all 5836 directed source neighbor links without a mismatch.
+Generated ANA - Chickamauga 1863 - Confederate – 97 formations and 19 native arrival events

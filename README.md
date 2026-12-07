@@ -1,3 +1,28 @@
 # A Nation Asunder for Hex of Steel
+## Chickamauga native scenario preview 0.2
 
-A native American Civil War conversion for the PC edition of Hex of Steel. The first battlefield is Chickamauga, September 1863. The project keeps original scenario and mod content separate from Steam Workshop dependencies, and verifies native data separately from live game-client playtests.
+This is a native PC mod and scenario preview, not a browser game. The two included .sav files are generated from fresh Hex of Steel SDK objects, not edited third-party saves. Play either the Army of the Cumberland or the Army of Tennessee against the other as configured for the preview.
+
+**Launch status:** verified with the developer's SDK and an independent native save reader. Not yet opened or played through in the Steam/Unity game client. Treat this build as a development preview, not a finished battle.
+
+### Install
+
+1. Download the ZIP under `dist/` and extract it. In Hex of Steel open the local MODS directory from the mods menu.
+2. Copy the full `A-Nation-Asunder` folder there (backup any installed Field Kit 0.1). Enable it without other Civil War gameplay mods for the first test.
+3. Look under custom scenarios for **ANA - Chickamauga 1863 - Union** or **Confederate**. If they do not appear, open the corresponding native map in Scenario Editor, then publish/save it as a local scenario. Record errors rather than replacing an original map.
+4. Do the first run without any Harmony DLL. Stock Move or Attack is used for our field batteries. The optional era guard can be installed later by copying only its DLL into the mod's `Libraries` folder and enabling the developer’s [HarmonyCore](https://steamcommunity.com/sharedfiles/filedetails/?id=3574617535) if needed.
+
+### What is in the scenario
+
+Both variants have 56 starting brigades and batteries, 22 distinct on-map division HQs, 19 scheduled arrival events and 11 objectives. The native board is 35 × 30, containing all 1,015 source hexes of the 450-yard map plus boundary padding. North is rotated to fit the native staggering convention. The engine's own neighbor generator confirmed all 5,836 directed source links without a mismatch. The independent read-back verified placements, ownership, side selection, victory-point flags and event coordinates. The native event template checks accepted all 19 arrivals per variant.
+
+The preview uses an 18-turn limit and abstract turn times; it does not represent each Chickamauga hour. The river is drawn as river hexes, rather than the source game's hex-side waterways. Three bridge markers are registered; one brigade moves one same-bank hex to avoid a river-tile opening placement. Whether the game permits additional river movement, whether bridge control matters as intended, and whether the game executes the event schedule correctly are still **live-client tests**, not claims established by serialization. Elevation data is preserved in the build files; ridge/woods line of sight, separate limbering, shared command radius and multi-battle campaign persistence are not implemented by the native preview.
+
+### Rebuild and provenance
+
+- `tools/Data/Chickamauga.json`: portable scenario spec, derived from our earlier Chickamauga prototype; openings and strengths are modeled.
+- `tools/NativeCompiler/`: takes the local authoring SDK directory, and the root of this repo, then builds the two native maps. It only creates saves from its own data; it does not deserialize a Workshop save. Run `dotnet run --project tools/NativeCompiler -- PATH_TO_SDK_LIBRARIES PATH_TO_MOD_REPO`.
+- `tools/verify-native.py`: independent read-back of the generated files (Python dependency: nrbf 0.1.2). `SDK_CHECKS.txt` and `Verification.json` record test results.
+- `A-Nation-Asunder/CSV/`: 111 native unit entries and two original faction definitions. Artwork and optional Harmony DLL are in the downloadable ZIP. No developer SDK DLLs are shipped.
+- `Optional-Harmony/source/`: optional faction-scoped modernization guard, compiled on .NET Framework 4.8 in the ZIP; not required for the scenario.
+- Technical baseline: [developer's Harmony example and SDK](https://github.com/acorsicanfrog/Example-Mod-Harmony/tree/c8895ff16f10d4131004b60fc0251f8e6cc28190). Related Workshop references: [Bakinbardi's American Civil War](https://steamcommunity.com/sharedfiles/filedetails/?id=3773041458), [CivilWarUnits](https://steamcommunity.com/sharedfiles/filedetails/?id=3839174950), and [CivilWarMaps_JColeman](https://steamcommunity.com/sharedfiles/filedetails/?id=3848126091). No Workshop files are bundled.
