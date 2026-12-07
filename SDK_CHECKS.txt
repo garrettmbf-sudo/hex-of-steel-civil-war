@@ -1,4 +1,8 @@
 Game SDK initialized all 5836 directed source neighbor links without a mismatch.
+Stock river-eligibility checks passed for all 97 land formations and scheduled arrivals.
 Generated ANA - Chickamauga 1863 - Union – 97 formations and 19 native arrival events
 Game SDK initialized all 5836 directed source neighbor links without a mismatch.
+Stock river-eligibility checks passed for all 97 land formations and scheduled arrivals.
 Generated ANA - Chickamauga 1863 - Confederate – 97 formations and 19 native arrival events
+PASS: official Hex of Steel SDK CSV parser identified both native tables and parsed all 111 unit rows without errors.
+PASS: era-guard prefix denies both ANA factions and defers to the base game for unrelated factions. Runtime patch application not exercised.

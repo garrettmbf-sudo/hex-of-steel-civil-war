@@ -55,9 +55,12 @@ string J(JsonElement e,string k)=>e.GetProperty(k).GetString();
 int N(JsonElement e,string k)=>e.GetProperty(k).GetInt32();
 var cells=data.GetProperty("Cells").EnumerateArray().ToDictionary(e=>J(e,"id"));
 var dims=(N(data,"Columns"),N(data,"Rows"));
+var required=new HashSet<string>{"Rossville road","Snodgrass Hill","Ringgold road entry","Jay’s Mill"};
 var day=new DateTime(1863,9,19);
 const string blue="ANA Union", gray="ANA Confederacy";
 const string union="Army of the Cumberland", confed="Army of Tennessee";
+bool B(object o,string field)=>(bool)Get(o,field);
+int V(object o,string field)=>Convert.ToInt32(Get(o,field));
 string Army(string c)=>c==blue?union:confed;
 foreach(var human in new[]{blue,gray}) {
     var suffix=human==blue?"Union":"Confederate";
@@ -73,7 +76,7 @@ foreach(var human in new[]{blue,gray}) {
     foreach(var k in new[]{"fogOfWarON","zoneOfControlON","moraleON","prototypesDisabled"})Set(options,k,true);
     Set(map,"SizeX",dims.Item1);Set(map,"SizeY",dims.Item2);Set(map,"Date",day);
     Set(map,"ScenarioName",title);Set(map,"FileName",title);
-    Set(map,"ScenarioDescription","September 1863. Brigade-scale conversion preview. Hold the LaFayette Road, Kelly Field and the Snodgrass Heights. Turns are abstract, not clock hours.");
+    Set(map,"ScenarioDescription","September 1863. Brigade-scale conversion preview. The Union must hold its roads north while contesting the Confederate approaches. The Confederates must break through toward Rossville while protecting their own approaches. Turns are abstract, not clock hours.");
     Set(map,"ScenarioVictoryText","The army has secured the principal positions.");
     Set(map,"ScenarioDefeatText","The army has failed to secure the principal positions.");
     Set(map,"NumberOfTurnsToWin",18);
@@ -98,18 +101,21 @@ foreach(var human in new[]{blue,gray}) {
         var t=New("Tile");
         Set(t,"Name",kind);Set(t,"Type",kind);
         Set(t,"FilterType",kind switch {"Forest"=>"FilterForest","Road"=>"FilterRoad","River"=>"FilterRiver",_=>"FilterAll"});
-        Set(t,"Season","Summer");Set(t,"MPCost",kind switch {"Road"=>1,"Forest"=>3,"River"=>4,_=>2});
-        Set(t,"DamageModificator",kind=="Forest"?20:0);Set(t,"Capturable",true);Set(t,"Bridge",bridge);
+        Set(t,"Season","Summer");Set(t,"MPCost",kind switch {"Road"=>1,"Forest" or "Hill"=>3,"River"=>4,_=>2});
+        Set(t,"DamageModificator",kind=="Forest"?20:kind=="Hill"?12:0);Set(t,"Capturable",true);Set(t,"Bridge",bridge);
         if(owner!=null){Set(t,"OwnerName",Army(owner));Set(t,"OriginalCountryOwner",owner);}
         return t;
     }
     for(int x=0;x<dims.Item1;x++)for(int y=0;y<dims.Item2;y++)grid.SetValue(MakeTile("Plain",false,null),x,y);
     foreach(var c in cells.Values){
-        int x=N(c,"X"),y=N(c,"Y");var t=MakeTile(J(c,"Name"),c.GetProperty("Bridge").GetBoolean(),J(c,"Owner"));
+        int x=N(c,"X"),y=N(c,"Y");var stock=J(c,"Name");
+        var elevated=stock=="Plain"&&N(c,"z")>=790;
+        var t=MakeTile(elevated?"Hill":stock,c.GetProperty("Bridge").GetBoolean(),J(c,"Owner"));
+        if(stock=="Road"&&J(c,"t")=="woods")Set(t,"DamageModificator",12);
         if(c.TryGetProperty("Label",out var name)){
             Set(t,"CityName",name.GetString());Set(t,"IsVictoryPoint",true);
-            Set(t,"PrimaryObjective",N(c,"Weight")>=7);
-            Set(t,"SecondaryObjective",N(c,"Weight")<7);
+            Set(t,"PrimaryObjective",required.Contains(name.GetString()));
+            Set(t,"SecondaryObjective",!required.Contains(name.GetString()));
         }
         grid.SetValue(t,x,y);
     }
@@ -128,13 +134,22 @@ foreach(var human in new[]{blue,gray}) {
     }
     if(totalEdges<4500||wrongEdges!=0)throw new InvalidDataException("Grid neighbors: "+wrongEdges+" mismatches out of "+totalEdges);
     Console.WriteLine("Game SDK initialized all "+totalEdges+" directed source neighbor links without a mismatch.");
-    int id=0;
+    int id=0, riverChecked=0;
     foreach(var r in data.GetProperty("Units").EnumerateArray()){
+        var effectives=J(r,"ModeledEffectives");
         var native=J(r,"NativeHex");var cell=cells[native];int x=N(cell,"X"),y=N(cell,"Y");
         var name=J(r,"Unit");var u=maker.Invoke(utable,new[]{byName[J(r,"Country")+"|"+name]});
         var country=J(r,"Country");Set(u,"ID",++id);Set(u,"OwnerName",Army(country));
         Set(u,"CustomName",name.Split(" [")[0].Replace("ANA ",""));Set(u,"ForcedCustomName",true);
+        bool commander=B(u,"IsCommander"), battery=(string)Get(u,"Type")=="Artillery";
+        if(!commander&&int.TryParse(effectives,out int strength)){
+            int hp=battery?(strength>=65?8:6):Math.Max(7,Math.Min(13,(strength+85)/170));
+            if(V(u,"MaxHP")!=hp)throw new InvalidDataException("CSV and native strength disagree: "+name);
+        }
         Set(u,"CurrHP",Get(u,"MaxHP"));Set(u,"CurrMP",Get(u,"MaxMP"));Set(u,"CurrAmmo",Get(u,"MaxAmmo"));
+        if((bool)T("Unit").GetMethod("CanMoveOnRivers",ins).Invoke(u,null))
+            throw new InvalidDataException("Land formation can ford native river tiles: "+name);
+        riverChecked++;
         Set(u,"CurrAutonomy",Get(u,"MaxAutonomy"));Set(u,"ActionPoints",1);Set(u,"Morale",100);
         if(J(r,"State")=="Scheduled"){
             var e=RuntimeHelpers.GetUninitializedObject(T("Event")); // editor constructor localizes the default title
@@ -152,13 +167,14 @@ foreach(var human in new[]{blue,gray}) {
             events.Add(e);
         }else{
             var t=grid.GetValue(x,y);
-            if(Get(t,"GroundUnit")!=null||J(cell,"Name")=="River")throw new InvalidDataException("Unsafe opening placement: "+name);
+            if(Get(t,"GroundUnit")!=null||(string)Get(t,"Type")=="River")throw new InvalidDataException("Unsafe opening placement: "+name);
             Set(t,"GroundUnit",u);
             var p=sides.Cast<object>().Single(z=>(string)Get(z,"Country")==country);
             ((IList)Get(p,"ListOfUnits")).Add(u);
         }
     }
     Set(map,"EventIDs",events.Count);
+    Console.WriteLine("Stock river-eligibility checks passed for all "+riverChecked+" land formations and scheduled arrivals.");
     var output=Path.Combine(mod,"Maps",title+".sav");
     using var stream=File.Create(output);
     using var compressed=new DeflateStream(stream,CompressionLevel.Optimal);

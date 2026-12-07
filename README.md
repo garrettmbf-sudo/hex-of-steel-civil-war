@@ -1,5 +1,5 @@
 # A Nation Asunder for Hex of Steel
-## Chickamauga native scenario preview 0.2
+## Chickamauga native scenario preview 0.3
 
 This is a native PC mod and scenario preview, not a browser game. The two included .sav files are generated from fresh Hex of Steel SDK objects, not edited third-party saves. Play either the Army of the Cumberland or the Army of Tennessee against the other as configured for the preview.
 
@@ -8,15 +8,23 @@ This is a native PC mod and scenario preview, not a browser game. The two includ
 ### Install
 
 1. Download the ZIP under `dist/` and extract it. In Hex of Steel open the local MODS directory from the mods menu.
-2. Copy the full `A-Nation-Asunder` folder there (backup any installed Field Kit 0.1). Enable it without other Civil War gameplay mods for the first test.
+2. Copy the full `A-Nation-Asunder` folder there (back up and replace any installed 0.1 or 0.2 mod). Enable it without other Civil War gameplay mods for the first test.
 3. Look under custom scenarios for **ANA - Chickamauga 1863 - Union** or **Confederate**. If they do not appear, open the corresponding native map in Scenario Editor, then publish/save it as a local scenario. Record errors rather than replacing an original map.
 4. Do the first run without any Harmony DLL. Stock Move or Attack is used for our field batteries. The optional era guard can be installed later by copying only its DLL into the mod's `Libraries` folder and enabling the developer’s [HarmonyCore](https://steamcommunity.com/sharedfiles/filedetails/?id=3574617535) if needed.
+
+### Refinement in 0.3
+
+- **Strength is no longer uniform.** The checked roster and native save use the same normalized starting HP. Infantry opens at 7–12 HP in this scenario; smaller and larger field batteries have separate strength and fire values. These are game values derived from the source roster's modeled effectives, not verified muster totals.
+- **Start with contested major ground.** The Union holds Rossville road and Snodgrass Hill; the Confederates hold Ringgold road entry and Jay’s Mill. In 0.2 all major objectives started with the Union. Neither side now starts in possession of all the major objectives. Seven other named objectives remain.
+- **Road speed no longer strips all cover from woods.** There are 28 wooded-road hexes with reduced cover retained and 153 high-ground tiles modeled through native Hill cost and cover rather than only overlay color. The elevation-based LOS calculation is not included in this build.
+- **Headquarters have a defined support role.** The 22 HQs are non-capturing, unarmed and configured with the engine's two-hex commander range for infantry. The native UI display, bonus resolution and AI still need a live test.
+- **Checked the stock river eligibility rule.** The developer's SDK denied ordinary river entry to every field formation and scheduled arrival. The three bridge tiles and native hex adjacency were checked separately. This confirms the unit restriction, not all bridge routing behavior or AI crossing choices in Unity.
 
 ### What is in the scenario
 
 Both variants have 56 starting brigades and batteries, 22 distinct on-map division HQs, 19 scheduled arrival events and 11 objectives. The native board is 35 × 30, containing all 1,015 source hexes of the 450-yard map plus boundary padding. North is rotated to fit the native staggering convention. The engine's own neighbor generator confirmed all 5,836 directed source links without a mismatch. The independent read-back verified placements, ownership, side selection, victory-point flags and event coordinates. The native event template checks accepted all 19 arrivals per variant.
 
-The preview uses an 18-turn limit and abstract turn times; it does not represent each Chickamauga hour. The river is drawn as river hexes, rather than the source game's hex-side waterways. Three bridge markers are registered; one brigade moves one same-bank hex to avoid a river-tile opening placement. Whether the game permits additional river movement, whether bridge control matters as intended, and whether the game executes the event schedule correctly are still **live-client tests**, not claims established by serialization. Elevation data is preserved in the build files; ridge/woods line of sight, separate limbering, shared command radius and multi-battle campaign persistence are not implemented by the native preview.
+The preview uses an 18-turn limit and abstract turn times; it does not represent each Chickamauga hour. The river is drawn as river hexes, rather than the source game's hex-side waterways. Three bridge markers are registered; one brigade moves one same-bank hex to avoid a river-tile opening placement. Whether the game permits additional river movement, whether bridge control matters as intended, and whether the game executes the event schedule correctly are still **live-client tests**, not claims established by serialization. Elevation data is preserved in the build files; ridge/woods line of sight, separate limbering, formation-specific command relationships and multi-battle campaign persistence are not implemented by the native preview.
 
 ### Rebuild and provenance
 

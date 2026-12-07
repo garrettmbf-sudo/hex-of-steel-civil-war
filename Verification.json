@@ -15,7 +15,21 @@
       "arrivalEvents": 19,
       "objectives": 11,
       "bridgeTiles": 3,
-      "sha256": "df859c31777f8b350d67d0976c523e02d6cd62e1208ff0969746269afdb40b1b"
+      "majorObjectivesAtOpening": {
+        "Army of the Cumberland": 2,
+        "Army of Tennessee": 2
+      },
+      "brigadeHpValues": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "highGroundHexes": 153,
+      "woodedRoadHexes": 28,
+      "sha256": "a73e6bc507a4c0b75ad2cc9c1ff6ff41010009e9bc8928099d55e9ea451506ce"
     },
     "ANA - Chickamauga 1863 - Union.sav": {
       "humanFaction": "ANA Union",
@@ -26,7 +40,21 @@
       "arrivalEvents": 19,
       "objectives": 11,
       "bridgeTiles": 3,
-      "sha256": "cdec8a96d1a42cae518bfd96a6f40eae06ec01ca7a6d2a70f8592af5e8ba7d8f"
+      "majorObjectivesAtOpening": {
+        "Army of the Cumberland": 2,
+        "Army of Tennessee": 2
+      },
+      "brigadeHpValues": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "highGroundHexes": 153,
+      "woodedRoadHexes": 28,
+      "sha256": "206f49ca35bcd002c53187c8bcf3d4e3e43e52d71802296d51b4229e0a736dda"
     }
   },
   "uncoveredSourceRiverEdges": [],

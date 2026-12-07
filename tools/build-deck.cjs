@@ -12,12 +12,12 @@ const role={
  infantry:{Type:'Infantry',FilterType:'FilterInfantry',MaxMP:4,SoftDamage:4,Range:1,Visibility:2,MaxAmmo:6},
  cavalry:{Type:'Infantry',FilterType:'FilterInfantry',MaxMP:6,SoftDamage:3,Range:1,Visibility:3,MaxAmmo:5,IsCavalry:true,IsRecon:true},
  artillery:{Type:'Artillery',FilterType:'FilterArtillery',MaxMP:3,SoftDamage:5,Range:2,Visibility:2,MaxAmmo:5,MoveOrAttack:true,NoCapture:true},
- commander:{Type:'Infantry',FilterType:'FilterInfantry',MaxMP:4,SoftDamage:1,Range:1,Visibility:2,MaxAmmo:2,IsCommander:true,NoCapture:true},
+ commander:{Type:'Infantry',FilterType:'FilterInfantry',MaxMP:4,SoftDamage:0,HardDamage:0,MaxHP:6,Range:2,Visibility:2,MaxAmmo:0,IsCommander:true,NoCapture:true,CommanderTargets:'FilterInfantry'},
  partisans:{Type:'Infantry',FilterType:'FilterInfantry',MaxMP:5,SoftDamage:2,Range:1,Visibility:2,MaxAmmo:4,IsPartisans:true},
  engineers:{Type:'Infantry',FilterType:'FilterInfantry',MaxMP:4,SoftDamage:3,Range:1,Visibility:2,MaxAmmo:5,IsEngineers:true},
  ironclad:{Type:'Boat',FilterType:'FilterBoat',MaxMP:3,SoftDamage:5,Range:2,Visibility:2,MaxAmmo:6,CanAttackShips:true,NoCapture:true}
 };
-const defaults={MaxHP:10,Armour:0,Visibility:2,Range:1,SoftDamage:3,HardDamage:1,AirDamage:0,MaxAmmo:5,MaxMP:4,MaxAutonomy:10,ProductionYear:1861,ProductionMonth:1,EndUseYear:1865,CustomCost:0,AvailabilityOption:no,MoveOrAttack:false,IsCommander:false,IsPartisans:false,IsRecon:false,IsCavalry:false,IsEngineers:false,NoCapture:false,CanAttackShips:false,PermanentDeath:true,NoLendLease:true};
+const defaults={MaxHP:10,Armour:0,Visibility:2,Range:1,SoftDamage:3,HardDamage:1,AirDamage:0,MaxAmmo:5,MaxMP:4,MaxAutonomy:10,ProductionYear:1861,ProductionMonth:1,EndUseYear:1865,CustomCost:0,AvailabilityOption:no,MoveOrAttack:false,IsCommander:false,IsPartisans:false,IsRecon:false,IsCavalry:false,IsEngineers:false,NoCapture:false,CanAttackShips:false,PermanentDeath:true,NoLendLease:true,CommanderTargets:''};
 const row=(a,name,kind)=>({Country:country(a),Name:name,...defaults,...role[kind]});
 const merged=s.units.map(u=>{
  const b=E.B[u.key],c=E.division[b.hq],p=E.grid[u.p];
@@ -27,7 +27,12 @@ const merged=s.units.map(u=>{
  return {kind,actual,a,id:u.key,name:'ANA '+b.name+' ['+u.key+']',p,c,b,strength:u.men,state:u.pending?'Scheduled':'Opening',wave:board.reinforce[u.key]??''};
 });
 const commanders=Object.entries(E.division).map(([id,c])=>({id,a:c.side,name:'ANA '+c.commander+' [HQ '+id+']',c,p:E.grid[s.hq[id].p],state:'Command marker; site must be checked',wave:''}));
-const units=[...merged.map(i=>row(i.a,i.name,i.actual)),...commanders.map(i=>row(i.a,i.name,'commander'))];
+const units=[...merged.map(i=>{
+ const u=row(i.a,i.name,i.actual),battery=i.actual==='artillery';
+ u.MaxHP=battery?(i.strength>=65?8:6):Math.max(7,Math.min(13,Math.round(i.strength/170)));
+ if(battery)u.SoftDamage=i.strength>=65?5:4;
+ return u;
+}),...commanders.map(i=>row(i.a,i.name,'commander'))];
 for(const a of ['us','cs'])for(const [kind,label] of Object.entries({infantry:'Infantry Brigade',cavalry:'Cavalry Brigade',artillery:'Field Battery',commander:'Division Headquarters',partisans:'Partisan Detachment',engineers:'Engineer Detachment',ironclad:'River Ironclad'}))units.push(row(a,'ANA '+label,kind));
 csv('A-Nation-Asunder/CSV/Countries.csv',[{Country:us},{Country:cs}]);
 csv('A-Nation-Asunder/CSV/Units.csv',units);
@@ -42,6 +47,6 @@ assert.equal(new Set(merged.filter(x=>x.state==='Opening').map(x=>x.p.id)).size,
 assert.equal(commanders.length,22);assert.equal(E.tiles.length,1015);assert.equal(E.points.length,11);
 assert(merged.filter(x=>x.actual==='artillery').every(x=>units.find(r=>r.Name===x.name).MoveOrAttack));
 assert(units.every(x=>x.AvailabilityOption===no));
-fs.writeFileSync(path.join(root,'Verification.json'),JSON.stringify({unitEntries:units.length,openingFormations:56,scheduledFormations:19,divisionHQ:22,genericArchetypes:14,goals:11,sourceHexes:1015,groundScaleYards:450,crossings:board.crossingEdges.map(edge=>edge[2]),nativeGameRun:false},null,2)+'\n');
-const manifest={modName:"A Nation Asunder - Civil War Field Kit",modVersion:"0.1.0",modAuthor:"A Nation Asunder",supportedGameVersion:"8.5.2+",dependencies:"None",modDescription:"Original American Civil War roster and tactical unit archetypes. Use with a Civil War scenario."};
+fs.writeFileSync(path.join(root,'Roster_Verification.json'),JSON.stringify({unitEntries:units.length,openingFormations:56,scheduledFormations:19,divisionHQ:22,genericArchetypes:14,goals:11,sourceHexes:1015,groundScaleYards:450,crossings:board.crossingEdges.map(edge=>edge[2]),nativeGameRun:false},null,2)+'\n');
+const manifest={modName:"A Nation Asunder - Civil War Field Kit",modVersion:"0.3.0",modAuthor:"A Nation Asunder",supportedGameVersion:"8.5.2+",dependencies:"None",modDescription:"Original American Civil War roster and tactical unit archetypes. Includes two native Chickamauga scenario previews."};
 fs.writeFileSync(path.join(root,'A-Nation-Asunder/Manifest.json'),JSON.stringify(manifest,null,2)+'\n');
