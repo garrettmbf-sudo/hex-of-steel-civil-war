@@ -1,0 +1,5 @@
+PASS: stock renderer, artwork fallback flags, compression API, HarmonyCore entrypoint and sprite mask match pinned SDK.
+PASS: 8040 native pieces; 23747 adjacent pairs share coverage; maximum center error 0.000255 source pixel.
+PASS: 6655 × 10067 continuous source, 19 checked strip joins, max join/interior color delta ratio 1.46.
+PASS: all 211 rail-cut display flags match the native map; no scenario files in the art layer.
+Offline image and registration proof; no Steam render or frame rate claimed.

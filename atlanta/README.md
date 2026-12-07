@@ -2,6 +2,10 @@
 
 **Stage 7: native campaign-return preview.** [Download 0.5](dist/Atlanta%201864%20-%20Campaign%20Return%200.5.zip) · [Campaign result and deadline fix](arrivals/CAMPAIGN-RETURN.md) · [Operations and AI notes](arrivals/OPERATIONS.md) · [Rail supply and eastern route](arrivals/RAIL-SUPPLY.md) · [Reinforcement rules and provenance](arrivals/README.md) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios with conditional arrivals, rail-fed depots, optional AI objectives and a final campaign return, not a finished or balanced campaign. The map survey below remains the geographic reference.
 
+## Optional painted board
+
+[Painted Ground add-on](ground/README.md): continuous terrain built for the installed Atlanta 0.5 scenarios. The art add-on keeps the 0.5 saves and rules intact.
+
 ## Registered theater
 
 Chattanooga to Lovejoy’s Station: 8,040 north-up hexes, 2,000 yards (1,828.8 m) between centers, UTM Zone 16N. May 7–September 18 is a 135-day design horizon, not a historical fall date. The city label and adjoining railroad junction occupy separate adjacent cells; the railroad routes actually meet at the junction.
@@ -38,6 +42,7 @@ python atlanta/tests/verify-corridors.py
 ```
 
 Next development gate: extend the geographic survey and period artwork, broaden late-campaign coverage, and improve sustained opposition. Native scenarios have passed offline checks; no Steam playthrough has been performed.
+
 
 
 

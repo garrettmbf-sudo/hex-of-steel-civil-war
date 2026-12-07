@@ -1,0 +1,119 @@
+{
+  "width": 6655,
+  "height": 10067,
+  "band": 512,
+  "origin": [
+    636610.88,
+    3890889.12
+  ],
+  "metres_per_pixel": 19.594285714285718,
+  "east0": 224.00000000000094,
+  "south0": 224.00000000000566,
+  "board": [
+    120,
+    67
+  ],
+  "source_files": [
+    [
+      "ground-00.jpg",
+      512,
+      "37c9b2d943ed11db4bc14ce9e39080b5f3e29486aa3cd7c6239988426c413d18"
+    ],
+    [
+      "ground-01.jpg",
+      512,
+      "3d2f90dadcde7a3fbbb02365067c8802ae40058a8ac0abac6cedb940a613d7f9"
+    ],
+    [
+      "ground-02.jpg",
+      512,
+      "b31dbd657828a93b9b037dbab360e8f7c18b27fc74a6aa71511a8252ef3a4819"
+    ],
+    [
+      "ground-03.jpg",
+      512,
+      "7b8167737e15e8fdb24186161cf7373cc99fcfeba5fa3814963da78792a52b9a"
+    ],
+    [
+      "ground-04.jpg",
+      512,
+      "3d4e5c9c582dddcae65040ee40f6d8a17c2e3e36c5be8add99863c878228a01b"
+    ],
+    [
+      "ground-05.jpg",
+      512,
+      "4b2555022f36ad45fa1d0cf2ef50c9e56b1e2a3326d2df9efd389157757fe53f"
+    ],
+    [
+      "ground-06.jpg",
+      512,
+      "34643398b05adb0413d50718e33b766e025b5227d83e1d0e2ee3a1d6b2b7f84e"
+    ],
+    [
+      "ground-07.jpg",
+      512,
+      "ea8a2fb97761a4e85a783950b09ecf6bf1a828b73f74ba7bf7fe38c40fe209d1"
+    ],
+    [
+      "ground-08.jpg",
+      512,
+      "470842a2534ed0214f2cfab0da17ca51fc06567e8589023f8fefe061d35f5f1b"
+    ],
+    [
+      "ground-09.jpg",
+      512,
+      "504aad36333ba0f3051add90efe4e07cabe34a4879c70422f7fe390842852754"
+    ],
+    [
+      "ground-10.jpg",
+      512,
+      "70f11eb26c436a40949d5d62f77d2b85bb21c123db34758849602eb6caffd2a4"
+    ],
+    [
+      "ground-11.jpg",
+      512,
+      "e80309261403815a4e2202acf6c56438797bbb8b92fcc3a72bcd2475acabbacd"
+    ],
+    [
+      "ground-12.jpg",
+      512,
+      "31f35e720f6ec7df488d3aa7733d291fff6ca5a3b792969364a5e385afa577f3"
+    ],
+    [
+      "ground-13.jpg",
+      512,
+      "dbd6c183393aee5df469d8b4554d275738e1e1f9e55f610fefb9b37dd8e896e5"
+    ],
+    [
+      "ground-14.jpg",
+      512,
+      "9d032cb1237f3b97de251519f32fff39260175a5673192c3a9704edfdbbb6a31"
+    ],
+    [
+      "ground-15.jpg",
+      512,
+      "78016fe3654c2756d216b149e1e8f12c51362903b8a5859c6b4213e3e9b65276"
+    ],
+    [
+      "ground-16.jpg",
+      512,
+      "21ecf64db5b6569669136330ecd0563a2d12c7f714b3ce32c602e1facfede9aa"
+    ],
+    [
+      "ground-17.jpg",
+      512,
+      "5b49a33263c32e75158b77ce6af959805bd9883e928a9fce0b8e04a51c99af34"
+    ],
+    [
+      "ground-18.jpg",
+      512,
+      "568b322103260097320ccc6751fe9f22c4ad7d46321881ef01922a10f06e6137"
+    ],
+    [
+      "ground-19.jpg",
+      339,
+      "418954aa4eae014c48e9a927f8d0b8251766952b6c5da439d02b7949d53f9055"
+    ]
+  ],
+  "art": "original continuous Chickamauga materials with 3DEP relief and registered native transportation"
+}
