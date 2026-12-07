@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1];deck=root/'A-Nation-Asunder';src=root/'
 fontdir=Path('/usr/share/fonts/truetype/dejavu');sans=fontdir/'DejaVuSans-Bold.ttf';serif=fontdir/'DejaVuSerif-Bold.ttf'
 rows={r['Unit']:r for r in csv.DictReader((root/'Chickamauga-Editor-Workbook/Placement.csv').open())}
 countries={'ANA Union':('#294363','#54748e','#dce9ec'),'ANA Confederacy':('#635044','#94694f','#f0dbc0')}
-portrait_keys={'cleburne':'cle','wood':'woo','sheridan':'she','palmer':'palmer','breck':'breck','baird':'baird','hood':'hood','cheatham':'cheatham'}
+portrait_keys={'cleburne':'cle','wood':'woo','sheridan':'she','hood':'hood'}
 def pfile(k):return next(iter(src.glob(k+'.*')),None) if k else None
 def rgb(c):return tuple(int(c[n:n+2],16) for n in (1,3,5))
 def fitted(draw,text,width,start,f):
@@ -19,7 +19,7 @@ def finish(r):
  n=r['Name']; rec=rows.get(n,{})
  cn=r['Country']; paint,side,light=countries[cn]; blue=cn=='ANA Union'
  cmd=r['IsCommander']=='true'; battery=r['Type']=='Artillery'; boat=r['Type']=='Boat'; cavalry=r['IsCavalry']=='true' or n.endswith('[wilder-1]')
- role='DIVISION COMMAND' if cmd else 'FIELD ARTILLERY' if battery else 'RIVER IRONCLAD' if boat else 'MOUNTED INFANTRY' if 'wilder-1' in n else 'CAVALRY' if cavalry else 'INFANTRY'
+ role=('BRIGADE COMMAND' if rec.get('Id')=='wilder' else 'DIVISION COMMAND') if cmd else 'FIELD ARTILLERY' if battery else 'RIVER IRONCLAD' if boat else 'MOUNTED INFANTRY' if 'wilder-1' in n else 'CAVALRY' if cavalry else 'INFANTRY'
  art='HQ' if cmd else 'battery' if battery else ('USA' if blue else 'CSA')+('-cav' if cavalry else '')
  label=n.removeprefix('ANA ').split(' [')[0]
  affiliation=rec.get('Corps','')
@@ -40,7 +40,21 @@ def finish(r):
   d.rounded_rectangle((68,114,115,141),radius=4,fill=side,outline='#bf9d70',width=1)
   d.text((91,128),affiliation,font=fitted(d,affiliation,43,16,sans),fill=light,anchor='mm')
  portrait=pfile(portrait_keys.get(rec.get('Id'))) if cmd else None
- if portrait:
+ handoff=(src/'Handoff'/(rec.get('Id','')+'.png')) if cmd and portrait is None else None
+ if handoff and handoff.exists():
+  fig=Image.open(handoff).convert('RGBA')
+  fig=fig.crop(fig.getchannel('A').getbbox())
+  w,h=fig.size
+  # The handoff includes full torsos; use upper bust for legible small counters.
+  fig=fig.crop((0,0,w,round(h*.66)))
+  fig.thumbnail((149,163),Image.Resampling.LANCZOS)
+  d.ellipse((168,147,340,329),fill='#d7bb8d',outline='#bb935d',width=3)
+  bust=Image.new('RGBA',(168,178));bust.alpha_composite(fig,((168-fig.width)//2,179-fig.height))
+  circle=Image.new('L',bust.size);ImageDraw.Draw(circle).ellipse((0,0,167,177),fill=255)
+  from PIL import ImageChops
+  bust.putalpha(ImageChops.multiply(bust.getchannel('A'),circle))
+  base.alpha_composite(bust,(170,149))
+ elif portrait:
   source=Image.open(portrait).convert('RGB')
   if portrait.suffix=='.jpg':
    w,h=source.size
@@ -64,10 +78,11 @@ def finish(r):
  d.text((253,362),label,font=fitted(d,label,362,26,serif),fill='#f2ead7',anchor='mm')
  d.line((67,389,440,389),fill=side,width=2)
  return base.quantize(colors=90,dither=Image.Dither.NONE).resize((1024,1024),Image.Resampling.NEAREST)
-sample=[]
+sample=[]; command_sample=[]
 for r in csv.DictReader((deck/'CSV/Units.csv').open()):
  p=deck/'Graphics'/'Units'/r['Country']/(r['Name']+'.png')
  out=finish(r);out.save(p,optimize=True)
+ if ' [HQ ' in r['Name']:command_sample.append((r['Name'],out))
  if r['Name'].endswith(('[baird-1]','[wilder-1]','[wilder-battery]','[HQ baird]','[HQ cleburne]','[HQ hood]','[gists-1]','[cheatham-battery]')):
   sample.append((r['Name'],out))
 sheet=Image.new('RGB',(1440,930),'#353b31');d=ImageDraw.Draw(sheet)
@@ -79,3 +94,15 @@ for i,(name,im) in enumerate(sample):
  d.text((x+158,y+270),name.split(' [')[0].removeprefix('ANA '),font=fitted(d,name,310,17,sans),fill='#cfc2a9',anchor='mm')
  sm=im.resize((92,92),Image.Resampling.LANCZOS);sheet.paste(sm,(x+111,y+268),sm)
 sheet.save(root/'Counter plate.jpg',quality=90,optimize=True)
+
+portrait_sheet=Image.new('RGB',(1550,1230),'#292a25')
+d=ImageDraw.Draw(portrait_sheet)
+d.text((53,38),'CHICKAMAUGA 1863   /   COMMAND COUNTERS',font=ImageFont.truetype(serif,37),fill='#efdfba')
+d.text((56,94),'22 named headquarters in the two native scenarios • exact exported art, not the live client',font=ImageFont.truetype(sans,18),fill='#c8bb99')
+d.line((56,128,1495,128),fill='#7f7356',width=2)
+for i,(name,im) in enumerate(command_sample):
+ x=36+(i%6)*249;y=138+(i//6)*257
+ im=im.convert('RGBA').resize((245,245),Image.Resampling.LANCZOS)
+ portrait_sheet.paste(im,(x,y-2),im)
+ d.text((x+122,y+206),name.split(' [')[0].removeprefix('ANA '),font=fitted(d,name,221,17,sans),fill='#d5c6a5',anchor='mm')
+portrait_sheet.save(root/'Chickamauga command counters.jpg',quality=92,optimize=True)

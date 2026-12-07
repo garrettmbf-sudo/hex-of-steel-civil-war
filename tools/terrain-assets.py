@@ -12,7 +12,7 @@ pat=[
  ('ANA Road','Road','FilterRoad',1,0,False,(166,149,108)),
  ('ANA Woodland Road','Road','FilterRoad',1,12,False,(121,127,87)),
  ('ANA Creek','River','FilterRiver',4,0,False,(65,108,122)),
- ('ANA Bridge','River','FilterRiver',4,0,True,(75,114,121)),
+ ('ANA Bridge','Bridge','FilterRoad',2,0,True,(75,114,121)),
  ]
 def terrain(name,base,idx):
  N=512; rgb=np.zeros((N,N,3),dtype=np.float32)+base; rng=np.random.default_rng(301+idx); sm=Image.fromarray(rng.integers(30,225,(23,23),dtype='uint8')).resize((N,N),Image.Resampling.BICUBIC)

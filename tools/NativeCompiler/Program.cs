@@ -105,10 +105,10 @@ foreach(var human in new[]{blue,gray}) {
         var t=New("Tile");
         string asset=kind switch{
             "Forest"=>"ANA Woods","Hill"=>"ANA Ridge","Road"=>"ANA Road",
-            "River"=>bridge?"ANA Bridge":"ANA Creek",_=>"ANA Meadow"
+            "Bridge"=>"ANA Bridge","River"=>"ANA Creek",_=>"ANA Meadow"
         };
         Set(t,"Name",asset);Set(t,"IsOfficial",false);Set(t,"Type",kind);
-        Set(t,"FilterType",kind switch {"Forest"=>"FilterForest","Road"=>"FilterRoad","River"=>"FilterRiver",_=>"FilterAll"});
+        Set(t,"FilterType",kind switch {"Forest"=>"FilterForest","Road" or "Bridge"=>"FilterRoad","River"=>"FilterRiver",_=>"FilterAll"});
         Set(t,"Season","Summer");Set(t,"MPCost",kind switch {"Road"=>1,"Forest" or "Hill"=>3,"River"=>4,_=>2});
         Set(t,"DamageModificator",kind=="Forest"?20:kind=="Hill"?12:0);Set(t,"Capturable",true);Set(t,"Bridge",bridge);Set(t,"Railroad",false);
         if(owner!=null){Set(t,"OwnerName",Army(owner));Set(t,"OriginalCountryOwner",owner);}
@@ -118,9 +118,11 @@ foreach(var human in new[]{blue,gray}) {
     foreach(var c in cells.Values){
         int x=N(c,"X"),y=N(c,"Y");var stock=J(c,"Name");
         var elevated=stock=="Plain"&&N(c,"z")>=790;
-        var t=MakeTile(elevated?"Hill":stock,c.GetProperty("Bridge").GetBoolean(),J(c,"Owner"));
+        bool crossing=c.GetProperty("Bridge").GetBoolean();
+        var t=MakeTile(crossing?"Bridge":elevated?"Hill":stock,crossing,J(c,"Owner"));
         if(stock=="Road"&&J(c,"t")=="woods"){Set(t,"DamageModificator",12);Set(t,"Name","ANA Woodland Road");}
         if(stock=="Forest"&&(x*17+y*13)%5<2)Set(t,"Name","ANA Deep Woods");
+        if(c.TryGetProperty("Artwork",out var art))Set(t,"Name",art.GetString());
         if(c.TryGetProperty("Label",out var name)){
             Set(t,"CityName",name.GetString());Set(t,"IsVictoryPoint",true);
             Set(t,"PrimaryObjective",required.Contains(name.GetString()));
@@ -135,6 +137,16 @@ foreach(var human in new[]{blue,gray}) {
     }
     T("GameData").GetField("_instance",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,g);
     T("Utils").GetMethod("GetAllTilesNeighbours",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,Array.Empty<object>());
+    foreach(var c in cells.Values.Where(c=>J(c,"Name")=="River")) {
+        var tile=grid.GetValue(N(c,"X"),N(c,"Y"));
+        tile.GetType().GetMethod("SetRuntimeOptimizations").Invoke(tile,null);
+        bool bridge=c.GetProperty("Bridge").GetBoolean();
+        var classification=Get(tile,"enumType").ToString();
+        if(bridge ? classification!="PLAIN" || V(tile,"MPCost")!=2 || !B(tile,"Bridge")
+                  : classification!="RIVER" || B(tile,"Bridge"))
+            throw new InvalidDataException("SDK water-passability classification changed: "+J(c,"id"));
+    }
+    Console.WriteLine("PASS: all four crossing hexes classify as native passable bridge terrain (2 MP); remaining creek hexes are native river.");
     if(held.Count!=1)throw new InvalidDataException("Native turn limit needs exactly one held objective.");
     var objective=held.Keys.Cast<object>().Single();
     int ox=V(objective,"PosX"),oy=V(objective,"PosY");
@@ -193,6 +205,11 @@ foreach(var human in new[]{blue,gray}) {
             int hp=battery?(strength>=65?8:6):Math.Max(7,Math.Min(13,(strength+85)/170));
             if(V(u,"MaxHP")!=hp)throw new InvalidDataException("CSV and native strength disagree: "+name);
         }
+        var movement=Get(u,"MovementSound") as string;
+        var attack=Get(u,"AttackSound") as string;
+        if(!File.Exists(Path.Combine(mod,"Sounds","Movement",movement+".wav"))
+           || !File.Exists(Path.Combine(mod,"Sounds","Attack",attack+".wav")))
+           throw new InvalidDataException("Native sound missing: "+name+" "+movement+" / "+attack);
         Set(u,"CurrHP",Get(u,"MaxHP"));Set(u,"CurrMP",Get(u,"MaxMP"));Set(u,"CurrAmmo",Get(u,"MaxAmmo"));
         if((bool)T("Unit").GetMethod("CanMoveOnRivers",ins).Invoke(u,null))
             throw new InvalidDataException("Land formation can ford native river tiles: "+name);

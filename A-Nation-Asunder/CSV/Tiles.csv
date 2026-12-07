@@ -6,4 +6,40 @@ Summer,ANA Ridge,Hill,FilterAll,3,12,false,false,true
 Summer,ANA Road,Road,FilterRoad,1,0,false,false,true
 Summer,ANA Woodland Road,Road,FilterRoad,1,12,false,false,true
 Summer,ANA Creek,River,FilterRiver,4,0,false,false,true
-Summer,ANA Bridge,River,FilterRiver,4,0,true,false,true
+Summer,ANA Bridge,Bridge,FilterRoad,2,0,true,false,true
+Summer,ANA Bridge - 04,Bridge,FilterRoad,2,0,true,false,true
+Summer,ANA Bridge - 13,Bridge,FilterRoad,2,0,true,false,true
+Summer,ANA Bridge - 14,Bridge,FilterRoad,2,0,true,false,true
+Summer,ANA Road - 013,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 014,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 015,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 02,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 0235,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 0245,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 025,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 03,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 034,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 04,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 1234,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 13,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 135,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 14,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 15,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 24,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 245,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 25,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 35,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Road - 4,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Woodland Road - 0,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 014,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 03,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 04,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 1,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 13,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 14,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 15,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 2,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 24,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 25,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 3,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Woodland Road - 5,Road,FilterRoad,1,12,false,false,true

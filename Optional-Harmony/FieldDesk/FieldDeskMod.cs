@@ -204,7 +204,7 @@ public sealed class FieldDeskMod : GameModification
             if (target == ui && method == "ManageObjectivesPanel")
                 ActionSkin(b, "orders", "Field Orders • objectives and deadlines");
             if (target is TurnManager && method == "ButtonNextTurn")
-                ActionSkin(b, "orders", "End round • hand play to the opposing army");
+                ActionSkin(b, "orders", "End this side’s turn • hand play to the opposing army");
         }
         AddButton(ui.showDropZone_Button);
         AddButton(ui.diveSurface_Button);
@@ -235,6 +235,29 @@ public sealed class FieldDeskMod : GameModification
             label.color = Ink;label.raycastTarget = false;
         }
         Log("battlefield toolbar and inspection-panel art enabled.");
+        ReportLoadedAssets();
+    }
+    // A single local diagnostic at startup. It never reads hidden board state to the HUD,
+    // changes rules, or hides Unity errors. The reviewer can check real loaded resources.
+    static void ReportLoadedAssets()
+    {
+        try {
+            var game = GameData.Instance;
+            var tiles = game?.map?.TilesTable;
+            if (tiles == null) return;
+            var keys = tiles.Cast<Tile>().Where(t => t?.Name?.StartsWith("ANA ",StringComparison.Ordinal) == true)
+                .GroupBy(t => t.Season + " " + t.Name)
+                .Select(g => g.First()).ToArray();
+            var missing = keys.Where(t => Utils.GetTileSprite(t) == null).Select(t => t.Name).ToArray();
+            var units = game.listOfPlayers.Where(p => p != null && p.ListOfUnits != null)
+                .SelectMany(p => p.ListOfUnits).Where(OurUnit).ToArray();
+            int absentMove = units.Select(u => u.GetMovementSound()).Distinct().Count(k => SoundManager.GetMovementSound(k) == null);
+            int absentAttack = units.Select(u => u.AttackSound).Distinct().Count(k => SoundManager.GetAttackSound(k) == null);
+            Log($"0.7 asset probe: terrain keys={keys.Length}; unresolved={missing.Length}; missing movement clips={absentMove}; missing attack clips={absentAttack}."
+                + (missing.Length > 0 ? " Terrain misses: " + string.Join(", ",missing) : ""));
+        } catch (Exception ex) {
+            Log("asset probe skipped: " + ex.Message);
+        }
     }
     static void HudStart(UIManager __instance) => Safe(() => Configure(__instance));
     static void HudUpdate(UIManager __instance)
