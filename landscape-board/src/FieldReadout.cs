@@ -73,6 +73,9 @@ public sealed partial class LandscapeMod
             $"{t.MPCost} base move cost"+(t.DamageModificator==0?"":$" · terrain protection {t.DamageModificator}");
         int elevation=SurveyHeight(t.PosX,t.PosY);
         if(elevation>0)details+=$" · {elevation} ft terrain";
+        string place=LandmarkAt(t.PosX,t.PosY), road=RoadAt(t.PosX,t.PosY);
+        var location=(place??road);
+        if(location!=null) where=location+" · "+where;
         UIManager.ShowMessage($"{__instance.unit.GetUnitName()}  |  {where} · {details}",3.8f);
     }
     static void CounterFooting(UnitGO __instance) {

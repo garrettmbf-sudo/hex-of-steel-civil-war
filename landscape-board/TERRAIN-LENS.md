@@ -1,5 +1,6 @@
 # Chickamauga · Terrain Lens
 
+**Latest update:** [Roadbook](ROADBOOK.md) adds registered roads and landmarks plus base cost for the native plotted march.
 A small in-game readability update for the existing Chickamauga Diorama Ground (HD or SD). No map files, counters or saved games are replaced.
 
 [Download the Terrain Lens updater](../dist/Chickamauga%20Terrain%20Lens%20-%20Updater.zip) · [Diorama Ground](DIORAMA-GROUND.md)
