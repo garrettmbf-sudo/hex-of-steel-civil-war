@@ -75,5 +75,43 @@ internal sealed class GatesReplacementMod {
         if(__result<=0||!Applies(p))return;
         __result=ReplacementRules.Affordable(__result,p.ManpowerAvailable,__instance.GetResupplyManpowerCost);
     }
-    static bool HasReplacements(Unit __instance)=>!Applies(__instance.OwnerPlayer)||__instance.GetHealAmount()>0;
+    static bool Critical(Unit unit)=>ReplacementTriage.Critical(
+        !unit.IsCommander&&(unit.Type=="Infantry"||unit.Type=="Artillery"),unit.CurrHP,unit.MaxHP);
+
+    static int FirstResupplyCredits(Unit unit){
+        // Match the AI's native sequence. Don't reserve for a later unit which
+        // couldn't both address shortages and afford the refit this turn.
+        int cost=0;
+        if(!unit.HasResuppliedAmmo&&unit.CurrAmmo<=unit.MaxAmmo/2&&unit.CurrAmmo<unit.MaxAmmo)
+            cost+=unit.GetResupplyAmmoCost();
+        if(!unit.HasResuppliedFuel&&unit.MaxMP>0&&unit.CurrAutonomy<=unit.MaxAutonomy/4
+            &&unit.CurrAutonomy<unit.MaxAutonomy)cost+=unit.GetResupplyFuelCost();
+        return cost;
+    }
+    static System.Collections.Generic.IEnumerable<ReplacementTriage.Claim> CriticalClaims(Player owner,Unit requested){
+        if(owner.ListOfUnits==null)yield break;
+        foreach(var unit in owner.ListOfUnits){
+            if(unit==null||unit==requested||unit.OwnerPlayer!=owner||unit.IsDead||unit.IsReserve||
+               unit.IsTrain||unit.IsOnBoat||unit.ActionPoints<2||unit.SupplyPercentage<=0||
+               unit.unitGO==null||unit.unitGO.tileGO==null||!Critical(unit))continue;
+            int hp=unit.GetHealAmount();
+            if(hp<=0)continue;
+            yield return new ReplacementTriage.Claim(true,unit.GetResupplyManpowerCost(hp),
+                unit.GetHealCost()+FirstResupplyCredits(unit));
+        }
+    }
+    static bool HasReplacements(Unit __instance){
+        var owner=__instance.OwnerPlayer;
+        if(!Applies(owner))return true;
+        int points=__instance.GetHealAmount();
+        if(points<=0)return false;
+        // Triage is only a choice the computer makes for its own army.
+        // Unit.Heal still executes the same native payment and supply checks.
+        if(!owner.IsComputer||owner!=TurnManager.currPlayer||Critical(__instance)||
+            __instance.ActionPoints<2||__instance.SupplyPercentage<=0)return true;
+        var requested=new ReplacementTriage.Claim(false,__instance.GetResupplyManpowerCost(points),
+            __instance.GetHealCost());
+        return !ReplacementTriage.Defer(requested,owner.ManpowerAvailable,owner.MoneyAmount,
+            CriticalClaims(owner,__instance));
+    }
 }

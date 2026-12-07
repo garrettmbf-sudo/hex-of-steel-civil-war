@@ -9,5 +9,6 @@
     <Compile Include="../Runtime/ArrivalReceipt.cs" Link="ArrivalReceipt.cs" />
     <Compile Include="../Runtime/RailSupply.cs" Link="RailSupply.cs" />
     <Compile Include="../Runtime/ReplacementRules.cs" Link="ReplacementRules.cs" />
+      <Compile Include="../Runtime/ReplacementTriage.cs" Link="ReplacementTriage.cs" />
   </ItemGroup>
 </Project>

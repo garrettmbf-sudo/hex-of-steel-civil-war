@@ -1,0 +1,5 @@
+PASS: AI reserves preserve a payable critical refit without giving the AI extra manpower.
+PASS: 565 schedule, save-marker and native-price affordability checks.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: native reserves, no reset, formation prices, untouched crossing and six arrivals.
+PASS: GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: native reserves, no reset, formation prices, untouched crossing and six arrivals.
+Updated runtime compiled against the pinned official SDK; zip integrity verified. No live game client run.

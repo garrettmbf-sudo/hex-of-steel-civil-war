@@ -38,6 +38,32 @@ Check(ReplacementRules.Affordable(4,250,x=>100*x)==2,"partial replacement with r
 Check(ReplacementRules.Affordable(4,99,x=>100*x)==0,"no replacement below a unit point");
 Check(ReplacementRules.Affordable(4,0,x=>100*x)==0,"empty reserve cannot heal");
 Check(ReplacementRules.Affordable(4,10000,_=>0)==0,"malformed cost cannot give free healing");
+Check(ReplacementTriage.Critical(true,6,12)&&!ReplacementTriage.Critical(true,7,12),"urgent threshold matches policy");
+Check(!ReplacementTriage.Critical(false,1,7)&&!ReplacementTriage.Critical(true,0,12),"not a field claim or no survivors");
+var routine=new ReplacementTriage.Claim(false,100,1);
+var urgent=new ReplacementTriage.Claim(true,200,2);
+Check(ReplacementTriage.Defer(routine,250,4,new[]{urgent}),"save manpower for ready critical refit");
+Check(ReplacementTriage.Defer(routine,400,2,new[]{urgent}),"save the credits a critical refit also needs");
+Check(!ReplacementTriage.Defer(routine,300,3,new[]{urgent}),"pay both when the budget permits");
+Check(!ReplacementTriage.Defer(routine,199,4,new[]{urgent}),"unaffordable claim cannot block relief");
+Check(!ReplacementTriage.Defer(routine,250,1,new[]{urgent}),"candidate that lacks cash cannot take priority");
+Check(!ReplacementTriage.Defer(routine,250,4,Array.Empty<ReplacementTriage.Claim>()),"isolated or played unit not an eligible candidate");
+Check(!ReplacementTriage.Defer(routine,250,4,new[]{routine}),"routine refits do not stall each other");
+Check(!ReplacementTriage.Defer(urgent,250,4,new[]{urgent}),"two critical units still make a stock decision");
+Check(!ReplacementTriage.Defer(routine,250,4,new[]{new ReplacementTriage.Claim(true,0,0)}),"invalid zero claim does not reserve funds");
+int SimulatedRefits(params ReplacementTriage.Claim[] order){
+    int bank=250,cash=4,spentOnCritical=0;
+    for(int i=0;i<order.Length;i++){
+        var claim=order[i];
+        if(!claim.Fits(bank,cash)||ReplacementTriage.Defer(claim,bank,cash,order.Skip(i+1)))continue;
+        bank-=claim.Manpower;cash-=claim.Credits;
+        if(claim.Critical)spentOnCritical+=claim.Manpower;
+    }
+    return spentOnCritical;
+}
+Check(SimulatedRefits(routine,urgent)==200&&SimulatedRefits(urgent,routine)==200,
+    "low-bank critical refit succeeds in either stock traversal order");
+Console.WriteLine("PASS: AI reserves preserve a payable critical refit without giving the AI extra manpower.");
 Console.WriteLine($"PASS: {n} schedule, save-marker and native-price affordability checks.");
 if(args.Length==0)return;
 
