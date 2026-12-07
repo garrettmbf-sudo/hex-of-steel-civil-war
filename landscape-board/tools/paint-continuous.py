@@ -8,14 +8,14 @@ from PIL import Image,ImageDraw
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter, map_coordinates
 from scipy.spatial import cKDTree
 from scipy.interpolate import CloughTocher2DInterpolator
-p=argparse.ArgumentParser();p.add_argument('board',type=Path);p.add_argument('materials',type=Path);p.add_argument('output',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('board',type=Path);p.add_argument('materials',type=Path);p.add_argument('output',type=Path);p.add_argument('--density',type=int,choices=(20,30,40),default=30);a=p.parse_args()
 d=json.loads(a.board.read_text()); src={(c['X'],c['Y']):c for c in d['Cells']}; byid={c['id']:c for c in d['Cells']}
 cols,rows=d['Columns'],d['Rows']
 def center(x,y):return (4.42*x,5.1*(y+.5*(x%2==0)))
 all_xy=np.array([center(x,y) for x in range(cols) for y in range(rows)])
 real=np.array([center(*q) for q in src]); zj=np.array([c['z'] for c in src.values()],float); near=cKDTree(real)
 # Exact native world axes. Pixels are square; use round dimensions and record centers.
-ppu=20.;x0,y0=-3.4,-2.8
+ppu=float(a.density);ratio=ppu/20.;x0,y0=-3.4,-2.8
 W=math.ceil((all_xy[:,0].max()+3.4-x0)*ppu)
 H=math.ceil((all_xy[:,1].max()+2.8-y0)*ppu)
 ymax=y0+H/ppu
@@ -28,7 +28,7 @@ XX,YY=np.meshgrid(imgx[::4],imgy[::4]); points=np.c_[XX.ravel(),YY.ravel()]
 interp=CloughTocher2DInterpolator(real,zj); zz=interp(points)
 bad=np.isnan(zz);zz[bad]=zj[near.query(points[bad])[1]]
 Z=np.array(Image.fromarray(zz.reshape(XX.shape).astype(np.float32)).resize((W,H),Image.Resampling.BICUBIC))
-Z=gaussian_filter(Z,7)
+Z=gaussian_filter(Z,7*ratio)
 # Hex shapes are only a sampling mask. Soften edges with distance fields, rather than
 # rotating a premade hill or a chunk of forest in every hex.
 wood=np.full(len(all_xy),False);wet=wood.copy()
@@ -38,10 +38,10 @@ _,idx=cKDTree(all_xy).query(np.c_[X[::2,::2].ravel(),Y[::2,::2].ravel()])
 idx=idx.reshape(X[::2,::2].shape)
 def field(v,smooth=4):
  D=(edt(v)-edt(~v))*2/ppu
- return np.array(Image.fromarray(gaussian_filter(D.astype(np.float32),smooth)).resize((W,H),Image.Resampling.BICUBIC))
+ return np.array(Image.fromarray(gaussian_filter(D.astype(np.float32),smooth*ratio)).resize((W,H),Image.Resampling.BICUBIC))
 forest=field(wood[idx]); water=field(wet[idx],10); rng=np.random.default_rng(683)
 def noise(scale,seed):
- r=np.random.default_rng(seed); z=r.integers(1,255,(max(3,math.ceil(H/scale)),max(3,math.ceil(W/scale))),dtype='uint8')
+ r=np.random.default_rng(seed); z=r.integers(1,255,(max(3,math.ceil(H/(scale*ratio))),max(3,math.ceil(W/(scale*ratio)))),dtype='uint8')
  return (np.asarray(Image.fromarray(z).resize((W,H),Image.Resampling.BICUBIC),dtype=np.float32)-128)/128
 long=noise(220,61);mid=noise(61,85);fine=noise(16,111);grain=noise(4,26)
 forest=forest+mid*.60+long*.65
@@ -72,7 +72,7 @@ del leaf,grove
 res=blend(meadows,oaks,clamp((forest+.85)/1.7))
 del meadows,oaks
 # Shade from the actual surveyed relief (feet), with sparse broken ink form lines.
-dy,dx=np.gradient(Z)
+dy,dx=(v*ratio for v in np.gradient(Z))
 slope=np.sqrt(dx*dx+dy*dy)
 relief=np.tanh((dx*.8+dy*.66)*.36)
 ridge=np.clip((Z-782)/160,0,1)*(1-clamp((forest+.9)/2.1))
@@ -96,7 +96,7 @@ bank=clamp(1-abs(water+.22)/.50)*(1-clamp((water+.10)/.29))
 res=blend(res,np.array([117,100,66],dtype=np.float32),bank*.58)
 res=blend(res,deep,clamp((water+.035)/.24));del deep
 im=Image.fromarray(np.uint8(np.clip(res,0,255)),'RGB');del res
-draw=ImageDraw.Draw(im)
+draw=ImageDraw.Draw(im,'RGBA')
 def path(points, start=.24,end=.24):
  # Round only junction turns, keeping the route's connected registered corridor.
  out=[points[0]]
@@ -110,7 +110,7 @@ def path(points, start=.24,end=.24):
  out.append(points[-1]);return out
 def cpos(k):
  c=byid[k];return center(c['X'],c['Y'])
-roads=[]; bridge_spans=[]
+roads=[]; bridge_spans=[]; crossing_ids=[]
 from collections import Counter
 used=Counter(k for chain in d['RoadChains'].values() for k in chain)
 for name,chain in d['RoadChains'].items():
@@ -123,29 +123,81 @@ for name,chain in d['RoadChains'].items():
   if used[k]!=1 or any(byid[b]['Bridge'] for b in chain[i-1:i+2]):continue
   q,r,t=original[i-1:i+2]
   routes[i]=tuple(.20*q[j]+.60*r[j]+.20*t[j] for j in (0,1))
- roads.append(path(routes,.29,.29))
- for i,k in enumerate(chain):
-  if byid[k]['Bridge'] and 0<i<len(chain)-1:
-   a0,b,c0=routes[i-1:i+2]
-   bridge_spans.append([((a0[0]+b[0])/2,(a0[1]+b[1])/2),b,((c0[0]+b[0])/2,(c0[1]+b[1])/2)])
-for w,col in [(8,'#736345'),(6,'#b29268'),(4,'#d4b287')]:
- for road in roads:draw.line(road,fill=col,width=w,joint='curve')
-for bridge in bridge_spans:
- q=path(bridge,.16,.16)
- for w,col in [(15,'#493b2e'),(11,'#b19772'),(7,'#80644b')]:
-  draw.line(q,fill=col,width=w,joint='curve')
- # Timber cross-plank strokes along each short segment.
- for p1,p2 in zip(q,q[1:]):
+ first=0
+ pending=None
+ i=1
+ while i<len(chain)-1:
+  if not byid[chain[i]]['Bridge']:
+   i+=1;continue
+  j=i
+  while j+1<len(chain)-1 and byid[chain[j+1]]['Bridge']:j+=1
+  mid=lambda a,b:((a[0]+b[0])/2,(a[1]+b[1])/2)
+  head=mid(routes[i-1],routes[i]);tail=mid(routes[j],routes[j+1])
+  section=([pending] if pending else [])+routes[first:i]+[head]
+  if len(section)>1:roads.append(path(section,.29,.29))
+  bridge_spans.append([head,*routes[i:j+1],tail])
+  crossing_ids.append(chain[i:j+1]);pending=tail;first=j+1;i=j+1
+ section=([pending] if pending else [])+routes[first:]
+ if len(section)>1:roads.append(path(section,.29,.29))
+
+# Bind apparent roads to the native route chain. Curves must not wander
+# through an unmapped neighboring cell. A preview grid is printed separately.
+K=float(ratio)
+def width(v):return max(1,round(v*K))
+for w,col in [(9,'#756349'),(6,'#bd9d70'),(4,'#d1b68b')]:
+ for road in roads:draw.line(road,fill=col,width=width(w),joint='curve')
+proof_tree=cKDTree(np.array([screen(q) for q in all_xy]))
+crossing_samples=0
+for bridge,ids in zip(bridge_spans,crossing_ids):
+ q=[bridge[0],bridge[-1]]
+ legal={byid[key]['X']*rows+byid[key]['Y'] for key in ids}
+ def route_ok(poly):
+  samples=[]
+  for p,q in zip(poly,poly[1:]):
+   samples.extend((p[0]+(q[0]-p[0])*a,p[1]+(q[1]-p[1])*a) for a in np.linspace(.0001,.9999,160))
+  found=proof_tree.query(samples)[1]
+  return len(samples) if set(found)<=legal and legal<=set(found) else 0
+ count=route_ok(q)
+ if not count:
+  q=bridge
+  count=route_ok(q)
+ assert count,ids
+ crossing_samples+=count
+ # Art model, not surveyed span design: timber deck, visible seams and
+ # two stringers. The support shadow is darkest immediately beside the deck.
+ draw.line([(x+2.8*K,y+4.2*K) for x,y in q],fill=(31,40,37,124),width=width(17),joint='curve')
+ draw.line(q,fill='#483b2f',width=width(15),joint='curve')
+ draw.line(q,fill='#a9865d',width=width(11),joint='curve')
+ traveled=step=0.
+ for segment,(p1,p2) in enumerate(zip(q,q[1:])):
   dx=p2[0]-p1[0];dy=p2[1]-p1[1];L=math.hypot(dx,dy)
-  for j in range(2,int(L),6):
-   x=p1[0]+j*dx/L;y=p1[1]+j*dy/L
-   draw.line((x-4*dy/L,y+4*dx/L,x+4*dy/L,y-4*dx/L),fill='#5b493b',width=1)
+  if not L:continue
+  ax,ay=dx/L,dy/L;nx,ny=-ay,ax
+  def rail(side,offset=0.):
+   return [(p[0]+nx*side*K+ax*offset*K,p[1]+ny*side*K+ay*offset*K) for p in (p1,p2)]
+  for side in (-5.0,5.0):
+   draw.line(rail(side),fill='#40352a',width=width(1.5))
+   draw.line(rail(side*.84),fill='#ddc19b',width=width(.8))
+  while step<traveled+L:
+   t=step-traveled
+   if t>=0:
+    x=p1[0]+ax*t;y=p1[1]+ay*t
+    draw.line((x-4.6*K*nx,y-4.6*K*ny,x+4.6*K*nx,y+4.6*K*ny),fill='#66513d',width=width(.9))
+   step+=4.2*K
+  traveled+=L
+ # Abutment faces at both ends make the planks visibly meet the road slab.
+ for end_a,end_b in ((q[0],q[1]),(q[-1],q[-2])):
+  dx,dy=end_b[0]-end_a[0],end_b[1]-end_a[1];n=math.hypot(dx,dy)
+  if n:
+   nx,ny=-dy/n,dx/n;x,y=end_a
+   draw.line((x-6*K*nx,y-6*K*ny,x+6*K*nx,y+6*K*ny),fill='#534a38',width=width(3))
+assert sorted(x for ids in crossing_ids for x in ids)==sorted(c['id'] for c in src.values() if c['Bridge'])
 a.output.mkdir(parents=True,exist_ok=True)
-png=a.output/'Chickamauga Landscape.jpg'
-im.save(png,quality=90,optimize=True,subsampling=0)
+png=a.output/'Chickamauga Registered HD.jpg'
+im.save(png,quality=86,optimize=True,subsampling=0)
 metadata={'nativeColumns':cols,'nativeRows':rows,'registeredHexes':len(src),'imagePixels':[W,H],
  'pixelsPerUnityUnit':ppu,'worldLowerLeft':[x0,y0],'worldUpperRight':[x0+W/ppu,ymax],
- 'roadChains':len(roads),'bridgeHexes':sum(c['Bridge'] for c in src.values()),
+ 'roadChains':len(d['RoadChains']),'roadPaintSections':len(roads),'crossings':crossing_ids,'crossingCenterlineProbes':crossing_samples,'bridgeHexes':sum(c['Bridge'] for c in src.values()),
  'artSHA256':hashlib.sha256(png.read_bytes()).hexdigest(),
  'namedPositions':{c['Label']:[round(v,2) for v in screen(center(c['X'],c['Y']))] for c in src.values() if c.get('Label')}}
 (a.output/'Chickamauga Landscape.json').write_text(json.dumps(metadata,indent=2)+'\n')

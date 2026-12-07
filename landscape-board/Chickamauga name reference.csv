@@ -1,0 +1,98 @@
+Stable ID,Side,Formation,Native key (keep),Recommended display,Historical commander / modeled role
+baird-1,ANA Union,Baird Division,ANA Scribner Brigade [baird-1],Scribner Brigade,Benjamin F. Scribner
+baird-2,ANA Union,Baird Division,ANA King Brigade [baird-2],John H. King’s Brigade,John H. King
+baird-3,ANA Union,Baird Division,ANA Starkweather Brigade [baird-3],Starkweather Brigade,John C. Starkweather
+johnson_u-1,ANA Union,Johnson Division,ANA Willich Brigade [johnson_u-1],Willich Brigade,August Willich
+johnson_u-2,ANA Union,Johnson Division,ANA Dodge Brigade [johnson_u-2],Dodge Brigade,Joseph B. Dodge
+johnson_u-3,ANA Union,Johnson Division,ANA Baldwin Brigade [johnson_u-3],Baldwin Brigade,Philemon P. Baldwin
+palmer-1,ANA Union,Palmer Division,ANA Cruft Brigade [palmer-1],Cruft Brigade,Charles Cruft
+palmer-2,ANA Union,Palmer Division,ANA Hazen Brigade [palmer-2],Hazen Brigade,William B. Hazen
+palmer-3,ANA Union,Palmer Division,ANA Grose Brigade [palmer-3],Grose Brigade,William Grose
+brannan-1,ANA Union,Brannan Division,ANA Connell Brigade [brannan-1],Connell Brigade,John M. Connell
+brannan-2,ANA Union,Brannan Division,ANA Croxton Brigade [brannan-2],Croxton Brigade,John T. Croxton
+brannan-3,ANA Union,Brannan Division,ANA Van Derveer Brigade [brannan-3],Van Derveer Brigade,Ferdinand Van Derveer
+reynolds-1,ANA Union,Reynolds Division,ANA Turchin Brigade [reynolds-1],Turchin Brigade,John B. Turchin
+reynolds-2,ANA Union,Reynolds Division,ANA King Brigade [reynolds-2],Edward A. King’s Brigade,Edward A. King
+negley-1,ANA Union,Negley Division,ANA Beatty Brigade [negley-1],John Beatty’s Brigade,John Beatty
+negley-2,ANA Union,Negley Division,ANA Sirwell Brigade [negley-2],Sirwell Brigade,William Sirwell
+negley-3,ANA Union,Negley Division,ANA Stanley Brigade [negley-3],Stanley Brigade,Timothy Stanley
+davis-1,ANA Union,Davis Division,ANA Post Brigade [davis-1],Post Brigade,Sidney Post
+davis-2,ANA Union,Davis Division,ANA Carlin Brigade [davis-2],Carlin Brigade,William P. Carlin
+davis-3,ANA Union,Davis Division,ANA Heg Brigade [davis-3],Heg Brigade,Hans C. Heg
+sheridan-1,ANA Union,Sheridan Division,ANA Lytle Brigade [sheridan-1],Lytle Brigade,William H. Lytle
+sheridan-2,ANA Union,Sheridan Division,ANA Laiboldt Brigade [sheridan-2],Laiboldt Brigade,Bernard Laiboldt
+sheridan-3,ANA Union,Sheridan Division,ANA Bradley Brigade [sheridan-3],Bradley Brigade,Luther P. Bradley
+wood-1,ANA Union,Wood Division,ANA Harker Brigade [wood-1],Harker Brigade,Charles G. Harker
+wood-2,ANA Union,Wood Division,ANA Buell Brigade [wood-2],Buell Brigade,George P. Buell
+vancleve-1,ANA Union,Cleve Division,ANA Beatty (Samuel) Brigade [vancleve-1],Samuel Beatty’s Brigade,Samuel Beatty
+vancleve-2,ANA Union,Cleve Division,ANA Dick Brigade [vancleve-2],Dick Brigade,George F. Dick
+vancleve-3,ANA Union,Cleve Division,ANA Barnes Brigade [vancleve-3],Barnes Brigade,Sidney M. Barnes
+steedman-1,ANA Union,Steedman Division,ANA Whitaker Brigade [steedman-1],Whitaker Brigade,Walter C. Whitaker
+steedman-2,ANA Union,Steedman Division,ANA Mitchell Brigade [steedman-2],Mitchell Brigade,John G. Mitchell
+wilder-1,ANA Union,Wilder Division,ANA Wilder Brigade [wilder-1],Wilder Brigade,John T. Wilder
+cheatham-1,ANA Confederacy,Cheatham Division,ANA Jackson Brigade [cheatham-1],Jackson Brigade,John K. Jackson
+cheatham-2,ANA Confederacy,Cheatham Division,ANA Smith Brigade [cheatham-2],Smith Brigade,Preston Smith
+cheatham-3,ANA Confederacy,Cheatham Division,ANA Maney Brigade [cheatham-3],Maney Brigade,George Maney
+cheatham-4,ANA Confederacy,Cheatham Division,ANA Strahl Brigade [cheatham-4],Strahl Brigade,Otho F. Strahl
+cheatham-5,ANA Confederacy,Cheatham Division,ANA Wright Brigade [cheatham-5],Wright Brigade,Marcus J. Wright
+hindman-1,ANA Confederacy,Hindman Division,ANA Deas Brigade [hindman-1],Deas Brigade,Zachariah C. Deas
+hindman-2,ANA Confederacy,Hindman Division,ANA Manigault Brigade [hindman-2],Manigault Brigade,Arthur M. Manigault
+hindman-3,ANA Confederacy,Hindman Division,ANA Anderson Brigade [hindman-3],Anderson Brigade,Patton Anderson
+cleburne-1,ANA Confederacy,Cleburne Division,ANA Wood Brigade [cleburne-1],S. A. M. Wood’s Brigade,S. A. M. Wood
+cleburne-2,ANA Confederacy,Cleburne Division,ANA Polk Brigade [cleburne-2],Polk Brigade,Lucius E. Polk
+cleburne-3,ANA Confederacy,Cleburne Division,ANA Deshler Brigade [cleburne-3],Deshler Brigade,James Deshler
+breck-1,ANA Confederacy,Breckinridge Division,ANA Helm Brigade [breck-1],Helm Brigade,Benjamin H. Helm
+breck-2,ANA Confederacy,Breckinridge Division,ANA Stovall Brigade [breck-2],Stovall Brigade,Marcellus A. Stovall
+breck-3,ANA Confederacy,Breckinridge Division,ANA Adams Brigade [breck-3],Adams Brigade,Daniel W. Adams
+stewart-1,ANA Confederacy,Stewart Division,ANA Brown Brigade [stewart-1],Brown Brigade,John C. Brown
+stewart-2,ANA Confederacy,Stewart Division,ANA Clayton Brigade [stewart-2],Clayton Brigade,Henry D. Clayton
+stewart-3,ANA Confederacy,Stewart Division,ANA Bate Brigade [stewart-3],Bate Brigade,William B. Bate
+preston-1,ANA Confederacy,Preston Division,ANA Gracie Brigade [preston-1],Gracie Brigade,Archibald Gracie
+preston-2,ANA Confederacy,Preston Division,ANA Kelly Brigade [preston-2],Kelly Brigade,John H. Kelly
+preston-3,ANA Confederacy,Preston Division,ANA Trigg Brigade [preston-3],Trigg Brigade,Robert C. Trigg
+liddell-1,ANA Confederacy,Liddell Division,ANA Govan Brigade [liddell-1],Govan Brigade,Daniel C. Govan
+liddell-2,ANA Confederacy,Liddell Division,ANA Walthall Brigade [liddell-2],Walthall Brigade,Edward C. Walthall
+gists-1,ANA Confederacy,Gist Division,ANA Gist Brigade [gists-1],Gist Brigade,Peyton H. Colquitt
+gists-2,ANA Confederacy,Gist Division,ANA Wilson Brigade [gists-2],Wilson Brigade,Claudius C. Wilson
+gists-3,ANA Confederacy,Gist Division,ANA Ector Brigade [gists-3],Ector Brigade,Mathew D. Ector
+johnson_c-1,ANA Confederacy,Johnson Division,ANA Fulton Brigade [johnson_c-1],Fulton Brigade,John S. Fulton
+johnson_c-2,ANA Confederacy,Johnson Division,ANA McNair Brigade [johnson_c-2],McNair Brigade,Evander McNair
+johnson_c-3,ANA Confederacy,Johnson Division,ANA Gregg Brigade [johnson_c-3],Gregg Brigade,John Gregg
+hood-1,ANA Confederacy,Hood Division,ANA Law Brigade [hood-1],Law’s Alabama Brigade,Evander M. Law
+hood-2,ANA Confederacy,Hood Division,ANA Robertson Brigade [hood-2],Robertson’s Texas Brigade,Jerome B. Robertson
+hood-3,ANA Confederacy,Hood Division,ANA Benning Brigade [hood-3],Benning Brigade,Henry L. Benning
+hood-4,ANA Confederacy,Hood Division,ANA Kershaw Brigade [hood-4],Kershaw Brigade,Joseph B. Kershaw
+hood-5,ANA Confederacy,Hood Division,ANA Humphreys Brigade [hood-5],Humphreys Brigade,Benjamin G. Humphreys
+wilder-battery,ANA Union,Wilder Division,ANA Lilly’s 18th Indiana [wilder-battery],Lilly’s 18th Indiana,Eli Lilly
+brannan-battery,ANA Union,Brannan Division,"ANA Battery I, 4th U.S. [brannan-battery]","Battery I, 4th U.S.",Frank G. Smith
+palmer-battery,ANA Union,Palmer Division,"ANA Battery F, 1st Ohio [palmer-battery]","Battery F, 1st Ohio",Giles J. Cockerill
+wood-battery,ANA Union,Wood Division,"ANA Battery E, 1st Ohio [wood-battery]",8th Indiana Light Battery,George Estep
+sheridan-battery,ANA Union,Sheridan Division,"ANA Battery G, 1st Missouri [sheridan-battery]","Battery G, 1st Missouri",Henry Hescock
+steedman-battery,ANA Union,Steedman Division,"ANA Battery M, 1st Illinois [steedman-battery]","Battery M, 1st Illinois",Thomas Burton
+cheatham-battery,ANA Confederacy,Cheatham Division,ANA Smith’s Mississippi Battery [cheatham-battery],Smith’s Mississippi Battery,William B. Turner
+cleburne-battery,ANA Confederacy,Cleburne Division,ANA Semple’s Alabama Battery [cleburne-battery],Semple’s Alabama Battery,Henry C. Semple
+stewart-battery,ANA Confederacy,Stewart Division,ANA Fenner’s Louisiana Battery [stewart-battery],Eufaula Artillery (Alabama Battery),McDonald Oliver
+liddell-battery,ANA Confederacy,Liddell Division,ANA Swett’s Mississippi Battery [liddell-battery],Swett’s Mississippi Battery,Charles Swett
+hood-battery,ANA Confederacy,Hood Division,ANA Representative Virginia section [hood-battery],Representative Virginia section,Field battery command
+baird,ANA Union,Baird Division,ANA Absalom Baird [HQ baird],Absalom Baird,Absalom Baird
+johnson_u,ANA Union,Johnson Division,ANA Richard W. Johnson [HQ johnson_u],Richard W. Johnson,Richard W. Johnson
+palmer,ANA Union,Palmer Division,ANA John M. Palmer [HQ palmer],John M. Palmer,John M. Palmer
+brannan,ANA Union,Brannan Division,ANA John M. Brannan [HQ brannan],John M. Brannan,John M. Brannan
+reynolds,ANA Union,Reynolds Division,ANA Joseph J. Reynolds [HQ reynolds],Joseph J. Reynolds,Joseph J. Reynolds
+negley,ANA Union,Negley Division,ANA James S. Negley [HQ negley],James S. Negley,James S. Negley
+davis,ANA Union,Davis Division,ANA Jefferson C. Davis [HQ davis],Jefferson C. Davis,Jefferson C. Davis
+sheridan,ANA Union,Sheridan Division,ANA Philip H. Sheridan [HQ sheridan],Philip H. Sheridan,Philip H. Sheridan
+wood,ANA Union,Wood Division,ANA Thomas J. Wood [HQ wood],Thomas J. Wood,Thomas J. Wood
+vancleve,ANA Union,Cleve Division,ANA Horatio P. Van Cleve [HQ vancleve],Horatio P. Van Cleve,Horatio P. Van Cleve
+steedman,ANA Union,Steedman Division,ANA James B. Steedman [HQ steedman],James B. Steedman,James B. Steedman
+wilder,ANA Union,Wilder Division,ANA John T. Wilder [HQ wilder],John T. Wilder,John T. Wilder
+cheatham,ANA Confederacy,Cheatham Division,ANA Benjamin F. Cheatham [HQ cheatham],Benjamin F. Cheatham,Benjamin F. Cheatham
+hindman,ANA Confederacy,Hindman Division,ANA Thomas C. Hindman [HQ hindman],Thomas C. Hindman,Thomas C. Hindman
+cleburne,ANA Confederacy,Cleburne Division,ANA Patrick R. Cleburne [HQ cleburne],Patrick R. Cleburne,Patrick R. Cleburne
+breck,ANA Confederacy,Breckinridge Division,ANA John C. Breckinridge [HQ breck],John C. Breckinridge,John C. Breckinridge
+stewart,ANA Confederacy,Stewart Division,ANA Alexander P. Stewart [HQ stewart],Alexander P. Stewart,Alexander P. Stewart
+preston,ANA Confederacy,Preston Division,ANA William Preston [HQ preston],William Preston,William Preston
+liddell,ANA Confederacy,Liddell Division,ANA St. John R. Liddell [HQ liddell],St. John R. Liddell,St. John R. Liddell
+gists,ANA Confederacy,Gist Division,ANA States Rights Gist [HQ gists],States Rights Gist,States Rights Gist
+johnson_c,ANA Confederacy,Johnson Division,ANA Bushrod R. Johnson [HQ johnson_c],Bushrod R. Johnson,Bushrod R. Johnson
+hood,ANA Confederacy,Hood Division,ANA John Bell Hood [HQ hood],John Bell Hood,John Bell Hood

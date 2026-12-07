@@ -23,15 +23,32 @@ Check(Call<bool>("Scope","ANA - Chickamauga 1863 - Union",35,30)
 int width=info.GetProperty("imagePixels")[0].GetInt32(),height=info.GetProperty("imagePixels")[1].GetInt32();
 var source=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(args[3]))).ToLowerInvariant();
 Check(source==info.GetProperty("artSHA256").GetString(),"Exported artwork hash");
+Check(width==4713&&height==4682,"HD artwork dimensions");
+float density=info.GetProperty("pixelsPerUnityUnit").GetSingle();
+Check(density==30,"pixel density");
 int count=0;
 for (var x=0;x<35;x++)for(var y=0;y<30;y++){
- int u=Call<int>("PixelX",x),v=Call<int>("PixelY",x,y);
- Check(Math.Abs(u-(68+x*88.4))<1,"Horizontal sample alignment");
- Check(Math.Abs(v-(56+102*y+(x%2==0?51:0)))<.01,"Column staggering and Y alignment");
- Check(u>=63&&v>=55&&u<width-63&&v<height-55,"Opaque sprite footprint fits the painted board");
+ float u=Call<float>("WorldPixelX",x,density),v=Call<float>("WorldPixelY",x,y,density);
+ Check(Math.Abs(u-(102+x*132.6))<.006,"Horizontal sample alignment");
+ Check(Math.Abs(v-(84+153*y+(x%2==0?76.5:0)))<.006,"Column staggering and Y alignment");
+ Check(u>=94&&v>=80&&u<width-94&&v<height-80,"Opaque sprite footprint fits the painted board");
  count++;
 }
-Check(!Call<bool>("InsidePiece",0,0)&&Call<bool>("InsidePiece",64,64),"Hex clipping mask");
-Check(Call<bool>("InsidePiece",64,116)&&Call<bool>("InsidePiece",124,64),"Seam underneath neighbors");
-Console.WriteLine($"PASS: exact SDK renderer hook and scenario scope; verified {count} staggered art centers, overlap, and input hash.");
-Console.WriteLine("PASS: the installation leaves both existing native saves untouched. Runtime Harmony installation/rendering not exercised.");
+Check(!Call<bool>("InsidePiece",0,0)&&Call<bool>("InsidePiece",96,96),"Hex clipping mask");
+Check(Call<bool>("InsidePiece",96,173)&&Call<bool>("InsidePiece",186,96),"Seam underneath neighbors");
+Check(!Call<bool>("GridInk",0f,0f)&&Call<bool>("GridInk",0f,2.55f),"Grid sits on exact hex edge");
+Check(Call<string>("GroundName","ANA Woodland Road - 13","Road",false,false)=="Woodland road","road through trees");
+Check(Call<string>("GroundName","ANA Bridge - 04","Bridge",true,true)=="Bridge out","demolished crossing status");
+Check(Call<string>("DisplayName","ANA King Brigade [baird-2]")=="John H. King’s Brigade" &&
+      Call<string>("DisplayName","ANA King Brigade [reynolds-2]")=="Edward A. King’s Brigade","distinct Kings");
+Check(Call<string>("DisplayName","ANA Beatty Brigade [negley-1]")=="John Beatty’s Brigade" &&
+      Call<string>("DisplayName","ANA Beatty (Samuel) Brigade [vancleve-1]")=="Samuel Beatty’s Brigade","distinct Beattys");
+Check(Call<string>("DisplayName","ANA Fenner’s Louisiana Battery [stewart-battery]")=="Eufaula Artillery (Alabama Battery)" &&
+      Call<string>("DisplayName","ANA Battery E, 1st Ohio [wood-battery]")=="8th Indiana Light Battery","historical battery labels");
+Check(Call<string>("DisplayName","ANA Absalom Baird [HQ baird]")=="Absalom Baird","HQ title without exposed internal key");
+Check(game.GetType("UnitGO",true)!.GetMethod("SelectUnit",new[]{typeof(bool)})?.ReturnType==typeof(void),"native selection hook");
+Check(game.GetType("UnitGO",true)!.GetMethod("UpdateCounter",Type.EmptyTypes)?.ReturnType==typeof(void),"native footprint hook");
+Check(game.GetType("Unit",true)!.GetMethod("GetUnitName",Type.EmptyTypes)?.ReturnType==typeof(string),"native display-name hook");
+Console.WriteLine($"PASS: {count} exact staggered centers, HD extent, grid, seam overlap, and artwork hash.");
+Console.WriteLine("PASS: native scenario scope, selected-ground and counter hooks, disambiguated display names.");
+Console.WriteLine("PASS: this add-on ships no native saves or unit gameplay data. No Steam runtime exercised.");

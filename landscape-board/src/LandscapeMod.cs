@@ -5,14 +5,17 @@ using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
-public sealed class LandscapeMod : GameModification
+public sealed partial class LandscapeMod : GameModification
 {
     const string PatchId = "ana.hexofsteel.chickamauga.landscape";
-    const int Width = 3142, Height = 3121, Cols = 35, Rows = 30, TilePixels = 128, Slots = 16;
-    const float Ppu = 20f, X0 = -3.4f, Y0 = -2.8f;
+    const int Width = 3142, Height = 3121, HDWidth=4713, HDHeight=4682, Cols = 35, Rows = 30, TilePixels = 192, Slots = 10;
+    const float Ppu = 30f, X0 = -3.4f, Y0 = -2.8f;
     const string Prefix = "ANA - Chickamauga 1863 - ";
     const string FileName = "Chickamauga Landscape.jpg";
-    static string imagePath;
+    static string imagePath, hdPath;
+    static bool markGrid;
+    public static float WorldPixelX(int x,float density)=>(NativeX(x)-X0)*density;
+    public static float WorldPixelY(int x,int y,float density)=>(NativeY(x,y)-Y0)*density;
     static bool failed;
     static readonly Dictionary<int,Sprite> pieces = new Dictionary<int,Sprite>();
     static readonly List<Texture2D> pages = new List<Texture2D>();
@@ -46,13 +49,17 @@ public sealed class LandscapeMod : GameModification
         if (target == null || target.ReturnType != typeof(void) || renderer?.FieldType != typeof(SpriteRenderer)) {
             Log("incompatible client; original tile artwork kept."); return;
         }
-        imagePath = Path.Combine(mod.InstallLocation,"Landscape",FileName);
-        if (!File.Exists(imagePath)) { Log("art file missing; original tile artwork kept."); return; }
+        var dir=Path.Combine(mod.InstallLocation,"Landscape");
+        imagePath = Path.Combine(dir,FileName);
+        hdPath=Path.Combine(dir,"Chickamauga Registered HD.jpg");
+        markGrid=File.Exists(Path.Combine(dir,"ShowHexGrid.option"));
+        if (!File.Exists(hdPath)&&!File.Exists(imagePath)) { Log("art file missing; original tile artwork kept."); return; }
         failed = false;
         patches = new Harmony(PatchId);
         try {
             patches.Patch(target,postfix:new HarmonyMethod(typeof(LandscapeMod),nameof(Repaint)));
-            Log("registered in-game tile-render hook.");
+            InstallFieldHooks(patches);
+            Log("registered in-game tile-render and ground readout hooks.");
         } catch (Exception ex) {
             OnModUnloaded(); Log("could not load extension: "+ex.Message);
         }
@@ -65,10 +72,14 @@ public sealed class LandscapeMod : GameModification
         if (pieces.Count == Cols * Rows) return;
         var incoming = new Texture2D(2,2,TextureFormat.RGB24,false);
         try {
-            if (!ImageConversion.LoadImage(incoming,File.ReadAllBytes(imagePath),false)
-                || incoming.width != Width || incoming.height != Height) {
-                throw new InvalidDataException("The registered landscape must be 3142×3121.");
+            bool hd=File.Exists(hdPath)&&Math.Max(HDWidth,HDHeight)<=SystemInfo.maxTextureSize;
+            if(hd) {
+                try { ReadImage(incoming,hdPath,HDWidth,HDHeight); }
+                catch(Exception e) { hd=false;Log("HD plate not available: "+e.Message); }
             }
+            if(!hd)ReadImage(incoming,imagePath,Width,Height);
+            int w=incoming.width,h=incoming.height;
+            float density=hd?30f:20f;
             var sample = incoming.GetPixels32();
             var mask = new bool[TilePixels * TilePixels];
             for(int y=0;y<TilePixels;y++)for(int x=0;x<TilePixels;x++)mask[y*TilePixels+x]=InsidePiece(x,y);
@@ -80,19 +91,16 @@ public sealed class LandscapeMod : GameModification
                 var pixel = new Color32[aw*ah];
                 for(int i=0;i<count;i++) {
                     int id=first+i,c=id/Rows,r=id%Rows;
-                    int x0=PixelX(c)-TilePixels/2,y0=PixelY(c,r)-TilePixels/2;
-                    int frac=(442*c)%5;
                     int ax=(i%Slots)*TilePixels,ay=(i/Slots)*TilePixels;
+                    float x0=WorldPixelX(c,density),y0=WorldPixelY(c,r,density);
                     for(int y=0;y<TilePixels;y++) {
-                        int sy=Math.Max(0,Math.Min(Height-1,y0+y)), row=(ay+y)*aw+ax;
+                        int row=(ay+y)*aw+ax;
+                        float yy=(y+.5f-TilePixels*.5f)/Ppu;
                         for(int x=0;x<TilePixels;x++) {
-                            int sx=Math.Max(0,Math.Min(Width-1,x0+x));
-                            var p=sample[sy*Width+sx];
-                            if (frac != 0) {
-                                var q=sample[sy*Width+Math.Min(Width-1,sx+1)];
-                                p.r=(byte)((p.r*(5-frac)+q.r*frac+2)/5);
-                                p.g=(byte)((p.g*(5-frac)+q.g*frac+2)/5);
-                                p.b=(byte)((p.b*(5-frac)+q.b*frac+2)/5);
+                            float xx=(x+.5f-TilePixels*.5f)/Ppu;
+                            var p=Sample(sample,w,h,x0+xx*density,y0+yy*density);
+                            if(markGrid&&GridInk(xx,yy)) {
+                                p.r=(byte)(p.r*.85f);p.g=(byte)(p.g*.85f);p.b=(byte)(p.b*.85f);
                             }
                             p.a=(byte)(mask[y*TilePixels+x]?255:0);pixel[row+x]=p;
                         }
@@ -118,31 +126,57 @@ public sealed class LandscapeMod : GameModification
         Log($"{pieces.Count} board pieces registered. Native terrain, fog and hitboxes retained.");
     }
 
+    static void ReadImage(Texture2D into,string path,int w,int h) {
+        var f=new FileInfo(path);
+        if(!f.Exists||f.Length>14*1024*1024||!ImageConversion.LoadImage(into,File.ReadAllBytes(path),false)||
+            into.width!=w||into.height!=h)throw new InvalidDataException("Plate does not match its registered extent.");
+    }
+    static Color32 Sample(Color32[] pixels,int w,int h,float x,float y) {
+        x=Mathf.Clamp(x-.5f,0,w-1);y=Mathf.Clamp(y-.5f,0,h-1);
+        int a=(int)x,b=(int)y,c=Math.Min(a+1,w-1),d=Math.Min(b+1,h-1);
+        return Color32.Lerp(Color32.Lerp(pixels[b*w+a],pixels[b*w+c],x-a),
+            Color32.Lerp(pixels[d*w+a],pixels[d*w+c],x-a),y-b);
+    }
+    public static bool GridInk(float worldX,float worldY) {
+        // Equal-distance boundary for one ideal pointy-on-X hex, including the stagger.
+        float x=Math.Abs(worldX),y=Math.Abs(worldY);
+        float edge=Math.Min(Math.Abs(y-2.55f),Math.Abs(x*.8660254f+y*.5f-2.551f));
+        return edge<.065f;
+    }
+    static bool LocalBoard() {
+        var g=GameData.Instance;var m=g?.map;
+        return m!=null&&!g.isPBEM&&!g.offlinePBEM&&!g.isFromMapEditor&&!MultiplayerManager.IsRealtimeMultiplayer()
+            &&Scope(m.ScenarioName,m.SizeX,m.SizeY);
+    }
     static void Repaint(TileGO __instance)
     {
         if (failed || __instance == null) return;
         try {
-            var game=GameData.Instance;
-            var map=game?.map;
-            if (map == null || game.isPBEM || game.isFromMapEditor || MultiplayerManager.IsRealtimeMultiplayer()
-                || !Scope(map.ScenarioName,map.SizeX,map.SizeY)) return;
+            if(!LocalBoard())return;
             var tile=__instance.tile;
             if (tile == null || tile.Name?.StartsWith("ANA ",StringComparison.Ordinal)!=true
-                || tile.IsBridgeDestroyed || tile.PosX<0 || tile.PosX>=Cols || tile.PosY<0 || tile.PosY>=Rows) return;
+                || tile.PosX<0 || tile.PosX>=Cols || tile.PosY<0 || tile.PosY>=Rows) return;
             var spriteRenderer=(SpriteRenderer)renderer.GetValue(__instance);
             if (spriteRenderer == null) return;
+            if(tile.IsBridgeDestroyed) {
+                if(IsLandscape(spriteRenderer.sprite)&&replaced.TryGetValue(spriteRenderer,out var original))
+                    spriteRenderer.sprite=original;
+                replaced.Remove(spriteRenderer);return;
+            }
             LoadAtlas();
             if(replaced.Count>2200) { // stale objects from old scenes can be collected
                 var stale=new List<SpriteRenderer>();
                 foreach(var o in replaced.Keys) if(o==null) stale.Add(o);
                 foreach(var o in stale) replaced.Remove(o);
             }
-            replaced[spriteRenderer]=spriteRenderer.sprite;
+            if(!IsLandscape(spriteRenderer.sprite))replaced[spriteRenderer]=spriteRenderer.sprite;
             spriteRenderer.sprite=pieces[tile.PosX*Rows+tile.PosY];
         } catch(Exception ex) {
             failed=true;ClearAssets();Log("original tile artwork restored: "+ex.Message);
         }
     }
+
+    static bool IsLandscape(Sprite s)=>s!=null&&s.name.StartsWith("ANA Landscape ",StringComparison.Ordinal);
 
     static void ClearAssets()
     {
@@ -158,6 +192,7 @@ public sealed class LandscapeMod : GameModification
     {
         patches?.UnpatchAll(PatchId);
         patches=null;
+        ClearFieldHooks();
         ClearAssets();
     }
 }

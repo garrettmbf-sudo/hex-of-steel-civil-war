@@ -1,0 +1,5 @@
+PASS: 1050 exact staggered centers, HD extent, grid, seam overlap, and artwork hash.
+PASS: native scenario scope, selected-ground and counter hooks, disambiguated display names.
+PASS: this add-on ships no native saves or unit gameplay data. No Steam runtime exercised.
+PASS: 97 unit keys; 158 connected native road edges; roads cost 1, woods cost 3 and have protection 20, bridges cost 2; 3 approaches / 4 bridge cells.
+PASS: 480 centerline samples remained in the exact registered bridge hexes.
