@@ -57,7 +57,7 @@ namespace GatesOfGeorgia {
             order=x;
             return true;
         }
-        public bool IsDue(Order o,int turn,int left,bool processed)=>o!=null&&turn>=o.Due&&turn<=Limit&&left==1&&!processed;
+        public bool IsDue(Order o,int turn,int left,bool processed)=>o!=null&&turn>=o.Due&&turn<=Limit&&ArrivalReceipt.Pending(left,processed);
         public HashSet<int> Connected(IEnumerable<int> roots,Func<int,bool> pass,Func<int,int,bool> liveEdge){
             var q=new Queue<int>();var reach=new HashSet<int>();
             foreach(int r in roots)if(pass(r)&&reach.Add(r))q.Enqueue(r);
@@ -83,6 +83,7 @@ namespace GatesOfGeorgia {
         }
     }
 }
+
 
 
 

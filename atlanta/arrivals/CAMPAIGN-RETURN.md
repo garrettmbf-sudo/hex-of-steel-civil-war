@@ -21,3 +21,4 @@ Extract **The-Gates-of-Georgia** into Hex of Steel's Mods directory and enable i
 Both native saves and the authored DLL build against the pinned official SDK. **372 offline checks** cover three complete 135-round campaign histories, a late capture, a recapture, interrupted observations, journal round-trips, different grades for the same objective result, one-line and two-line isolation, and stock panel text preservation. The native compiler asserts there are no sole-primary early-win flags and checks the explicit deadline outcome on both sides. No live Steam UI or gameplay run was performed.
 
 Build steps and inputs are the same as [0.4 Operations](OPERATIONS.md). The current release remains a development preview; it doesn't add an Atlanta siege subsystem or a nationwide political outcome.
+

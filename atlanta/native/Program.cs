@@ -173,6 +173,18 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
    var crossing=Cell(bridge.GetInt32());
    Verify(B(crossing,"Railroad")&&B(crossing,"Bridge")&&!RailConnected(crossing),"native route bypasses rail bridge");
  }
+ // These are native resupply credits, not a second supply system.
+ var treasury=new Dictionary<string,int>();
+ foreach(var side in new[]{"us","cs"}){
+   int openingFunds=I(sideMap[side],"MoneyAmount");
+   var income=depots.Where(d=>d.side==side).Sum(d=>I(d.tile,"MoneyProductionPerTurn"));
+   Verify(openingFunds==(side=="us"?72:48),"opening resupply treasury was not serialized");
+   Verify(I(sideMap[side],"IncomeModifier")==10,"unexpected baseline income multiplier");
+   Verify(income>= (side=="us"?57:31),"native supplies too low to support the deployed forces");
+   treasury[side]=income;
+ }
+ Verify(depots.All(d=>I(d.tile,"OccupiedMoneyProductionPerTurn")==0),"occupied town can create a credit windfall");
+ Console.WriteLine($"{title}: opening resupply credits 72 Federal / 48 Confederate; native depot income {treasury["us"]}/{treasury["cs"]} before damage or occupation.");
  Verify(deadline.Count==1&&depots.Count>1&&rails>10&&river>50&&links>45000 && bridges==5,"scenario lacks geography or objectives");
  foreach(var (tile,side) in depots){
    var player=sideMap[side];ownerField.SetValue(tile,player);
@@ -265,6 +277,7 @@ foreach(var stage in dt.EnumerateArray())foreach(var human in new[]{"us","cs"}){
  new BinaryFormatter().Serialize(zip,g);
  Console.WriteLine($"{title}: {index.Count} hexes; {links} native links; {river} water, {bridges} crossings, {rails} railroad, {forts} works; {depots.Count} depots; {opening} opening counters / {events.Count-1} dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.");
 }
+
 
 
 

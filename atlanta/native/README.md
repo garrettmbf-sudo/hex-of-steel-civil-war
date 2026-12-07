@@ -1,10 +1,12 @@
-# The Gates of Georgia: native campaign-return preview 0.5
+# The Gates of Georgia: native campaign-return preview 0.5.2
 
 **A development build, not the finished Atlanta campaign.** Two native Hex of Steel saves start May 7, 1864, on the same 8,040-cell board: one commanding the Federal side and the other Johnston’s Army of Tennessee. The opening board works without the plugin; [HarmonyCore unlocks conditional reinforcement arrivals](../arrivals/README.md). The five native terrain types deliberately use the existing Chickamauga field-kit art. The painted close-ups in `atlanta/previews` show more detail than the installed mod at this stage.
 
 ## Install the preview
 
 Extract the single folder `The-Gates-of-Georgia` from the ZIP to the user’s Hex of Steel **Mods** directory, enable it in the game’s mod menu, and look for **GOG - Atlanta 1864 - Campaign Return Preview - Union/Confederate** in the scenario list. The new country/unit/tile keys begin with `GOG`, so this does not replace the Chickamauga or Vicksburg saves. For the native supply system, choose Complex Supplies with infinite ammo/fuel off.
+
+See [0.5.2 changes](AUDIT-0.5.2.md) for the resupply budget and reinforcement checks.
 
 ## What the build checks
 
@@ -26,6 +28,7 @@ dotnet run --project atlanta/native/Build.csproj -- EXAMPLE_SDK_LIBRARIES BUILD_
 ```
 
 The compiler only serializes its newly constructed files; it never deserializes an incoming save. SDK/game DLLs are not in the release ZIP. The optional reinforcement DLL is authored for this mod. GUIDs are freshly assigned per save, so rebuilds can differ byte-for-byte. See the published output and tags in `Checks.txt` and `native-map-report.json`.
+
 
 
 

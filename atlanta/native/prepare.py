@@ -53,7 +53,7 @@ for side,new in countries.items():
     (mod/'Graphics/Units'/new).mkdir(exist_ok=True)
     shutil.copytree(art/'Graphics/Flags'/old,mod/'Graphics/Flags'/new,dirs_exist_ok=True)
 shutil.copytree(art/'Sounds',mod/'Sounds',dirs_exist_ok=True)
-(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.5.0','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native development preview. May 7 deployments, surveyed full theatre and provisional balance. Optional HarmonyCore activates conditional reinforcement waves.'},indent=2)+'\n')
+(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.5.2','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native development preview. May 7 deployments, surveyed full theatre and provisional balance. Optional HarmonyCore activates conditional reinforcement waves.'},indent=2)+'\n')
 roads={i for r in atlas['roads'].values() for i in r['cells']}
 rail_sequences={k:list(v['cells']) for k,v in atlas['rail'].items()}
 # A triangle in the native Etowah raster would let units bypass the bridge
@@ -75,7 +75,7 @@ open_edges={tuple(g['edge']):g['id'] for g in gates.values() if g['opening']=='i
 closed_edges=set(wet)-set(open_edges)
 neighbors=defaultdict(set)
 for a,b in closed_edges:neighbors[a].add(b);neighbors[b].add(a)
-labels={'chattanooga':('us',6),'ringgold':('us',3),'dalton':('cs',2),'resaca':('cs',2),'rome':('cs',2),'kingston':('cs',2),'cartersville':('cs',2),'marietta':('cs',3),'atlanta':('cs',8),'east-point':('cs',3),'jonesborough':('cs',3),'lovejoy':('cs',3)}
+labels={'chattanooga':('us',54),'ringgold':('us',3),'dalton':('cs',2),'resaca':('cs',2),'rome':('cs',2),'kingston':('cs',2),'cartersville':('cs',2),'marietta':('cs',3),'atlanta':('cs',8),'east-point':('cs',3),'jonesborough':('cs',3),'lovejoy':('cs',3)}
 # Rome Railroad diverges at Kingston. Fit the old registered track to
 # contiguous north-bank cells; crossing the Etowah to trace a curve is illegal.
 def axial(i):
@@ -250,7 +250,7 @@ for side,id,label,parent,typ,lon,lat in all_formations:
 save_csv(mod/'CSV/Units.csv',uf,rules)
 date='1864-05-07'
 scenario={'Key':'Campaign Return Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Atlanta decides the campaign at the deadline. Its capture alone does not end the game. Full theater, first-pass May 7 assembly areas. Terrain relief and counters are provisional. No historical battle is forced. HarmonyCore enables the railhead depot rules and six conditional reinforcement arrivals and the final campaign report; without it those units stay off-board. Use this as a development preview, not a balanced release.',
-    'Date':date,'Columns':base['width'],'Rows':base['height'],'Days':1,'Turns':135,'First':'us','Deadline':'Atlanta','Stores':{'us':0,'cs':0},'RailStart':chatt, 'RailEnd':rail_sequences['Macon & Western'][-1], 'RailBridges':[i for i,k in bridge_by_cell.items() if gates[k]['type']=='rail_bridge'],'Cells':cells,'Units':deployed}
+    'Date':date,'Columns':base['width'],'Rows':base['height'],'Days':1,'Turns':135,'First':'us','Deadline':'Atlanta','Stores':{'us':72,'cs':48},'RailStart':chatt, 'RailEnd':rail_sequences['Macon & Western'][-1], 'RailBridges':[i for i,k in bridge_by_cell.items() if gates[k]['type']=='rail_bridge'],'Cells':cells,'Units':deployed}
 (source/'native-maps.json').write_text(json.dumps([scenario],separators=(',',':'))+'\n')
 rail_edges={tuple(sorted((a,b))) for path in rail_sequences.values() for a,b in zip(path,path[1:])}
 assert all((e not in wet or e in open_edges) and not set(e)&blocked for e in rail_edges)
@@ -290,6 +290,7 @@ report={'cells':n,'ai_waypoint_count':len(aims),'georgia_branch_cells':len(east_
 (source/'native-map-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print({k:v for k,v in report.items() if k!='bank_approximation_edges'})
 print(f'{len(uncovered)} geographic river-edge restrictions not representable without splitting active routes or a custom movement rule.')
+
 
 
 

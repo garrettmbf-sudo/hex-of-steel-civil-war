@@ -1,10 +1,10 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Stage 7: native campaign-return preview.** [Download 0.5](dist/Atlanta%201864%20-%20Campaign%20Return%200.5.zip) · [Campaign result and deadline fix](arrivals/CAMPAIGN-RETURN.md) · [Operations and AI notes](arrivals/OPERATIONS.md) · [Rail supply and eastern route](arrivals/RAIL-SUPPLY.md) · [Reinforcement rules and provenance](arrivals/README.md) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios with conditional arrivals, rail-fed depots, optional AI objectives and a final campaign return, not a finished or balanced campaign. The map survey below remains the geographic reference.
+**Stage 7: native campaign-return preview.** [Download 0.5.2](dist/Atlanta%201864%20-%20Campaign%20Update%200.5.2.zip) · [Economy and reinforcement audit](native/AUDIT-0.5.2.md) · [Campaign result and deadline fix](arrivals/CAMPAIGN-RETURN.md) · [Operations and AI notes](arrivals/OPERATIONS.md) · [Rail supply and eastern route](arrivals/RAIL-SUPPLY.md) · [Reinforcement rules and provenance](arrivals/README.md) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios with conditional arrivals, rail-fed depots, optional AI objectives and a final campaign return, not a finished or balanced campaign. The map survey below remains the geographic reference.
 
 ## Optional counter and terrain packs
 
-[Command and formation counters](counters/README.md): 43 matching chits with archival headquarters portraits and optional upright rendering.
+[Command and formation counters](counters/README.md): 43 matching chits with archival headquarters portraits and optional upright rendering. They are included in the 0.5.2 download.
 
 [Painted Ground add-on](ground/README.md): continuous terrain built for the installed Atlanta 0.5 scenarios. The art add-on keeps the 0.5 saves and rules intact.
 
@@ -44,6 +44,7 @@ python atlanta/tests/verify-corridors.py
 ```
 
 Next development gate: extend the geographic survey and period artwork, broaden late-campaign coverage, and improve sustained opposition. Native scenarios have passed offline checks; no Steam playthrough has been performed.
+
 
 
 

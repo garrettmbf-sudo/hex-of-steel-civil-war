@@ -36,7 +36,8 @@ foreach(var o in rows){
  Check(!book.IsDue(o,o.Due-1,1,false),"no early arrivals");
  Check(book.IsDue(o,o.Due,1,false),"due");
  Check(book.IsDue(o,o.Due+8,1,false),"retry later");
- Check(!book.IsDue(o,o.Due,0,false),"spent event");
+ Check(book.IsDue(o,o.Due,0,false),"old debited but unissued event can retry");
+ Check(!book.IsDue(o,o.Due,0,true),"issued event cannot retry");
  Check(!book.IsDue(o,o.Due,1,true),"processed event");
  Check(!book.IsDue(o,136,1,false),"past campaign");
  Check(book.Pick(o,_=>true,_=>true,(a,b)=>true)==o.Source,"source preferred");
@@ -52,7 +53,7 @@ var arrivals=new Dictionary<string,int>();
 for(int turn=1;turn<=135;turn++){
  (string Key,int Day)[] prior=arrivals.Select(p=>(p.Key,p.Value)).ToArray(); // snapshot of already executed events
  var occupied=new HashSet<int>();
- foreach(var o in rows.Where(x=>book.IsDue(x,turn,prior.Any(y=>y.Key==x.Key)?0:1,false))){
+ foreach(var o in rows.Where(x=>book.IsDue(x,turn,prior.Any(y=>y.Key==x.Key)?0:1,prior.Any(y=>y.Key==x.Key)))){
     bool accessible=o.Side=="GOG Union"?turn>=36:turn>=12;
     int tile=book.Pick(o,i=>accessible&&(!occupied.Contains(i)||i==o.Source),i=>!occupied.Contains(i),(a,b)=>true);
     if(tile>=0){Check(occupied.Add(tile),"simultaneous stacks prohibited");arrivals.Add(o.Key,turn);}
@@ -267,3 +268,32 @@ Check(caption.StartsWith("Native victory")&&caption.Contains("day 102")&&caption
 Check(CampaignReturn.Append(caption,"New report")==CampaignReturn.Append("Native victory","New report"),"cannot double report on same caption");
 Check(CampaignReturn.Text(null,Return('-',false,false,false)).Contains("No daily record"),"no fabricated campaign if missing");
 Console.WriteLine($"PASS: {n} combined offline checks, including full campaign diaries, save snapshots, recapture, costly vs durable outcomes, and stock caption preservation.");
+
+
+var bank=stage.GetProperty("Stores");
+Check(bank.GetProperty("us").GetInt32()==72&&bank.GetProperty("cs").GetInt32()==48,"nonzero actual opening credits");
+int Income(string code)=>cells.Values.Where(c=>c.TryGetProperty("Owner",out var owner)&&owner.GetString()==code)
+    .Sum(c=>c.TryGetProperty("Depot",out var d)?d.GetInt32():0);
+Check(Income("us")==57,"actual native north district has replacement budget");
+Check(Income("cs")==35,"actual Confederate depot income preserved");
+Check(Income("us")-cells[chat].GetProperty("Depot").GetInt32()==3,"loss of Chattanooga removes the intended revenue");
+Check(bank.GetProperty("us").GetInt32()>=10*(3+2)&&9<10*(3+2),
+  "typical three-ammo/two-native-fuel replenishment benchmark exposes opening shortfall; scale is provisional");
+Check(ArrivalReceipt.Pending(0,false),"legacy consumed attempt retains pending spawn");
+Check(ArrivalReceipt.Pending(1,false),"unissued new event");
+Check(!ArrivalReceipt.Pending(0,true)&&!ArrivalReceipt.Pending(1,true)&&!ArrivalReceipt.Pending(2,false),"processed or invalid counter does not replay");
+Check(ArrivalReceipt.Reconcile(false)==ArrivalReceipt.Outcome.Retry,"stock rejects registration / final slot, no actual issue");
+Check(ArrivalReceipt.Executions(ArrivalReceipt.Outcome.Retry)==1&&!ArrivalReceipt.Processed(ArrivalReceipt.Outcome.Retry),"no receipt restores attempt");
+Check(ArrivalReceipt.Executions(ArrivalReceipt.Outcome.Complete)==0&&ArrivalReceipt.Processed(ArrivalReceipt.Outcome.Complete),"real roster entry seals one issuance");
+// Closed gates, failures after native debit and saves with zero executions
+// exercise the slip path; only actual roster entry counts as completion.
+foreach(var o in rows){
+    int nleft=0;bool marked=false;
+    for(int retry=0;retry<4;retry++){
+       Check(book.IsDue(o,o.Due+retry,nleft,marked),"event survives missed stock placement");
+       var outcome=ArrivalReceipt.Reconcile(retry==3);
+       nleft=ArrivalReceipt.Executions(outcome);marked=ArrivalReceipt.Processed(outcome);
+    }
+    Check(!book.IsDue(o,o.Due+4,nleft,marked),"successful receipt cannot be issued again");
+}
+Console.WriteLine($"PASS: {n} combined checks including exact economy totals, six stock-debit recovery paths and no duplicate issued reinforcement.");

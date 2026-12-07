@@ -1,10 +1,16 @@
 PASS: pinned SDK has expected AI goal seam, stock legal-move list and all three preservation flags.
+GOG - Atlanta 1864 - Campaign Return Preview - Union: opening resupply credits 72 Federal / 48 Confederate; native depot income 57/35 before damage or occupation.
 GOG - Atlanta 1864 - Campaign Return Preview - Union: 8040 hexes; 47494 native links; 254 water, 5 crossings, 211 railroad, 0 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate: opening resupply credits 72 Federal / 48 Confederate; native depot income 57/35 before damage or occupation.
 GOG - Atlanta 1864 - Campaign Return Preview - Confederate: 8040 hexes; 47494 native links; 254 water, 5 crossings, 211 railroad, 0 works; 14 depots; 37 opening counters / 6 dated reinforcements and one dormant rail ledger; stock neighbor graph, depot ownership, 3 rail cuts and both deadline outcomes checked; no premature primary-objective ending.
-PASS: 122 entry-rule checks, 210 registered rail edges, all six formations delivered once in a 135-round closure/reopen exercise.
-PASS: 298 combined reinforcement and supply checks; both Atlanta feeder cuts, alternate route, six-day depletion, stored state, capture and three-day restoration.
-PASS: 301 total offline checks including authored opening reserve ledger and mapped opening ownership.
-PASS: 340 combined offline checks, including actual May 7 waypoints, paired rail objectives, mid-battle reassessment, fog and stock fallbacks.
-PASS: 372 combined offline checks, including full campaign diaries, save snapshots, recapture, costly vs durable outcomes, and stock caption preservation.
-Stock major-objective early-end flag disabled for every depot; explicit Atlanta deadline retained.
-Native builds, managed model checks and authored DLL verified. No game instance was launched.
+PASS: 128 entry-rule checks, 210 registered rail edges, all six formations delivered once in a 135-round closure/reopen exercise.
+PASS: 304 combined reinforcement and supply checks; both Atlanta feeder cuts, alternate route, six-day depletion, stored state, capture and three-day restoration.
+PASS: 307 total offline checks including authored opening reserve ledger and mapped opening ownership.
+PASS: 346 combined offline checks, including actual May 7 waypoints, paired rail objectives, mid-battle reassessment, fog and stock fallbacks.
+PASS: 378 combined offline checks, including full campaign diaries, save snapshots, recapture, costly vs durable outcomes, and stock caption preservation.
+PASS: 419 combined checks including exact economy totals, six stock-debit recovery paths and no duplicate issued reinforcement.
+PASS: 0.5.0 GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: actual serialized treasury, native map and all six events.
+PASS: 0.5.0 GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: actual serialized treasury, native map and all six events.
+PASS: 0.5.2 GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: actual serialized treasury, native map and all six events.
+PASS: 0.5.2 GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: actual serialized treasury, native map and all six events.
+No native game client was launched.

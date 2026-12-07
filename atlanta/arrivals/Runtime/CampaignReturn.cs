@@ -89,3 +89,4 @@ namespace GatesOfGeorgia {
         public static string Append(string baseline,string report)=>(baseline??string.Empty).Split(new[]{Separator},StringSplitOptions.None)[0]+Separator+report;
     }
 }
+

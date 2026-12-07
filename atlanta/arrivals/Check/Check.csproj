@@ -4,7 +4,9 @@
   <ItemGroup><Compile Include="../Runtime/RailSupply.cs" Link="RailSupply.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../Runtime/AiPolicy.cs" Link="AiPolicy.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../Runtime/CampaignReturn.cs" Link="CampaignReturn.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../Runtime/ArrivalReceipt.cs" Link="ArrivalReceipt.cs" /></ItemGroup>
 </Project>
+
 
 
 
