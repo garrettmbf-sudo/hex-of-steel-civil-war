@@ -1,6 +1,6 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Stage 2: geography, route and close-zoom validation. Not yet a playable Hex of Steel scenario.** See the approved [implementation and release plan](DEVELOPMENT_PLAN.md).
+**Stage 3: native opening preview.** [Download 0.1](dist/Atlanta%201864%20-%20Native%20Opening%200.1.zip) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios, not a finished or balanced campaign. The map survey below remains the geographic reference.
 
 ## Registered theater
 
@@ -15,7 +15,7 @@ This pass distinguishes **documented corridors** from exact traces. Ten period r
 
 The atlas registers nine crossing sites with separate types. Resaca, Etowah and Bolton are railroad bridges; Milam’s and Gillem’s are wagon bridges. Island Ford and Roswell Shallow Ford are conditional fords. Lay’s and Pace’s are ferry/pontoon sites, not standing bridges available to armies on May 7. Bolton is a modern-alignment proxy for the correct historical crossing reach, not a surveyed 1864 deck. Its nearby wagon bridge and Power’s/Isom’s ferries are documented but not yet assigned usable edges. The Lay’s Ferry point marks the vicinity of the Snake Creek mouth, not surveyed ferry landings.
 
-For rules work, use **[registered-corridors.json](geography/registered-corridors.json)**. It includes the corrected rail, road, gate and regular river-edge layers. The older `registered-theater.json` retains the modern survey inputs, including uncorrected rail, for comparison; **do not use its rail layer for movement**. No change to the native engine or its movement code is claimed here. The route-graph check rejects extra water crossings introduced by snapping a meandering river to hex centers, and verifies that removing any of the three authorized railroad bridges breaks the through line.
+For rules work, use **[registered-corridors.json](geography/registered-corridors.json)**. It includes the corrected rail, road, gate and regular river-edge layers. The older `registered-theater.json` retains the modern survey inputs, including uncorrected rail, for comparison; **do not use its rail layer for movement**. The native preview preserves the stock engine. Its single Etowah approach-cell adjustment prevents a passable flank edge near the railroad bridge; see the native verification notes. The route-graph check rejects extra water crossings introduced by snapping a meandering river to hex centers, and verifies that removing any of the three authorized railroad bridges breaks the through line.
 
 ## Terrain and close zoom
 
@@ -37,4 +37,5 @@ python atlanta/tests/verify-geography.py
 python atlanta/tests/verify-corridors.py
 ```
 
-Next release gate: restore the pre-reservoir ground, verify remaining period crossings and dry-bank approaches, then build the May 7 roster and make the native game enforce the tested crossing rules. No Steam playthrough has been performed.
+Next development gate: complete verified later arrivals, extend the geographic survey and period artwork, and improve the operational opening and sustained opposition. Native scenarios have passed offline checks; no Steam playthrough has been performed.
+

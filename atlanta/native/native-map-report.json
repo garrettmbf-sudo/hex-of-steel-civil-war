@@ -1,0 +1,26 @@
+{
+  "cells": 8040,
+  "opening_formations": 37,
+  "roads": 96,
+  "rails": 182,
+  "water": 253,
+  "bridge_tiles": {
+    "2505": "resaca-rail",
+    "4315": "gillem",
+    "4457": "etowah-rail",
+    "4517": "milam",
+    "6014": "bolton-rail"
+  },
+  "blocked_conditional_crossings": [
+    "lays-ferry",
+    "island",
+    "paces",
+    "shallow-ford"
+  ],
+  "native_etowah_approach_adjustment": {
+    "survey_cell": 4456,
+    "native_cell": 4390
+  },
+  "bank_approximation_edges": [],
+  "source_note": "Tile based approximation; uncovered edges are known differences from geographic bank control. See native README."
+}

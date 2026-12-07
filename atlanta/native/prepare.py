@@ -1,0 +1,164 @@
+"""Translate the published Atlanta survey into a stock-engine scenario input.
+Usage: python prepare.py ATLANTA_ROOT AUTHORED_CHICKAMAUGA_MOD BUILD_DIRECTORY
+No proprietary client assets or DLLs are copied.
+"""
+import csv, json, math, sys, shutil
+from pathlib import Path
+from collections import defaultdict
+try:
+    from pyproj import Transformer
+    projection=Transformer.from_crs(4326,32616,always_xy=True).transform
+except ImportError:
+    from osgeo import osr
+    a,b=osr.SpatialReference(),osr.SpatialReference()
+    a.ImportFromEPSG(4326);b.ImportFromEPSG(32616)
+    a.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+    tr=osr.CoordinateTransformation(a,b)
+    def projection(x,y): return tr.TransformPoint(x,y)[:2]
+from PIL import Image, ImageDraw, ImageFont
+
+root, art, out = (Path(a).resolve() for a in sys.argv[1:])
+atlas=json.loads((root/'geography/registered-corridors.json').read_text())
+base=json.loads((root/'geography/registered-theater.json').read_text())
+opening=json.loads(Path(__file__).with_name('opening.json').read_text())
+xy=[v[:2] for v in base['cells_easting_northing_height_m']]
+ht=base['height']; n=len(xy)
+source=out/'source'; source.mkdir(parents=True,exist_ok=True)
+mod=out/'A-Nation-Asunder'
+for path in ('CSV','Graphics/Tiles/Summer','Graphics/Units','Graphics/Flags','Sounds'):
+    (mod/path).mkdir(parents=True,exist_ok=True)
+def load_csv(p):
+    with p.open(newline='',encoding='utf-8-sig') as f: r=csv.DictReader(f); return r.fieldnames,list(r)
+def save_csv(p,fields,rows):
+    with p.open('w',newline='',encoding='utf8') as f:
+        w=csv.DictWriter(f,fieldnames=fields,quoting=csv.QUOTE_ALL); w.writeheader(); w.writerows(rows)
+# Keep these keys separate from other ANA releases so they can coexist.
+countries={'us':'GOG Union','cs':'GOG Confederacy'}
+prefix='GOG '
+types={'Meadow':'ANA Meadow','Road':'ANA Road','Ridge':'ANA Ridge','Water':'ANA Creek','Bridge':'ANA Bridge'}
+fields,templates=load_csv(art/'CSV/Tiles.csv')
+templates={r['Name']:r for r in templates}
+rows=[]
+for key,template in types.items():
+    name=prefix+key; rows.append({**templates[template],'Name':name})
+    shutil.copyfile(art/'Graphics/Tiles/Summer'/f'{template}.png',mod/'Graphics/Tiles/Summer'/f'{name}.png')
+save_csv(mod/'CSV/Tiles.csv',fields,rows)
+save_csv(mod/'CSV/Countries.csv',['Country'],[{'Country':c} for c in countries.values()])
+for side,new in countries.items():
+    old='ANA Union' if side=='us' else 'ANA Confederacy'
+    (mod/'Graphics/Units'/new).mkdir(exist_ok=True)
+    shutil.copytree(art/'Graphics/Flags'/old,mod/'Graphics/Flags'/new,dirs_exist_ok=True)
+shutil.copytree(art/'Sounds',mod/'Sounds',dirs_exist_ok=True)
+(mod/'Manifest.json').write_text(json.dumps({'modName':'The Gates of Georgia - Atlanta 1864 Preview','modVersion':'0.1.0','modAuthor':'A Nation Asunder','supportedGameVersion':'8.5.2+','dependencies':'None','modDescription':'Native development preview. May 7 deployments, surveyed full theatre and provisional balance.'},indent=2)+'\n')
+roads={i for r in atlas['roads'].values() for i in r['cells']}
+rail_sequences={k:list(v['cells']) for k,v in atlas['rail'].items()}
+# A triangle in the native Etowah raster would let units bypass the bridge
+# between two protected track cells. Reroute only the adjacent approach cell;
+# preserve the historical bridge edge. Use one documented board-scale deviation.
+wa=rail_sequences['Western & Atlantic']
+ix=wa.index(4456)
+assert wa[ix-1:ix+3]==[4389,4456,4457,4524]
+wa[ix]=4390
+rails={i for r in rail_sequences.values() for i in r}
+for r in rail_sequences.values():
+    assert all(abs(math.dist(xy[a],xy[b])-base['center_m'])<.03 for a,b in zip(r,r[1:]))
+# Each intended open crossing gets one real Bridge terrain tile. Conditional sites
+# stay blocked. Crossing edges are a separate reference; stock river cells are a
+# geographic approximation and can't express every bank restriction exactly.
+gates=atlas['crossings']
+wet={(min(a,b),max(a,b)):list(names) for a,b,names in atlas['river_edges']}
+open_edges={tuple(g['edge']):g['id'] for g in gates.values() if g['opening']=='intact'}
+closed_edges=set(wet)-set(open_edges)
+neighbors=defaultdict(set)
+for a,b in closed_edges:neighbors[a].add(b);neighbors[b].add(a)
+labels={'chattanooga':('us',6),'ringgold':('us',3),'dalton':('cs',2),'resaca':('cs',2),'rome':('cs',2),'kingston':('cs',2),'cartersville':('cs',2),'marietta':('cs',3),'atlanta':('cs',8),'east-point':('cs',3),'jonesborough':('cs',3),'lovejoy':('cs',3)}
+places={v['cell']:{'name':v['name'],'owner':labels[k][0],'value':labels[k][1], 'primary':k=='atlanta'} for k,v in base['places'].items() if k in labels}
+forced=rails|set(places)
+open_banks={i for e in open_edges for i in e}
+forced|=open_banks
+blocked=set()
+# Block a cell on each ordinary river edge, preferring a low, non-road,
+# highly connected cell, and avoid removing any through rail or open bridge bank.
+uncovered=set(closed_edges)
+while uncovered:
+    count=defaultdict(int)
+    for a,b in uncovered:
+        if a not in forced:count[a]+=1
+        if b not in forced:count[b]+=1
+    if not count:break
+    v=max(count,key=lambda i:(count[i]*(.52 if i in roads else 1),-atlas['terrain'][i][0],-i))
+    blocked.add(v);uncovered={e for e in uncovered if v not in e}
+bridge_by_cell={}
+for e,k in sorted(open_edges.items()):
+    v=max(e,key=lambda i:(sum(j in blocked for j in neighbors[i]),-atlas['terrain'][i][0],-i))
+    if v in bridge_by_cell:raise ValueError('Two bridges need one native tile')
+    bridge_by_cell[v]=k
+assert not blocked & forced and not blocked & set(bridge_by_cell)
+assert not uncovered, uncovered
+assert all((a in blocked or b in blocked) for a,b in closed_edges)
+assert all(gates[g]['opening']=='intact' for g in bridge_by_cell.values())
+assert all(i in roads for i in [g['cell'] for k,g in atlas['gaps'].items() if k!='allatoona'])
+cells=[]
+for i,loc in enumerate(xy):
+    x,y=divmod(i,ht)
+    relief=atlas['terrain'][i][1]
+    kind='River' if i in blocked or i in bridge_by_cell else 'Road' if i in roads else 'Hill' if relief>=85 else 'Plain'
+    paint='Water' if i in blocked else 'Bridge' if i in bridge_by_cell else {'Road':'Road','Hill':'Ridge','Plain':'Meadow'}[kind]
+    c={'id':str(i),'X':x,'Y':y,'q':y-(x+1)//2,'r':x,'Kind':kind,'Artwork':prefix+paint,'Rail':i in rails,'Bridge':i in bridge_by_cell,'HeightM':atlas['terrain'][i][0],'ReliefM':relief}
+    if i not in blocked:c['Owner']='us' if loc[1]>=min(3859500,3832400+.85*(loc[0]-645000)) else 'cs'
+    if i in places:
+        p=places[i];c.update(Label=p['name'],Owner=p['owner'],Depot=p['value'],Primary=p['primary'])
+    cells.append(c)
+
+uf,units=load_csv(art/'CSV/Units.csv')
+rules=[]; deployed=[]; used=set()
+profile={'HQ':(7,1,6,4),'Infantry':(12,5,5,6),'Artillery':(8,6,4,5),'Cavalry':(9,4,7,5)}
+def role(u):
+    if u['IsCommander']=='true':return 'HQ'
+    return 'Cavalry' if u['IsCavalry']=='true' else u['Type']
+def generic_art(folder, typ, country, row):
+    # Starter artwork is a representative uniform, never an invented likeness.
+    default='ANA '+{'Cavalry':'Cavalry Brigade','Artillery':'Field Battery','Infantry':'Infantry Brigade'}[typ]
+    f=folder/(default+'.png'); return f if f.exists() else folder/(row['Name']+'.png')
+font_dir=Path('/usr/share/fonts/truetype/dejavu')
+def fnt(px):
+    p=font_dir/'DejaVuSans-Bold.ttf'
+    return ImageFont.truetype(str(p),px) if p.exists() else ImageFont.load_default()
+for side,id,label,parent,typ,lon,lat in opening['formations']:
+    country=countries[side]
+    old='ANA Union' if side=='us' else 'ANA Confederacy'
+    row=next(u for u in units if u['Country']==old and role(u)==typ)
+    key=prefix+label+' ['+id+']'
+    hp,dmg,mp,ammo=profile[typ]
+    rules.append({**row,'Name':key,'Country':country,'MaxHP':hp,'SoftDamage':dmg,'MaxMP':mp,'MaxAmmo':ammo,'Range':2 if typ=='Artillery' else 1})
+    at=projection(lon,lat)
+    candidates=[i for i,c in enumerate(cells) if c.get('Owner')==side and i not in used and c['Kind']!='River']
+    ix=min(candidates,key=lambda i:math.dist(at,xy[i]))
+    error=math.dist(at,xy[ix])
+    if error>3400:raise ValueError(f'Formation outside its assembly area: {label} {error}')
+    used.add(ix)
+    deployed.append({'Name':key,'Pos':str(ix),'Side':side,'Type':typ,'Round':1,'Formation':parent,'AssemblyErrorM':round(error)})
+    folder=art/'Graphics/Units'/old
+    dest=mod/'Graphics/Units'/country/(key+'.png')
+    if typ!='HQ':
+        shutil.copyfile(generic_art(folder,typ,country,row),dest)
+    else:
+        # No recycled portrait of a different commander. A unique neutral HQ
+        # marker makes it clear this is command staff, not vetted portrait art.
+        im=Image.new('RGBA',(256,256));d=ImageDraw.Draw(im); fill='#374f64' if side=='us' else '#665344'
+        d.rounded_rectangle((26,28,230,228),radius=35,fill=fill,outline='#d0b581',width=7)
+        initials=''.join(w[0] for w in label.split() if w.strip('.'))[:4]
+        d.text((128,108),initials,font=fnt(62),anchor='mm',fill='#fcf0d1')
+        d.text((128,182),'COMMAND',font=fnt(24),anchor='mm',fill='#e3c892')
+        im.save(dest)
+save_csv(mod/'CSV/Units.csv',uf,rules)
+date='1864-05-07'
+scenario={'Key':'Opening Preview','Title':'The Gates of Georgia | Atlanta 1864','Description':'Full theater, first-pass May 7 assembly areas. Terrain relief and counters are provisional. No historical battle is forced. Use this as a development preview, not a balanced release.',
+    'Date':date,'Columns':base['width'],'Rows':base['height'],'Days':1,'Turns':135,'First':'us','Deadline':'Atlanta','Stores':{'us':0,'cs':0},'RailStart':rail_sequences['Western & Atlantic'][0], 'RailEnd':rail_sequences['Macon & Western'][-1], 'RailBridges':[i for i,k in bridge_by_cell.items() if gates[k]['type']=='rail_bridge'],'Cells':cells,'Units':deployed}
+(source/'native-maps.json').write_text(json.dumps([scenario],separators=(',',':'))+'\n')
+report={'cells':n,'opening_formations':len(deployed),'roads':len(roads-blocked),'rails':len(rails),'water':len(blocked),'bridge_tiles':bridge_by_cell,'blocked_conditional_crossings':[g['id'] for g in gates.values() if g['opening']!='intact'],
+ 'native_etowah_approach_adjustment':{'survey_cell':4456,'native_cell':4390}, 'bank_approximation_edges':[{'a':a,'b':b,'rivers':wet[a,b]} for a,b in sorted(uncovered)],
+ 'source_note':'Tile based approximation; uncovered edges are known differences from geographic bank control. See native README.'}
+(source/'native-map-report.json').write_text(json.dumps(report,indent=2)+'\n')
+print({k:v for k,v in report.items() if k!='bank_approximation_edges'})
+print(f'{len(uncovered)} geographic river-edge restrictions not representable without splitting active routes or a custom movement rule.')
