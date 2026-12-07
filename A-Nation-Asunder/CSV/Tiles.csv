@@ -1,0 +1,9 @@
+Season,Name,Type,FilterType,MPCost,DamageModificator,Bridge,Railroad,Capturable
+Summer,ANA Meadow,Plain,FilterAll,2,0,false,false,true
+Summer,ANA Woods,Forest,FilterForest,3,20,false,false,true
+Summer,ANA Deep Woods,Forest,FilterForest,3,20,false,false,true
+Summer,ANA Ridge,Hill,FilterAll,3,12,false,false,true
+Summer,ANA Road,Road,FilterRoad,1,0,false,false,true
+Summer,ANA Woodland Road,Road,FilterRoad,1,12,false,false,true
+Summer,ANA Creek,River,FilterRiver,4,0,false,false,true
+Summer,ANA Bridge,River,FilterRiver,4,0,true,false,true

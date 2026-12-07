@@ -24,6 +24,23 @@ var rows=((IEnumerable)table.GetType().GetMethod("Parse").Invoke(table,par)).Cas
 var errors=((IEnumerable)par[2]).Cast<object>().ToArray();
 if(rows.Length!=111||errors.Length!=0)throw new Exception(rows.Length+" parsed, "+String.Join("; ",errors));
 Console.WriteLine("PASS: official Hex of Steel SDK CSV parser identified both native tables and parsed all 111 unit rows without errors.");
+var tilePath=Path.Combine(root,"CSV","Tiles.csv");
+if(File.Exists(tilePath)){
+ var tileText=File.ReadAllText(tilePath);
+ object[] test={tileText,null};
+ var tileKind=tables.GetMethod("DetectKind",flags).Invoke(null,test);
+ if(tileKind.ToString()!="Tiles"||test[1]!=null)throw new Exception("Terrain table not recognized");
+ var tiles=tables.GetField("Tiles",flags).GetValue(null);
+ object[] tp={tileText,"Tiles.csv",null};
+ var tr=((IEnumerable)tiles.GetType().GetMethod("Parse").Invoke(tiles,tp)).Cast<object>().ToArray();
+ if(tr.Length!=8||((IEnumerable)tp[2]).Cast<object>().Any())throw new Exception("Terrain parser rejected the new rows.");
+ foreach(var row in tr){
+  var tile=tiles.GetType().GetMethod("CreateItem").Invoke(tiles,new[]{row});
+  string n=(string)tile.GetType().GetProperty("Name").GetValue(tile);
+  if(!File.Exists(Path.Combine(root,"Graphics","Tiles","Summer",n+".png")))throw new Exception("Missing terrain art: "+n);
+ }
+ Console.WriteLine("PASS: official SDK parsed all eight named summer terrain types; every emitted tile ID has an exact matching PNG.");
+}
 if(args.Length>2) {
  var mod=Assembly.LoadFrom(args[2]);var guard=mod.GetType("TransportMod",true).GetMethod("RejectModernTransport");
  var u=dll.GetType("Unit",true);var country=u.GetProperty("Country");

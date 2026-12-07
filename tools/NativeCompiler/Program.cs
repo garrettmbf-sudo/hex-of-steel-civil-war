@@ -99,10 +99,14 @@ foreach(var human in new[]{blue,gray}) {
     }
     object MakeTile(string kind,bool bridge,string owner){
         var t=New("Tile");
-        Set(t,"Name",kind);Set(t,"Type",kind);
+        string asset=kind switch{
+            "Forest"=>"ANA Woods","Hill"=>"ANA Ridge","Road"=>"ANA Road",
+            "River"=>bridge?"ANA Bridge":"ANA Creek",_=>"ANA Meadow"
+        };
+        Set(t,"Name",asset);Set(t,"IsOfficial",false);Set(t,"Type",kind);
         Set(t,"FilterType",kind switch {"Forest"=>"FilterForest","Road"=>"FilterRoad","River"=>"FilterRiver",_=>"FilterAll"});
         Set(t,"Season","Summer");Set(t,"MPCost",kind switch {"Road"=>1,"Forest" or "Hill"=>3,"River"=>4,_=>2});
-        Set(t,"DamageModificator",kind=="Forest"?20:kind=="Hill"?12:0);Set(t,"Capturable",true);Set(t,"Bridge",bridge);
+        Set(t,"DamageModificator",kind=="Forest"?20:kind=="Hill"?12:0);Set(t,"Capturable",true);Set(t,"Bridge",bridge);Set(t,"Railroad",false);
         if(owner!=null){Set(t,"OwnerName",Army(owner));Set(t,"OriginalCountryOwner",owner);}
         return t;
     }
@@ -111,7 +115,8 @@ foreach(var human in new[]{blue,gray}) {
         int x=N(c,"X"),y=N(c,"Y");var stock=J(c,"Name");
         var elevated=stock=="Plain"&&N(c,"z")>=790;
         var t=MakeTile(elevated?"Hill":stock,c.GetProperty("Bridge").GetBoolean(),J(c,"Owner"));
-        if(stock=="Road"&&J(c,"t")=="woods")Set(t,"DamageModificator",12);
+        if(stock=="Road"&&J(c,"t")=="woods"){Set(t,"DamageModificator",12);Set(t,"Name","ANA Woodland Road");}
+        if(stock=="Forest"&&(x*17+y*13)%5<2)Set(t,"Name","ANA Deep Woods");
         if(c.TryGetProperty("Label",out var name)){
             Set(t,"CityName",name.GetString());Set(t,"IsVictoryPoint",true);
             Set(t,"PrimaryObjective",required.Contains(name.GetString()));

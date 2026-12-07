@@ -59,5 +59,5 @@ assert.equal(commanders.length,22);assert.equal(E.tiles.length,1015);assert.equa
 assert(merged.filter(x=>x.actual==='artillery').every(x=>units.find(r=>r.Name===x.name).MoveOrAttack));
 assert(units.every(x=>x.AvailabilityOption===no));
 fs.writeFileSync(path.join(root,'Roster_Verification.json'),JSON.stringify({unitEntries:units.length,openingFormations:56,scheduledFormations:19,divisionHQ:22,genericArchetypes:14,goals:11,sourceHexes:1015,groundScaleYards:450,crossings:board.crossingEdges.map(edge=>edge[2]),nativeGameRun:false},null,2)+'\n');
-const manifest={modName:"A Nation Asunder - Civil War Field Kit",modVersion:"0.4.0",modAuthor:"A Nation Asunder",supportedGameVersion:"8.5.2+",dependencies:"None",modDescription:"Original American Civil War roster and tactical unit archetypes. Includes two native Chickamauga scenario previews."};
+const manifest={modName:"A Nation Asunder - Civil War Field Kit",modVersion:"0.5.0",modAuthor:"A Nation Asunder",supportedGameVersion:"8.5.2+",dependencies:"None",modDescription:"Original American Civil War roster and tactical unit archetypes. Includes two native Chickamauga scenario previews."};
 fs.writeFileSync(path.join(root,'A-Nation-Asunder/Manifest.json'),JSON.stringify(manifest,null,2)+'\n');
