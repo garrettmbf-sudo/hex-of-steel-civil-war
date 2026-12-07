@@ -7,6 +7,8 @@
     <Reference Include="0Harmony" HintPath="$(HosSdkReferences)/0Harmony.dll" Private="false" />
     <Reference Include="PhotonUnityNetworking" HintPath="$(HosSdkReferences)/PhotonUnityNetworking.dll" Private="false" />
     <Reference Include="Assembly-CSharp" HintPath="$(HosSdkReferences)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(HosSdkReferences)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(HosSdkReferences)/UnityEngine.UI.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(HosSdkReferences)/UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(HosSdkReferences)/UnityEngine.ImageConversionModule.dll" Private="false" />
   </ItemGroup>

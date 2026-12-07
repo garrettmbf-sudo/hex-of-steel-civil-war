@@ -44,6 +44,7 @@ public sealed partial class LandscapeMod
     }
     void InstallFieldHooks(Harmony h) {
         fieldFailed=false;
+        InstallTerrainLens(h);
         Install(h,typeof(Unit),"GetUnitName",typeof(string),nameof(NameReturn));
         Install(h,typeof(UnitGO),"SelectUnit",typeof(void),nameof(SelectedGround),typeof(bool));
         Install(h,typeof(UnitGO),"UpdateCounter",typeof(void),nameof(CounterFooting));
@@ -68,7 +69,7 @@ public sealed partial class LandscapeMod
         if(lastUnit==__instance&&ReferenceEquals(lastGround,t)&&Time.unscaledTime-lastReadout<2f)return;
         lastUnit=__instance;lastGround=t;lastReadout=Time.unscaledTime;
         var where=GroundName(t.Name,t.Type,t.Bridge,t.IsBridgeDestroyed);
-        string details=t.IsBridgeDestroyed?"Crossing unavailable":
+        string details=t.IsBridgeDestroyed?"Bridge destroyed":
             $"{t.MPCost} base move cost"+(t.DamageModificator==0?"":$" · terrain protection {t.DamageModificator}");
         int elevation=SurveyHeight(t.PosX,t.PosY);
         if(elevation>0)details+=$" · {elevation} ft terrain";

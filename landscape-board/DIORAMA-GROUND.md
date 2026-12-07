@@ -1,5 +1,6 @@
 # Chickamauga · Diorama Ground
 
+**Optional follow-up:** [Terrain Lens](TERRAIN-LENS.md) adds hover inspection and a lighter native move trace.
 An optional terrain add-on for the two local 0.9.1 Chickamauga scenarios with HarmonyCore. It keeps the registered battlefield and uses one continuous hand-painted-style ground plate rather than a set of repeated hex illustrations.
 
 Choose **HD** (4,713 × 4,682; needs a GPU that accepts a texture at least 4,713px wide) or **SD** (3,142 × 3,121). Close the game and merge the archive's A-Nation-Asunder folder into the installed Chickamauga mod. The add-on can be installed over Registered Ground and keeps its named-unit readout, counter shadows, and optional grid switch. It does not include counters, unit data or maps. No new campaign is required. Removing both Diorama JPGs restores the previous atlas if still installed; retain your existing copy of Ana.Landscape.dll if you want to undo the readout upgrade too.
