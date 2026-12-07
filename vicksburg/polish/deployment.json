@@ -1,0 +1,19 @@
+{
+  "version": "0.11.1-test",
+  "baseline": "1b156cdcee3d59c0f0ce0276152f82118beff284",
+  "installedAndHashVerified": true,
+  "changedFiles": [
+    "Landscape/Vicksburg Campaign River Atlas.jpg",
+    "Landscape/Vicksburg Campaign Transport Atlas SD.jpg",
+    "Landscape/Vicksburg Campaign Transport Atlas.jpg",
+    "Libraries/Ana.VicksAtlas.dll",
+    "Manifest.json",
+    "Maps/ANA - Vicksburg 1863 - Campaign - Confederate.sav",
+    "Maps/ANA - Vicksburg 1863 - Campaign - Union.sav"
+  ],
+  "allOtherInstalledFilesPreserved": true,
+  "liveSteamPlaytest": "not performed",
+  "atlasSHA256": "0b16536566e1223f12ff44d6144e7b68558997fcae57d1c1a26ca5e532b08b88",
+  "upstream010SHA256": "039a541da3ca4e2b243f065a4e301aaa2442e143f2dcff8f30c27912f5ad2535",
+  "upstream011SHA256": "73929ae6703c5d2c5f418e7326ea32c6d7a75459aa95fca9bae62e209a2e1bbc"
+}

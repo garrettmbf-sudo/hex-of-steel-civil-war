@@ -1,0 +1,13 @@
+{
+  "baseline": "1b156cdcee3d59c0f0ce0276152f82118beff284",
+  "atlasSHA256": "0b16536566e1223f12ff44d6144e7b68558997fcae57d1c1a26ca5e532b08b88",
+  "compiledWarningsAsErrors": true,
+  "presentationChecks": "passed",
+  "atlasFallbackChecks": "passed",
+  "atlasRegistration": "7449 hex centers and 936000 software seam probes passed",
+  "fieldRules": "four scopes, two-sided deadlines, artillery and 32614 directed sight pairs passed",
+  "siege": "existing supply, relief, arrival and native event serialization fixtures passed",
+  "liveGame": "not performed",
+  "stockProjectStrictMSBuild": "MSB3277: SDK System.Net.Http reference conflict",
+  "distributedBuild": "Direct Roslyn compilation with matching game references; warnings treated as errors"
+}

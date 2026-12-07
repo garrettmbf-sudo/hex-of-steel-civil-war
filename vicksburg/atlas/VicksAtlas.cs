@@ -39,9 +39,10 @@ public sealed partial class VicksAtlas : GameModification
             patch.Patch(target,postfix:new HarmonyMethod(typeof(VicksAtlas),nameof(Repaint)));
             var facing=AccessTools.Method(typeof(UnitGO),"SetUnitRotation",Type.EmptyTypes);
             if(facing?.ReturnType==typeof(void))
-                patch.Patch(facing,postfix:new HarmonyMethod(typeof(VicksAtlas),nameof(KeepCounterUpright)));
+                patch.Patch(facing,postfix:new HarmonyMethod(typeof(VicksAtlas),nameof(KeepCounterUpright)) { priority=Priority.Last });
             else Log("Compatible counter orientation hook not available.");
             InstallPresentationHooks(patch);
+            Log("Polish test hooks registered; corrected and legacy campaign atlases remain separate.");
         } catch(Exception e) { OnModUnloaded();Log(e.Message); }
     }
     static AtlasGeometry LiveBoard() {
@@ -53,7 +54,7 @@ public sealed partial class VicksAtlas : GameModification
         // These are printed chits, not the native rotating stock unit art.
         // Only the sprite is reset. Facing, movement and attack state stay native.
         if(__instance?.unitSprite==null||__instance.unit?.Name?.StartsWith("ANA ",StringComparison.Ordinal)!=true)return;
-        if(LiveBoard()==null)return;
+        if(LiveBoard()==null||UIManager.isNATO)return;
         __instance.unitSprite.transform.rotation=BoardRoll;
     }
     static void Log(string s)=>Debug.Log("ANA Vicksburg Atlas: "+s);
@@ -83,6 +84,7 @@ public sealed partial class VicksAtlas : GameModification
                 try {
                     sheet=ReadSheet(path,candidate.Scale);
                     sheetScale=candidate.Scale;
+                    Log("Loaded "+candidate.File+" at scale "+sheetScale+" for the corrected campaign.");
                     return;
                 } catch(Exception e) { Log("Skipping "+candidate.File+": "+e.Message); }
             }
@@ -91,7 +93,7 @@ public sealed partial class VicksAtlas : GameModification
         var ground=Path.Combine(folder,"Vicksburg "+active.Key+" Ground.jpg");
         int groundScale=active==AtlasGeometry.Assaults?3:2;
         if(File.Exists(ground)&&Math.Max(active.Width,active.Height)*groundScale<=SystemInfo.maxTextureSize) {
-            try { sheet=ReadSheet(ground,groundScale);sheetScale=groundScale;return; }
+            try { sheet=ReadSheet(ground,groundScale);sheetScale=groundScale;Log("Loaded "+Path.GetFileName(ground)+" for "+active.Key+".");return; }
             catch(Exception e){Log("Continuous ground unavailable; trying the prior atlas: "+e.Message);}
         }
         if(File.Exists(hd)&&Math.Max(active.Width,active.Height)*2<=SystemInfo.maxTextureSize) {
@@ -201,3 +203,4 @@ public sealed partial class VicksAtlas : GameModification
     }
     public override void OnModUnloaded(){patch?.UnpatchAll(Id);patch=null;RestorePresentation();Clear();}
 }
+

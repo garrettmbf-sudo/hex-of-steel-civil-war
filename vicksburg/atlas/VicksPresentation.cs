@@ -19,11 +19,11 @@ public sealed partial class VicksAtlas
     static Transform rolledCamera;
     static Quaternion originalRoll;
     static bool northTrial,presentationFault;
-    static Quaternion BoardRoll=>northTrial?Quaternion.Euler(0,0,90):Quaternion.identity;
+    static Quaternion BoardRoll=>Quaternion.Euler(0,0,PresentationPolicy.CameraRoll(northTrial));
 
     void InstallPresentationHooks(Harmony h) {
         presentationFault=false;
-        northTrial=File.Exists(Path.Combine(folder,"NorthUp.experimental"));
+        northTrial=File.Exists(Path.Combine(folder,"Clockwise90.enabled"))||File.Exists(Path.Combine(folder,"NorthUp.experimental"));
         Add(h,typeof(UnitGO),"UpdateCounter",nameof(PolishCounter));
         Add(h,typeof(MapGO),"ShowPotentialtileColor",nameof(QuietMovement),typeof(bool));
         Add(h,typeof(UnitGO),"ShowMovementPath",nameof(ThinRoute),typeof(List<TileGO>));
@@ -75,16 +75,17 @@ public sealed partial class VicksAtlas
             strip.name="ANA counter return";
             strip.rectTransform.localRotation=Quaternion.identity;
             strip.rectTransform.localScale=Vector3.one;
-            strip.rectTransform.localPosition=new Vector3(0,-r.sprite.bounds.extents.y*.75f,-.04f);
+            strip.rectTransform.localPosition=new Vector3(0,-r.sprite.bounds.extents.y*.93f,-.04f);
             strip.fontSize=8f;
             strip.enableWordWrapping=false;
             strip.alignment=TextAlignmentOptions.Center;
             strip.color=new Color32(250,235,195,255);
-            c=new Chit {Strip=strip,Scale=r.transform.localScale,Info=__instance.unitInfoContainer};
+            c=new Chit {Strip=strip,Scale=r.transform.localScale,Info=__instance.unitInfoContainer,InfoWasVisible=__instance.unitInfoContainer.activeSelf};
             chits.Add(__instance,c);
         }
-        r.transform.localScale=c.Scale*1.75f;
+        r.transform.localScale=new Vector3(PresentationPolicy.PrintedScale(c.Scale.x),PresentationPolicy.PrintedScale(c.Scale.y),c.Scale.z);
         r.transform.rotation=BoardRoll;
+        // UpdateCounter has just applied the current native fog/visibility.
         c.InfoWasVisible=c.Info.activeSelf;
         bool shown=!u.IsDead&&!__instance.tileGO.isInFogOfWar&&r.color.a>.05f&&r.gameObject.activeInHierarchy;
         if(shown) {
@@ -112,7 +113,9 @@ public sealed partial class VicksAtlas
     static void ThinRoute() {
         if(LiveBoard()==null||UIManager.instance?.unitMovePath==null)return;
         foreach(var r in UIManager.instance.unitMovePath.GetComponentsInChildren<LineRenderer>(true)) {
-            r.widthMultiplier*=.36f;
+            // Native ShowMovementPath creates fresh renderers on each call.
+            // Do not retain destroyed preview objects or instance IDs.
+            r.widthMultiplier*=.45f;
             r.startColor=new Color(.90f,.79f,.50f,.87f);
             r.endColor=r.startColor;
         }
@@ -147,8 +150,9 @@ public sealed partial class VicksAtlas
     }
     static void RestoreChit(UnitGO unit,Chit chit,bool nativeIsCurrent) {
         var r=unit.unitSprite;
-        if(r!=null){r.transform.localScale=chit.Scale;r.transform.rotation=BoardRoll;}
-        if(!nativeIsCurrent&&chit.Info!=null)chit.Info.SetActive(chit.InfoWasVisible);
+        if(r!=null){r.transform.localScale=chit.Scale;if(!nativeIsCurrent)r.transform.rotation=BoardRoll;}
+        if(!nativeIsCurrent&&chit.Info!=null)chit.Info.SetActive(PresentationPolicy.RestoreInfo(
+            chit.InfoWasVisible,unit.tileGO==null||unit.tileGO.isInFogOfWar,unit.unit!=null&&!unit.unit.IsDead));
         if(chit.Strip!=null) {
             chit.Strip.gameObject.SetActive(false);
             UnityEngine.Object.Destroy(chit.Strip.gameObject);

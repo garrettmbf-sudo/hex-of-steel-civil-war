@@ -1,0 +1,191 @@
+{
+  "maps": {
+    "ANA - Vicksburg 1863 - Campaign - Confederate": {
+      "cells": 4599,
+      "openingUnits": 21,
+      "arrivals": 27,
+      "turns": 70,
+      "daysPerTurn": 1,
+      "sha256": "b79940be788c09a64c58ee3b7a8e3e69cc20bbf42f18922d91cf7003d95d856a"
+    },
+    "ANA - Vicksburg 1863 - Campaign - Union": {
+      "cells": 4599,
+      "openingUnits": 21,
+      "arrivals": 27,
+      "turns": 70,
+      "daysPerTurn": 1,
+      "sha256": "6db8a6da9ae02deee5c48117538d374c2f1e0dd53365d6812c6d86521ab5e5ed"
+    },
+    "ANA - Vicksburg 1863 - Assaults - Confederate": {
+      "cells": 2850,
+      "openingUnits": 67,
+      "arrivals": 0,
+      "turns": 20,
+      "daysPerTurn": 0,
+      "sha256": "3845660e3d0494fd854e9e2d920ca0ce305357c90a382f3e4c6f0e0ce0ee38c3"
+    },
+    "ANA - Vicksburg 1863 - Assaults - Union": {
+      "cells": 2850,
+      "openingUnits": 67,
+      "arrivals": 0,
+      "turns": 20,
+      "daysPerTurn": 0,
+      "sha256": "edfe99b100eebd9d7b56a9a622140523fe00eb8d51bd0d67dc840f45c17ce6cf"
+    }
+  },
+  "campaignTerrainChanges": [
+    {
+      "id": "5:20",
+      "old": "ANA Vicks Bottom 0",
+      "new": "ANA Vicks Water",
+      "toWater": true
+    },
+    {
+      "id": "7:20",
+      "old": "ANA Vicks River 2",
+      "new": "ANA Vicks Bottom 2",
+      "toWater": false
+    },
+    {
+      "id": "8:20",
+      "old": "ANA Vicks River 3",
+      "new": "ANA Vicks Bottom 3",
+      "toWater": false
+    },
+    {
+      "id": "9:20",
+      "old": "ANA Vicks River 4",
+      "new": "ANA Vicks Bottom 4",
+      "toWater": false
+    },
+    {
+      "id": "10:20",
+      "old": "ANA Vicks Water",
+      "new": "ANA Vicks Bottom 0",
+      "toWater": false
+    },
+    {
+      "id": "5:21",
+      "old": "ANA Vicks Bottom 3",
+      "new": "ANA Vicks River 3",
+      "toWater": true
+    },
+    {
+      "id": "10:21",
+      "old": "ANA Vicks River 3",
+      "new": "ANA Vicks Bottom 3",
+      "toWater": false
+    },
+    {
+      "id": "11:21",
+      "old": "ANA Vicks Bottom 4",
+      "new": "ANA Vicks River 4",
+      "toWater": true
+    },
+    {
+      "id": "5:22",
+      "old": "ANA Vicks Bottom 1",
+      "new": "ANA Vicks River 1",
+      "toWater": true
+    },
+    {
+      "id": "10:22",
+      "old": "ANA Vicks Bottom 1",
+      "new": "ANA Vicks River 1",
+      "toWater": true
+    },
+    {
+      "id": "11:22",
+      "old": "ANA Vicks Bottom 2",
+      "new": "ANA Vicks River 2",
+      "toWater": true
+    },
+    {
+      "id": "5:23",
+      "old": "ANA Vicks Bottom 4",
+      "new": "ANA Vicks River 4",
+      "toWater": true
+    },
+    {
+      "id": "6:23",
+      "old": "ANA Vicks Bottom 0",
+      "new": "ANA Vicks Water",
+      "toWater": true
+    },
+    {
+      "id": "8:23",
+      "old": "ANA Vicks Bottom 2",
+      "new": "ANA Vicks River 2",
+      "toWater": true
+    },
+    {
+      "id": "10:23",
+      "old": "ANA Vicks Bottom 4",
+      "new": "ANA Vicks River 4",
+      "toWater": true
+    },
+    {
+      "id": "5:24",
+      "old": "ANA Vicks Bottom 2",
+      "new": "ANA Vicks River 2",
+      "toWater": true
+    },
+    {
+      "id": "6:24",
+      "old": "ANA Vicks Bottom 3",
+      "new": "ANA Vicks River 3",
+      "toWater": true
+    },
+    {
+      "id": "7:24",
+      "old": "ANA Vicks Bottom 4",
+      "new": "ANA Vicks River 4",
+      "toWater": true
+    },
+    {
+      "id": "4:27",
+      "old": "ANA Vicks Water",
+      "new": "ANA Vicks Bottom 0",
+      "toWater": false
+    },
+    {
+      "id": "6:27",
+      "old": "ANA Vicks Bottom 2",
+      "new": "ANA Vicks River 2",
+      "toWater": true
+    },
+    {
+      "id": "3:28",
+      "old": "ANA Vicks River 2",
+      "new": "ANA Vicks Bottom 2",
+      "toWater": false
+    },
+    {
+      "id": "4:28",
+      "old": "ANA Vicks Bottom 3",
+      "new": "ANA Vicks River 3",
+      "toWater": true
+    },
+    {
+      "id": "5:28",
+      "old": "ANA Vicks Bottom 4",
+      "new": "ANA Vicks River 4",
+      "toWater": true
+    },
+    {
+      "id": "2:29",
+      "old": "ANA Vicks River 4",
+      "new": "ANA Vicks Bottom 4",
+      "toWater": false
+    },
+    {
+      "id": "3:29",
+      "old": "ANA Vicks Bottom 0",
+      "new": "ANA Vicks Water",
+      "toWater": true
+    }
+  ],
+  "nativeAndArtMarkers": true,
+  "topology": "Landing objectives reachable; Mississippi blocks direct crossing; Big Black needs a registered bridge; rail network connected.",
+  "assets": "All declared terrain, counters and movement/attack sounds exist."
+}
