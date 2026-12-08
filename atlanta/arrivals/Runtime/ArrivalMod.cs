@@ -25,6 +25,7 @@ public sealed class GatesArrivalMod : GameModification {
     GatesBridgeSupplyMod bridgeSupply;
     GatesOfGeorgia.NorthUp.GatesNorthUpView northUp;
     GatesPontoonStoreMod pontoonShop;
+    GatesSouthwestBoundary boundary;
     public GatesArrivalMod(Mod mod):base(mod){}
     static MethodInfo Hook(string name,params Type[] args) {
         var m=AccessTools.Method(typeof(TurnManager),name,args);
@@ -55,11 +56,12 @@ public sealed class GatesArrivalMod : GameModification {
             bridgeSupply=new GatesBridgeSupplyMod();bridgeSupply.Start();
             northUp=new GatesOfGeorgia.NorthUp.GatesNorthUpView();northUp.Start();
             pontoonShop=new GatesPontoonStoreMod();pontoonShop.Start();
+            boundary=new GatesSouthwestBoundary();boundary.Start();
         } catch(Exception e) {
             OnModUnloaded(); Debug.Log("Gates of Georgia arrivals unavailable; staged formations stay off-board. "+e.Message);
         }
     }
-    public override void OnModUnloaded() {pontoonShop?.Stop();pontoonShop=null;northUp?.Stop();northUp=null;bridgeSupply?.Stop();bridgeSupply=null;engineerPath?.Stop();engineerPath=null;fieldworks?.Stop();fieldworks=null;replacements?.Stop();replacements=null;observation?.Stop();observation=null;worksArt?.Stop();worksArt=null;terrain?.Stop();terrain=null;campaignReturn?.Stop();campaignReturn=null;operations?.Stop();operations=null;depotRules?.Stop();depotRules=null;railLoad?.Stop();railLoad=null;harmony?.UnpatchAll(PatchId);harmony=null;rules=null;}
+    public override void OnModUnloaded() {boundary?.Stop();boundary=null;pontoonShop?.Stop();pontoonShop=null;northUp?.Stop();northUp=null;bridgeSupply?.Stop();bridgeSupply=null;engineerPath?.Stop();engineerPath=null;fieldworks?.Stop();fieldworks=null;replacements?.Stop();replacements=null;observation?.Stop();observation=null;worksArt?.Stop();worksArt=null;terrain?.Stop();terrain=null;campaignReturn?.Stop();campaignReturn=null;operations?.Stop();operations=null;depotRules?.Stop();depotRules=null;railLoad?.Stop();railLoad=null;harmony?.UnpatchAll(PatchId);harmony=null;rules=null;}
     static Map MapNow(){
         var d=GameData.Instance;var m=d?.map;
         return m!=null&&rules!=null&&EntryRules.IsLocalScenario(m.ScenarioName,m.SizeX,m.SizeY,

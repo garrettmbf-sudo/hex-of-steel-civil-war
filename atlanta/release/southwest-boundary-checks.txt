@@ -1,0 +1,17 @@
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav : 678 void hexes, 7,362 unchanged playable hexes; no objectives, units, roads, bridges, rail or depots removed.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav : 678 void hexes, 7,362 unchanged playable hexes; no objectives, units, roads, bridges, rail or depots removed.
+Atlanta — Rome : same shortest geographical route length 59
+Atlanta — Dalton : same shortest geographical route length 78
+Atlanta — Resaca : same shortest geographical route length 64
+Atlanta — Marietta : same shortest geographical route length 16
+Atlanta — Decatur : same shortest geographical route length 5
+Atlanta — Stone Mountain Station : same shortest geographical route length 13
+Atlanta — East Point : same shortest geographical route length 5
+Atlanta — Jonesborough : same shortest geographical route length 16
+Atlanta — Lovejoy’s Station : same shortest geographical route length 22
+SDK hook: Utils.GetAllTilesNeighbours
+SDK hook: TileGO.OnMouseEnter
+SDK hook: TileGO.OnMouseOver
+SDK hook: TileGO.SpawnUnit
+SDK hook: UnitGO.MoveUnitToTile
+Runtime boundary: 678 marked hexes isolated on every stock neighbor direction.
