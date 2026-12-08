@@ -38,12 +38,38 @@ Check(!Supplied(3,34.9f,true)&&Supplied(3,35,true),"explicit live supply thresho
 Check(!Supplied(3,85,false),"blocked bank or own broken depot cannot feed worksite");
 Check(Supplied(3,100,false,false),"respect optional simple supply rules");
 Check(!Supplied(3,float.NaN,true),"invalid supply never passes");
+usingWorkTests();
+void usingWorkTests(){
+    var ready=BridgeSupplyRules.Work.Ready;
+    Check(BridgeSupplyRules.Assess(0,100,true,true)==BridgeSupplyRules.Work.OutOfStores,"empty stores diagnosed");
+    Check(BridgeSupplyRules.Assess(4,50,false,true)==BridgeSupplyRules.Work.NoBankRoute,"missing bank route diagnosed");
+    Check(BridgeSupplyRules.Assess(4,34,true,true)==BridgeSupplyRules.Work.WeakRoute,"weak line diagnosed separately");
+    Check(BridgeSupplyRules.Assess(4,float.PositiveInfinity,true,true)==BridgeSupplyRules.Work.Unavailable &&
+          BridgeSupplyRules.Assess(4,101,true,true)==BridgeSupplyRules.Work.Unavailable,"invalid trace fails closed");
+    Check(BridgeSupplyRules.Assess(4,100,false,false)==ready,"simple supply requires no trace but still honors supply");
+    bool Enter(int ap=2,int mp=2,int stores=3,int cost=2,bool infinite=false,float supply=35,
+        bool bank=true,bool safe=true)=>BridgeSupplyRules.MayEnterFromBank(ap,mp,stores,cost,infinite,supply,bank,safe);
+    Check(Enter(),"one move leaves an action and stores to open the span");
+    Check(!Enter(ap:1)&&!Enter(ap:0),"never burn the last action entering closed span");
+    Check(!Enter(mp:1),"cannot take final step without movement points");
+    Check(!Enter(stores:2)&&!Enter(stores:1),"movement cannot burn the final wagon stores");
+    Check(!Enter(stores:0,infinite:true)&&Enter(stores:1,infinite:true),"honor infinite fuel only for movement cost");
+    Check(!Enter(supply:34)&&!Enter(supply:float.NaN)&&!Enter(supply:float.PositiveInfinity),"margin enforced on bank");
+    Check(!Enter(bank:false)&&!Enter(safe:false),"friendly quiet bank is required");
+}
 Check(Intent(defense:true,ferry:true,unit:"GOG Osterhaus [osterhaus]")==-1,"ferry expedition remains a small wing");
 var unitGO=sdk.GetType("UnitGO",true)!;
 Check(sdk.GetType("UIManager",true)!.GetMethod("BlowUpRepairBridge",flags)?.ReturnType==typeof(void)
    && sdk.GetType("AI",true)!.GetMethod("RepairOrBlowupBridge",flags,null,new[]{unitGO},null)?.ReturnType==typeof(void)
    && unitGO.GetMethod("GetSupplyRouteTilePenalty",flags,null,new[]{sdk.GetType("Tile",true)!},null)?.ReturnType==typeof(int)
    && sdk.GetType("Tile",true)!.GetMethod("IsValidSupplySource",flags)?.ReturnType==typeof(bool),"all four native Harmony contracts");
+var enemyAI=sdk.GetType("AI",true)!;
+var run=enemyAI.GetNestedType("RunTimes",BindingFlags.NonPublic)!;
+Check(run.IsEnum&&enemyAI.GetMethod("GetPathToGoal",flags,null,new[]{unitGO,run},null)?.ReturnType==typeof(void),
+    "private strategic path seam matches exact SDK signature");
+Check(unitGO.GetField("AIpathToVP",flags)?.FieldType.GenericTypeArguments.SingleOrDefault()==sdk.GetType("TileGO",true),
+    "single terminal step targets a native TileGO list");
+Check(enemyAI.GetField("supplyDepotNeeded",flags)?.FieldType==typeof(bool),"restore exact AI depot advisory field after dry probe");
 var rail=new EntryRules(File.OpenText(Path.Combine(root,"source","arrivals.txt")));
 var maps=Directory.GetFiles(Path.Combine(root,"A-Nation-Asunder","Maps"),"*.sav");
 Check(maps.Length==2,"both native scenarios");
@@ -64,6 +90,13 @@ foreach(var f in maps){
     Check(B(At(ferry),"Bridge")&&!B(At(ferry),"Railroad")&&B(At(ferry),"IsBridgeDestroyed"),"ferry starts without deck");
     Check(Adj(2504).Contains(wagon)&&Adj(wagon).Contains(2572)&&Adj(2703).Contains(ferry)&&Adj(ferry).Contains(2837),
           "north and south bank joins");
+    Check(Adj(ferry).Contains(2703)&&Adj(ferry).Contains(2837)&&
+          new[]{2703,2837}.All(i=>!B(At(i),"Bridge")&&Get(At(i),"Type").ToString()!="River"),
+         "ferry worksite has actual adjacent dry staging banks");
+    int deck=V(At(ferry),"MPCost");
+    Check(!BridgeSupplyRules.MayEnterFromBank(2,deck,deck,deck,false,60,true,true)&&
+           BridgeSupplyRules.MayEnterFromBank(2,deck,deck+1,deck,false,60,true,true),
+          "serialized ferry terrain cost consumes the final stores unless reserved");
     bool Eligible(int i,bool ferryBuilt,int[] closed)=>!closed.Contains(i)&&
         (i==ferry?ferryBuilt:(Get(At(i),"Type").ToString()!="River"&&!B(At(i),"IsBridgeDestroyed")));
     int March(int a,int b,bool ferryBuilt,params int[] closed)=>RouteProgress.Remaining(8040,b,new[]{a},

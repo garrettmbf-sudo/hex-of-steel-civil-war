@@ -27,7 +27,7 @@ internal sealed class GatesBridgeSupplyMod {
     }
     static HarmonyMethod Hook(string n)=>new HarmonyMethod(typeof(GatesBridgeSupplyMod),n);
     public void Stop(){harmony?.UnpatchAll(Id);harmony=null;probingSite=null;probingUnit=null;}
-    static bool Active(){
+    internal static bool Active(){
         var d=GameData.Instance;var m=d?.map;
         return m!=null&&EntryRules.IsRailScenario(m.ScenarioName)&&
             EntryRules.IsLocalScenario(m.ScenarioName,m.SizeX,m.SizeY,d.isPBEM||d.offlinePBEM,
@@ -40,26 +40,46 @@ internal sealed class GatesBridgeSupplyMod {
         var u=go?.unit;var t=go?.tileGO?.tile;
         if(u==null||t==null||!t.Bridge||!t.IsBridgeDestroyed||!u.IsEngineers||!Active())return true;
         if(Array.IndexOf(EngineeringRules.Crossings,t.PosX*EntryRules.Height+t.PosY)<0)return true;
-        if(u.ActionPoints<=0||u.IsDead||u.OwnerPlayer==null)return true; // native rejection
-        if(EngineeringRules.IsDetail(u.Name,u.Country)&&HasSupply(go,t))return true;
-        if(tell&&UIManager.instance!=null)
-            UIManager.ShowMessage("Bridge work needs a named engineer, stores on hand and a supply route at 35% or better.",3.5f);
+        if(u.IsDead||u.OwnerPlayer==null)return true; // native rejection
+        if(!tell&&(u.ActionPoints<=0||u.HasAttacked))return true;
+        string message;
+        if(!EngineeringRules.IsDetail(u.Name,u.Country))message="Bridge works: send the named engineer detachment.";
+        else if(u.ActionPoints<=0)message="Bridge works: no action left. Work can begin next turn if the crew is supplied.";
+        else {
+            var work=CheckSupply(go,t,out var connection);
+            if(work==BridgeSupplyRules.Work.Ready)return true;
+            message=work switch {
+                BridgeSupplyRules.Work.OutOfStores=>"Bridge works: no stores on hand. Resupply the engineer.",
+                BridgeSupplyRules.Work.NoBankRoute=>"Bridge works: no supply route through a bank. Reopen the approach to a depot.",
+                BridgeSupplyRules.Work.WeakRoute=>$"Bridge works: supply at {connection:0}%. The crew needs {BridgeSupplyRules.Minimum}% to work.",
+                _=>"Bridge works: unable to verify engineer supply. No action spent."
+            };
+        }
+        if(tell&&UIManager.instance!=null)UIManager.ShowMessage(message,3.5f);
         return false;
     }
-    static bool HasSupply(UnitGO go,Tile worksite){
+    static BridgeSupplyRules.Work CheckSupply(UnitGO go,Tile worksite,out float connection){
+        connection=0;
         var u=go.unit;
-        if(u.CurrAutonomy<=0||probingSite!=null)return false;
+        if(u.CurrAutonomy<=0)return BridgeSupplyRules.Work.OutOfStores;
+        if(probingSite!=null)return BridgeSupplyRules.Work.Unavailable;
         float prior=u.SupplyPercentage;var saved=go.supplyLine;
+        var ai=AI.instance;bool previousDepotRequest=ai!=null&&ai.supplyDepotNeeded;
         probingUnit=go; probingSite=worksite;
         try{
-            go.supplyLine=null;
+            go.supplyLine=null;u.SupplyPercentage=0;
             go.CalculateSupplyRoute(false);
             var path=go.supplyLine;
             bool bank=path!=null&&path.Count>1&&ReferenceEquals(path[0]?.tile,worksite)&&
-                path[1]?.tile is Tile approach&&!approach.IsBridgeDestroyed;
-            return BridgeSupplyRules.Allows(u.CurrAutonomy,u.SupplyPercentage,bank,PlayerSettings.Instance.ComplexSupplies);
-        }catch(Exception e){Debug.Log("Atlanta engineer supply trace failed: "+e.Message);return false;}
-        finally{probingUnit=null;probingSite=null;u.SupplyPercentage=prior;go.supplyLine=saved;}
+                path[1]?.tile is Tile approach&&!approach.IsBridgeDestroyed&&
+                approach.enumType!=TileTypes.RIVER&&approach.enumType!=TileTypes.SEA;
+            connection=u.SupplyPercentage;
+            return BridgeSupplyRules.Assess(u.CurrAutonomy,connection,bank,PlayerSettings.Instance.ComplexSupplies);
+        }catch(Exception e){Debug.Log("Atlanta engineer supply trace failed: "+e.Message);return BridgeSupplyRules.Work.Unavailable;}
+        finally{
+            probingUnit=null;probingSite=null;u.SupplyPercentage=prior;go.supplyLine=saved;
+            if(ai!=null)ai.supplyDepotNeeded=previousDepotRequest;
+        }
     }
     // Only seed the engineer's otherwise-closed worksite in this one
     // synchronous trace. Other units and all intervening bridges stay closed.

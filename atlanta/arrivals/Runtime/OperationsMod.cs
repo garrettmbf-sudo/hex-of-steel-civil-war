@@ -11,7 +11,7 @@ internal sealed class GatesOperationsMod {
     const string Id="ana.hexofsteel.atlanta.operations.1";
     static RailIntent policy;
     static EntryRules railway;
-    static bool suspended;
+    static bool suspended,bridgeStaging;
     static Map bankBoard;
     static ResacaBanks banks;
     Harmony harmony;
@@ -34,12 +34,19 @@ internal sealed class GatesOperationsMod {
             harmony.Patch(original,postfix:new HarmonyMethod(typeof(GatesOperationsMod),nameof(Suggest)){
                 priority=Priority.Last
             });
+            try{
+                var run=AccessTools.Inner(t,"RunTimes");
+                var path=run==null?null:AccessTools.Method(t,"GetPathToGoal",new[]{typeof(UnitGO),run});
+                if(path?.ReturnType!=typeof(void))throw new MissingMethodException("Stock AI worksite path seam changed");
+                harmony.Patch(path,prefix:new HarmonyMethod(typeof(GatesOperationsMod),nameof(EngineerFinalPath)));
+                bridgeStaging=true;
+            }catch(Exception e){Debug.Log("Atlanta bridge staging unavailable; other operations unchanged: "+e.Message);}
             Debug.Log("Gates of Georgia: bounded operations objectives initialized.");
         }catch(Exception e){
             Stop();Debug.Log("Gates of Georgia: native AI kept; operations goals unavailable. "+e.Message);
         }
     }
-    public void Stop(){harmony?.UnpatchAll(Id);harmony=null;policy=null;railway=null;suspended=false;bankBoard=null;banks=null;}
+    public void Stop(){harmony?.UnpatchAll(Id);harmony=null;policy=null;railway=null;suspended=false;bridgeStaging=false;bankBoard=null;banks=null;}
     static Map Active(){
         var d=GameData.Instance;var m=d?.map;
         return !suspended&&policy!=null&&m!=null&&m.turnCount<=EntryRules.Limit&&
@@ -78,12 +85,12 @@ internal sealed class GatesOperationsMod {
         return banks;
     }
     static int RoutePick(Map m,int from,int goal,List<RailIntent.Step> candidates,Player army,
-        bool repairAtGoal=false,Func<int,bool> corridor=null){
+        Func<int,bool> corridor=null){
         var required=candidates.Where(s=>!s.Threatened&&(corridor==null||corridor(s.Id))).Select(s=>s.Id).Append(from);
         int Cost(int cell){
             if(corridor!=null&&!corridor(cell))return -1;
             var t=At(m,cell);
-            if(!Passable(t)&&!(repairAtGoal&&cell==goal&&t?.Bridge==true&&t.IsBridgeDestroyed))return -1;
+            if(!Passable(t))return -1;
             if(t.enumType==TileTypes.MOUNTAIN||t.enumType==TileTypes.MARSH)return -1;
             // A known enemy inside an objective does not erase the objective;
             // the stock AI must still resolve contact. Other visible enemies
@@ -96,11 +103,37 @@ internal sealed class GatesOperationsMod {
             i=>NeighborIds(At(m,i)),Cost);
         return RouteProgress.Pick(from,costs,candidates);
     }
+    static bool ApprovedBrokenSite(Tile t)=>t?.Bridge==true&&t.IsBridgeDestroyed&&
+        Array.IndexOf(EngineeringRules.Crossings,IdOf(t))>=0;
+    static bool ClearBank(Tile t,Player army)=>Passable(t)&&!t.Bridge&&t.isVisible&&Owner(t)==army.Country;
+    static bool ReadyForDeck(UnitGO go,Player army,Tile bank,Tile site){
+        var u=go.unit;
+        return ApprovedBrokenSite(site)&&site.enumType==TileTypes.PLAIN&&site.isVisible&&
+            site.tileGO!=null&&!site.unreachable&&site.GroundUnit==null&&
+            NeighborIds(bank).Contains(IdOf(site))&&go.listOfpotentialTiles?.Contains(site.tileGO)==true&&
+            BridgeSupplyRules.MayEnterFromBank(u.ActionPoints,u.CurrMP,u.CurrAutonomy,site.MPCost,
+                PlayerSettings.Instance.IsInfiniteAmmoAndFuel,u.SupplyPercentage,ClearBank(bank,army),
+                !EnemyNear(bank,2)&&!EnemyNear(site,1));
+    }
+    static bool EngineerFinalPath(UnitGO __0,bool ____goingForRepair,bool ____ignoreOrder,TileGO ____VPGOfromNeighbourGoal){
+        var u=__0?.unit;var bank=__0?.tileGO?.tile;var site=__0?.goal?.tile;var army=TurnManager.currPlayer;
+        if(____goingForRepair||____ignoreOrder||____VPGOfromNeighbourGoal!=null||
+           u==null||bank==null||!ApprovedBrokenSite(site)||army?.IsComputer!=true||u.OwnerPlayer!=army||
+           u.IsDead||u.HasAttacked||u.shouldPerformDirectSwap||u.IsReserve||u.IsTrain||u.IsOnBoat||!u.IsEngineers||
+           !EngineeringRules.IsDetail(u.Name,army.Country)||__0.AIpathToVP==null||Active()==null||
+           !GatesBridgeSupplyMod.Active())return true;
+        // AI's strategic pathfinder refuses a closed span even as its final
+        // destination. Supply only the confirmed adjacent native step. Stock
+        // selection, movement, contact, spending and bridge repair still run.
+        __0.AIpathToVP.Clear();
+        if(ReadyForDeck(__0,army,bank,site))__0.AIpathToVP.Add(site.tileGO);
+        return false;
+    }
     static TileGO RepairStep(Map m,UnitGO go,Player army,Tile origin){
         var u=go.unit;
         if(origin.IsBridgeDestroyed||u.ActionPoints<1||u.CurrMP<=0||u.CurrHP*2<u.MaxHP||
-           u.SupplyPercentage<35||EnemyNear(origin,2)||go.listOfpotentialTiles==null)return null;
-        bool Friendly(Tile spot)=>Owner(spot)==army.Country;
+           EnemyNear(origin,2)||go.listOfpotentialTiles==null)return null;
+        bool Friendly(Tile spot)=>ClearBank(spot,army);
         var jobs=new List<EngineeringRules.Job>();
         foreach(int id in EngineeringRules.Crossings){
             var t=At(m,id);
@@ -110,17 +143,31 @@ internal sealed class GatesOperationsMod {
                 t.IsBridgeDestroyed,approach,t.GroundUnit!=null&&!t.GroundUnit.IsDead,EnemyNear(t,1)));
         }
         foreach(var job in EngineeringRules.NearbyWorks(jobs)){
+            var site=At(m,job.Cell);
+            var banks=NeighborIds(site).Where(i=>Friendly(At(m,i))&&!EnemyNear(At(m,i),1)).ToArray();
+            if(banks.Contains(IdOf(origin))){
+                // Already on the approach: let stock resupply work here. Do not
+                // get stuck on a broken deck with no action or stores to open it.
+                if(ReadyForDeck(go,army,origin,site))return site.tileGO;
+                if(u.SupplyPercentage>=BridgeSupplyRules.Minimum)return go.tileGO;
+                // A cut line cannot resupply this bank. Retain stock fallback
+                // rather than pin the detail to an isolated approach.
+                continue;
+            }
+            if(u.CurrAutonomy<=0||u.SupplyPercentage<BridgeSupplyRules.Minimum)continue;
             var moves=new Dictionary<int,TileGO>();var steps=new List<RailIntent.Step>();
             foreach(var item in go.listOfpotentialTiles){
-                var t=item?.tile;if(t==null||t==origin||t.unreachable)continue;
+                var t=item?.tile;if(t==null||t==origin||t.unreachable||!Friendly(t)||t.GroundUnit!=null)continue;
                 int id=IdOf(t);
-                // Broken deck can be an engineer destination, never a through link.
-                if((!Passable(t)&&id!=job.Cell)||(t.isVisible&&t.GroundUnit!=null)||moves.ContainsKey(id))continue;
+                if(moves.ContainsKey(id))continue;
                 moves.Add(id,item);
                 steps.Add(new RailIntent.Step(id,0,t.MPCost,t.Type=="Road"||t.Railroad,false,EnemyNear(t,1)));
             }
-            int step=RoutePick(m,IdOf(origin),job.Cell,steps,army,true);
-            if(step>=0&&moves.TryGetValue(step,out var target))return target;
+            foreach(int bank in banks.Where(i=>At(m,i).GroundUnit==null)
+                .OrderBy(i=>Utils.GetHeuristicDistance(origin,At(m,i))).ThenBy(i=>i)){
+                int step=RoutePick(m,IdOf(origin),bank,steps,army);
+                if(step>=0&&moves.TryGetValue(step,out var target))return target;
+            }
         }
         return null;
     }
@@ -135,11 +182,12 @@ internal sealed class GatesOperationsMod {
            u.OwnerPlayer==army&&!u.IsDead&&!u.IsReserve&&!u.IsOnBoat&&!u.IsTrain&&
            EngineeringRules.IsDetail(u.Name,army.Country)){
             var workMap=Active();
-            if(workMap!=null&&!____goingForRepair&&!____ignoreOrder&&____VPGOfromNeighbourGoal==null&&
+            if(workMap!=null&&bridgeStaging&&GatesBridgeSupplyMod.Active()&&!____goingForRepair&&!____ignoreOrder&&____VPGOfromNeighbourGoal==null&&
                !u.shouldPerformDirectSwap&&!u.HasAttacked){
                 try{
                     var work=RepairStep(workMap,__0,army,origin);
                     if(work!=null)__result=work;
+                    else if(ApprovedBrokenSite(native?.tile))__result=__0.tileGO;
                 }catch(Exception e){Debug.Log("Atlanta engineer retained stock goal: "+e.Message);}
             }
             return;
@@ -240,5 +288,3 @@ internal sealed class GatesOperationsMod {
         }
     }
 }
-
-

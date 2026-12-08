@@ -1,8 +1,10 @@
 # The Gates of Georgia · Atlanta 1864
 
-**New gameplay update:** [Bridge Trains 0.6.8](native/BRIDGE-TRAINS-0.6.8.md) requires a live supply trace for bridge work and gives the ferry approach a south-bank exit.
+**Latest gameplay update:** [Bridge Approaches 0.6.9](native/BRIDGE-APPROACHES-0.6.9.md). AI bridge crews stage on friendly banks with enough stores and actions to open the crossing; refused orders explain the supply problem.
 
-**Latest:** [Resaca Crossings and Atlas 0.6.7](native/RESACA-0.6.7.md). Separate road and rail spans, conditional Lay’s Ferry, two buildable defensive positions and a 132-pixel terrain redraw.
+**Previous gameplay update:** [Bridge Trains 0.6.8](native/BRIDGE-TRAINS-0.6.8.md) requires a live supply trace for bridge work and gives the ferry approach a south-bank exit.
+
+**Terrain and map:** [Resaca Crossings and Atlas 0.6.7](native/RESACA-0.6.7.md). Separate road and rail spans, conditional Lay’s Ferry, two buildable defensive positions and a 132-pixel terrain redraw.
 
 **Stage 14: native engineers.** [Download the 0.6.6 cumulative updater](dist/Atlanta%201864%20-%20Engineers%200.6.6%20Updater.zip) to apply over the [0.6.4 full build](dist/Atlanta%201864%20-%20Finite%20Replacements%200.6.4.zip) · [Engineer controls and editor notes](native/ENGINEERS-0.6.6.md) · [Fieldwork rules and sources](native/FIELDWORKS-0.6.5.md) · [Replacement rules and installation](native/REPLACEMENTS-0.6.4.md) · [Roswell ford and sources](native/ROSWELL-0.6.3.md) · [Crossing-aware Union AI](arrivals/ROUTES-TO-ATLANTA.md) · [Mounted roles and sightline rules](native/OBSERVATION-0.6.2.md) · [Opening defenses and sources](native/DALTON-0.6.1.md) · [Terrain changes and sources](native/TERRAIN-0.6.md) · [Economy and reinforcement audit](native/AUDIT-0.5.2.md) · [Campaign result and deadline fix](arrivals/CAMPAIGN-RETURN.md) · [Operations and AI notes](arrivals/OPERATIONS.md) · [Rail supply and eastern route](arrivals/RAIL-SUPPLY.md) · [Reinforcement rules and provenance](arrivals/README.md) · [Install and offline verification](native/README.md) · [Implementation and release plan](DEVELOPMENT_PLAN.md). This contains two native May 7 scenarios with conditional arrivals, rail-fed depots, optional AI objectives and a final campaign return, not a finished or balanced campaign. The map survey below remains the geographic reference.
 
