@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "source": "garrettmbf-sudo/hex-of-steel-civil-war",
+  "revision": "99b6970988c0033b802174d6f00b9a692de7637d",
+  "assets": [
+    {"id":"commander-identity-index","path":"commander-assets/commanders.json","credits":"commander-assets/README.md","distribution":"Metadata only; original handoff art requires rights review."},
+    {"id":"period-role-art","path":"tools/Art","credits":"tools/Art/CREDITS.md","distribution":"Review each file's provenance; the directory mixes original and referenced sources."},
+    {"id":"landscape-swatch-sheet","path":"tools/Art/Painted-Atlas-Source.png","credits":"tools/Art/Painted-Atlas-Art-Direction.md","distribution":"Project-generated terrain material, not geographical data."}
+  ]
+}
