@@ -98,6 +98,34 @@ foreach(var f in maps){
     int Id(object x)=>67*V(x,"PosX")+V(x,"PosY");
     IEnumerable<int> Adj(int x)=>((IEnumerable)Get(At(x),"neighbours")).Cast<object>().Where(t=>t!=null).Select(Id);
     const int track=2505,wagon=2571,ferry=2770;
+    var tileType=sdk.GetType("Tile",true)!;
+    var railProp=tileType.GetProperty("Railroad")!;
+    var refresh=sdk.GetType("Utils",true)!.GetMethod("UpdateTileProperties",
+        BindingFlags.Public|BindingFlags.Static,null,new[]{tileType,tileType,typeof(bool)},null)!;
+    var template=Activator.CreateInstance(tileType);
+    var tracked=Enumerable.Range(0,8040).Select(At).Where(t=>B(t,"Railroad")).ToArray();
+    Check(tracked.Length==211,"shipped map includes 211 surveyed rail cells");
+    // Use the SDK's real native property refresh. Templates have Railroad=false;
+    // a typical Meadow template is shared by rail and non-rail hexes.
+    object CutTile=At(track), DefaultTile=At(wagon);
+    railProp.SetValue(CutTile,false);
+    var cellsForRefresh=tracked.Append(DefaultTile).ToArray();
+    var state=RailLoadState<object>.Capture(cellsForRefresh,t=>B(t,"Railroad"));
+    foreach(var t in cellsForRefresh)refresh.Invoke(null,new[]{t,template,(object)true});
+    Check(tracked.All(t=>!B(t,"Railroad")),"reproduced: native refresh discards authored rail");
+    Check(state.Restore(t=>B(t,"Railroad"),(t,b)=>railProp.SetValue(t,b))==210,
+          "restore only state changed by the template refresh");
+    Check(tracked.Count(t=>B(t,"Railroad"))==210&&!B(CutTile,"Railroad")&&!B(DefaultTile,"Railroad"),
+          "preserve all intact saved rails without repairing an existing cut or creating track");
+    // Reload fixture graph because the stock property refresh also sets
+    // unrelated properties; these are not part of the rail fix.
+    using var rawAgain=File.OpenRead(f);
+    using var dataAgain=new DeflateStream(rawAgain,CompressionMode.Decompress);
+    game=new BinaryFormatter().Deserialize(dataAgain);map=Get(game,"map");
+    sdk.GetType("GameData").GetField("_instance",BindingFlags.Static|BindingFlags.NonPublic).SetValue(null,game);
+    sdk.GetType("Utils").GetMethod("GetAllTilesNeighbours",BindingFlags.Static|flags).Invoke(null,Array.Empty<object>());
+    board=(Array)Get(map,"TilesTable");
+
     Check((string)Get(At(track),"CityName")=="Resaca" && B(At(track),"Railroad")&&B(At(track),"Bridge")&&!B(At(track),"IsBridgeDestroyed"),"Resaca rail span and depot");
     Check(B(At(wagon),"Bridge")&&!B(At(wagon),"Railroad")&&!B(At(wagon),"IsBridgeDestroyed")&&V(At(wagon),"MPCost")==2,"separate standing wagon bridge");
     Check(B(At(ferry),"Bridge")&&!B(At(ferry),"Railroad")&&B(At(ferry),"IsBridgeDestroyed"),"ferry starts without deck");

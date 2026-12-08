@@ -1,6 +1,8 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Start here:** [0.6.14 Steam playtest](release/RELEASE-0.6.14.md). Download the patch or cumulative update and see what to try in-game. The Union planner now avoids visible traffic jams on Chattahoochee decks and their landings.
+**Start here:** [0.6.15 rail-load repair](release/RELEASE-0.6.15.md). Fixes the stock startup refresh stripping the map’s railroad flags. Use a fresh scenario to verify the Western & Atlantic line; the sideways camera and terrain redraw remain open.
+
+**Previous playtest:** [0.6.14](release/RELEASE-0.6.14.md) keeps Union divisions from piling onto occupied Chattahoochee decks and landings.
 
 **Previous AI update:** [Chattahoochee Plan 0.6.13](native/CHATTAHOOCHEE-PLAN-0.6.13.md), for the 0.6.12 map. Union divisions can use confirmed alternate crossings when Bolton is blocked.
 
