@@ -1,12 +1,15 @@
 """Author original Atlanta ground bands from surveyed relief and registered routes.
 This renders only art; it never modifies native cells, travel rules or saves.
 """
-import argparse, hashlib, json, math, random
+import argparse, hashlib, json, math, random, sys
 from diorama import tree, building, linear_samples, sleeper
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
-from osgeo import gdal
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'waterways'))
+from raster_adapter import gdal
+from geometry import curved_routes
+from river_art import water_surface,dry_roads,restore_water
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter, distance_transform_edt, map_coordinates
 
@@ -36,6 +39,9 @@ def main(a):
     feeds=[gdal.Open(str(i)) for i in a.dem]
     if len(feeds)<2:raise ValueError('Regional and local relief inputs required')
     rivers=[(name,line(p)) for name,p in theater['hydrography_m']]
+    wet_centers=[at(*xy[int(c['id']),:2]) for c in cells if c['Kind']=='River' or c['Bridge'] or 'Ford' in c.get('Artwork','')]
+    def wet_at(x,y):
+        return any(abs(x-u)<58 and abs(y-v)<67 and abs(y-v)<67-abs(x-u)*.58 for u,v in wet_centers)
     geo_rails=[]
     for s in a.rails.read_text().splitlines():
         f=s.split('|')
@@ -108,7 +114,7 @@ def main(a):
     rail_refs=[line(v['geometry_m']) for v in ground['rail'].values()]
     rail_refs.append(line(ground['historic_rail_reconstruction_m']))
     geo_rails=routes(geo_rails,rail_refs)
-    georoads=routes(georoads,road_refs)
+    georoads=curved_routes(georoads)
     rail_sleepers=[list(linear_samples(p,7)) for p in geo_rails]
     def intersect(a,b,c,d):
         r=b-a;s=d-c
@@ -170,6 +176,7 @@ def main(a):
     for name,(world_x,world_y) in towns:
         loc=next((v for v in theater['places'].values() if v['name']==name),None)
         x,y=at(*loc['xy_m']) if loc else (world_x,world_y)
+        if name=='Resaca':x,y=at(*xy[2437,:2])
         # Details occupy the historical town reach. Individual footprints are
         # illustrative, kept on land and off tracks and roads.
         n={'Dalton':14,'Resaca':6,'Atlanta':30,'Chattanooga':24,'Marietta':16,'Rome':14}.get(name,5)
@@ -180,6 +187,7 @@ def main(a):
                 dx=rng.randint(-38,45); dy=rng.randint(-30,32)
                 if name=='Resaca':dy=rng.randint(-46,-12)
                 bx,by=x+dx,y+dy;w=18 if k==0 else rng.randint(9,15);d=7 if k==0 else rng.randint(4,7)
+                if wet_at(bx+(w+d)/2,by-6):continue
                 if not room(tracks,bx+(w+d)/2,by-6,w*.55+7) or not room(waters,bx+(w+d)/2,by-6,w*.55+12):continue
                 if any(math.dist((bx,by),(u,v))<14 for u,v in placed):continue
                 placed.append((bx,by))
@@ -243,16 +251,8 @@ def main(a):
             for c,w in layers:draw.line(pts,fill=c,width=w,joint='curve')
         for band in (top//BAND-1,top//BAND,top//BAND+1):
             for x,y,r,seed in crowns.get(band,()):tree(draw,x,y-top,r,seed)
-        for name,p in rivers:
-            width=12 if name=='Tennessee River' else 8 if name in ('Chattahoochee River','Oostanaula River','Etowah River') else 4
-            stroke(p,[('#7c795e',width+7),('#a0a086',width+3),('#526f71',width),('#719491',max(2,width//2))])
-        for p in georoads:stroke(p,[('#7a6b4b',7),('#b49768',5),('#d3b886',3)])
-        for typ,p in gate:
-            if typ=='rail_bridge':stroke(p,[('#4f432e',14),('#907650',10),('#ba9b6b',7)])
-            else:
-                stroke(p,[('#594633',15),('#ac8e62',11),('#d1b487',7)])
-                for x,y,dx,dy in linear_samples(p,4):
-                    if top-10<y<top+count+10:sleeper(draw,x,y-top,dx,dy,4.6,'#886f50',1)
+        im,wet,river_only=water_surface(im,wet_centers,top,water)
+        im=dry_roads(im,wet,georoads,top);draw=ImageDraw.Draw(im)
         for p,marks in zip(geo_rails,rail_sleepers):
             stroke(p,[('#bcac83',7),('#74614c',4)])
             for x,y,dx,dy in marks:
@@ -266,7 +266,7 @@ def main(a):
         for band in (top//BAND-1,top//BAND,top//BAND+1):
             for x,y,w,d,h,kind in sorted(buildings.get(band,()),key=lambda a:a[1]):
                 building(draw,x,y-top,w,d,h,kind)
-        return im
+        return restore_water(im,river_only,wet)
     files=[]
     for page,top in enumerate(range(0,H,BAND)):
         count=min(BAND,H-top)
