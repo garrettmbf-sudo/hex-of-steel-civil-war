@@ -1,0 +1,9 @@
+Atlanta-0.6.25-Campaign-Atlas-1-of-5.zip 7686420 58b321b067ad60e8abb73876008113fffde9ad7faf0056691c35d967740f4e1f
+Atlanta-0.6.25-Campaign-Atlas-2-of-5.zip 7695855 3ed7c977d5fffb918f065f9bce2b6d1ad7e02952639f37a2b13299a0e4b14409
+Atlanta-0.6.25-Campaign-Atlas-3-of-5.zip 7667570 3833b287b316db59e4ca73527dfbbe6dc195ecddb16daeb6bf4b4d7d29b83737
+Atlanta-0.6.25-Campaign-Atlas-4-of-5.zip 7698600 5dabf9186c744a18c26eef5a3ce4fb680bf1c5e41956d7b203b9dcb63318d8c9
+Atlanta-0.6.25-Campaign-Atlas-5-of-5.zip 7686448 29b662a33e6c646cfaba67c7a7ae2716c25c62da7b62ed39a48899e7f8f02132
+24 ground bands, ten registered crossing state groups, unchanged layout and rail register.
+44 (last part) / 209 total files; 132px standard ground, 264px detail sprites.
+Unmodified core (0.6.24) SHA-256: 2e0983cff8dba276ca317df4e5eb57dabc5c7da66b0e8ff4e08539ec8aeb9a1d
+No live Steam capture or gameplay test.

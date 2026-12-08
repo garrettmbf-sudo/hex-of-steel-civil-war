@@ -1,6 +1,6 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Start here:** [0.6.24 Southwest Boundary](release/RELEASE-0.6.24.md), the current Atlanta playtest. The campaign keeps its full length and scale with a smaller playable southwest corner.
+**Start here:** [0.6.25 Campaign Atlas](release/RELEASE-0.6.25.md) replaces the entire Painted Ground add-on. Use it with the [0.6.24 Southwest Boundary core](release/RELEASE-0.6.24.md).
 
 **Previous core fix:** [0.6.15 rail-load repair](release/RELEASE-0.6.15.md), included in 0.6.18. Use a fresh scenario if an older save already lost the railroad flags.
 

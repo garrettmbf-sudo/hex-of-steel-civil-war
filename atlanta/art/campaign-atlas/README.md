@@ -1,0 +1,2 @@
+# Campaign Atlas source
+The painter consumes an assembled 0.6.17 Ground atlas and the 0.6.19 Waterways overlay, plus the registered theater, corridor survey, native board export, bridge anchors, and 0.6.22 detail index. The new art uses the existing ground loader and its fixed 120×67 registration. Build the full registered roads and rail with `route-paths.py` from the terrain/rail data, then run `paint.py` (see the invocation parameters), `package.py` and `proof.py` in that order. Source art is maintained separately from the game maps.
