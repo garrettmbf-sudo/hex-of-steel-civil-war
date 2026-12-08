@@ -4,22 +4,13 @@ import csv,hashlib,json,shutil,sys,zipfile
 from PIL import Image,ImageDraw,ImageFont
 
 ROOT=Path(sys.argv[1]).resolve()
-GAME=Path.home()/'AppData/LocalLow/War Frogs Studio/Hex of Steel/MODS'
+# Copy an extracted, known 0.6.18 core. Never read or write the user's saves.
+base=Path(sys.argv[2]).resolve()
 STAGE=ROOT/'stage'
-assert not STAGE.exists(),'Use a new staging directory'
-for name in ['The-Gates-of-Georgia','The-Gates-of-Georgia-Ground']:
-    shutil.copytree(GAME/name,STAGE/name)
-archive=ROOT/'downloads/Atlanta-0.6.18-North-Up-Update.zip'
-b=archive.read_bytes()
-assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()=='22fb2b8db896666c8e72b1c2ccaf51af98f74e3e'
-with zipfile.ZipFile(archive) as z:
-    assert z.testzip() is None
-    for rec in z.infolist():
-        p=PurePosixPath(rec.filename)
-        assert not p.is_absolute() and '..' not in p.parts and '\\' not in rec.filename and ':' not in rec.filename
-        assert p.parts[0]=='The-Gates-of-Georgia'
-        if rec.is_dir():continue
-        dest=STAGE/Path(*p.parts);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(rec))
+assert not STAGE.exists(),'Use a new build directory'
+assert json.loads((base/'Manifest.json').read_text())['modVersion']=='0.6.18'
+shutil.copytree(base,STAGE/'The-Gates-of-Georgia')
+(ROOT/'evidence').mkdir(exist_ok=True)
 path=STAGE/'The-Gates-of-Georgia/CSV/Units.csv'
 with path.open(encoding='utf-8-sig',newline='') as f:
     reader=csv.DictReader(f);headers=list(reader.fieldnames);units=list(reader)
@@ -31,6 +22,10 @@ for unit in units:
         unit['IsAmphibious']='true';unit['IsPontoonBridge']='true'
 native=json.loads(Path(__file__).with_name('pontoon-profile.json').read_text(encoding='utf-8'))
 profiles=[('Union','Federal','us',8,100),('Confederacy','Confederate','cs',2,150)]
+def font(size):
+    for path in ('C:/Windows/Fonts/arialbd.ttf','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'):
+        if Path(path).is_file():return ImageFont.truetype(path,size)
+    return ImageFont.load_default()
 def counter(country,caption):
     # Original code-drawn engineering symbol, no borrowed game illustrations.
     im=Image.new('RGBA',(256,256));d=ImageDraw.Draw(im)
@@ -42,8 +37,8 @@ def counter(country,caption):
         d.polygon([(45,y-6),(208,y-6),(216,y),(208,y+5),(45,y+5)],fill='#927654')
     d.rectangle((87,57,168,183),fill='#b49a70',outline='#4f3c2e',width=3)
     for y in range(61,184,9):d.line((90,y,165,y),fill='#66513b',width=2)
-    bold=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',26)
-    small=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',18)
+    bold=font(26)
+    small=font(18)
     d.text((128,25),'PONTOON',font=bold,fill='#fff5df',anchor='mm')
     d.text((128,219),caption.upper(),font=small,fill='#fff5df',anchor='mm')
     return im
@@ -71,12 +66,15 @@ from nrbf import Document
 import zlib
 for save in (STAGE/'The-Gates-of-Georgia/Maps').glob('*.sav'):
     doc=Document(zlib.decompress(save.read_bytes(),-15));changes={}
-    for ident,obj in doc.objects.items():
-        if isinstance(obj,dict) and obj['class']=='Unit':
-            fields={doc.clean(k):doc.deref(v) for k,v in obj['fields'].items()}
-            if fields.get('IsEngineers'):
-                changes[ident,'IsAmphibious']=True;changes[ident,'IsPontoonBridge']=True
+    for ident,fields in doc.instances('Unit'):
+        if fields.get('IsEngineers'):
+            changes[ident,'IsAmphibious']=True
+            changes[ident,'IsPontoonBridge']=True
     assert len(changes)==4
-    payload=doc.patch(changes);Document(payload)
+    payload=doc.patch(changes)
+    updated=Document(payload)
+    assert updated.instances('Map')[0][1]['DisablePurchases']
+    changes_back={(ident,key):doc.fields(ident)[key] for ident,key in changes}
+    assert updated.patch(changes_back)==doc.data, 'Unexpected native scenario change'
     compress=zlib.compressobj(9,zlib.DEFLATED,-15)
     save.write_bytes(compress.compress(payload)+compress.flush())

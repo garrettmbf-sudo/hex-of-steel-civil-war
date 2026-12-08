@@ -1,0 +1,30 @@
+test_adjacent_water_cells_share_a_continuous_wide_socket (test_geometry.Waterways.test_adjacent_water_cells_share_a_continuous_wide_socket) ... ok
+test_degree_two_bend_is_curved_and_passes_shared_boundary_sockets (test_geometry.Waterways.test_degree_two_bend_is_curved_and_passes_shared_boundary_sockets) ... ok
+test_road_smoothing_keeps_junctions_and_removes_duplicate_edges (test_geometry.Waterways.test_road_smoothing_keeps_junctions_and_removes_duplicate_edges) ... ok
+test_water_cell_has_full_width_and_no_hidden_dry_center (test_geometry.Waterways.test_water_cell_has_full_width_and_no_hidden_dry_center) ... ok
+test_engineers_and_pontoon_roster_are_carried_to_both_maps (test_release.Release.test_engineers_and_pontoon_roster_are_carried_to_both_maps) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.624s
+
+OK
+PASS: 23 native SDK assertions; CSV, engineers, pontoon type, prices, limits, and scoped procurement hook signatures.
+Offline sequence via 5546: 5479 -> 5546 -> 5614 -> 5815 -> 6017 -> 6218 -> 6353
+Offline sequence via 5613: 5612 -> 5613 -> 5614 -> 5815 -> 6017 -> 6218 -> 6353
+Offline sequence via 5747: 5746 -> 5747 -> 5748 -> 5950 -> 6151 -> 6286 -> 6353
+PASS: southern crossing approach, exit, retargeting and landing checks on GOG - Atlanta 1864 - Campaign Return Preview - Union.sav
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: intact 4 MP, rail out 4, wagon out 4, both out 138, both out + ferry 22.
+Offline sequence via 5546: 5479 -> 5546 -> 5614 -> 5815 -> 6017 -> 6218 -> 6353
+Offline sequence via 5613: 5612 -> 5613 -> 5614 -> 5815 -> 6017 -> 6218 -> 6353
+Offline sequence via 5747: 5746 -> 5747 -> 5748 -> 5950 -> 6151 -> 6286 -> 6353
+PASS: southern crossing approach, exit, retargeting and landing checks on GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: intact 4 MP, rail out 4, wagon out 4, both out 138, both out + ferry 22.
+PASS: 253 native crossing, rail and AI checks.
+PASS: all 8,040 native centers round-trip, compass and pan directions match, scenario guards isolate the change.
+Painted 23 atlas strips, across all 248 registered River cells and ten crossing cells.
+PASS: 37 refreshed state/detail plates; every crossing has separate open/closed art and three rail bridges have cut-track art.
+7eb6a4ab42d7a18289144594325577b6c90527a53905f1347fb3b288eb5fb2b0 Atlanta-0.6.19-Waterways-Core.zip
+88233b014e472f7364a8e0ccb054de83a243187bc57551fbe4ab0622de028a3a Atlanta-0.6.19-Waterways-Art-1-of-3.zip
+7a14db608b8ee1527aec136d02f191a1e7f033544b4a40127078191e9035cd6d Atlanta-0.6.19-Waterways-Art-2-of-3.zip
+ec4026fbfc14327cddc47ed0a530f02dda7f06bf3a80013cb0619ea3941da386 Atlanta-0.6.19-Waterways-Art-3-of-3.zip
+PASS: 9 core objects, 65 atlas objects, all 248 River centers water-colored, 10 independent bridge state groups, 3 distinct cut-rail bridge plates, no changed layout or rail registry.

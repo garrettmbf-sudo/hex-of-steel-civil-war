@@ -30,6 +30,7 @@ public sealed class GatesGroundMod : GameModification {
     static readonly bool[] crossingMask=Mask(CrossingSize);
     static readonly Dictionary<string,Sprite> crossings=new Dictionary<string,Sprite>();
     static readonly HashSet<int> towns=new HashSet<int>();
+    static readonly HashSet<int> waterwayBridges=new HashSet<int>();
     static readonly HashSet<string> missingCrossings=new HashSet<string>();
     public GatesGroundMod(Mod mod):base(mod){}
     public override void OnModInitialization(Mod mod){
@@ -66,6 +67,15 @@ public sealed class GatesGroundMod : GameModification {
                     ||tile<0||tile>=Columns*Rows||!towns.Add(tile))
                     throw new InvalidDataException("Invalid town art registration.");
             }
+        }
+        var waterIndex=Path.Combine(folder,"waterways.txt");
+        if(File.Exists(waterIndex)){
+            foreach(var row in File.ReadAllLines(waterIndex)){
+                if(!int.TryParse(row,NumberStyles.None,CultureInfo.InvariantCulture,out var tile)||
+                   tile<0||tile>=Columns*Rows||!waterwayBridges.Add(tile))
+                    throw new InvalidDataException("Invalid waterways crossing registration.");
+            }
+            if(waterwayBridges.Count!=10)throw new InvalidDataException("Expected ten waterways state groups.");
         }
         if(W<7600||W>8192||H<11500||H>12400||Band!=512||rails.Length!=Columns*Rows||
            east0<100||south0<100||east0+Spacing*Rows+Size>W||
@@ -152,6 +162,10 @@ public sealed class GatesGroundMod : GameModification {
         // All local plates use the exact Resaca Atlas footprint.
         if(W!=7763||H!=11785||Math.Abs(east0-224)>.01f||Math.Abs(south0-224)>.01f)return null;
         string number=id.ToString(CultureInfo.InvariantCulture);
+        if(waterwayBridges.Contains(id)&&t.Bridge){
+            string state=t.IsBridgeDestroyed?"closed":rails[id]=='1'&&!t.Railroad?"untracked":"open";
+            return Plate(number+"-"+state,false);
+        }
         bool fordSite=id==5546||id==5613||id==5747;
         bool oldSite=id==2505||id==2571||id==2770;
         bool dug=id==1697||id==1698||id==1763;
@@ -241,6 +255,6 @@ public sealed class GatesGroundMod : GameModification {
         foreach(var s in crossings.Values)if(s!=null)UnityEngine.Object.Destroy(s);
         crossings.Clear();missingCrossings.Clear();
         foreach(var t in textures)if(t!=null)UnityEngine.Object.Destroy(t);
-        textures.Clear();source.Clear();order.Clear();towns.Clear();rails=null;SouthernBoard=false;
+        textures.Clear();source.Clear();order.Clear();towns.Clear();waterwayBridges.Clear();rails=null;SouthernBoard=false;
     }
 }

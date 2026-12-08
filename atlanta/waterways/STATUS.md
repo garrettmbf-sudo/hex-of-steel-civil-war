@@ -1,30 +1,18 @@
-# Work in progress — not an installation-ready release
+# Waterways 0.6.19 · packaged playtest
 
-User requested full Atlanta 0.6.18, approved flags, visibly hex-wide functional rivers, better Resaca road/bridge approaches, native engineer crossings, and purchased pontoons with Union abundance and Confederate scarcity.
+Use the [0.6.19 release page](../release/RELEASE-0.6.19.md) for downloads and the fresh-start test. This checkpoint has been extended into installable core and art overlays; the stable Atlanta branch is not displaced by an untested Steam playtest.
 
-## Verified and staged
+- Native data: 45 existing unit profiles plus two purchasable engineer-built pontoon trains. The four opening engineer instances (two per scenario) now have the two missing native attributes. The byte patch round-trips to the original map exactly if those fields are reversed.
+- Procurement: the native maps were shipped with `DisablePurchases=true`. The Atlanta-specific Harmony layer enables the store during the human turn in the two local Atlanta scenarios, filters the purchase catalog to that faction's pontoon train, and rejects other purchases before the engine charges money or adds a unit. Multiplayer, map editor, and other scenarios are excluded. The stock AI shop stays off; existing named-site AI repair remains separate.
+- The native purchase-limit fields are 8 Union / 2 Confederate; money is 100 / 150, manpower cost 100. These are game parameters, not a historical statement. Do not infer a new inventory rule from the stock purchase counter.
+- Art: every registered river center is visibly wet. Resaca's rail and wagon spans follow separate preexisting road/track centerlines. Named crossings have distinct intact/broken sprites, and cut rail has its own state on the three rail bridges. This is operational map art, not a claim that an actual river was 2,000 yards wide. New arbitrary pontoons use their stock unit art, not a custom animated terrain span.
+- Verified against the pinned SDK and packed files. [Fresh offline results](../release/waterways-tests.txt) · [Comparison from art files](../release/waterways-crossings.jpg). No Unity in-game purchase, placement, transit, recapture, AI pontoon purchase or reload is claimed. The UI wiring compiles and its hooks resolve, but live acceptance is the next gate.
 
-- Official 0.6.18 update verified against Git blob SHA1 `22fb2b8db896666c8e72b1c2ccaf51af98f74e3e`; full existing 0.6.17 terrain prerequisite preserved in staging.
-- Root cause of engineer crossing defect: Atlanta omitted the stock Engineers profile's `IsAmphibious` and `IsPontoonBridge` flags. Both CSV profiles and two starting engineers in each staged scenario have those native flags restored.
-- Two purchased pontoon definitions use the native static pontoon profile and `BuiltByEngineers=true`. Campaign purchase caps: Union 8, Confederacy 2. Money costs: 100 and 150. Native manpower cost: 100. These are playtest assumptions, not historical inventories. Purchase caps count cumulative purchases, including losses.
-- Actual Hex of Steel 8.5.2 CSV parsing, shipped profile comparison, river movement eligibility and purchase-cap checks: **69/69 passed**.
-- Four geometry tests pass: wide water footprint, joined water sockets, junction preservation, rounded road bends.
+## Build from pinned inputs
 
-## Unfinished
-
-- Source painter changes are provisional. Full water/road render, state-specific bridge plates and compatibility with existing town plates remain unverified.
-- No live Unity test of purchase, deployment, troop transit, spent engineers, occupied water, bridge destruction or save/reload has happened.
-- No repaired release has been installed. The user's installed game remains the previously verified 0.6.17 terrain with 0.6.15 core until the repair is ready.
-- A preexisting directory lock makes directory-level replacement unsafe. The prior install recovered its backup successfully and then used a verified file-by-file update. Use that method for final install.
-
-## Continue
-
-Native verification:
-
-```powershell
-python atlanta/waterways/build-native-check.py 'PATH/Hex of Steel_Data/Managed' 'PATH/STAGED/CSV/Units.csv'
-```
-
-Geometry tests require NumPy, SciPy and Pillow. The current local checkout has those dependencies already in `atlanta-visual-upgrade/.python`; no download is needed.
-
-Source base: `19d6415983a1751d02ee12477cf4d9eef9e8ecc5`, branch `codex/atlanta-waterways`. The other modder's branch is unchanged.
+From an isolated checkout with Python (Pillow, NumPy, SciPy) and the pinned 8.5.2 SDK:
+1. Extract both 0.6.18 core ZIPs to a working directory. Extract 0.6.16 ground and 0.6.17 northern overlay to another. Do not point this at Steam or a personal save directory.
+2. Run `python atlanta/waterways/prepare-release.py WORK CORE_0_6_18/The-Gates-of-Georgia`.
+3. Run `python atlanta/waterways/build-waterways-atlas.py INSTALLED_0_6_17_LANDSCAPE WORK/atlas-delta`. The registered water and route files ship alongside the builder.
+4. Build `atlanta/arrivals/Runtime/Gates.Arrivals.csproj` and the Ridges and Towns ground runtime at `atlanta/art/ridges-and-towns/Runtime/Gates.Ground.csproj` against `HosSdkReferences`. Check `atlanta/waterways/sdk-check/Check.csproj` with arguments SDK-DIR STAGED-UNITS.csv.
+5. Run `python atlanta/waterways/package-waterways.py WORK/stage/The-Gates-of-Georgia WORK/atlas-delta INSTALLED_0_6_17_LANDSCAPE GATES_ARRIVALS_DLL GATES_GROUND_DLL DIST`. It validates the installed footprint, variant dimensions, archive CRCs and exact round-trip payload. `test_release.py` reads the stage under the workspace root or the path set by `GOG_STAGE_ROOT`.
