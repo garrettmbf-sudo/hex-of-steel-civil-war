@@ -1,0 +1,18 @@
+2770 51263 5.4% alpha footprint fbc1d3a6bf99877ca6bdc431e00e1c7ea59c528fa75a48788a423e1168fc815a
+5148 47664 8.9% alpha footprint 70b3decca2a003bfa35837e34d76e68e368df2ad3cb2352ff53bbfd3502c1663
+Core ZIP SHA-256: dea43d4d1ea16dbf9c41d72bcfbd6a756524374ba127e4c083ce4680ad005189
+Only three art files and the manifest differ from 0.6.22. DLC/state art and all gameplay files unchanged.
+ok       every seam for "haul" is present in the installed game
+ok       every seam for "conduct" is present in the installed game
+ok       every seam for "facing" is present in the installed game
+ok       the works rule is switched on
+ok       the on-disk override path exists
+ok       falls back to the embedded table (56 settings)
+ok       a table in the mod folder is preferred over the embedded one
+ok       a broken table in the mod folder stops the module instead of being ignored
+
+pre-flight clean: the assembly will load and every seam it needs exists
+
+all 909 checks passed
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: opening entrenchments 2/2/3 verified by inert inspection.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: opening entrenchments 2/2/3 verified by inert inspection.
