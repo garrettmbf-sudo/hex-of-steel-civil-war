@@ -1,0 +1,5 @@
+Native Wallpapers loader and PNG/JPEG handling confirmed in SDK.
+One valid 1920 × 1080 menu JPEG; ZIP CRC and manifest verified.
+12 original files byte-identical, including both flags, both maps, and both DLLs.
+ZIP SHA-256: 7d9e15002ffbf773828ffa916d4f64903a208504345e8aa9f5488632ad256400
+No live Steam-client verification.
