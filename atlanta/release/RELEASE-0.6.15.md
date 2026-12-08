@@ -8,6 +8,8 @@ Close Hex of Steel before overwriting the mod files. Keep HarmonyCore enabled. T
 
 **Start a fresh scenario for the visual check.** A save created after an older build stripped railroad flags may already contain the damage. This update does not guess which rails should be restored in that save, because that would also undo legitimate destruction.
 
+**Faction flag upgrade:** [Army of Tennessee and Sherman’s command colors](../art/faction-colors/README.md). Apply this art-only ZIP after the core or cumulative update.
+
 ## What changed
 
 Hex of Steel's startup refresh copies shared terrain definitions onto individual hexes. The common terrain definitions have Railroad disabled; the refresh overwrote the actual railroad flags authored on both Atlanta scenario maps. The atlas then deliberately fell back to plain tiles along that route, masking rivers, buildings and relief as well as track. The railroad loss was not just visual: the campaign's rail supply reads the same flags.
