@@ -4,7 +4,9 @@
 - **On 0.6.4–0.6.12:** [Download the cumulative update](../dist/Atlanta%201864%20-%20Gates%20of%20Georgia%200.6.14%20Cumulative.zip).
 - **First install:** install the [0.6.4 base](../dist/Atlanta%201864%20-%20Finite%20Replacements%200.6.4.zip), then the cumulative update above. No intermediate patches are needed.
 
-Close Hex of Steel and extract into Mods. On upgrade, merge with your existing `The-Gates-of-Georgia` folder and overwrite changed files. Keep HarmonyCore enabled. Existing 0.6.12 and 0.6.13 maps and saves are unchanged; start fresh if your save predates 0.6.12. The [optional atlas](../polish/CHATTACHOOCHEE-0.6.12.md) is unchanged.
+Close Hex of Steel and extract into Mods. On upgrade, merge with your existing `The-Gates-of-Georgia` folder and overwrite changed files. Keep HarmonyCore enabled. Existing 0.6.12 and 0.6.13 maps and saves are unchanged; start fresh if your save predates 0.6.12.
+
+**Optional painted terrain:** with the game closed, install the [four 0.6.7 Resaca Atlas parts](../native/RESACA-0.6.7.md), then the [0.6.12 River Line Atlas](../polish/CHATTACHOOCHEE-0.6.12.md) **last**. It includes the Oostanaula art. If you applied the older Oostanaula Crossing Art ZIP afterward, reapply only River Line Atlas to restore the current loader. No campaign restart needed. If River Line is already last, leave your atlas alone.
 
 ## What changed
 

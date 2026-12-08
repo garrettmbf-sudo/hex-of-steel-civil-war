@@ -22,7 +22,7 @@
 
 ## Optional counter and terrain packs
 
-[Oostanaula Crossing Art](ground/OOSTANAULA-ART.md): seven registered art states for the W&A span, Resaca wagon bridge and Lay’s Ferry. Painted open water and broken abutments stay in the atlas instead of switching to a stock tile.
+**Optional painted terrain:** install the [four Resaca Atlas parts](native/RESACA-0.6.7.md), then the [0.6.12 River Line Atlas](polish/CHATTACHOOCHEE-0.6.12.md) last. It already includes the [Oostanaula crossing artwork](ground/OOSTANAULA-ART.md). Do not install the older Oostanaula ZIP afterward; it replaces the current ground loader.
 
 [Command and formation counters](counters/README.md): 45 matching chits with archival headquarters portraits and optional upright rendering. They are part of the full build.
 
