@@ -2,6 +2,7 @@
  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization><NoWarn>SYSLIB0011</NoWarn></PropertyGroup>
  <ItemGroup>
   <Compile Include="../Runtime/AiPolicy.cs" Link="AiPolicy.cs" />
+    <Compile Include="../Runtime/ChattahoocheePlan.cs" Link="ChattahoocheePlan.cs" />
     <Compile Include="../Runtime/ResacaBanks.cs" Link="ResacaBanks.cs" />
     <Compile Include="../Runtime/BridgeSupplyRules.cs" Link="BridgeSupplyRules.cs" />
   <Compile Include="../Runtime/AtlantaApproach.cs" Link="AtlantaApproach.cs" />

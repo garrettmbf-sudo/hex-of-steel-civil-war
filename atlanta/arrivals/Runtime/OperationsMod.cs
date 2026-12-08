@@ -14,6 +14,8 @@ internal sealed class GatesOperationsMod {
     static bool suspended,bridgeStaging;
     static Map bankBoard;
     static ResacaBanks banks;
+    static Map southernBoard;
+    static ChattahoocheePlan southern;
     Harmony harmony;
     public void Start(){
         if(harmony!=null)return;
@@ -46,7 +48,7 @@ internal sealed class GatesOperationsMod {
             Stop();Debug.Log("Gates of Georgia: native AI kept; operations goals unavailable. "+e.Message);
         }
     }
-    public void Stop(){harmony?.UnpatchAll(Id);harmony=null;policy=null;railway=null;suspended=false;bridgeStaging=false;bankBoard=null;banks=null;}
+    public void Stop(){harmony?.UnpatchAll(Id);harmony=null;policy=null;railway=null;suspended=false;bridgeStaging=false;bankBoard=null;banks=null;southernBoard=null;southern=null;}
     static Map Active(){
         var d=GameData.Instance;var m=d?.map;
         return !suspended&&policy!=null&&m!=null&&m.turnCount<=EntryRules.Limit&&
@@ -102,6 +104,59 @@ internal sealed class GatesOperationsMod {
         var costs=RouteProgress.Remaining(EntryRules.Width*EntryRules.Height,goal,required,
             i=>NeighborIds(At(m,i)),Cost);
         return RouteProgress.Pick(from,costs,candidates);
+    }
+    static ChattahoocheePlan Southern(Map m){
+        if(!ReferenceEquals(southernBoard,m)){
+            southernBoard=m;southern=null;
+            if(At(m,ChattahoocheePlan.Isom)?.Name?.StartsWith("GOG Isom’s Ferry Pontoon",StringComparison.Ordinal)!=true||
+               At(m,ChattahoocheePlan.Power)?.Name?.StartsWith("GOG Power’s Ferry Pontoon",StringComparison.Ordinal)!=true||
+               At(m,ChattahoocheePlan.Pace)?.Name?.StartsWith("GOG Pace’s Ferry Pontoon",StringComparison.Ordinal)!=true)
+                return null;
+            var pace=At(m,ChattahoocheePlan.Pace);
+            southern=ChattahoocheePlan.Build(i=>NeighborIds(At(m,i)),i=>{
+                var t=At(m,i);
+                return t!=null&&t.Type!="River"&&t.Type!="Sea";
+            },i=>Utils.GetHeuristicDistance(At(m,i),pace)<=10);
+        }
+        return southern;
+    }
+    static TileGO SouthernStep(Map m,UnitGO go,Player army,Tile origin,int stores){
+        if(!policy.IsChattahoocheeWing(go.unit.Name)||
+           Owner(At(m,ChattahoocheePlan.Atlanta))==army.Country||
+           Utils.GetHeuristicDistance(origin,At(m,ChattahoocheePlan.Pace))>10)return null;
+        var book=Southern(m);if(book==null)return null;
+        int from=IdOf(origin);
+        var bolton=At(m,ChattahoocheePlan.Bolton);
+        bool cut=bolton?.isVisible==true&&(bolton.IsBridgeDestroyed||EnemyNear(bolton,1));
+        bool Open(int f){
+            var t=At(m,f);
+            return t?.isVisible==true&&t.Bridge&&!t.IsBridgeDestroyed&&!EnemyNear(t,1);
+        }
+        bool Safe(int i){
+            var t=At(m,i);
+            return t?.isVisible==true&&!EnemyNear(t,1);
+        }
+        bool Bridgehead(int i){
+            var t=At(m,i);
+            return t?.isVisible==true&&Owner(t)==army.Country&&
+                   Utils.GetHeuristicDistance(t,origin)<=3;
+        }
+        int Distance(int i)=>Utils.GetHeuristicDistance(origin,At(m,i));
+        foreach(int goal in book.Plans(from,true,stores,cut,Open,Safe,Bridgehead,Distance)){
+            var moves=new Dictionary<int,TileGO>();var steps=new List<RailIntent.Step>();
+            foreach(var item in go.listOfpotentialTiles){
+                var t=item?.tile;if(!Passable(t)||ReferenceEquals(t,origin)||t.unreachable||
+                    t.isVisible&&t.GroundUnit!=null)continue;
+                int i=IdOf(t);
+                if(!book.Corridor(from,goal,i)||moves.ContainsKey(i))continue;
+                if(book.Ferry(from)&&!NeighborIds(origin).Contains(i))continue;
+                moves.Add(i,item);
+                steps.Add(new RailIntent.Step(i,0,t.MPCost,t.Type=="Road"||t.Railroad,false,EnemyNear(t,1)));
+            }
+            int next=RoutePick(m,from,goal,steps,army,i=>book.Corridor(from,goal,i));
+            if(next>=0&&moves.TryGetValue(next,out var step))return step;
+        }
+        return null;
     }
     static bool ApprovedSite(Tile t)=>t?.Bridge==true&&Array.IndexOf(EngineeringRules.Crossings,IdOf(t))>=0;
     static bool ApprovedBrokenSite(Tile t)=>ApprovedSite(t)&&t.IsBridgeDestroyed;
@@ -234,6 +289,10 @@ internal sealed class GatesOperationsMod {
             int from=IdOf(origin);
             if(army.Country==DepotBook.Union){
                 int supply=(int)u.SupplyPercentage;
+                if(u.CurrAutonomy>0){
+                    var riverStep=SouthernStep(m,__0,army,origin,supply);
+                    if(riverStep!=null){__result=riverStep;return;}
+                }
                 var root=new[]{policy.Get("chattanooga").Cell};
                 bool Live(Tile t)=>t!=null&&t.Railroad&&!t.IsBridgeDestroyed&&Passable(t);
                 bool KnownPass(int i){

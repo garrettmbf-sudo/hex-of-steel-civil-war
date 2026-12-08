@@ -1,0 +1,22 @@
+Chattahoochee Plan 0.6.13 / offline
+
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.03
+
+PASS: southern crossing approach, exit, retargeting and landing checks on GOG - Atlanta 1864 - Campaign Return Preview - Union.sav
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: intact 4 MP, rail out 4, wagon out 4, both out 138, both out + ferry 22.
+PASS: southern crossing approach, exit, retargeting and landing checks on GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: intact 4 MP, rail out 4, wagon out 4, both out 138, both out + ferry 22.
+PASS: 153 native crossing, rail and AI checks.
+PASS: 41 Atlanta objective checks: alternative routes, native legal steps, closed/repaired-route regression and the actual Chattanooga–Dalton–Resaca rail graph.
+
+Baseline regression uses the 0.6.6 authored fixture:
+PASS: 128 entry-rule checks, 210 registered rail edges, all six formations delivered once in a 135-round closure/reopen exercise.
+PASS: 304 combined reinforcement and supply checks; both Atlanta feeder cuts, alternate route, six-day depletion, stored state, capture and three-day restoration.
+PASS: 307 total offline checks including authored opening reserve ledger and mapped opening ownership.
+PASS: 346 combined offline checks, including actual May 7 waypoints, paired rail objectives, mid-battle reassessment, fog and stock fallbacks.
+PASS: 378 combined offline checks, including full campaign diaries, save snapshots, recapture, costly vs durable outcomes, and stock caption preservation.
+PASS: surveyed sightlines, 23747 adjacent pairs, 31278 clear and 15593 screened two-hex pairs.
+PASS: 483 combined checks including exact economy totals, six stock-debit recovery paths, no duplicate arrivals, and infantry cover arithmetic.

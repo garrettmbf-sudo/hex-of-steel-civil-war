@@ -155,6 +155,48 @@ foreach(var f in maps){
         int dx=X(a)-X(b),dy=Y(a)-Y(b);
         return Math.Max(Math.Abs(dx),Math.Max(Math.Abs(dy),Math.Abs(dx+dy)));
     }
+    if(B(At(5546),"Bridge")){
+        var south=ChattahoocheePlan.Build(Adj,i=>Get(At(i),"Type").ToString()!="River",
+            i=>OffsetDistance(i,ChattahoocheePlan.Pace)<=10);
+        Check(south!=null&&south.West(5612)&&south.East(5614)&&south.East(6353),"southern native banks separated");
+        var river=south!;
+        int[] Consider(int from=5612,bool assigned=true,int supply=59,bool cut=true,
+            int[] open=null,int threat=-1,bool held=false){
+            open??=new[]{5613};
+            return river.Plans(from,assigned,supply,cut,open.Contains,i=>i!=threat,
+                i=>held&&i==5614,i=>OffsetDistance(from,i)).ToArray();
+        }
+        Check(Consider().SequenceEqual(new[]{5613}),"normal diversion uses known Power’s only");
+        Check(Consider(open:Array.Empty<int>()).Length==0,"no deck in sight, no detour");
+        Check(Consider(cut:false).Length==0,"do not divert from open safe Bolton");
+        Check(Consider(assigned:false).Length==0&&Consider(supply:49).Length==0,"guard and depleted infantry stay with stock");
+        Check(Consider(open:new[]{5613,5747},threat:5614).SequenceEqual(new[]{5747}),"switch to open Pace’s if Power’s landing threatened");
+        Check(Consider(open:new[]{5546,5613,5747}).Length==3&&Consider(open:new[]{5546,5613,5747})[0]==5613,"nearest feasible deck considered first");
+        Check(Consider(from:5613).SequenceEqual(new[]{5614})&&Consider(from:5613,open:Array.Empty<int>()).Length==0,
+            "on deck advance to proper adjacent landing only while stock bridge usable");
+        Check(Consider(from:5614,open:Array.Empty<int>(),held:true).SequenceEqual(new[]{6353}),
+            "a secured landing keeps the move toward Atlanta even if cut behind");
+        Check(Consider(from:5614,held:false).Length==0&&Consider(from:6353,held:true).Length==0,"no bridgehead hint without local control or beyond objective");
+        Check(!river.Corridor(5612,5613,5546)&&!river.Corridor(5612,5613,6014)
+            &&!river.Corridor(5614,6353,5613)&&!river.Corridor(5613,5614,5612),"no route through another span or back across the river");
+        Check(!ai.IsChattahoocheeWing("GOG Baird [baird]")&&ai.IsChattahoocheeWing("GOG Cox [cox]"),
+            "Ohio/Cumberland options don't assign the railroad guard");
+        foreach(var (approach,span,landing) in new[]{(5479,5546,5614),(5612,5613,5614),(5746,5747,5748)}){
+            Check(B(At(span),"Bridge")&&B(At(span),"IsBridgeDestroyed")&&!B(At(span),"Railroad"),"span begins closed and cannot carry rail");
+            int Step(int from,int goal,IEnumerable<int> candidates,bool opened){
+                int C(int i)=>river.Corridor(from,goal,i)&&(i==span?opened:Get(At(i),"Type").ToString()!="River")
+                    ?Math.Max(1,V(At(i),"MPCost")):-1;
+                var legal=candidates.Select(i=>new RailIntent.Step(i,0,V(At(i),"MPCost"),true,false,false)).ToArray();
+                return RouteProgress.Pick(from,
+                    RouteProgress.Remaining(8040,goal,legal.Select(x=>x.Id).Append(from),Adj,C),legal);
+            }
+            Check(Step(approach,span,new[]{span},false)==-1&&Step(approach,span,new[]{span},true)==span,
+                "native corridor enters only an opened span");
+            Check(Step(span,landing,Adj(span),true)==landing,"native exit faces east bank");
+            Check(Step(landing,6353,Adj(landing),false)>=0,"onward route works after original span closes");
+        }
+        Console.WriteLine("PASS: southern crossing approach, exit, retargeting and landing checks on "+Path.GetFileName(f));
+    }
     var banks=ResacaBanks.Build(Adj,i=>Get(At(i),"Type").ToString()!="River",i=>OffsetDistance(i,ferry)<=11);
     Check(banks!=null&&banks.North(2703)&&banks.South(2837)&&banks.South(2839),"two disjoint native banks");
     var book=banks!;

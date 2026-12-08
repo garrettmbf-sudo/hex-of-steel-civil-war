@@ -57,6 +57,10 @@ namespace GatesOfGeorgia {
             // sending line infantry to wait at an unbuilt pontoon.
             return -1;
         }
+        public bool IsChattahoocheeWing(string name){
+            var k=Key(name);
+            return k=="cox"||k=="stanley"||k=="wood"||k=="newton"||IsFerryWing(name);
+        }
         public bool IsRailGuard(string name)=>guard.Contains(Key(name));
         public bool Assigned(string name,string side) {
             var k=Key(name);
@@ -123,5 +127,3 @@ namespace GatesOfGeorgia {
         }
     }
 }
-
-
