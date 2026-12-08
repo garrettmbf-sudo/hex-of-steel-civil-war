@@ -20,7 +20,7 @@ Install both parts over the five atlas archives: [Part 1](../dist/Atlanta-0.6.25
 [Whole-board route audit and remaining problems](ATLAS-ROUTE-AUDIT.md).
 
 ## Etowah rail bridge correction
-[Download the Etowah art ZIP](../dist/Atlanta-0.6.25-Bridge-Banks-Fix.zip) · [Before, open, and closed](bridge-banks-before-after.jpg) · [Verification](bridge-banks-checks.txt). Install this after the other 0.6.25 art updates. Etowah’s short river reach now lines up with the existing rails and bridge. The three distinct states remain: working rail bridge, destroyed bridge, and bridge without usable track. No bridge position, move costs, scenario files, or saves were changed. This corrects Etowah only; the other findings in the whole-board audit remain open. The comparison is offline.
+[Download the Etowah art ZIP](../dist/Atlanta-0.6.25-Bridge-Banks-Fix.zip) · [Before, open, and closed](bridge-banks-before-after.jpg) · [Verification](bridge-banks-checks.txt). Install this after the other 0.6.25 art updates. Etowah’s short river reach now lines up with the existing rails and bridge. The three distinct states remain: working rail bridge, destroyed bridge, and bridge without usable track. No bridge position, move costs, scenario files, or saves were changed. This older ZIP corrects Etowah only; see Route Repairs below for the later bundled update. The comparison is offline.
 
 ## What changed
 - The whole board was repainted in the existing geographic registration. The rivers are drawn as continuous channels and banks from the registered geographic traces, rather than broad blue hex shapes. The widths and certain bridge reaches are adapted for legibility at 2,000 yards per hex. This is not a reconstruction of surveyed 1864 channel widths or land cover.
@@ -29,3 +29,15 @@ Install both parts over the five atlas archives: [Part 1](../dist/Atlanta-0.6.25
 - The base atlas is still 132 pixels per square texture. Selected roads, towns, terrain, and bridges have matched 264-pixel art. No full-board close-zoom resolution increase is claimed.
 
 The two scenario maps, southwest boundary, route rules, saves and AI are unchanged. Game movement remains authoritative where the illustration is more detailed than the hex model. The previews are renders from the packaged assets, not from the running Steam client.
+
+## Route Repairs · latest Painted Ground update
+
+Install both [part 1](../dist/Atlanta-0.6.25-Route-Repairs-1-of-2.zip) and [part 2](../dist/Atlanta-0.6.25-Route-Repairs-2-of-2.zip) over the Campaign Atlas, Road Continuity, and Resaca Road updates. The pair includes the Etowah fix and supersedes the separate Bridge Banks ZIP; don't install that older ZIP over these files. No new campaign is required if you already have the 0.6.24 core.
+
+- Lay’s Ferry, Milam’s Bridge, Gillem’s Bridge, Power’s Ferry, and Pace’s Ferry have continuous approaches and fully bank-to-bank open decks. The closed art retains the dry approaches but has no deck. The Resaca wagon and rail crossings remain separate.
+- The road-class hex west of Gillem’s now shows a short, dry wagon lane connected to its western neighbor. It is a representation of the existing gameplay layout, not a newly documented historical road. No shortcut into an unbridged river hex was added.
+- Faint interrupted boundary marks distinguish river-class hexes where the painted channel misses the middle. They indicate the existing movement restriction, not extra water or another ford. Other route locations, bridge states at scenario opening, and movement rules did not change.
+
+[Before and after at the five crossings](route-repairs-before-after.jpg) · [Decks and bridge states across the board](route-repairs-all-crossings.jpg) · [Offline verification](route-repairs-checks.txt) · [Per-join audit](route-repairs-edges.csv) · [River hex marks](route-repairs-water-markings.jpg) · [Per-crossing data](route-repairs-crossing-states.csv).
+
+The routes are registered to the game’s 2,000-yard grid; exact road alignments inside a hex and short river reaches at crossings are generalized. The offline audit does not prove each tight junction is a surveyed 1864 intersection and does not verify a live Steam render. Retained the existing junctions where there was no evidence to delete them. Reference for the campaign’s road network and river-line context: [U.S. Army Chief of Engineers Atlanta campaign maps, Library of Congress](https://www.loc.gov/item/2008628278/).

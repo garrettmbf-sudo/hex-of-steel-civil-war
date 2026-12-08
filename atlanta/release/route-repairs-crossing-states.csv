@@ -1,0 +1,11 @@
+cell,tile,kind,opening,bank_a,bank_b,fraction_deck_pixels_over_water,center_to_geographic_water_px
+2505,GOG Bridge,rail,open,2437,2572,0.698,2.5
+2571,GOG Resaca Wagon Bridge,wagon,open,2504,2639,0.83,34.9
+2770,GOG Lay’s Ferry Pontoon destroyed,pontoon,closed,2703,2837,0.807,20.2
+4315,GOG Bridge,wagon,open,4248,4382,0.79,6.2
+4457,GOG Bridge,rail,open,4390,4524,0.75,1.5
+4517,GOG Bridge,wagon,open,4450,4583,0.786,26.7
+5546,GOG Isom’s Ferry Pontoon destroyed,pontoon,closed,5479,5614,0.513,1.1
+5613,GOG Power’s Ferry Pontoon destroyed,pontoon,closed,5612,5614,0.84,6.9
+5747,GOG Pace’s Ferry Pontoon destroyed,pontoon,closed,5746,5748,0.848,20.6
+6014,GOG Bridge,rail,open,5946,6081,0.741,19.0

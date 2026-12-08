@@ -1,0 +1,28 @@
+Offline validation, not a Steam capture. Bridge checks use the in-game tile crop approximation.
+2770 source wet limits [253.8 132.8] [244.1 167.4] complete span in masking hex? True
+4315 source wet limits [205.5 161.7] [198.8 192.5] complete span in masking hex? True
+4517 source wet limits [213.  167.5] [197.7 188.3] complete span in masking hex? True
+5613 source wet limits [195.6 165. ] [229.4 168.7] complete span in masking hex? True
+5747 source wet limits [223.8 166.1] [260.2 164. ] complete span in masking hex? True
+route-close/publish/atlanta/dist/Atlanta-0.6.25-Route-Repairs-1-of-2.zip 10 7536707 6cb03d9b2f639d49b61cd1e1c3e6fff158efc164da821ae204fa915a4eb41401
+route-close/publish/atlanta/dist/Atlanta-0.6.25-Route-Repairs-2-of-2.zip 20 7481288 eb00dd80d9437caa92469b2035ef61e206976437460b92f065cca4a1212d8d4f
+Marked water exceptions: [143, 1837, 2239, 2305, 3414, 3677, 3740, 3967, 4170, 4171, 4175, 4456, 4516, 4523, 4525, 4584, 5222, 5679, 5814]
+Both shipped maps, 211 native rail cells, 114 native road cells, 242 active river cells.
+Verified composed archives and exact final rail flags.
+All declarative art edges screened: 120 road, 210 rail. 0 visual review flags (not necessarily defects).
+Road cells with no surveyed painted edge: []
+Track cells with no registered rail edge: []
+Deck 2505 GOG Bridge deck-pixel wet overlap 0.698 center distance to geographic stream 2.5
+Deck 2571 GOG Resaca Wagon Bridge deck-pixel wet overlap 0.83 center distance to geographic stream 34.9
+Deck 2770 GOG Lay’s Ferry Pontoon destroyed deck-pixel wet overlap 0.807 center distance to geographic stream 20.2
+Deck 4315 GOG Bridge deck-pixel wet overlap 0.79 center distance to geographic stream 6.2
+Deck 4457 GOG Bridge deck-pixel wet overlap 0.75 center distance to geographic stream 1.5
+Deck 4517 GOG Bridge deck-pixel wet overlap 0.786 center distance to geographic stream 26.7
+Deck 5546 GOG Isom’s Ferry Pontoon destroyed deck-pixel wet overlap 0.513 center distance to geographic stream 1.1
+Deck 5613 GOG Power’s Ferry Pontoon destroyed deck-pixel wet overlap 0.84 center distance to geographic stream 6.9
+Deck 5747 GOG Pace’s Ferry Pontoon destroyed deck-pixel wet overlap 0.848 center distance to geographic stream 20.6
+Deck 6014 GOG Bridge deck-pixel wet overlap 0.741 center distance to geographic stream 19.0
+Native river cells with little/no water in their central crop: [143, 2239, 2305, 3414, 3677, 3740, 3967, 4170, 4171, 4175, 4456, 4516, 4523, 4525, 4584, 5222, 5679, 5814]
+Rendered all 35 road traces, all 13 rail traces, ten bridges, Roswell ford, and 19 geography flags for review.
+30 unique replacement art files decoded. No scenario, runtime or save files.
+330 sampled road and rail joins have expected ink on both sides.
