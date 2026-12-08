@@ -1,0 +1,1 @@
+PASS: all 8,040 native centers round-trip, compass and pan directions match, scenario guards isolate the change.
