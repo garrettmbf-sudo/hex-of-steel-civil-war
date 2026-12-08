@@ -2,7 +2,7 @@
 from pathlib import Path
 from functools import lru_cache
 from collections import Counter
-import math,json,sys,random,shutil
+import math,json,sys,random,shutil,os
 import numpy as np
 from PIL import Image,ImageDraw
 from scipy.ndimage import gaussian_filter, distance_transform_edt
@@ -146,7 +146,21 @@ def fields(result,top):
  return Image.alpha_composite(result,ov)
 def paint_band(i):
  y0=i*B;y1=min(H,y0+B);t=max(0,y0-24);v=min(H,y1+24)
- a=np.asarray(crop(base,0,t,W,v),dtype='float32')
+ a=np.asarray(crop(base,0,t,W,v),dtype='float32').copy()
+ # The old thin loop survives as color in the 0.6.17 input. Remove the
+ # old depot-rail-road lobe before applying the registered routes again.
+ # Limit texture fill to its old stroke; leave the rail east of it alone.
+ if t<3768 and v>3638:
+  lo,hi,ta,ba=2896,3074,max(t,3629),min(v,3771)
+  old_lobe=[(2919,3653),(2974,3664),(2990,3669),(3020,3679),(3051,3693),(3062,3698),
+            (3058,3708),(3051,3721),(3038,3728),(3029,3729),(2974,3749)]
+  mask=drawmask([old_lobe],(hi-lo,ba-ta),lo,ta,25)
+  sub=a[ta-t:ba-t,lo:hi]
+  if mask.any():
+   near=distance_transform_edt(mask,return_distances=False,return_indices=True)
+   fill=gaussian_filter(sub[near[0],near[1]],(2,2,0))
+   alpha=np.clip(distance_transform_edt(mask)/3,0,1)[...,None]
+   sub[:]=sub*(1-alpha)+fill*alpha
  yy,xx=np.mgrid[t:v,:W].astype('float32');color=land(a,xx,yy)
  # Labels aren't baked into the ground. Bands share the same UTM origin.
  # The old thin geographic stroke is beneath these new banks, not a second river.
@@ -180,7 +194,7 @@ def paint_band(i):
  road.putalpha(Image.fromarray(alpha))
  result=Image.alpha_composite(result,road).convert('RGB')
  return result.crop((0,y0-t,W,y1-t))
-for i in range(24):
+for i in (map(int,os.environ['GOG_ATLAS_BANDS'].split(',')) if 'GOG_ATLAS_BANDS' in os.environ else range(24)):
  p=paint_band(i)
  p.save(out/f'ground-{i:02d}.jpg',quality=87,subsampling=0,optimize=True)
  print('Band',i,'/',24,flush=True)

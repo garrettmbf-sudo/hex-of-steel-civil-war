@@ -1,0 +1,3 @@
+PASS: Two paint-only connections into Resaca rail bridge removed. Depot and wagon approaches remain connected; rail and ferry paths unchanged.
+8 local assets, separate bridge-state art intact, no scenario/runtime/index changes.
+SHA-256: ec17faf87b3621b977b35ec590cd29dfbe23ecf46dcb2c0797f95c1db3dea7e5

@@ -89,7 +89,11 @@ for item in overlay['corridors']:
 gap=list(zip(overlay['paintOnly'],overlay['paintOnly'][1:]))
 assert all(j in rows[i]['links'] and i in rows[j]['links'] for i,j in gap)
 assert [rows[i]['type'] for i in overlay['paintOnly']]==['Road','Hill','Road']
-ax=sorted({tuple(sorted(e)) for e in [*ax,*dry,*gap]})
+# The survey tags the rail bridge with the road as well. At campaign
+# scale, painting both approaches as wagon roads closes a fictitious loop
+# beside the depot. The wagon road takes 2571, not the railroad cell 2505.
+resaca_spurs={(2437,2505),(2504,2505)}
+ax=sorted({tuple(sorted(e)) for e in [*ax,*dry,*gap]}-resaca_spurs)
 # The ferry road legs stop short of the deck, independent of river ink.
 # The existing crossing-state painter closes the gap only in its open plate.
 stops=[]

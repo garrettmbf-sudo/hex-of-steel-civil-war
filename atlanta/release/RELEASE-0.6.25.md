@@ -14,6 +14,9 @@ Enable **The Gates of Georgia – Painted Ground** and keep HarmonyCore enabled.
 ## Road continuity update
 Install both parts over the five atlas archives: [Part 1](../dist/Atlanta-0.6.25-Road-Continuity-Update-1-of-2.zip) · [Part 2](../dist/Atlanta-0.6.25-Road-Continuity-Update-2-of-2.zip). The original repaint omitted the dry approach chains at Isom’s, Power’s, and Pace’s ferries, along with two road segments through Dug Gap. The update restores their artwork. The six ferry roads stop short of the deck; open and closed artwork remains tied to the existing crossing state. Dug Gap is still a defended Hill tile. [Before and after](road-continuity-preview.jpg) · [Verification](road-continuity-checks.txt). No gameplay or save changes.
 
+## Resaca road correction
+[Download the single Resaca ZIP](../dist/Atlanta-0.6.25-Resaca-Road-Fix.zip) · [Before and after](resaca-loop-before-after.jpg). Extract this **after** the road-continuity update. The old artwork incorrectly drew wagon-road links into the separate railway bridge, completing the loop west of the depot. The art now shows the wagon road through its own crossing and a short local depot approach. No playable hexes, costs, or crossing states were changed. No new campaign required.
+
 ## What changed
 - The whole board was repainted in the existing geographic registration. The rivers are drawn as continuous channels and banks from the registered geographic traces, rather than broad blue hex shapes. The widths and certain bridge reaches are adapted for legibility at 2,000 yards per hex. This is not a reconstruction of surveyed 1864 channel widths or land cover.
 - Roads and rail are drawn as different materials on their registered alignments. This restores artwork continuity where old river paint swallowed the approach; it does not add roads or reopen destroyed spans. All ten managed crossings retain separate artwork states, including cut rail on the three railroad bridges.
