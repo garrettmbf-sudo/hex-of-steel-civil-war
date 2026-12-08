@@ -32,6 +32,17 @@ def make(side):
         for i in [-3,-2,-1,0,1,2,3]:
             star(f,100+23*i,48+9.82*i,3.8 if i else 4.5,'#f4ebd2')
             if i: star(f,100+23*i,48-9.82*i,3.8,'#f4ebd2')
+        # Battle honor in the upper red field, above the crossing of the bars.
+        # Slightly spaced ivory stitch faces over a subdued antique-gold edge.
+        honor=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',8*S)
+        letters='CHICKAMAUGA'
+        advance=[f.textlength(c,font=honor)+1.05*S for c in letters]
+        x=(W-sum(advance)+1.05*S)/2
+        for c,dx in zip(letters,advance):
+            f.text((x,18*S+S*.4),c,font=honor,fill='#af8756',anchor='lt',stroke_width=1,stroke_fill='#793e2c')
+            f.text((x,18*S),c,font=honor,fill='#f3dfaf',anchor='lt')
+            x+=dx
+
     else:
         for i in range(13):
             lo=round((y0+(y1-y0)*i/13)*S)
