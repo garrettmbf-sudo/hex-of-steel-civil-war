@@ -24,7 +24,7 @@
 
 ## Optional counter and terrain packs
 
-**Optional painted terrain:** install the [four Resaca Atlas parts](native/RESACA-0.6.7.md), then the [0.6.12 River Line Atlas](polish/CHATTACHOOCHEE-0.6.12.md) last. It already includes the [Oostanaula crossing artwork](ground/OOSTANAULA-ART.md). Do not install the older Oostanaula ZIP afterward; it replaces the current ground loader.
+**Optional painted terrain:** [Ridges and Towns Atlas 0.6.16](art/ridges-and-towns/README.md) replaces the earlier atlas installers. It repaints six towns and the main Dalton–Resaca ridges without moving the board or its routes.
 
 [Command and formation counters](counters/README.md): 45 matching chits with archival headquarters portraits and optional upright rendering. They are part of the full build.
 

@@ -1,0 +1,43 @@
+/usr/lib/python3/dist-packages/osgeo/gdal.py:311: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+Dalton / cell 1566: 9 painted buildings; 4217 protected route/water pixels
+Resaca / cell 2505: 5 painted buildings; 6115 protected route/water pixels
+Marietta / cell 5406: 10 painted buildings; 2674 protected route/water pixels
+Atlanta / cell 6353: 17 painted buildings; 3314 protected route/water pixels
+Ringgold / cell 955: 4 painted buildings; 2135 protected route/water pixels
+Kingston / cell 4113: 6 painted buildings; 4897 protected route/water pixels
+PASS strip 1/24: 7763 × 512
+PASS strip 2/24: 7763 × 512
+PASS strip 3/24: 7763 × 512
+PASS strip 4/24: 7763 × 512
+PASS strip 5/24: 7763 × 512
+PASS strip 6/24: 7763 × 512
+PASS strip 7/24: 7763 × 512
+PASS strip 8/24: 7763 × 512
+PASS strip 9/24: 7763 × 512
+PASS strip 10/24: 7763 × 512
+PASS strip 11/24: 7763 × 512
+PASS strip 12/24: 7763 × 512
+PASS strip 13/24: 7763 × 512
+PASS strip 14/24: 7763 × 512
+PASS strip 15/24: 7763 × 512
+PASS strip 16/24: 7763 × 512
+PASS strip 17/24: 7763 × 512
+PASS strip 18/24: 7763 × 512
+PASS strip 19/24: 7763 × 512
+PASS strip 20/24: 7763 × 512
+PASS strip 21/24: 7763 × 512
+PASS strip 22/24: 7763 × 512
+PASS strip 23/24: 7763 × 512
+PASS strip 24/24: 7763 × 9
+PASS: 42 independent crossing and road states retained.
+PASS: 264px settlement plates use the same coordinate transform as the atlas; bridging states retain separate images.
+Dalton : [1565, 1566, 1632, 1633]
+Resaca : [2437, 2438, 2504, 2505, 2506, 2571, 2572]
+Marietta : [5406, 5407, 5474]
+Atlanta : [6286, 6352, 6353, 6354, 6420, 6421]
+Ringgold : [888, 889, 955, 956, 1023]
+Kingston : [4045, 4046, 4112, 4113, 4114, 4180]
+PASS: 24 correctly sized atlas strips; 8,040-cell registration and 211 rail flags unchanged.
+PASS: 42 original state sprites plus 26 detailed settlement plates; six bridge/ferry state groups remain independent.
+PASS: 97 art and loader assets across four disjoint ZIPs; no scenario or save files.
