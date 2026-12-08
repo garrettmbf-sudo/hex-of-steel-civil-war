@@ -1,0 +1,81 @@
+# The Gates of Georgia - Field Command: who answers to whom.
+#
+#   side | formation key | parent key or - | role
+#
+# Keys are the bracketed keys already carried by the build's counters, which
+# are permanent unique scenario keys, so renaming a counter for clarity cannot
+# detach it from its command. Roles are army, corps, division, cavalry,
+# artillery, engineer.
+#
+# This follows the standard organisation of the two armies as they stood in
+# May 1864. One deliberate abstraction: on the Federal side the counters that
+# exist are the three army commanders, not the corps commanders, so the
+# divisions of the Cumberland, the Tennessee and the Ohio report to Thomas,
+# McPherson and Schofield directly. That is also the level at which the three
+# armies actually manoeuvred during the campaign. Blair is present as a
+# counter and keeps XVII Corps under him. On the Confederate side the corps
+# commanders do exist as counters and are used as such.
+#
+# Every parent must exist, must be on the same side, must itself be a command,
+# and every chain must reach an army. The module refuses to load otherwise.
+
+# ------------------------------------------------------------------ Federal --
+
+GOG Union|thomas|-|army
+GOG Union|mcpherson|-|army
+GOG Union|schofield|-|army
+
+# Army of the Cumberland - IV, XIV and XX Corps divisions
+GOG Union|stanley|thomas|division
+GOG Union|newton|thomas|division
+GOG Union|wood|thomas|division
+GOG Union|richard-johnson|thomas|division
+GOG Union|davis|thomas|division
+GOG Union|baird|thomas|division
+GOG Union|williams|thomas|division
+GOG Union|geary|thomas|division
+GOG Union|butterfield|thomas|division
+GOG Union|cumberland-guns|thomas|artillery
+GOG Union|mccook|thomas|cavalry
+GOG Union|michigan-engineers|thomas|engineer
+
+# Army of the Tennessee - XV and XVI Corps divisions directly, XVII under Blair
+GOG Union|osterhaus|mcpherson|division
+GOG Union|morgan-smith|mcpherson|division
+GOG Union|harrow|mcpherson|division
+GOG Union|sweeny|mcpherson|division
+GOG Union|veatch|mcpherson|division
+GOG Union|tennessee-guns|mcpherson|artillery
+GOG Union|blair|mcpherson|corps
+GOG Union|leggett|blair|division
+GOG Union|seventeenth-four|blair|division
+
+# Army of the Ohio - XXIII Corps
+GOG Union|judah|schofield|division
+GOG Union|hovey|schofield|division
+GOG Union|cox|schofield|division
+GOG Union|stoneman|schofield|cavalry
+
+# -------------------------------------------------------------- Confederate --
+
+GOG Confederacy|johnston|-|army
+
+GOG Confederacy|hardee|johnston|corps
+GOG Confederacy|cheatham|hardee|division
+GOG Confederacy|cleburne|hardee|division
+GOG Confederacy|bate|hardee|division
+GOG Confederacy|walker|hardee|division
+GOG Confederacy|hardee-guns|hardee|artillery
+
+GOG Confederacy|hood|johnston|corps
+GOG Confederacy|hindman|hood|division
+GOG Confederacy|stevenson|hood|division
+GOG Confederacy|stewart|hood|division
+GOG Confederacy|hood-guns|hood|artillery
+
+GOG Confederacy|polk|johnston|corps
+GOG Confederacy|loring|polk|division
+GOG Confederacy|french|polk|division
+
+GOG Confederacy|wheeler|johnston|cavalry
+GOG Confederacy|presstman-engineers|johnston|engineer

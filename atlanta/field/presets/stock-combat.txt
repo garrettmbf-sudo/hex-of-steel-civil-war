@@ -1,0 +1,173 @@
+﻿# The Gates of Georgia - Field Command
+# Every magnitude the module uses. Edit, rebuild, argue; nothing here is
+# balanced by playtesting yet and all of it is meant to be argued with.
+#
+# The parser is strict. A missing key, a misspelled key, a value outside its
+# stated range or a curve of the wrong length stops the module loading, which
+# leaves the stock rule in place. That is deliberate: a typo should not
+# quietly change the campaign.
+#
+# Arc curves have seven entries, indexed by how far round the defending
+# formation the fire is arriving, in half-faces:
+#   0  dead ahead        1  front corner      2  flank
+#   3  flank/rear edge   4  rear quarter      5  rear
+#   6  dead astern
+
+# ---------------------------------------------------------------- modules ----
+# Each can be turned off on its own. A module that is off never patches.
+module_works      = off
+module_flank      = off
+module_assault    = off
+module_cohesion   = on
+module_command    = on
+module_haul       = on
+module_march      = on
+module_discipline = off
+
+# Print one line in the client naming the modules that armed, so a seam that
+# has gone missing after a game update is visible without reading Player.log.
+report_on_arming = on
+
+# ------------------------------------------------------------------ works ----
+# The engine already decides whether a formation is entrenched and takes
+# damage off for it: reduction = baseDamageMinusArmour * entrenchment
+# modifier * level. Field Command re-weights that reduction and never
+# invents one.
+#
+# Fraction of the engine's reduction that survives, by arc. Works point
+# somewhere; taken in reverse they are worth almost nothing.
+works_cover_by_arc = 1.00, 1.00, 0.55, 0.40, 0.15, 0.05, 0.00
+
+# How much more a frontal attack suffers, by works grade.
+# Index 0 is "no works" and is never used.
+#   1 rifle pits   2 fieldworks   3 strong works
+works_frontal_by_grade = 1.00, 1.45, 1.75, 2.00
+
+# By the terrain the works sit in:
+#   open, road, hill, forest, marsh, city, mountain, water, other
+works_by_terrain = 1.00, 0.90, 1.25, 1.15, 0.85, 1.30, 1.35, 1.00, 1.00
+
+# By the attacking arm. Guns and horse got less out of attacking earth than
+# infantry did, so cover counts for more against them.
+#   infantry, artillery, cavalry, engineer, commander, other
+works_by_attacker = 1.00, 1.30, 1.25, 1.00, 1.00, 1.00
+
+# An attack always does something. This is the share of the damage it would
+# have done against the same formation in the open that must survive.
+works_min_damage_fraction = 0.20
+
+# Hard ceiling on the combined multiplier, so a data error cannot make a
+# position literally untakeable.
+works_max_scale = 2.60
+
+# The build expresses its prepared positions - Rocky Face, Dug Gap, Little
+# Kennesaw, New Hope Church, the Atlanta exterior line - as named tiles
+# carrying a large DamageModificator, not as entrenchment. Without the same
+# arc treatment those would keep their full value when taken in reverse.
+#
+# A tile counts as fortified when its name contains one of these markers.
+works_tile_markers = Works - , Fieldworks -
+# How much of such a tile's cover is constructed, and so points somewhere.
+# The rest is the woods and the ridge it was dug on, which help all round.
+works_terrain_constructed_share = 0.70
+
+# ------------------------------------------------------------------ flank ----
+# Damage multiplier by arc. This is the attacker's side of the same geometry
+# the works table uses, so the two always agree about where the front is.
+flank_damage_by_arc = 1.00, 1.00, 1.20, 1.32, 1.45, 1.55, 1.60
+
+# Converging fire: added to the advantage for each further attacker already
+# adjacent to the defender and also off its front.
+flank_enfilade_step = 0.10
+flank_enfilade_max  = 2
+
+# These multiply the advantage, not the damage.
+flank_cavalry_bonus   = 1.30
+flank_commander_bonus = 1.40
+
+flank_maximum = 2.00
+
+# ---------------------------------------------------------------- assault ----
+# The stock repeated-attacks reduction applies only when the attacker is a
+# plane, a boat or artillery - that was read out of the shipped assembly - so
+# infantry assaults on an already-shaken defender currently get no
+# diminishing return at all. In front of works they should get a steep one.
+# Index 0 unused; index n is the nth attack on that defender this day.
+assault_by_attack_number = 1.00, 1.00, 0.68, 0.48, 0.34, 0.25
+
+# Scales the penalty by the defender's works grade: none, rifle pits,
+# fieldworks, strong works. Zero means no penalty at all.
+assault_by_grade = 0.00, 0.70, 1.00, 1.00
+
+# If the player has switched the stock repeated-attack reduction off, honour
+# that and leave this off too.
+assault_respect_player_setting = on
+
+# --------------------------------------------------------------- cohesion ----
+# Strain, 0 to 100. Costs a formation its offensive edge and the weight of its
+# return fire. Never damages anything, never touches the engine's Morale, and
+# so cannot interact with the retreat and surrender thresholds.
+cohesion_march_full       = 10
+cohesion_attacked         = 12
+cohesion_was_attacked     = 7
+cohesion_short_of_supply  = 10
+cohesion_supply_mark      = 50
+cohesion_bad_weather      = 4
+cohesion_rest             = 14
+cohesion_rest_entrenched  = 6
+
+# Damage multiplier by band: fresh, worked, worn, spent.
+cohesion_by_band = 1.00, 0.93, 0.84, 0.74
+
+# ---------------------------------------------------------------- command ----
+# Hexes within which a formation is in hand.
+command_reach = 4
+# Lost per hex beyond that.
+command_fall_per_hex = 0.035
+# Lower bound while any commander is on the board.
+command_floor = 0.70
+# Applied when a division has to answer to the army commander because its own
+# corps commander is off the board.
+command_army_fallback = 0.93
+# No commander of either kind present.
+command_headless = 0.78
+# Cavalry was expected to operate detached.
+command_cavalry_bonus_reach = 6
+# Corps artillery answered to its corps. Engineers worked where sent.
+command_exempt_artillery = off
+command_exempt_engineer  = on
+
+# ------------------------------------------------------------------- haul ----
+# Multipliers on the per-tile penalty the engine's own supply trace computes.
+# Rail is nearly free, road is cheap, broken country is not.
+haul_rail = 0.35
+haul_road = 0.70
+
+#   open, road, hill, forest, marsh, city, mountain, water, other
+haul_by_terrain = 1.25, 0.70, 1.70, 1.55, 2.10, 1.00, 2.60, 1.00, 1.30
+
+# Rain on everything that is not rail.
+haul_mud = 1.35
+# A crossing with no bridge is not a supply route.
+haul_unbridged_water = 14.0
+# A bridged crossing is a bottleneck, not a free road.
+haul_bridge = 1.20
+
+haul_minimum = 1
+haul_maximum = 60
+
+# The rail depot ledger in Gates.Arrivals only runs with the client's Complex
+# Supplies option on. This rule adds no state and no interface of its own, so
+# it does not need that option; turn this on if you would rather the whole
+# logistics layer follow one switch.
+haul_requires_complex_supplies = off
+
+# ------------------------------------------------------------- discipline ----
+# AI.GetAttackRiskRewardRatio returns a figure the stock AI maximises over its
+# options and rejects below zero. Scaling it down discourages an attack
+# without vetoing it; refusal stays the engine's decision.
+# Frontal attack on works, by grade: none, rifle pits, fieldworks, strong.
+discipline_frontal_by_grade = 1.00, 0.72, 0.50, 0.38
+discipline_flank = 1.25
+discipline_rear  = 1.40
+discipline_minimum_positive = 0.01

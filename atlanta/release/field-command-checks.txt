@@ -1,0 +1,14 @@
+  Restored /workspace/scratch/2977ab4ef6e7/claude-handoff/publish/atlanta/field/Runtime/Gates.Field.csproj (in 202 ms).
+  Gates.Field -> /workspace/scratch/2977ab4ef6e7/claude-handoff/publish/atlanta/field/Runtime/bin/Release/Gates.Field.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.94
+
+all 909 checks passed
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav : exactly 3 on-start entrenchment fields changed versus Waterways.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav : exactly 3 on-start entrenchment fields changed versus Waterways.
+Archive CRC, entire shipped runtime and rules, Waterways CSV, north-up DLL, and both flags verified.
+ZIP SHA-256: 5a6a5efd84a2591031b92f2e86f7f77a3f570e6f8e12aa39e98cfebc2c4cc099

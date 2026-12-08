@@ -1,0 +1,30 @@
+ok       the game exposes GameModification
+ok       exactly one entry class (1)
+         entry: GatesOfGeorgia.Field.GatesFieldMod
+ok       the entry class is public
+ok       the entry class is not generic
+ok       the game exposes Mod
+ok       a public (Mod) constructor
+ok       OnModInitialization is overridden
+ok       OnModUnloaded is overridden
+ok       embedded resource GatesOfGeorgia.Field.Rules
+ok       embedded resource GatesOfGeorgia.Field.OrderOfBattle
+ok       the rules types are present in the assembly
+ok       the embedded rules table parses and validates
+         order of battle: 45 formations
+ok       the embedded order of battle parses and validates
+ok       SeamAudit is present
+ok       all 6 modules declared their seams
+ok       every seam for "combat" is present in the installed game
+ok       every seam for "cohesion" is present in the installed game
+ok       every seam for "command" is present in the installed game
+ok       every seam for "haul" is present in the installed game
+ok       every seam for "conduct" is present in the installed game
+ok       every seam for "facing" is present in the installed game
+ok       the works rule is switched on
+ok       the on-disk override path exists
+ok       falls back to the embedded table (56 settings)
+ok       a table in the mod folder is preferred over the embedded one
+ok       a broken table in the mod folder stops the module instead of being ignored
+
+pre-flight clean: the assembly will load and every seam it needs exists

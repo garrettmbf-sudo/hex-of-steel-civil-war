@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Matches the convention of the other Gates runtime projects, so
+    `dotnet build` with $(HosSdkReferences) pointing at the game's Managed
+    folder plus HarmonyCore's 0Harmony.dll produces the same assembly.
+
+    tools/build.ps1 builds the identical source with the C# compiler that
+    ships with the .NET Framework and needs no SDK at all; the source is kept
+    inside C# 5 so that both routes work. net48 rather than netstandard2.1
+    because Assembly-CSharp and 0Harmony are both .NET Framework profile
+    assemblies, which removes the netstandard facade from the output.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>Gates.Field</AssemblyName>
+    <RootNamespace>GatesOfGeorgia.Field</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <DebugType>none</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Rules/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony" HintPath="$(HosSdkReferences)/0Harmony.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(HosSdkReferences)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="PhotonUnityNetworking" HintPath="$(HosSdkReferences)/PhotonUnityNetworking.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(HosSdkReferences)/UnityEngine.CoreModule.dll" Private="false" />
+    <EmbeddedResource Include="field-rules.txt" LogicalName="GatesOfGeorgia.Field.Rules" />
+    <EmbeddedResource Include="order-of-battle.txt" LogicalName="GatesOfGeorgia.Field.OrderOfBattle" />
+  </ItemGroup>
+</Project>
