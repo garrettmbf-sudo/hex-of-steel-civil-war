@@ -1,5 +1,7 @@
 # The Gates of Georgia · Atlanta 1864
 
+**Start here:** [0.6.11 release candidate](release/RELEASE-0.6.11.md). One cumulative core update replaces the individual gameplay patches, and the release page separates verified offline behavior from remaining Steam acceptance work.
+
 **Latest gameplay update:** [Live Rail Supply 0.6.11](native/LIVE-RAIL-0.6.11.md). Depot output reacts to a rail cut on the next supply trace; road and pontoon crossings cannot replace the railroad.
 
 **Bridgehead:** [Clear the Bridgehead 0.6.10](native/BRIDGEHEAD-0.6.10.md). Engineers make room for infantry on repaired crossings, and the Federal ferry wing keeps moving beyond the south landing.

@@ -1,0 +1,3 @@
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: intact 4 MP, rail out 4, wagon out 4, both out 138, both out + ferry 22.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: intact 4 MP, rail out 4, wagon out 4, both out 138, both out + ferry 22.
+PASS: 105 native crossing, rail and AI checks.
