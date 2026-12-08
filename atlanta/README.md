@@ -1,6 +1,6 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Start here:** [0.6.21 Rocky Face Menu](release/RELEASE-0.6.21.md), the latest Atlanta update. Includes the Field Command and Waterways playtest, the north-up map, both faction flags and a native main-menu wallpaper.
+**Start here:** [0.6.22 Earthworks and Close Terrain](release/RELEASE-0.6.22.md), the latest Atlanta playtest. Includes Field Command, Waterways, north-up, the faction flags and the Rocky Face opening-menu artwork.
 
 **Previous core fix:** [0.6.15 rail-load repair](release/RELEASE-0.6.15.md), included in 0.6.18. Use a fresh scenario if an older save already lost the railroad flags.
 

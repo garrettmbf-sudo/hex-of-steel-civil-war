@@ -1,0 +1,6 @@
+Atlanta-0.6.22-Earthworks-Core.zip 38 ba77db6a7c9cf9cb67bf1903a9d91215a807c40c8d9552f0834dbe319e9e5089
+Atlanta-0.6.22-Close-Terrain.zip 47 6265d433ea0e5c18bfc8b76ab8f70bd20b66efa7a9ff71536347f4f856183e72
+12 fieldwork locations: 512 px plates, clear central counter footprint, matching fallback textures.
+45 terrain cells: 264 px, exact atlas positions, no bridge, river, rail or town sprite replacements.
+Both boards, CSV, both flags, menu wallpaper, and gameplay DLLs byte-identical to 0.6.21.
+Ground renderer compiled against pinned SDK; no live Steam-client render verified.
