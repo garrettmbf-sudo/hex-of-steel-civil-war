@@ -142,7 +142,11 @@ internal sealed class GatesOperationsMod {
                    Utils.GetHeuristicDistance(t,origin)<=3;
         }
         int Distance(int i)=>Utils.GetHeuristicDistance(origin,At(m,i));
-        foreach(int goal in book.Plans(from,true,stores,cut,Open,Safe,Bridgehead,Distance)){
+        bool Occupied(int i){
+            var t=At(m,i);
+            return t?.isVisible==true&&t.GroundUnit!=null;
+        }
+        foreach(int goal in book.Plans(from,true,stores,cut,Open,Safe,Bridgehead,Distance,Occupied)){
             var moves=new Dictionary<int,TileGO>();var steps=new List<RailIntent.Step>();
             foreach(var item in go.listOfpotentialTiles){
                 var t=item?.tile;if(!Passable(t)||ReferenceEquals(t,origin)||t.unreachable||

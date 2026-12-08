@@ -161,16 +161,27 @@ foreach(var f in maps){
         Check(south!=null&&south.West(5612)&&south.East(5614)&&south.East(6353),"southern native banks separated");
         var river=south!;
         int[] Consider(int from=5612,bool assigned=true,int supply=59,bool cut=true,
-            int[] open=null,int threat=-1,bool held=false){
+            int[] open=null,int threat=-1,bool held=false,int occupied=-1){
             open??=new[]{5613};
             return river.Plans(from,assigned,supply,cut,open.Contains,i=>i!=threat,
-                i=>held&&i==5614,i=>OffsetDistance(from,i)).ToArray();
+                i=>held&&i==5614,i=>OffsetDistance(from,i),i=>i==occupied).ToArray();
         }
         Check(Consider().SequenceEqual(new[]{5613}),"normal diversion uses known Power’s only");
         Check(Consider(open:Array.Empty<int>()).Length==0,"no deck in sight, no detour");
         Check(Consider(cut:false).Length==0,"do not divert from open safe Bolton");
         Check(Consider(assigned:false).Length==0&&Consider(supply:49).Length==0,"guard and depleted infantry stay with stock");
         Check(Consider(open:new[]{5613,5747},threat:5614).SequenceEqual(new[]{5747}),"switch to open Pace’s if Power’s landing threatened");
+        Check(Consider(open:new[]{5546,5613,5747},occupied:5614).SequenceEqual(new[]{5747}),
+            "Isom’s and Power’s share a landing: an occupied landing reroutes to Pace’s");
+        Check(Consider(open:new[]{5613,5747},occupied:5613).SequenceEqual(new[]{5747}),
+            "a second division does not queue onto an occupied pontoon");
+        Check(Consider(from:5613,occupied:5614).Length==0&&Consider(from:5613,occupied:5613).SequenceEqual(new[]{5614}),
+            "an occupant of a deck can leave only to a free landing");
+        int reads=0;
+        bool ReadOccupied(int _) { reads++; return false; }
+        var unobserved=river.Plans(5612,true,65,true,_=>false,_=>false,_=>false,
+            i=>OffsetDistance(5612,i),ReadOccupied).ToArray();
+        Check(unobserved.Length==0&&reads==0,"no occupancy read on an unobserved crossing");
         Check(Consider(open:new[]{5546,5613,5747}).Length==3&&Consider(open:new[]{5546,5613,5747})[0]==5613,"nearest feasible deck considered first");
         Check(Consider(from:5613).SequenceEqual(new[]{5614})&&Consider(from:5613,open:Array.Empty<int>()).Length==0,
             "on deck advance to proper adjacent landing only while stock bridge usable");

@@ -20,9 +20,10 @@ INPUTS = (
     ("Atlanta 1864 - Live Rail Supply 0.6.11.zip", "659123b3ce506b49e2cf1ebee7023fa36651eed4f6b387fdfeca58b356b28de4"),
     ("Atlanta 1864 - Roads to Atlanta 0.6.12.zip", "aeaebd90344bd60cdb1a0941f3895bac76449fa630dc91724690c3b866fbc033"),
     ("Atlanta 1864 - Chattahoochee Plan 0.6.13.zip", "b3431046c4b761ffb28349f56f960f65ca350bbf59bdeb5b0f094d7275d4fbbc"),
+    ("Atlanta 1864 - Ferry Traffic 0.6.14.zip", "e88323d1b3918e02518754e34e3e8f0f9106654f7e1b01e35cc31ce87eb6d334"),
 )
-FULL = "Atlanta 1864 - Gates of Georgia 0.6.13 Core.zip"
-UPDATE = "Atlanta 1864 - Gates of Georgia 0.6.13 Cumulative.zip"
+FULL = "Atlanta 1864 - Gates of Georgia 0.6.14 Core.zip"
+UPDATE = "Atlanta 1864 - Gates of Georgia 0.6.14 Cumulative.zip"
 ATLAS = (
     ("Atlanta 1864 - Resaca Atlas 1 of 4.zip", "6d574f22ac03a7cd337a4b6e96e701b03d80d17145b15cd027faa90c99c81cff"),
     ("Atlanta 1864 - Resaca Atlas 2 of 4.zip", "c84a1d8f7998a1be1ab6fa629847d22d891a0fe26b7b54779c723c6cfd64bb75"),
@@ -30,7 +31,7 @@ ATLAS = (
     ("Atlanta 1864 - Resaca Atlas 4 of 4.zip", "711bb6cb3f0274b2eac3776f41f655b16c1a50fe21be4088368bdb75acdf9d15"),
     ("Atlanta 1864 - River Line Atlas 0.6.12.zip", "dcf9eb19e3d724d04ec39f3315180a0449f571fee2273cc39f28986aca133aed"),
 )
-ATLASFULL = "Atlanta 1864 - Resaca Atlas Complete 0.6.13.zip"
+ATLASFULL = "Atlanta 1864 - Resaca Atlas Complete 0.6.14.zip"
 
 def merge(sources, prefix=PREFIX):
     contents = {}
@@ -75,12 +76,12 @@ def build(input_dir, output, with_atlas=False):
     combined = merge(paths)
     delta = merge(paths[1:])
     assert {**initial, **delta} == combined
-    assert loads(combined[f"{PREFIX}/Manifest.json"])["modVersion"] == "0.6.13"
+    assert loads(combined[f"{PREFIX}/Manifest.json"])["modVersion"] == "0.6.14"
     key = f"{PREFIX}/Libraries/Gates.Arrivals.dll"
     assert combined[key] == merge(paths[-1:])[key]
     # Assert we shipped the newer crossing maps; do not inspect player saves.
     maps = [p for p in combined if p.startswith(f"{PREFIX}/Maps/") and p.endswith(".sav")]
-    assert len(maps) == 2 and all(combined[p] == merge(paths[-2:-1])[p] for p in maps)
+    assert len(maps) == 2 and all(combined[p] == merge(paths[-3:-2])[p] for p in maps)
     assert f"{PREFIX}/Libraries/Gates.Counters.dll" in combined
     tile_csv=combined[f"{PREFIX}/CSV/Tiles.csv"].decode("utf-8")
     for ferry in ("Isom’s", "Power’s", "Pace’s"):
@@ -93,11 +94,11 @@ def build(input_dir, output, with_atlas=False):
     print(f"Verified {len(combined)} core files, both scenarios, two runtime DLLs, and 14 overlay plates.")
     hashes = [
         write(output/FULL,combined,
-            "Gates of Georgia 0.6.13 core\nClose Hex of Steel. Extract the mod folder into Mods. Enable it and your existing HarmonyCore.\n"
-            "Start a fresh campaign if your save predates the 0.6.12 map. Existing 0.6.12 and 0.6.13 campaign saves can continue.\n"
+            "Gates of Georgia 0.6.14 core\nClose Hex of Steel. Extract the mod folder into Mods. Enable it and your existing HarmonyCore.\n"
+            "Start a fresh campaign if your save predates the 0.6.12 map. Existing 0.6.12 and 0.6.14 campaign saves can continue.\n"
             "Optional Resaca Atlas is separate. This archive does not include HarmonyCore or Hex of Steel.\n"),
         write(output/UPDATE,delta,
-            "Gates of Georgia 0.6.13 cumulative updater\nRequires the full 0.6.4 or later Atlanta core. Close Hex of Steel. Merge into Mods and keep HarmonyCore enabled.\n"
+            "Gates of Georgia 0.6.14 cumulative updater\nRequires the full 0.6.4 or later Atlanta core. Close Hex of Steel. Merge into Mods and keep HarmonyCore enabled.\n"
             "No intermediate gameplay patches needed. Start a fresh campaign if your save predates 0.6.12.\n"
             "Does not replace your optional atlas.\n"),
     ]
@@ -115,7 +116,7 @@ def build(input_dir, output, with_atlas=False):
             "Gates of Georgia optional Resaca Atlas\nMerge the folder into Mods and enable it alongside the core and HarmonyCore.\n"
             "Includes all four 0.6.7 atlas parts and the Resaca, Dug Gap and Chattahoochee road and crossing art. Do not overwrite with an older ground loader.\n"
             "Requires desktop DXT5 and 8192-pixel texture support.\n"))
-    (output/"SHA256-GATES-0.6.13.txt").write_text("\n".join(hashes)+"\n")
+    (output/"SHA256-GATES-0.6.14.txt").write_text("\n".join(hashes)+"\n")
     print("\n".join(hashes))
 
 if __name__ == "__main__":

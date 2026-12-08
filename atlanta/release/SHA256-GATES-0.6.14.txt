@@ -1,0 +1,4 @@
+4a57a8bd3cd38aa8bc5e0025f5b64d52f2f70a36cb682be222c0d5ba2ac7ce02  Atlanta 1864 - Gates of Georgia 0.6.14 Core.zip
+bffa5e3bfd10e9090b86f8ff132792b2c18033f050491821c1e296e544727dd5  Atlanta 1864 - Gates of Georgia 0.6.14 Cumulative.zip
+eb11bbfe35581772f7915cfdd15645000594bbd738f63566fdfeeefa20d872ca  Atlanta 1864 - Resaca Atlas Complete 0.6.14.zip
+e88323d1b3918e02518754e34e3e8f0f9106654f7e1b01e35cc31ce87eb6d334  Atlanta 1864 - Ferry Traffic 0.6.14.zip

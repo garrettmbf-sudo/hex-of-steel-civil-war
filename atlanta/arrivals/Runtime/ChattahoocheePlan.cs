@@ -37,10 +37,16 @@ namespace GatesOfGeorgia {
         }
         public IEnumerable<int> Plans(int origin,bool assigned,int supply,bool boltonBlocked,
              Func<int,bool> observedOpen,Func<int,bool> safeLanding,Func<int,bool> confirmedBridgehead,
-             Func<int,int> distance) {
+             Func<int,int> distance,Func<int,bool> occupied=null) {
             if(!assigned||origin==Atlanta||supply<35)yield break;
+            // Test reports before inspecting occupancy. Friendly units can
+            // block a deck or landing just as completely as a hostile unit.
+            bool ClearLanding(int gate){
+                int landing=Landing(gate);
+                return safeLanding(landing)&&!(occupied?.Invoke(landing)??false);
+            }
             if(Ferry(origin)){
-                if(observedOpen(origin)&&safeLanding(Landing(origin)))yield return Landing(origin);
+                if(observedOpen(origin)&&ClearLanding(origin))yield return Landing(origin);
                 yield break;
             }
             if(East(origin)){
@@ -48,7 +54,7 @@ namespace GatesOfGeorgia {
                 yield break;
             }
             if(!West(origin)||supply<50||!boltonBlocked)yield break;
-            foreach(var gate in Ferries.Where(f=>distance(f)<=8&&observedOpen(f)&&safeLanding(Landing(f)))
+            foreach(var gate in Ferries.Where(f=>distance(f)<=8&&observedOpen(f)&&!(occupied?.Invoke(f)??false)&&ClearLanding(f))
                 .OrderBy(distance).ThenBy(f=>f))yield return gate;
         }
     }
