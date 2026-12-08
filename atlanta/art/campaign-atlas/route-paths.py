@@ -55,7 +55,7 @@ def routes(edges,references):
                 if key(a,b) in pending:paths.append(walk(a,b))
     while pending:paths.append(walk(*min(pending)))
     return paths
-board,corridors,layout,rail,wagon,out=map(Path,sys.argv[1:])
+board,corridors,layout,rail,wagon,river_line,out=map(Path,sys.argv[1:])
 rows=json.loads(board.read_text())[0]['rows'];geo=json.loads(corridors.read_text());ss=json.loads(layout.read_text())
 e,n=ss['origin']; scale=ss['metres_per_pixel']
 point=lambda xy:((xy[0]-e)/scale,(n-xy[1])/scale)
@@ -69,9 +69,39 @@ ax=[(i,j) for i,j,types,*rest in geo['network_edges'] if 'road' in types and
     all(rows[p]['type']=='Road' or rows[p]['bridge'] for p in (i,j))]
 w=json.loads(wagon.read_text())['wagon']['approach']
 ax.extend(zip(w,w[1:]))
+# The native River Line scenario extended the older geographic road layer.
+# Join by cell ID; the named fortified Hill remains a Hill in the game.
+overlay=json.loads(river_line.read_text())
+ferries={int(x) for x in overlay['crossings']}
+dry=set()
+stubs={}
+approaches=set()
+for item in overlay['corridors']:
+ for i,j in zip(item['cells'],item['cells'][1:]):
+    assert j in rows[i]['links'] and i in rows[j]['links'],(item['name'],i,j)
+    if i in ferries or j in ferries:
+        site,bank=(i,j) if i in ferries else (j,i)
+        assert rows[site]['bridge'] and rows[bank]['type']=='Road'
+        approaches.add((site,bank))
+    else:
+        assert all(rows[k]['type']=='Road' or k in overlay['preserve'] for k in (i,j)),(i,j)
+        dry.add(tuple(sorted((i,j))))
+gap=list(zip(overlay['paintOnly'],overlay['paintOnly'][1:]))
+assert all(j in rows[i]['links'] and i in rows[j]['links'] for i,j in gap)
+assert [rows[i]['type'] for i in overlay['paintOnly']]==['Road','Hill','Road']
+ax=sorted({tuple(sorted(e)) for e in [*ax,*dry,*gap]})
+# The ferry road legs stop short of the deck, independent of river ink.
+# The existing crossing-state painter closes the gap only in its open plate.
+stops=[]
+for site,bank in sorted(approaches):
+    a,b=map(np.asarray,(centre(site),centre(bank)))
+    u=(b-a)/np.linalg.norm(b-a)
+    stops.append([tuple(b),tuple(a+31.0*u)])
+
 def produce(edges,refs):
     return routes([[centre(i),centre(j)] for i,j in edges],refs)
 full={'rail':produce(rr,refs(geo['rail'])+[list(map(point,geo['historic_rail_reconstruction_m']))]),
-      'road':produce(ax,refs(geo['roads'])+[list(map(centre,w))])}
+      'road':produce(ax,refs(geo['roads'])+[list(map(centre,w))])+stops,
+      'road_edge_ids':ax,'ferry_approaches':sorted(approaches)}
 out.write_text(json.dumps(full,separators=(',',':'))+'\n')
 print(f"{len(full['rail'])} registered rail paths, {len(full['road'])} registered road paths.")

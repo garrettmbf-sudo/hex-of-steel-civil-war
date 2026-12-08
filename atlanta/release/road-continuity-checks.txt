@@ -1,0 +1,7 @@
+PASS: All 24 authored dry approach links, six ferry-bank stubs, and both Dug Gap visual links.
+5546 open and closed verified, 2575 changed central pixels
+5613 open and closed verified, 2384 changed central pixels
+5747 open and closed verified, 2283 changed central pixels
+Atlanta-0.6.25-Road-Continuity-Update-1-of-2.zip SHA-256: c563210b39782bdc3a193199fb0763aec70ff876c6492db85a3165aea4028e9b
+Atlanta-0.6.25-Road-Continuity-Update-2-of-2.zip SHA-256: 0c9f88060267912a8ee45f970019b53a428bda68ddce593b1e5f9052d20ad4f3
+80 visual files only. No maps, gameplay, index files or runtime libraries changed.

@@ -19,8 +19,8 @@ paths={int(i):v for i,v in json.loads(crossings.read_text()).items()}
 X0,N0=geo['origin'];M=geo['metres_per_pixel']
 center=lambda i:(224+110*(i%67+.5*((i//67)%2==0)),224+110*math.sqrt(.75)*(i//67))
 def drypaths():
- for kind,seq in r.items():
-  for p in seq:yield kind,p
+ for kind in ('rail','road'):
+  for p in r[kind]:yield kind,p
 def project(points):return [((x-X0)/M,(N0-y)/M) for x,y in points]
 hydrostyles={'Tennessee River':(41,(85,112,110),(58,99,105)),
  'Oostanaula River':(32,(130,143,113),(73,108,105)),
@@ -245,6 +245,12 @@ def bridge_art(i,g,state,im):
  # Carry the deck a little onto the bank and no farther. If a historic
  # crossing deviates from the modern stream, its registered path is retained.
  margin=np.clip((18-distance_transform_edt(~wet))/10,0,1)
+ if i in (5546,5613,5747):
+  # Explicitly connect to the two approach stubs, regardless of water
+  # displacement inside the registered ferry hex. Closed uses no deck.
+  yy,xx=np.mgrid[:264,:264]
+  ferrydist=np.hypot((xx-132)/2,(yy-132)*S/2)
+  margin=np.maximum(margin,np.clip((38-ferrydist)/7,0,1))
  if np.max(np.asarray(q.getchannel('A'))*margin)<32:margin=np.ones_like(margin)*.7
  q.putalpha(Image.fromarray(np.uint8(np.asarray(q.getchannel('A'))*margin)))
  return Image.alpha_composite(im,q)
