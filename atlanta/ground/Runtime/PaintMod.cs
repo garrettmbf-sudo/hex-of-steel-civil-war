@@ -9,7 +9,8 @@ using UnityEngine;
 public sealed class GatesGroundMod : GameModification {
     const string PatchId="ana.hexofsteel.atlanta.ground.1";
     const string Title="GOG - Atlanta 1864 - Campaign Return Preview - ";
-    const string ArtSprite="GOG Ground / ";
+    const string ArtSprite="GOG Ground / ",CrossingSprite="GOG Crossing / ";
+    const int CrossingSize=264;
     const int Columns=120,Rows=67,Size=132,Across=10,PerPage=100;
     const float Ppu=Size/6.12f,Spacing=5.1f*Ppu,Pitch=Spacing*.866025403784f;
     static string folder;
@@ -25,7 +26,10 @@ public sealed class GatesGroundMod : GameModification {
     static readonly Dictionary<int,Sprite[]> pages=new Dictionary<int,Sprite[]>();
     static readonly List<Texture2D> textures=new List<Texture2D>();
     static readonly Dictionary<SpriteRenderer,Sprite> previous=new Dictionary<SpriteRenderer,Sprite>();
-    static readonly bool[] mask=Mask();
+    static readonly bool[] mask=Mask(Size);
+    static readonly bool[] crossingMask=Mask(CrossingSize);
+    static readonly Dictionary<string,Sprite> crossings=new Dictionary<string,Sprite>();
+    static readonly HashSet<string> missingCrossings=new HashSet<string>();
     public GatesGroundMod(Mod mod):base(mod){}
     public override void OnModInitialization(Mod mod){
         if(patch!=null)return;
@@ -60,11 +64,11 @@ public sealed class GatesGroundMod : GameModification {
            !SystemInfo.SupportsTextureFormat(TextureFormat.DXT5))
             throw new InvalidDataException("Matching dimensions and DXT5 desktop texture support required.");
     }
-    static bool[] Mask(){
-        var m=new bool[Size*Size];
-        for(int y=0;y<Size;y++)for(int x=0;x<Size;x++){
-            float dx=Math.Abs((x+.5f-Size*.5f)/Ppu),dy=Math.Abs((y+.5f-Size*.5f)/Ppu);
-            m[y*Size+x]=dy<=2.65f&&dx<=3.06f*(1f-.5f*dy/2.65f);
+    static bool[] Mask(int size){
+        var m=new bool[size*size];float ppu=size/6.12f;
+        for(int y=0;y<size;y++)for(int x=0;x<size;x++){
+            float dx=Math.Abs((x+.5f-size*.5f)/ppu),dy=Math.Abs((y+.5f-size*.5f)/ppu);
+            m[y*size+x]=dy<=2.65f&&dx<=3.06f*(1f-.5f*dy/2.65f);
         }
         return m;
     }
@@ -132,7 +136,43 @@ public sealed class GatesGroundMod : GameModification {
         }
         return pieces[id%PerPage];
     }
-    static bool Painted(Sprite s)=>s!=null&&s.name.StartsWith(ArtSprite,StringComparison.Ordinal);
+    static bool Painted(Sprite s)=>s!=null&&(s.name.StartsWith(ArtSprite,StringComparison.Ordinal)||
+        s.name.StartsWith(CrossingSprite,StringComparison.Ordinal));
+    static Sprite Crossing(int id,Tile t){
+        // The variants are registered to the exact Resaca Atlas footprint.
+        if((id!=2505&&id!=2571&&id!=2770)||!t.Bridge||
+            W!=7763||H!=11785||Math.Abs(east0-224)>.01f||Math.Abs(south0-224)>.01f)return null;
+        string key=id.ToString(CultureInfo.InvariantCulture)+"-"+
+            (t.IsBridgeDestroyed?"closed":id==2505&&!t.Railroad?"untracked":"open");
+        if(crossings.TryGetValue(key,out var sprite))return sprite;
+        if(missingCrossings.Contains(key))return null;
+        string file=Path.Combine(folder,"Crossings",key+".png");
+        if(!File.Exists(file)){missingCrossings.Add(key);return null;}
+        Texture2D decode=null,tex=null;
+        try{
+            if(new FileInfo(file).Length>256*1024)throw new InvalidDataException("Oversized crossing sprite");
+            // PNG loading replaces Unity texture metadata, so decode into a
+            // staging texture and explicitly create the mipmapped game sprite.
+            decode=new Texture2D(2,2,TextureFormat.RGB24,false);
+            if(!ImageConversion.LoadImage(decode,File.ReadAllBytes(file),false)||
+                decode.width!=CrossingSize||decode.height!=CrossingSize)
+                throw new InvalidDataException("Wrong crossing sprite resolution");
+            var pixels=decode.GetPixels32();
+            for(int i=0;i<pixels.Length;i++)if(!crossingMask[i])pixels[i].a=0;
+            tex=new Texture2D(CrossingSize,CrossingSize,TextureFormat.RGBA32,true);
+            tex.name=CrossingSprite+key;tex.filterMode=FilterMode.Trilinear;tex.wrapMode=TextureWrapMode.Clamp;
+            tex.SetPixels32(pixels);tex.Apply(true,true);
+            sprite=Sprite.Create(tex,new Rect(0,0,CrossingSize,CrossingSize),new Vector2(.5f,.5f),
+                CrossingSize/6.12f,0,SpriteMeshType.FullRect);
+            sprite.name=CrossingSprite+key;
+            textures.Add(tex);tex=null;crossings.Add(key,sprite);
+            return sprite;
+        }catch(Exception e){missingCrossings.Add(key);Log("Crossing "+key+" kept its previous art: "+e.Message);return null;}
+        finally{
+            if(decode!=null)UnityEngine.Object.Destroy(decode);
+            if(tex!=null)UnityEngine.Object.Destroy(tex);
+        }
+    }
     static void Repaint(TileGO __instance){
         if(__instance==null)return;
         try{
@@ -153,14 +193,17 @@ public sealed class GatesGroundMod : GameModification {
             var r=(SpriteRenderer)renderer.GetValue(__instance);
             if(r==null||r.sprite==null)return;
             int id=t.PosX*Rows+t.PosY;
-            // Ferry art is a separate transparent overlay managed by the main mod.
-            if((id!=2770&&t.IsBridgeDestroyed)||(rails[id]=='1'&&!t.Railroad)){
+            // These complete crossing variants keep the continuous atlas
+            // terrain. The previous optional pontoon layer only recognizes
+            // ArtSprite and therefore stays hidden when the variant is used.
+            var crossing=Crossing(id,t);
+            if(crossing==null&&((id!=2770&&t.IsBridgeDestroyed)||(rails[id]=='1'&&!t.Railroad))){
                 if(Painted(r.sprite)&&previous.TryGetValue(r,out var original))r.sprite=original;
                 previous.Remove(r);
                 return;
             }
             if(!Painted(r.sprite))previous[r]=r.sprite;
-            r.sprite=Piece(id);
+            r.sprite=crossing??Piece(id);
         }catch(Exception e){
             failed=true;Clear();Log("Paint disabled for this load; native terrain retained. "+e.Message);
         }
@@ -170,6 +213,8 @@ public sealed class GatesGroundMod : GameModification {
         previous.Clear();
         foreach(var a in pages.Values)foreach(var s in a)if(s!=null)UnityEngine.Object.Destroy(s);
         pages.Clear();
+        foreach(var s in crossings.Values)if(s!=null)UnityEngine.Object.Destroy(s);
+        crossings.Clear();missingCrossings.Clear();
         foreach(var t in textures)if(t!=null)UnityEngine.Object.Destroy(t);
         textures.Clear();source.Clear();order.Clear();rails=null;
     }

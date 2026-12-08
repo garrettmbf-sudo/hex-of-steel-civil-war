@@ -14,6 +14,8 @@
 
 ## Optional counter and terrain packs
 
+[Oostanaula Crossing Art](ground/OOSTANAULA-ART.md): seven registered art states for the W&A span, Resaca wagon bridge and Lay’s Ferry. Painted open water and broken abutments stay in the atlas instead of switching to a stock tile.
+
 [Command and formation counters](counters/README.md): 45 matching chits with archival headquarters portraits and optional upright rendering. They are part of the full build.
 
 [Painted Ground add-on](ground/README.md): continuous terrain built for the installed Atlanta scenarios. The art add-on does not change movement or saved state; the native terrain inspector shows the effective rules.
@@ -54,10 +56,3 @@ python atlanta/tests/verify-corridors.py
 ```
 
 Next development gate: extend the geographic survey and period artwork, broaden late-campaign coverage, and improve sustained opposition. Native scenarios have passed offline checks; no Steam playthrough has been performed.
-
-
-
-
-
-
-

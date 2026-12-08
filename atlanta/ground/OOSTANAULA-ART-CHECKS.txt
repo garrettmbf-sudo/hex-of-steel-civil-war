@@ -1,0 +1,29 @@
+Oostanaula Crossing Art / Offline Hex of Steel SDK and painting verification
+
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.52
+
+2505 open: 1387 changed pixels inside native hex
+2505 closed: 2315 changed pixels inside native hex
+2505 untracked: 1384 changed pixels inside native hex
+2571 open: 1518 changed pixels inside native hex
+2571 closed: 2330 changed pixels inside native hex
+2770 open: 1479 changed pixels inside native hex
+2770 closed: 270 changed pixels inside native hex
+
+Archive:  dist/Atlanta 1864 - Oostanaula Crossing Art.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+     1952  1980-01-01 00:00   START HERE.txt
+   104037  1980-01-01 00:00   The-Gates-of-Georgia-Ground/Landscape/Crossings/2505-closed.png
+   103516  1980-01-01 00:00   The-Gates-of-Georgia-Ground/Landscape/Crossings/2505-open.png
+   103376  1980-01-01 00:00   The-Gates-of-Georgia-Ground/Landscape/Crossings/2505-untracked.png
+    95663  1980-01-01 00:00   The-Gates-of-Georgia-Ground/Landscape/Crossings/2571-closed.png
+    94718  1980-01-01 00:00   The-Gates-of-Georgia-Ground/Landscape/Crossings/2571-open.png
+    83058  1980-01-01 00:00   The-Gates-of-Georgia-Ground/Landscape/Crossings/2770-closed.png
+    82957  1980-01-01 00:00   The-Gates-of-Georgia-Ground/Landscape/Crossings/2770-open.png
+    15360  1980-01-01 00:00   The-Gates-of-Georgia-Ground/Libraries/Gates.Ground.dll
+---------                     -------
+   684637                     9 files
