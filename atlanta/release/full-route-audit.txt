@@ -1,0 +1,17 @@
+Both shipped maps, 211 native rail cells, 114 native road cells, 242 active river cells.
+Verified composed archives and exact final rail flags.
+All declarative art edges screened: 119 road, 210 rail. 0 visual review flags (not necessarily defects).
+Road cells with no surveyed painted edge: [4448]
+Track cells with no registered rail edge: []
+Deck 2505 GOG Bridge deck-pixel wet overlap 0.698 center distance to geographic stream 2.5
+Deck 2571 GOG Resaca Wagon Bridge deck-pixel wet overlap 0.83 center distance to geographic stream 34.9
+Deck 2770 GOG Lay’s Ferry Pontoon destroyed deck-pixel wet overlap 0.729 center distance to geographic stream 20.2
+Deck 4315 GOG Bridge deck-pixel wet overlap 0.782 center distance to geographic stream 6.2
+Deck 4457 GOG Bridge deck-pixel wet overlap 0.154 center distance to geographic stream 1.5
+Deck 4517 GOG Bridge deck-pixel wet overlap 0.577 center distance to geographic stream 26.7
+Deck 5546 GOG Isom’s Ferry Pontoon destroyed deck-pixel wet overlap 0.513 center distance to geographic stream 1.1
+Deck 5613 GOG Power’s Ferry Pontoon destroyed deck-pixel wet overlap 0.514 center distance to geographic stream 6.9
+Deck 5747 GOG Pace’s Ferry Pontoon destroyed deck-pixel wet overlap 0.462 center distance to geographic stream 20.6
+Deck 6014 GOG Bridge deck-pixel wet overlap 0.741 center distance to geographic stream 19.0
+Native river cells with little/no water in their central crop: [143, 1837, 2239, 2305, 3414, 3677, 3740, 3967, 4170, 4171, 4175, 4456, 4516, 4523, 4525, 5222, 5679, 5814]
+Rendered all 35 road traces, all 13 rail traces, ten bridges, Roswell ford, and 19 geography flags for review.

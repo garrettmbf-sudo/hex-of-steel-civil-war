@@ -17,6 +17,8 @@ Install both parts over the five atlas archives: [Part 1](../dist/Atlanta-0.6.25
 ## Resaca road correction
 [Download the single Resaca ZIP](../dist/Atlanta-0.6.25-Resaca-Road-Fix.zip) · [Before and after](resaca-loop-before-after.jpg). Extract this **after** the road-continuity update. The old artwork incorrectly drew wagon-road links into the separate railway bridge, completing the loop west of the depot. The art now shows the wagon road through its own crossing and a short local depot approach. No playable hexes, costs, or crossing states were changed. No new campaign required.
 
+[Whole-board route audit and remaining problems](ATLAS-ROUTE-AUDIT.md).
+
 ## What changed
 - The whole board was repainted in the existing geographic registration. The rivers are drawn as continuous channels and banks from the registered geographic traces, rather than broad blue hex shapes. The widths and certain bridge reaches are adapted for legibility at 2,000 yards per hex. This is not a reconstruction of surveyed 1864 channel widths or land cover.
 - Roads and rail are drawn as different materials on their registered alignments. This restores artwork continuity where old river paint swallowed the approach; it does not add roads or reopen destroyed spans. All ten managed crossings retain separate artwork states, including cut rail on the three railroad bridges.
