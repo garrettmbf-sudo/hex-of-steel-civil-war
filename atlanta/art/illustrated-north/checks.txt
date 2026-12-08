@@ -1,0 +1,4 @@
+Painted 5131 canopy pieces across the continuous registered northern atlas.
+Built overlay: 19 changed art files, 6,593,923 bytes.
+PASS: art-only overlay; existing 8,040-hex layout, rail flags, rules, loader, and scenario files untouched.
+PASS: 19 changed plates or strips preserve native dimensions and texture budgets; six crossings keep distinct states.

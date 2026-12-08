@@ -24,6 +24,8 @@
 
 ## Optional counter and terrain packs
 
+**New northern terrain playtest:** [Illustrated Dalton–Resaca overlay 0.6.17](art/illustrated-north/README.md). Install over Ridges and Towns 0.6.16. Existing campaigns can use the new art without a restart.
+
 **Optional painted terrain:** [Ridges and Towns Atlas 0.6.16](art/ridges-and-towns/README.md) replaces the earlier atlas installers. It repaints six towns and the main Dalton–Resaca ridges without moving the board or its routes.
 
 [Command and formation counters](counters/README.md): 45 matching chits with archival headquarters portraits and optional upright rendering. They are part of the full build.
