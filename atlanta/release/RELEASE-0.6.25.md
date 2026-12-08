@@ -41,3 +41,7 @@ Install both [part 1](../dist/Atlanta-0.6.25-Route-Repairs-1-of-2.zip) and [part
 [Before and after at the five crossings](route-repairs-before-after.jpg) · [Decks and bridge states across the board](route-repairs-all-crossings.jpg) · [Offline verification](route-repairs-checks.txt) · [Per-join audit](route-repairs-edges.csv) · [River hex marks](route-repairs-water-markings.jpg) · [Per-crossing data](route-repairs-crossing-states.csv).
 
 The routes are registered to the game’s 2,000-yard grid; exact road alignments inside a hex and short river reaches at crossings are generalized. The offline audit does not prove each tight junction is a surveyed 1864 intersection and does not verify a live Steam render. Retained the existing junctions where there was no evidence to delete them. Reference for the campaign’s road network and river-line context: [U.S. Army Chief of Engineers Atlanta campaign maps, Library of Congress](https://www.loc.gov/item/2008628278/).
+
+## Continuity Audit Fix · latest
+
+After the two Route Repairs parts, apply the [small Continuity Audit Fix ZIP](../dist/Atlanta-0.6.25-Continuity-Audit-Fix.zip). It closes a road-art gap over a small creek near Bolton and connects the southern Etowah bridge rail to the existing approach. No scenario or save changes. See the [follow-up audit and remaining Etowah caveat](CONTINUITY-AUDIT.md).

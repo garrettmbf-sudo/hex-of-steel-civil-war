@@ -1,0 +1,11 @@
+cell,opening_plate,wet_deck_pixels,separate_dry_components_contacted,closed_deck_candidate,connected_deck_pixels
+2505,open,1304,2,0,1973
+2571,open,1215,2,0,1789
+2770,closed,904,2,0,1141
+4315,open,773,2,0,996
+4457,open,1306,1,0,1678
+4517,open,625,2,0,822
+5546,closed,1350,2,0,2675
+5613,closed,889,2,0,1072
+5747,closed,951,2,0,1138
+6014,open,1338,2,0,1900
