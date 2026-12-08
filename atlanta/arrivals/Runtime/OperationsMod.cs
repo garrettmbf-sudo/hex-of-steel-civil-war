@@ -103,8 +103,23 @@ internal sealed class GatesOperationsMod {
             i=>NeighborIds(At(m,i)),Cost);
         return RouteProgress.Pick(from,costs,candidates);
     }
-    static bool ApprovedBrokenSite(Tile t)=>t?.Bridge==true&&t.IsBridgeDestroyed&&
-        Array.IndexOf(EngineeringRules.Crossings,IdOf(t))>=0;
+    static bool ApprovedSite(Tile t)=>t?.Bridge==true&&Array.IndexOf(EngineeringRules.Crossings,IdOf(t))>=0;
+    static bool ApprovedBrokenSite(Tile t)=>ApprovedSite(t)&&t.IsBridgeDestroyed;
+    static TileGO ClearWorks(Map m,UnitGO go,Player army,Tile origin){
+        if(!ApprovedSite(origin)||origin.IsBridgeDestroyed||!origin.isVisible||go.unit.ActionPoints<1||
+           go.unit.CurrMP<=0||EnemyNear(origin,2)||go.listOfpotentialTiles==null)return null;
+        var bank=army.Country==DepotBook.Union&&(IdOf(origin)==ResacaBanks.Ferry||
+            IdOf(origin)==ResacaBanks.Wagon||IdOf(origin)==ResacaBanks.Rail)?Banks(m):null;
+        int best=EngineeringRules.ClearDeck(NeighborIds(origin).Select(i=>{
+            var t=At(m,i);
+            int cost=Math.Max(1,(int)t.MPCost);
+            bool reachable=t.tileGO!=null&&!t.unreachable&&cost<=go.unit.CurrMP&&
+                go.listOfpotentialTiles.Contains(t.tileGO);
+            return new EngineeringRules.Bank(i,cost,true,reachable,ClearBank(t,army),
+                t.isVisible&&t.GroundUnit==null&&!EnemyNear(t,1),bank?.North(i)==true);
+        }));
+        return best<0?null:At(m,best).tileGO;
+    }
     static bool ClearBank(Tile t,Player army)=>Passable(t)&&!t.Bridge&&t.isVisible&&Owner(t)==army.Country;
     static bool ReadyForDeck(UnitGO go,Player army,Tile bank,Tile site){
         var u=go.unit;
@@ -185,7 +200,7 @@ internal sealed class GatesOperationsMod {
             if(workMap!=null&&bridgeStaging&&GatesBridgeSupplyMod.Active()&&!____goingForRepair&&!____ignoreOrder&&____VPGOfromNeighbourGoal==null&&
                !u.shouldPerformDirectSwap&&!u.HasAttacked){
                 try{
-                    var work=RepairStep(workMap,__0,army,origin);
+                    var work=ClearWorks(workMap,__0,army,origin)??RepairStep(workMap,__0,army,origin);
                     if(work!=null)__result=work;
                     else if(ApprovedBrokenSite(native?.tile))__result=__0.tileGO;
                 }catch(Exception e){Debug.Log("Atlanta engineer retained stock goal: "+e.Message);}
@@ -193,14 +208,18 @@ internal sealed class GatesOperationsMod {
             return;
         }
         // Only assigned line infantry use the wider operational planner.
-        if(native==null||origin==null||native==__0.tileGO||u==null||
+        if(origin==null||u==null||
            army==null||!army.IsComputer||u.OwnerPlayer!=army||
            u.IsDead||u.IsReserve||u.IsTrain||u.IsOnBoat||u.IsCommander||
            u.IsEngineers||u.IsRecon||u.FilterType!="FilterInfantry")return;
         var m=Active();if(m==null||!policy.Assigned(u.Name,army.Country))return;
         try {
+            bool quietStock=native==null||native==__0.tileGO;
+            // An otherwise idle division can use a confirmed local crossing,
+            // never the wider theater override.
+            if(quietStock&&(army.Country!=DepotBook.Union||!GatesBridgeSupplyMod.Active()))return;
             bool tactical=EnemyNear(origin,2);
-            var old=native.tile;
+            var old=native?.tile;
             bool immediate=old!=null&&old.IsVictoryPoint&&old.isVisible&&
                 old.ownerPlayer?.isAtWarWithCurrentPlayer==true&&Utils.GetHeuristicDistance(origin,old)<=2;
             if(!RailIntent.MayChange(true,____goingForRepair,____ignoreOrder||
@@ -235,15 +254,27 @@ internal sealed class GatesOperationsMod {
                 var railSpan=At(m,RailIntent.ResacaRail);
                 var wagonSpan=At(m,RailIntent.ResacaWagon);
                 var ferry=At(m,RailIntent.LaysFerry);
-                if(aim?.Id!="snake" && !Own(policy.Get("atlanta").Cell) &&
+                if(!Own(policy.Get("atlanta").Cell) &&
                    wagonSpan?.Name?.StartsWith("GOG Resaca Wagon Bridge",StringComparison.Ordinal)==true) {
                     bool KnownOpen(Tile t)=>t?.isVisible==true&&t.Bridge&&!t.IsBridgeDestroyed;
                     bool railClosed=railSpan?.isVisible==true&&railSpan.IsBridgeDestroyed;
-                    int detour=policy.OostanaulaCrossing(u.Name,Distance(RailIntent.ResacaRail),
-                        Distance(RailIntent.LaysFerry),supply,EnemyNear(railSpan,2),
-                        railClosed,KnownOpen(wagonSpan),KnownOpen(ferry),!EnemyNear(ferry,1));
                     var banks=Banks(m);
+                    var ferryLanding=At(m,ResacaBanks.SouthLanding);
+                    var wagonLanding=At(m,ResacaBanks.WagonSouthLanding);
+                    bool SafeLanding(Tile t)=>t?.isVisible==true&&!EnemyNear(t,1);
+                    int detour=aim?.Id=="snake"?-1:policy.OostanaulaCrossing(u.Name,Distance(RailIntent.ResacaRail),
+                        Distance(RailIntent.LaysFerry),supply,EnemyNear(railSpan,2),railClosed,
+                        KnownOpen(wagonSpan)&&SafeLanding(wagonLanding),KnownOpen(ferry),
+                        !EnemyNear(ferry,1)&&SafeLanding(ferryLanding));
                     int target=banks?.Objective(from,detour,KnownOpen(ferry),KnownOpen(wagonSpan))??-1;
+                    bool NearLanding(Tile t)=>t?.isVisible==true&&
+                        (ReferenceEquals(origin,t)||Owner(t)==army.Country&&Utils.GetHeuristicDistance(origin,t)<=2);
+                    // After the last step off the deck a division is still in
+                    // the bridgehead, not back on the national objective.
+                    if(target<0&&banks?.FinishLanding(from,policy.IsFerryWing(u.Name),supply,
+                        Distance(ResacaBanks.Calhoun)<=4,
+                        NearLanding(ferryLanding)||NearLanding(wagonLanding),!Threat(ResacaBanks.Calhoun))==true)
+                        target=ResacaBanks.Calhoun;
                     if(target>=0){
                         ferryCorridor=i=>banks.Allows(from,target,i);
                         aim=new RailIntent.Target(target==ResacaBanks.Calhoun?"calhoun-breakout":
@@ -251,7 +282,7 @@ internal sealed class GatesOperationsMod {
                     }
                 }
             }else aim=policy.Decide(u.Name,army.Country,Own,Threat,Distance);
-            if(aim==null)return;
+            if(aim==null||quietStock&&ferryCorridor==null)return;
             var objective=At(m,aim.Cell);
             int now=Utils.GetHeuristicDistance(origin,objective);
             if(now<=0)return;
@@ -264,6 +295,8 @@ internal sealed class GatesOperationsMod {
                 // owns the reachable list, the final path and interruption.
                 if(t.isVisible&&t.GroundUnit!=null)continue;
                 int i=IdOf(t);
+                if(ferryCorridor!=null&&aim.Cell==ResacaBanks.Calhoun&&
+                    (from==ResacaBanks.Ferry||from==ResacaBanks.Wagon)&&!NeighborIds(origin).Contains(i))continue;
                 if(moves.ContainsKey(i))continue;
                 int remaining=Utils.GetHeuristicDistance(t,objective);
                 if(!routeAware&&remaining>=now)continue;

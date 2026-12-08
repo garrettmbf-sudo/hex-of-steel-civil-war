@@ -40,6 +40,13 @@ Check(Supplied(3,100,false,false),"respect optional simple supply rules");
 Check(!Supplied(3,float.NaN,true),"invalid supply never passes");
 usingWorkTests();
 void usingWorkTests(){
+    EngineeringRules.Bank B(int id,int cost=1,bool adjacent=true,bool reachable=true,
+        bool friendly=true,bool clear=true,bool near=false)=>new(id,cost,adjacent,reachable,friendly,clear,near);
+    Check(EngineeringRules.ClearDeck(new[]{B(1,near:true),B(2)})==1,"crew clears deck toward its friendly approach");
+    Check(EngineeringRules.ClearDeck(new[]{B(1,near:true,clear:false),B(2)})==2,"clear opposite friendly bank is valid");
+    Check(EngineeringRules.ClearDeck(new[]{B(1,reachable:false),B(2,friendly:false),B(3,adjacent:false),B(4,clear:false)})==-1,
+        "crew never displaces a unit, enters fog, leaves friendly land, or creates a move");
+    Check(EngineeringRules.ClearDeck(new[]{B(9,2),B(8),B(7)})==7,"take cheaper bank, stable tie breaker");
     var ready=BridgeSupplyRules.Work.Ready;
     Check(BridgeSupplyRules.Assess(0,100,true,true)==BridgeSupplyRules.Work.OutOfStores,"empty stores diagnosed");
     Check(BridgeSupplyRules.Assess(4,50,false,true)==BridgeSupplyRules.Work.NoBankRoute,"missing bank route diagnosed");
@@ -138,6 +145,16 @@ foreach(var f in maps){
     Check(Stage(2703,ferry,4,false)==-1&&Stage(2703,ferry,4,true)==ferry,"approach spends a turn entering only a built ferry");
     int exit=Stage(ferry,2839,4,true);
     Check(exit>=0&&book.South(exit)&&exit!=2703,"following move clears the deck on its south bank");
+    bool Finish(int i=2837,bool assigned=true,int supply=35,bool near=true,bool reported=true,bool safe=true)
+        =>book.FinishLanding(i,assigned,supply,near,reported,safe);
+    Check(Finish()&&Finish(ResacaBanks.WagonSouthLanding),"both south-bank landings feed the breakout");
+    Check(!Finish(2703)&&!Finish(ResacaBanks.Calhoun)&&!Finish(2770),"no premature breakout or repeat at the waypoint");
+    Check(!Finish(assigned:false)&&!Finish(supply:34)&&!Finish(near:false)&&!Finish(reported:false)&&!Finish(safe:false),
+        "unassigned, depleted, distant, unobserved and threatened formations keep ordinary behavior");
+    Check(!book.Allows(2837,2839,2770)&&!book.Allows(2837,2839,2571)&&!book.Allows(2837,2839,2703),
+        "bridgehead continuation cannot fall back across any Resaca span");
+    Check(Stage(2837,2839,4,false)==2839||book.South(Stage(2837,2839,4,false)),
+        "cutting the ferry behind landed troops does not erase the route forward");
     Check(ResacaBanks.Build(Adj,_=>true,i=>OffsetDistance(i,ferry)<=11)==null,"reject leaky altered geography");
     Console.WriteLine($"{Path.GetFileName(f)}: intact {open} MP, rail out {railOut}, wagon out {wagonOut}, both out {both}, both out + ferry {withFerry}.");
 }

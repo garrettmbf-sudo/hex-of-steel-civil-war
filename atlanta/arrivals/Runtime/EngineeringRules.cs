@@ -9,6 +9,20 @@ namespace GatesOfGeorgia {
             side==DepotBook.Confederate&&unit=="GOG Presstman’s Engineer Detachment [presstman-engineers]";
         public static bool NeedsTerminalException(string name,string side,int cell,bool bridge,bool broken,bool land,bool listed)=>
             bridge&&broken&&land&&listed&&Crossings.Contains(cell)&&IsDetail(name,side);
+        public sealed class Bank {
+            public readonly int Cell,Cost;
+            public readonly bool Adjacent,NativeReachable,FriendlyDry,KnownClear,NearSide;
+            public Bank(int cell,int cost,bool adjacent,bool nativeReachable,bool friendlyDry,bool knownClear,bool nearSide){
+                Cell=cell;Cost=cost;Adjacent=adjacent;NativeReachable=nativeReachable;
+                FriendlyDry=friendlyDry;KnownClear=knownClear;NearSide=nearSide;
+            }
+        }
+        // Return to friendly ground; favor the north-side approach for the
+        // Federal ferry/Resaca crews when both banks are available.
+        public static int ClearDeck(IEnumerable<Bank> choices)=>choices
+           .Where(b=>b.Adjacent&&b.NativeReachable&&b.FriendlyDry&&b.KnownClear&&b.Cost>0)
+           .OrderByDescending(b=>b.NearSide).ThenBy(b=>b.Cost).ThenBy(b=>b.Cell)
+           .Select(b=>b.Cell).DefaultIfEmpty(-1).First();
         public sealed class Job {
             public readonly int Cell,Distance;
             public readonly bool Rail,Observed,Damaged,FriendlyApproach,Occupied,Threatened;
