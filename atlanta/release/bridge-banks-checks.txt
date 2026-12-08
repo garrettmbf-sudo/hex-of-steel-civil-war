@@ -1,0 +1,6 @@
+4457 Etowah railroad open 1299 span pixels over the channel
+4457 Etowah railroad untracked 1299 span pixels over the channel
+4 art files, checksum 0b48216b64df10725d9392173731cb6672300dbdc5ecec2a2403b2416e4dd7f3
+Verified composed archives and exact final rail flags.
+All declarative art edges screened: 119 road, 210 rail. 0 visual review flags (not necessarily defects).
+Deck 4457 GOG Bridge deck-pixel wet overlap 0.75 center distance to geographic stream 1.5

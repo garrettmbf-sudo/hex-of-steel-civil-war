@@ -19,6 +19,9 @@ Install both parts over the five atlas archives: [Part 1](../dist/Atlanta-0.6.25
 
 [Whole-board route audit and remaining problems](ATLAS-ROUTE-AUDIT.md).
 
+## Etowah rail bridge correction
+[Download the Etowah art ZIP](../dist/Atlanta-0.6.25-Bridge-Banks-Fix.zip) · [Before, open, and closed](bridge-banks-before-after.jpg) · [Verification](bridge-banks-checks.txt). Install this after the other 0.6.25 art updates. Etowah’s short river reach now lines up with the existing rails and bridge. The three distinct states remain: working rail bridge, destroyed bridge, and bridge without usable track. No bridge position, move costs, scenario files, or saves were changed. This corrects Etowah only; the other findings in the whole-board audit remain open. The comparison is offline.
+
 ## What changed
 - The whole board was repainted in the existing geographic registration. The rivers are drawn as continuous channels and banks from the registered geographic traces, rather than broad blue hex shapes. The widths and certain bridge reaches are adapted for legibility at 2,000 yards per hex. This is not a reconstruction of surveyed 1864 channel widths or land cover.
 - Roads and rail are drawn as different materials on their registered alignments. This restores artwork continuity where old river paint swallowed the approach; it does not add roads or reopen destroyed spans. All ten managed crossings retain separate artwork states, including cut rail on the three railroad bridges.
