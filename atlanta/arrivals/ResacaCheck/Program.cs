@@ -195,6 +195,55 @@ foreach(var f in maps){
             Check(Step(span,landing,Adj(span),true)==landing,"native exit faces east bank");
             Check(Step(landing,6353,Adj(landing),false)>=0,"onward route works after original span closes");
         }
+        // A multi-turn *offline planner exercise*, not the Unity turn loop.
+        // Pull candidates from the actual map at a small movement budget.
+        // Leave the ferry closed, build it, cut it behind the column and
+        // verify continued movement on the correct bank.
+        List<int> Replay(int staging,int gate,int landing){
+            var track=new List<int>{staging};
+            var current=staging;
+            bool isOpen=false;
+            int Advance(int from,int goal,int budget,bool committed){
+                bool Allowed(int i)=>committed?river.East(i):river.Corridor(from,goal,i);
+                int C(int i)=>Allowed(i)&&(i==gate?isOpen:Get(At(i),"Type").ToString()!="River")
+                    ?Math.Max(1,V(At(i),"MPCost")):-1;
+                var steps=new List<RailIntent.Step>();
+                for(int i=0;i<8040;i++){
+                    if(i==from||C(i)<0||OffsetDistance(from,i)>budget||
+                        river.Ferry(from)&&!Adj(from).Contains(i))continue;
+                    var cost=RouteProgress.Remaining(8040,i,new[]{from},Adj,C,budget)[from];
+                    if(cost<=budget)steps.Add(new RailIntent.Step(i,0,cost,Get(At(i),"Type").ToString()=="Road",false,false));
+                }
+                return RouteProgress.Pick(from,RouteProgress.Remaining(8040,goal,steps.Select(x=>x.Id).Append(from),Adj,C),steps);
+            }
+            int[] Plans(bool hold)=>river.Plans(current,true,65,true,i=>isOpen&&i==gate,_=>true,
+                 i=>hold&&OffsetDistance(current,i)<=3,i=>OffsetDistance(current,i)).ToArray();
+            Check(Plans(false).Length==0,"wait before engineering; no ferry on turn one");
+            isOpen=BridgeSupplyRules.Allows(5,60,true,true);
+            int deckGoal=Plans(false).Single();
+            Check(deckGoal==gate,"opening one ferry activates only that lane");
+            current=Advance(current,deckGoal,2,false);track.Add(current);
+            Check(current==gate,"enter the built crossing");
+            int exitGoal=Plans(false).Single();
+            current=Advance(current,exitGoal,2,false);track.Add(current);
+            Check(current==landing,"step off on the Atlanta side");
+            isOpen=false;
+            Check(Plans(true).SequenceEqual(new[]{6353}),"the crossing cut behind does not cancel the east-bank plan");
+            bool relinquished=false;
+            for(int round=0;round<15&&current!=6353;round++){
+                bool fallback=Plans(true).Length==0;
+                relinquished |= fallback;
+                Check(!fallback||ai.Federal("GOG Wood’s Division [wood]",_=>false,_=>false,
+                      i=>OffsetDistance(current,i),65,_=>0)?.Cell==6353,"back to the existing Atlanta objective");
+                current=Advance(current,6353,3,fallback);
+                Check(current>=0&&river.East(current)&&!track.Contains(current),"legal progress on the east side");
+                track.Add(current);
+            }
+            Check(current==6353&&relinquished,"handoff to the national goal reaches Atlanta");
+            return track;
+        }
+        foreach(var (a0,ferry0,l0) in new[]{(5479,5546,5614),(5612,5613,5614),(5746,5747,5748)})
+            Console.WriteLine($"Offline sequence via {ferry0}: "+string.Join(" -> ",Replay(a0,ferry0,l0)));
         Console.WriteLine("PASS: southern crossing approach, exit, retargeting and landing checks on "+Path.GetFileName(f));
     }
     var banks=ResacaBanks.Build(Adj,i=>Get(At(i),"Type").ToString()!="River",i=>OffsetDistance(i,ferry)<=11);

@@ -1,5 +1,7 @@
 # The Gates of Georgia · Atlanta 1864
 
+**Start here:** [0.6.13 playtest candidate](release/RELEASE-0.6.13.md) includes a single cumulative core update from 0.6.4, offline checks of the packaged maps, and the live Steam acceptance checklist.
+
 **Latest AI updater:** [Chattahoochee Plan 0.6.13](native/CHATTAHOOCHEE-PLAN-0.6.13.md), for the 0.6.12 map. Union divisions can use confirmed alternate crossings when Bolton is blocked.
 
 **Latest map and campaign update:** [Roads to Atlanta 0.6.12](polish/CHATTACHOOCHEE-0.6.12.md). Three engineer-built Chattahoochee crossings, a new network of approaches, and a full-board registration audit. Start a new campaign to use the new map topology.

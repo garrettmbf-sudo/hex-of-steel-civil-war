@@ -1,0 +1,3 @@
+45983bfa25151d7fe131439af37def4bfbc0fd193e7f17318c8671d459635f1f  Atlanta 1864 - Gates of Georgia 0.6.13 Core.zip
+2f4ac6052c17020dbd62f735c999b0c92541c1f7167d243c14b510a2c4963705  Atlanta 1864 - Gates of Georgia 0.6.13 Cumulative.zip
+eb11bbfe35581772f7915cfdd15645000594bbd738f63566fdfeeefa20d872ca  Atlanta 1864 - Resaca Atlas Complete 0.6.13.zip
