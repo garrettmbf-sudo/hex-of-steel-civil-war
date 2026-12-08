@@ -15,6 +15,11 @@ internal sealed class GatesRailMod {
     static WeakReference<Map> previousMap;
     static DepotBook.Ledger cached;
     static bool suspended;
+    sealed class RailTrace {
+        public Map Board;
+        public HashSet<int> Union, Confederate;
+    }
+    [ThreadStatic] static RailTrace currentTrace;
     Harmony harmony;
     static MethodInfo Method(Type t,string n,Type result){
         var m=AccessTools.Method(t,n,Type.EmptyTypes);
@@ -33,6 +38,13 @@ internal sealed class GatesRailMod {
             harmony=new Harmony(Id);
             harmony.Patch(turn,prefix:Patch(nameof(Dawn)));
             harmony.Patch(output,postfix:Patch(nameof(Throttle)));
+            // Compute at most once per side inside a synchronous native trace.
+            // Do not carry the result across actions, players, or save loads.
+            try{
+                var trace=AccessTools.Method(typeof(UnitGO),"CalculateSupplyRoute",new[]{typeof(bool)});
+                if(trace?.ReturnType!=typeof(void))throw new MissingMethodException("Supply trace hook changed");
+                harmony.Patch(trace,prefix:Patch(nameof(BeginTrace)),finalizer:Patch(nameof(EndTrace)));
+            }catch(Exception e){Debug.Log("Atlanta live rail checks will run without trace reuse: "+e.Message);}
             Debug.Log("Gates of Georgia: rail-fed depots ready.");
         }catch(Exception e){
             Stop();Debug.Log("Gates of Georgia depot rules not loaded; stock supply unchanged. "+e.Message);
@@ -40,7 +52,7 @@ internal sealed class GatesRailMod {
     }
     public void Stop(){
         harmony?.UnpatchAll(Id);harmony=null;routes=null;table=null;
-        previousMap=null;cached=null;suspended=false;
+        previousMap=null;cached=null;suspended=false;currentTrace=null;
     }
     static Map Active(){
         var d=GameData.Instance;var m=d?.map;
@@ -55,6 +67,28 @@ internal sealed class GatesRailMod {
     static bool Pass(Tile t,string side)=>t!=null&&t.Railroad&&!t.IsBridgeDestroyed&&
         t.Type!="Sea"&&(t.Type!="River"||t.Bridge)&&Owner(t)==side&&
         (t.GroundUnit==null||t.GroundUnit.IsDead||t.GroundUnit.Country==side);
+    static void BeginTrace(out RailTrace __state){
+        __state=currentTrace;
+        var m=Active();
+        currentTrace=m==null?null:new RailTrace{Board=m};
+    }
+    static Exception EndTrace(RailTrace __state,Exception __exception){
+        currentTrace=__state;
+        return __exception;
+    }
+    static HashSet<int> FedDepots(Map m,string side)=>
+        routes.Connected(table.Sources(side),i=>Pass(At(m,i),side),(a,b)=>true);
+    static bool LiveFeed(Map m,int id,string side){
+        if(DepotBook.Side(side)=='-')return false;
+        var trace=currentTrace;
+        if(trace==null||!ReferenceEquals(trace.Board,m))return FedDepots(m,side).Contains(id);
+        if(side==DepotBook.Union){
+            if(trace.Union==null)trace.Union=FedDepots(m,side);
+            return trace.Union.Contains(id);
+        }
+        if(trace.Confederate==null)trace.Confederate=FedDepots(m,side);
+        return trace.Confederate.Contains(id);
+    }
     static bool IsDepot(Map m,DepotBook.Depot entry){
         var t=At(m,entry.Id);return t!=null&&t.IsVictoryPoint&&t.IsReinforcementTile&&t.CityName==entry.Name;
     }
@@ -75,8 +109,8 @@ internal sealed class GatesRailMod {
         Read(m);if(suspended||cached?.Day>=m.turnCount)return;
         try{
             var previous=cached;
-            var union=routes.Connected(table.Sources(DepotBook.Union),i=>Pass(At(m,i),DepotBook.Union),(a,b)=>true);
-            var csa=routes.Connected(table.Sources(DepotBook.Confederate),i=>Pass(At(m,i),DepotBook.Confederate),(a,b)=>true);
+            var union=FedDepots(m,DepotBook.Union);
+            var csa=FedDepots(m,DepotBook.Confederate);
             var next=table.Advance(previous,m.turnCount,i=>Owner(At(m,i)),(i,side)=>
                 side==DepotBook.Union?union.Contains(i):csa.Contains(i));
             var marker=ReadMarker(m);
@@ -114,9 +148,12 @@ internal sealed class GatesRailMod {
         // Do not take away stock supply carried by separate mobile supply units.
         var unit=__instance.GroundUnit;
         if(unit!=null&&unit.IsSupplyDepot&&unit.OwnerPlayer?.isAlliedWithGivenPlayer==true)return;
-        __result*=cached.At(entry.Id).ForCurrentOwner(Owner(__instance));
+        var stock=cached.At(entry.Id);
+        string owner=Owner(__instance);
+        // Only a full, already-owned depot can change rate with a live link.
+        // Captured stores, empty depots and partially filled depots use the
+        // existing rules. This also keeps those cases out of route evaluation.
+        bool live=stock.Reserve==DepotBook.Capacity&&stock.Owner==DepotBook.Side(owner)&&LiveFeed(m,entry.Id,owner);
+        __result*=stock.ForCurrentOwner(owner,live);
     }
 }
-
-
-

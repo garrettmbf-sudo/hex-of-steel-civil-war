@@ -41,10 +41,15 @@ namespace GatesOfGeorgia {
                     return Reserve<=3?.35f:.70f;
                 }
             }
-            public float ForCurrentOwner(string owner) {
+            public float ForCurrentOwner(string owner)=>ForCurrentOwner(owner,Fed);
+            public float ForCurrentOwner(string owner,bool railLive) {
                 char c=Side(owner);
                 if(c=='-'||Reserve==0)return 0f;
-                return c==Owner?Factor:.35f;
+                if(c!=Owner)return .35f;
+                // The state saved at dawn owns the reserve balance. A live
+                // cut/reconnect can change distribution today, never the balance.
+                if(railLive&&Reserve==Capacity)return 1f;
+                return Reserve<=3?.35f:.70f;
             }
         }
         public sealed class Ledger {
@@ -91,6 +96,3 @@ namespace GatesOfGeorgia {
         }
     }
 }
-
-
-

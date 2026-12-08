@@ -78,6 +78,12 @@ Check(unitGO.GetField("AIpathToVP",flags)?.FieldType.GenericTypeArguments.Single
     "single terminal step targets a native TileGO list");
 Check(enemyAI.GetField("supplyDepotNeeded",flags)?.FieldType==typeof(bool),"restore exact AI depot advisory field after dry probe");
 var rail=new EntryRules(File.OpenText(Path.Combine(root,"source","arrivals.txt")));
+var bookOfDepots=new DepotBook(File.OpenText(Path.Combine(root,"source","depots.txt")));
+var us=DepotBook.Union;
+Check(unitGO.GetMethod("CalculateSupplyRoute",flags,null,new[]{typeof(bool)},null)?.ReturnType==typeof(void),
+    "live rail snapshot wraps the native synchronous supply query");
+Check(sdk.GetType("Tile",true)!.GetMethod("GetSuppliesOutput",flags)?.ReturnType==typeof(float),
+    "the live rate multiplies the native stock source output");
 var maps=Directory.GetFiles(Path.Combine(root,"A-Nation-Asunder","Maps"),"*.sav");
 Check(maps.Length==2,"both native scenarios");
 foreach(var f in maps){
@@ -115,6 +121,34 @@ foreach(var f in maps){
     Check(March(2703,2837,true)<=5&&March(2703,2837,false)>5,"actual alternate bank crossing only after engineering");
     bool reachesRail(int unavailable)=>rail.Connected(new[]{275},i=>B(At(i),"Railroad")&&i!=unavailable,(a,b)=>true).Contains(6353);
     Check(reachesRail(wagon)&&reachesRail(ferry)&&!reachesRail(track),"non-rail alternatives do not restore rail supply");
+    // Hold the same post-capture ownership state throughout a single
+    // simulated day. Change only the infrastructure or one occupied rail cell.
+    const int cartersville=4389;
+    HashSet<int> Feeder(int closed=-1,int occupied=-1)=>rail.Connected(bookOfDepots.Sources(us),
+        i=>B(At(i),"Railroad")&&i!=closed&&i!=occupied,(a,b)=>true);
+    var intact=Feeder();
+    var days=bookOfDepots.Advance(null,1,_=>us,(i,_)=>intact.Contains(i));
+    var stock=days.At(cartersville);
+    float Rate(HashSet<int> link,DepotBook.Snapshot present,string owner= "GOG Union")
+        =>present.ForCurrentOwner(owner,link.Contains(cartersville));
+    var railCut=Feeder(track);
+    Check(intact.Contains(cartersville)&&!railCut.Contains(cartersville),"real feeder breaks at Resaca in both scenarios");
+    Check(Rate(intact,stock)==1f&&Rate(railCut,stock)==.70f,
+        "a same-day rail cut changes a full depot to local output");
+    Check(Rate(Feeder(wagon),stock)==1f&&Rate(Feeder(ferry),stock)==1f,
+        "road or pontoon status does not change intact rail throughput");
+    Check(Rate(Feeder(occupied:track),stock)==.70f,"hostile occupation cuts the modeled rail feeder too");
+    Check(Rate(Feeder(),stock)==1f&&stock.Reserve==DepotBook.Capacity&&days.Day==1,
+        "same-day repair restores distribution only, without writing stores or changing the date");
+    var afterCut=bookOfDepots.Advance(days,2,_=>us,(i,_)=>railCut.Contains(i));
+    var nextStock=afterCut.At(cartersville);
+    Check(nextStock.Reserve==5&&Rate(intact,nextStock)==.70f,"reopened track cannot refill consumed stores mid-day");
+    var refilled=bookOfDepots.Advance(afterCut,3,_=>us,(i,_)=>intact.Contains(i));
+    Check(refilled.At(cartersville).Reserve==6&&Rate(intact,refilled.At(cartersville))==1f,
+        "next dawn credits actual linked replenishment");
+    var empty=new DepotBook.Snapshot('U',0,false);
+    Check(Rate(intact,empty)==0f&&Rate(intact,stock,DepotBook.Confederate)==.35f,
+        "rail access does not override empty reserves or same-day capture cap");
     int OffsetDistance(int a,int b) {
         int X(int i)=>i/67;
         int Y(int i)=>i%67-(X(i)+(X(i)&1))/2;
