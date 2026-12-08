@@ -1,0 +1,15 @@
+{
+  "crossings": {
+    "5546": "GOG Isom’s Ferry Pontoon",
+    "5613": "GOG Power’s Ferry Pontoon",
+    "5747": "GOG Pace’s Ferry Pontoon"
+  },
+  "corridors": [
+    {"name":"Marietta–Sope approach and south-bank road toward Atlanta","cells":[5406,5407,5475,5476,5477,5478,5479,5546,5614,5681,5749,5816,5883,5950,6017,6084,6151,6218,6286]},
+    {"name":"Power’s Ferry approaches","cells":[5479,5545,5612,5613,5614,5680,5748,5815,5882]},
+    {"name":"Pace’s Ferry approaches","cells":[5612,5678,5746,5747,5748]}
+  ],
+  "preserve": [5406],
+  "paintOnly": [1763,1697,1698],
+  "notes": "The corridor cells are 2,000-yard reconstructions, not surveyed period street alignments. The three ferry locations are modeled on river reaches and begin without a deck. Pace’s site is shifted upstream within board resolution so the deck occupies an actual river hex in the painted atlas."
+}

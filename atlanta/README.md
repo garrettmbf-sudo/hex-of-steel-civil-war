@@ -1,5 +1,7 @@
 # The Gates of Georgia · Atlanta 1864
 
+**Latest map and campaign update:** [Roads to Atlanta 0.6.12](polish/CHATTACHOOCHEE-0.6.12.md). Three engineer-built Chattahoochee crossings, a new network of approaches, and a full-board registration audit. Start a new campaign to use the new map topology.
+
 **Start here:** [0.6.11 release candidate](release/RELEASE-0.6.11.md). One cumulative core update replaces the individual gameplay patches, and the release page separates verified offline behavior from remaining Steam acceptance work.
 
 **Latest gameplay update:** [Live Rail Supply 0.6.11](native/LIVE-RAIL-0.6.11.md). Depot output reacts to a rail cut on the next supply trace; road and pontoon crossings cannot replace the railroad.

@@ -1,0 +1,16 @@
+PASS: 45 unit definitions match their counter PNGs, including 8 named headquarters with individual archival photo credits.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: Isom’s Ferry Pontoon 21 MP shut / 3 MP open.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: Power’s Ferry Pontoon 19 MP shut / 3 MP open.
+GOG - Atlanta 1864 - Campaign Return Preview - Confederate.sav: Pace’s Ferry Pontoon 15 MP shut / 3 MP open.
+PASS: 8,040 registered hexes, 23,747 native links, 211 unchanged rail tiles, 25 road approach cells, and 39 unchanged opening counters.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: Isom’s Ferry Pontoon 21 MP shut / 3 MP open.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: Power’s Ferry Pontoon 19 MP shut / 3 MP open.
+GOG - Atlanta 1864 - Campaign Return Preview - Union.sav: Pace’s Ferry Pontoon 15 MP shut / 3 MP open.
+PASS: 8,040 registered hexes, 23,747 native links, 211 unchanged rail tiles, 25 road approach cells, and 39 unchanged opening counters.
+PASS: both native maps match the atlas within 0.000300 source pixels; Dug Gap remains a 3-MP Hill.
+PASS: all 24 atlas strip hashes match the published registered ground.
+PASS: 101 surveyed route edges classified: 92 native road/bridge links, 2 rebuilt Dug Gap paint links, 7 river-blocked gaps deliberately not opened.
+mill-creek-gap: cell 1429, Road / 1 MP, relief 66 m in registered samples.
+dug-gap: cell 1697, Hill / 3 MP, relief 263 m in registered samples.
+snake-creek-gap: cell 2097, Road / 1 MP, relief 145 m in registered samples.
+allatoona: cell 4661, Plain / 2 MP, relief 36 m in registered samples.

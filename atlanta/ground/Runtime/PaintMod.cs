@@ -138,12 +138,18 @@ public sealed class GatesGroundMod : GameModification {
     }
     static bool Painted(Sprite s)=>s!=null&&(s.name.StartsWith(ArtSprite,StringComparison.Ordinal)||
         s.name.StartsWith(CrossingSprite,StringComparison.Ordinal));
+    static bool SouthernBoard;
     static Sprite Crossing(int id,Tile t){
-        // The variants are registered to the exact Resaca Atlas footprint.
-        if((id!=2505&&id!=2571&&id!=2770)||!t.Bridge||
-            W!=7763||H!=11785||Math.Abs(east0-224)>.01f||Math.Abs(south0-224)>.01f)return null;
-        string key=id.ToString(CultureInfo.InvariantCulture)+"-"+
-            (t.IsBridgeDestroyed?"closed":id==2505&&!t.Railroad?"untracked":"open");
+        // All local plates use the exact Resaca Atlas footprint.
+        if(W!=7763||H!=11785||Math.Abs(east0-224)>.01f||Math.Abs(south0-224)>.01f)return null;
+        string number=id.ToString(CultureInfo.InvariantCulture);
+        bool fordSite=id==5546||id==5613||id==5747;
+        bool oldSite=id==2505||id==2571||id==2770;
+        bool dug=id==1697||id==1698||id==1763;
+        bool road=SouthernBoard&&id>=5406&&id<=6286&&(t.Type=="Road"||id==5406);
+        if(!dug&&!road&&!(t.Bridge&&(oldSite||SouthernBoard&&fordSite)))return null;
+        string key=(oldSite||fordSite) && t.Bridge?number+"-"+
+            (t.IsBridgeDestroyed?"closed":id==2505&&!t.Railroad?"untracked":"open"):number+"-road";
         if(crossings.TryGetValue(key,out var sprite))return sprite;
         if(missingCrossings.Contains(key))return null;
         string file=Path.Combine(folder,"Crossings",key+".png");
@@ -164,7 +170,7 @@ public sealed class GatesGroundMod : GameModification {
             tex.SetPixels32(pixels);tex.Apply(true,true);
             sprite=Sprite.Create(tex,new Rect(0,0,CrossingSize,CrossingSize),new Vector2(.5f,.5f),
                 CrossingSize/6.12f,0,SpriteMeshType.FullRect);
-            sprite.name=CrossingSprite+key;
+            sprite.name=(dug?ArtSprite:CrossingSprite)+key;
             textures.Add(tex);tex=null;crossings.Add(key,sprite);
             return sprite;
         }catch(Exception e){missingCrossings.Add(key);Log("Crossing "+key+" kept its previous art: "+e.Message);return null;}
@@ -184,6 +190,8 @@ public sealed class GatesGroundMod : GameModification {
                     if(wagon?.Name?.StartsWith("GOG Resaca Wagon Bridge",StringComparison.Ordinal)!=true)
                         throw new InvalidDataException("0.6.7 crossing board required; use a fresh campaign.");
                     Settings();
+                    SouthernBoard=m.TilesTable[82,52]?.Name?.StartsWith("GOG Isom’s Ferry Pontoon",StringComparison.Ordinal)==true;
+                    // 5546 corresponds to (82,52) on the 67-row board.
                 }
             }
             if(m==null||failed)return;
@@ -216,6 +224,6 @@ public sealed class GatesGroundMod : GameModification {
         foreach(var s in crossings.Values)if(s!=null)UnityEngine.Object.Destroy(s);
         crossings.Clear();missingCrossings.Clear();
         foreach(var t in textures)if(t!=null)UnityEngine.Object.Destroy(t);
-        textures.Clear();source.Clear();order.Clear();rails=null;
+        textures.Clear();source.Clear();order.Clear();rails=null;SouthernBoard=false;
     }
 }
