@@ -1,0 +1,16 @@
+Matched 13 installed ZIPs against the supplied blob manifest.
+Both shipped maps, 211 native rail cells, 114 native road cells, 242 active river cells.
+Verified composed archives and exact final rail flags.
+All 23 crossing plate files pass the shipped Harmony renderer’s size/format gates.
+Road 116 / 119 sampled corridors contain a connected stroke.
+Rail 206 / 210 sampled corridors contain a connected stroke.
+Seam candidates for visual review: [('Road', 1429, 1496), ('Road', 2101, 2102), ('Road', 6088, 6155), ('Rail', 1833, 1834), ('Rail', 3241, 3242), ('Rail', 5744, 5811), ('Rail', 6754, 6821)]
+Crossing screen: [(2505, 'open', 1304, 2, 0, 1973), (2571, 'open', 1215, 2, 0, 1789), (2770, 'closed', 904, 2, 0, 1141), (4315, 'open', 773, 2, 0, 996), (4457, 'open', 833, 2, 0, 959), (4517, 'open', 625, 2, 0, 822), (5546, 'closed', 1350, 2, 0, 2675), (5613, 'closed', 889, 2, 0, 1072), (5747, 'closed', 951, 2, 0, 1138), (6014, 'open', 1338, 2, 0, 1900)]
+Dry pairs on registered hydro edges: Counter()
+Shared-edge water components: [161, 68, 15, 9]
+Verified river movement symbols: 54
+River central water flags: 0 opposed dry bank heuristic: 229
+Thirteen width flags: [(10, 'board-edge termination', 'retain: registered edge would open'), (11, 'board-edge termination', 'retain: registered edge would open'), (207, 'wet cluster with one adjacent dry sector', 'retain: registered edge would open'), (273, 'multiple dry sectors at bend or junction', 'retain: registered edge would open'), (274, 'multiple dry sectors at bend or junction', 'retain: water artwork crosses this cell'), (1437, 'multiple dry sectors at bend or junction', 'retain: registered edge would open'), (1970, 'multiple dry sectors at bend or junction', 'retain: registered edge would open'), (4111, 'wet cluster with one adjacent dry sector', 'retain: registered edge would open'), (4177, 'wet cluster with one adjacent dry sector', 'retain: registered edge would open'), (4458, 'multiple dry sectors at bend or junction', 'retain: registered edge would open'), (5024, 'board-edge termination', 'retain: registered edge would open'), (5155, 'wet cluster with one adjacent dry sector', 'retain: water artwork crosses this cell'), (5223, 'wet cluster with one adjacent dry sector', 'retain: registered edge would open')]
+Crossing local dry detours: []
+Road components [47, 39, 25, 11] independent cycles 1
+Rail components [211] independent cycles 0

@@ -1,0 +1,14 @@
+hex,channel,six faces clockwise,dry sectors,river edges exposed if dry,breaks shared-edge water network,central water pixels,visual result,local geometry,disposition
+10,Tennessee River,11:wet 77:wet 78:dry 9:dry -1:off-map -1:off-map,1,Tennessee River:78,True,928,channel color present,board-edge termination,retain: registered edge would open
+11,Tennessee River,12:dry 78:dry 79:dry 10:wet -1:off-map -1:off-map,1,Tennessee River:12; Tennessee River:78; Tennessee River:79,False,792,channel color present,board-edge termination,retain: registered edge would open
+207,Tennessee River,208:wet 274:wet 273:wet 206:dry 140:dry 139:wet,1,Tennessee River:206,True,933,channel color present,wet cluster with one adjacent dry sector,retain: registered edge would open
+273,Tennessee River,274:wet 340:dry 341:wet 272:dry 206:dry 207:wet,2,Tennessee River:206; Tennessee River:272; Tennessee River:340,False,2491,channel color present,multiple dry sectors at bend or junction,retain: registered edge would open
+274,Tennessee River,275:dry 341:wet 342:dry 273:wet 207:wet 208:wet,2,,False,2419,channel color present,multiple dry sectors at bend or junction,retain: water artwork crosses this cell
+1437,Conasauga River,1438:wet 1504:dry 1503:wet 1436:dry 1370:dry 1369:wet,2,Conasauga River:1370; Conasauga River:1504,True,581,channel color present,multiple dry sectors at bend or junction,retain: registered edge would open
+1970,Conasauga River,1971:wet 2037:dry 2036:wet 1969:dry 1903:dry 1902:wet,2,Conasauga River:1903; Conasauga River:2037,True,155,movement symbol verified,multiple dry sectors at bend or junction,retain: registered edge would open
+4111,Etowah River,4112:dry 4178:wet 4177:wet 4110:wet 4044:dry 4043:dry,1,Etowah River:4112,False,1226,channel color present,wet cluster with one adjacent dry sector,retain: registered edge would open
+4177,Etowah River,4178:wet 4244:dry 4245:dry 4176:dry 4110:wet 4111:wet,1,Etowah River:4176; Etowah River:4244; Etowah River:4245,False,286,channel color present,wet cluster with one adjacent dry sector,retain: registered edge would open
+4458,Etowah River,4459:wet 4525:wet 4526:dry 4457:wet 4391:wet 4392:dry,2,Etowah River:4392,True,146,movement symbol verified,multiple dry sectors at bend or junction,retain: registered edge would open
+5024,Chattahoochee River,-1:off-map 5091:wet -1:off-map 5023:dry 4957:dry -1:off-map,1,Chattahoochee River:4957; Chattahoochee River:5023,False,2034,channel color present,board-edge termination,retain: registered edge would open
+5155,Chattahoochee River,5156:wet 5222:wet 5223:wet 5154:dry 5088:dry 5089:dry,1,,False,2018,channel color present,wet cluster with one adjacent dry sector,retain: water artwork crosses this cell
+5223,Chattahoochee River,5224:dry 5290:dry 5289:dry 5222:wet 5156:wet 5155:wet,1,Chattahoochee River:5224,False,1536,channel color present,wet cluster with one adjacent dry sector,retain: registered edge would open

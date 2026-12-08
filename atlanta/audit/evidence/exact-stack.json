@@ -1,0 +1,54 @@
+{
+  "Atlanta-0.6.24-Southwest-Boundary.zip": {
+    "git_blob": "780efcfcb51308cebdd005dfc49b86465ac654ad",
+    "sha256": "2e0983cff8dba276ca317df4e5eb57dabc5c7da66b0e8ff4e08539ec8aeb9a1d"
+  },
+  "Atlanta-0.6.25-Campaign-Atlas-1-of-5.zip": {
+    "git_blob": "98219add3e663177647248a841967735459cc5c7",
+    "sha256": "58b321b067ad60e8abb73876008113fffde9ad7faf0056691c35d967740f4e1f"
+  },
+  "Atlanta-0.6.25-Campaign-Atlas-2-of-5.zip": {
+    "git_blob": "8de0383e5a1f01014c1a305620f6f21058870ac9",
+    "sha256": "3ed7c977d5fffb918f065f9bce2b6d1ad7e02952639f37a2b13299a0e4b14409"
+  },
+  "Atlanta-0.6.25-Campaign-Atlas-3-of-5.zip": {
+    "git_blob": "16820f8598099ba9cdc250348042503518bbd26e",
+    "sha256": "3833b287b316db59e4ca73527dfbbe6dc195ecddb16daeb6bf4b4d7d29b83737"
+  },
+  "Atlanta-0.6.25-Campaign-Atlas-4-of-5.zip": {
+    "git_blob": "355a6d819c29b1fc30ba40540b699a5fa31a3bf6",
+    "sha256": "5dabf9186c744a18c26eef5a3ce4fb680bf1c5e41956d7b203b9dcb63318d8c9"
+  },
+  "Atlanta-0.6.25-Campaign-Atlas-5-of-5.zip": {
+    "git_blob": "c26046f4fd443b785a16c0a2df08a954ccf9f8a7",
+    "sha256": "29b662a33e6c646cfaba67c7a7ae2716c25c62da7b62ed39a48899e7f8f02132"
+  },
+  "Atlanta-0.6.25-Road-Continuity-Update-1-of-2.zip": {
+    "git_blob": "64a5fc7f8f6452d3a39d8ab81dd9e54c34b31710",
+    "sha256": "c563210b39782bdc3a193199fb0763aec70ff876c6492db85a3165aea4028e9b"
+  },
+  "Atlanta-0.6.25-Road-Continuity-Update-2-of-2.zip": {
+    "git_blob": "cd2129851dbeb7030d95f6c19452973c135c1287",
+    "sha256": "0c9f88060267912a8ee45f970019b53a428bda68ddce593b1e5f9052d20ad4f3"
+  },
+  "Atlanta-0.6.25-Resaca-Road-Fix.zip": {
+    "git_blob": "abbcbc372e0815e1a8f44c8611220c82cd2a8112",
+    "sha256": "ec17faf87b3621b977b35ec590cd29dfbe23ecf46dcb2c0797f95c1db3dea7e5"
+  },
+  "Atlanta-0.6.25-Route-Repairs-1-of-2.zip": {
+    "git_blob": "84687b3720a19e41954678dd91c840956b3252ed",
+    "sha256": "6cb03d9b2f639d49b61cd1e1c3e6fff158efc164da821ae204fa915a4eb41401"
+  },
+  "Atlanta-0.6.25-Route-Repairs-2-of-2.zip": {
+    "git_blob": "8a5f1e290ba659d367a62eee1aeaaee469da3671",
+    "sha256": "eb00dd80d9437caa92469b2035ef61e206976437460b92f065cca4a1212d8d4f"
+  },
+  "Atlanta-0.6.25-Continuity-Audit-Fix.zip": {
+    "git_blob": "a62ca2cadbb452d0aa084479251ab2ebd020642b",
+    "sha256": "658d1bd06d802b863801b260ffd92a5fbbe206d664d19afba0bfe8c9e9fbf544"
+  },
+  "Atlanta-Painted-Ground-Gate-Test.zip": {
+    "git_blob": "581512e7549ef07e5c3a8944d0da1fc99604dc78",
+    "sha256": "75e5f383c245b91af145327fc02b1e270b069edc15b0c9a84f238e5b37252f6d"
+  }
+}
