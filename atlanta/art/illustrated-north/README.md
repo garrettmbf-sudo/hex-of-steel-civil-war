@@ -3,8 +3,8 @@
 **[Download the 0.6.17 playtest overlay](../../dist/Atlanta-Illustrated-0.6.17.zip)** · [Ridges and gaps](ridges-and-gaps.jpg) · [Dalton depot and wagon crossing](bridge-and-depot.jpg) · [Offline checks](checks.txt) · [SHA-256](SHA256.txt)
 
 ## Install
-1. Keep HarmonyCore and the [0.6.15 Atlanta core](../../release/RELEASE-0.6.15.md). Install all four [Ridges and Towns 0.6.16 parts](../ridges-and-towns/README.md) first if you have not already.
-2. Close Hex of Steel. Extract this ZIP into `Mods`, overwriting the files in `The-Gates-of-Georgia-Ground`. Leave **The Gates of Georgia - Painted Ground** enabled. Don't reinstall older atlas patches over it. The north-up add-on is still optional.
+1. Keep HarmonyCore and the [latest Atlanta core](../../release/RELEASE-0.6.18.md). Install all four [Ridges and Towns 0.6.16 parts](../ridges-and-towns/README.md) first if you have not already.
+2. Close Hex of Steel. Extract this ZIP into `Mods`, overwriting the files in `The-Gates-of-Georgia-Ground`. Leave **The Gates of Georgia - Painted Ground** enabled. Don't reinstall older atlas patches over it. North-up is built into Core 0.6.18; leave the retired preview disabled.
 3. Open either Atlanta 1864 Campaign Return Preview, or an existing healthy save. This is art-only; a new campaign is not needed. This update does not repair rail flags in saves previously damaged by the old core.
 
 ## What to look for

@@ -1,6 +1,8 @@
 # The Gates of Georgia · Atlanta 1864
 
-**Start here:** [0.6.15 rail-load repair](release/RELEASE-0.6.15.md). Fixes the stock startup refresh stripping the map’s railroad flags. Use a fresh scenario to verify the Western & Atlantic line; the sideways camera and terrain redraw remain open.
+**Start here:** [0.6.18 North-Up](release/RELEASE-0.6.18.md). North is at the top in both single-player campaign scenarios. Faction colors are included in the core; do not enable the retired North-up Preview add-on.
+
+**Previous core fix:** [0.6.15 rail-load repair](release/RELEASE-0.6.15.md), included in 0.6.18. Use a fresh scenario if an older save already lost the railroad flags.
 
 **Previous playtest:** [0.6.14](release/RELEASE-0.6.14.md) keeps Union divisions from piling onto occupied Chattahoochee decks and landings.
 

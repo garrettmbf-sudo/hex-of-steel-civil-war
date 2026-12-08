@@ -1,8 +1,8 @@
-# Atlanta 1864 · North-up view preview
+# Atlanta 1864 · Retired North-up preview
 
-[Download the optional preview](../../dist/Atlanta%201864%20-%20North-Up%20View%20Preview.zip) · [North-up atlas proof](north-up-proof.jpg) · [Offline orientation checks](north-up-checks.txt)
+**North-up is now built into [Atlanta core 0.6.18](../../release/RELEASE-0.6.18.md).** Do not enable the separate preview with the new core.
 
-Use over the [0.6.15 core](../../release/RELEASE-0.6.15.md). Close Hex of Steel, extract into Mods, and enable **The Gates of Georgia - North-up Preview** alongside Atlanta and HarmonyCore. If you use painted terrain, leave the current atlas in place. This is a separate mod: disable it and reopen the game to return to the original view. You do not need to replace a campaign save to try the view.
+The notes below describe the historical 0.6.15 preview. For a current install, use the latest core and keep HarmonyCore enabled.
 
 In the original game view, Chattanooga appears to the left of Dalton and Resaca farther right. This preview rotates the two cameras so the Chattanooga end is north and the Atlanta end south. It turns city names, faction flags and unit counters upright at draw time, leaves the terrain and native hex coordinates fixed, and reorients keyboard/edge scrolling. The territorial outline is thinner with muted side colors instead of white. This is a presentation change, not a new map or a redraw of the underlying atlas.
 

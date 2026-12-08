@@ -4,7 +4,7 @@
 
 **Download all four parts:** [1](../../dist/Atlanta%201864%20-%20Ridges%20and%20Towns%20Atlas%201%20of%204.zip) · [2](../../dist/Atlanta%201864%20-%20Ridges%20and%20Towns%20Atlas%202%20of%204.zip) · [3](../../dist/Atlanta%201864%20-%20Ridges%20and%20Towns%20Atlas%203%20of%204.zip) · [4](../../dist/Atlanta%201864%20-%20Ridges%20and%20Towns%20Atlas%204%20of%204.zip)
 
-Close Hex of Steel, extract all four into Mods, overwrite the files in `The-Gates-of-Georgia-Ground`, and enable **The Gates of Georgia - Painted Ground** alongside the [0.6.15 Atlanta core](../../release/RELEASE-0.6.15.md) and HarmonyCore. The four parts include a complete replacement ground add-on: do not reinstall older Resaca, Oostanaula, or River Line atlas updates afterward. The [north-up add-on](../north-up/README.md) is still optional and separate. No campaign restart for this art update. Use a fresh scenario if an earlier core already stripped the rail flags in your save.
+Close Hex of Steel, extract all four into Mods, overwrite the files in `The-Gates-of-Georgia-Ground`, and enable **The Gates of Georgia - Painted Ground** alongside the [latest Atlanta core](../../release/RELEASE-0.6.18.md) and HarmonyCore. The four parts include a complete replacement ground add-on: do not reinstall older Resaca, Oostanaula, or River Line atlas updates afterward. North-up is built into Core 0.6.18; leave the retired preview disabled. No campaign restart for this art update. Use a fresh scenario if an earlier core already stripped the rail flags in your save.
 
 ## Artwork
 
