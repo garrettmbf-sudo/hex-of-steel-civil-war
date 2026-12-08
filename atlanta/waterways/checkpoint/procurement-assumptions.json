@@ -1,0 +1,11 @@
+{
+  "Union": {
+    "campaignPurchaseCap": 8,
+    "nativeMoneyCost": 100
+  },
+  "Confederacy": {
+    "campaignPurchaseCap": 2,
+    "nativeMoneyCost": 150
+  },
+  "note": "Playtest procurement assumptions, not measured historical inventory. Native caps count cumulative purchases; bridge losses do not restore the cap. Native manpower cost remains 100 per pontoon, as in the shipped game."
+}

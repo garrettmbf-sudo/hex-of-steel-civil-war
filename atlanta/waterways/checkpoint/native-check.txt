@@ -1,0 +1,3 @@
+Actual native CSVTable<Unit>.Parse/CreateItem loaded 47 definitions.
+Native data/movement checks: 69/69 passed.
+Scope: actual CSV loader, shipped profiles, river eligibility and cumulative purchase caps. Unity purchase UI, engineer deployment and occupied-hex transit require in-game verification.
