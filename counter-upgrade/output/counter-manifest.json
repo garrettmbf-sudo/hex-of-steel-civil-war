@@ -1,0 +1,3620 @@
+{
+  "ANA Union/ANA Scribner Brigade [baird-1]": {
+    "role": "INFANTRY",
+    "main": "SCRIBNER",
+    "sub": "BAIRD · XIV",
+    "fullName": "Benjamin F. Scribner’s Infantry Brigade",
+    "affiliation": "BAIRD · XIV",
+    "commander": "Benjamin F. Scribner",
+    "id": "baird-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "SCRIBNER",
+        "fontPixels512": 41,
+        "width": 173.0
+      },
+      "detail": {
+        "text": "BAIRD · XIV",
+        "fontPixels512": 24,
+        "width": 109.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Scribner Brigade [baird-1].png",
+    "sha256": "354026f56e663967bc10eba8ee0d0408402338525d4fa39264a2ab2c7010d306"
+  },
+  "ANA Union/ANA King Brigade [baird-2]": {
+    "role": "INFANTRY",
+    "main": "J. H. KING",
+    "sub": "BAIRD · XIV CORPS",
+    "fullName": "John H. King’s Infantry Brigade",
+    "affiliation": "BAIRD · XIV",
+    "commander": "John H. King",
+    "id": "baird-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "J. H. KING",
+        "fontPixels512": 41,
+        "width": 162.0
+      },
+      "detail": {
+        "text": "BAIRD · XIV CORPS",
+        "fontPixels512": 24,
+        "width": 183.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA King Brigade [baird-2].png",
+    "sha256": "9b53c09f5649f545175bf1d2eacc83e4fa747d42827f4e6eb3cc8cfa46d2b90e"
+  },
+  "ANA Union/ANA Starkweather Brigade [baird-3]": {
+    "role": "INFANTRY",
+    "main": "STARKWEATHER",
+    "sub": "BAIRD · XIV",
+    "fullName": "John C. Starkweather’s Infantry Brigade",
+    "affiliation": "BAIRD · XIV",
+    "commander": "John C. Starkweather",
+    "id": "baird-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "STARKWEATHER",
+        "fontPixels512": 41,
+        "width": 283.94
+      },
+      "detail": {
+        "text": "BAIRD · XIV",
+        "fontPixels512": 24,
+        "width": 109.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Starkweather Brigade [baird-3].png",
+    "sha256": "be7f611bdbd2d62acc72bdb1af41ffbc9537780df7227d9867e68fd2a1d58bb2"
+  },
+  "ANA Union/ANA Willich Brigade [johnson_u-1]": {
+    "role": "INFANTRY",
+    "main": "WILLICH",
+    "sub": "JOHNSON · XX",
+    "fullName": "August Willich’s Infantry Brigade",
+    "affiliation": "JOHNSON · XX",
+    "commander": "August Willich",
+    "id": "johnson_u-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "WILLICH",
+        "fontPixels512": 41,
+        "width": 140.0
+      },
+      "detail": {
+        "text": "JOHNSON · XX",
+        "fontPixels512": 24,
+        "width": 139.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Willich Brigade [johnson_u-1].png",
+    "sha256": "4f87263e1324391531de08da3ae149c329b2729514fff40eba08b626f71cf88e"
+  },
+  "ANA Union/ANA Dodge Brigade [johnson_u-2]": {
+    "role": "INFANTRY",
+    "main": "DODGE",
+    "sub": "JOHNSON · XX",
+    "fullName": "Joseph Dodge’s Infantry Brigade",
+    "affiliation": "JOHNSON · XX",
+    "commander": "Joseph Dodge",
+    "id": "johnson_u-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "DODGE",
+        "fontPixels512": 41,
+        "width": 122.0
+      },
+      "detail": {
+        "text": "JOHNSON · XX",
+        "fontPixels512": 24,
+        "width": 139.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Dodge Brigade [johnson_u-2].png",
+    "sha256": "9067de087eac0167f446c694647224ff97bed5ed95fc356450217e5bf8482576"
+  },
+  "ANA Union/ANA Baldwin Brigade [johnson_u-3]": {
+    "role": "INFANTRY",
+    "main": "BALDWIN",
+    "sub": "JOHNSON · XX",
+    "fullName": "Philemon Baldwin’s Infantry Brigade",
+    "affiliation": "JOHNSON · XX",
+    "commander": "Philemon Baldwin",
+    "id": "johnson_u-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "BALDWIN",
+        "fontPixels512": 41,
+        "width": 158.0
+      },
+      "detail": {
+        "text": "JOHNSON · XX",
+        "fontPixels512": 24,
+        "width": 139.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Baldwin Brigade [johnson_u-3].png",
+    "sha256": "18fd1d44bc2b266984ae1f02d1a644211b87525b04a6276dfbd9a405384719b6"
+  },
+  "ANA Union/ANA Cruft Brigade [palmer-1]": {
+    "role": "INFANTRY",
+    "main": "CRUFT",
+    "sub": "PALMER · XXI",
+    "fullName": "Charles Cruft’s Infantry Brigade",
+    "affiliation": "PALMER · XXI",
+    "commander": "Charles Cruft",
+    "id": "palmer-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "CRUFT",
+        "fontPixels512": 41,
+        "width": 114.0
+      },
+      "detail": {
+        "text": "PALMER · XXI",
+        "fontPixels512": 24,
+        "width": 129.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Cruft Brigade [palmer-1].png",
+    "sha256": "503842ceadd7407ee2acdf54ca0a14c6955e3f2a9e203fbe615027fca3ee88f5"
+  },
+  "ANA Union/ANA Hazen Brigade [palmer-2]": {
+    "role": "INFANTRY",
+    "main": "HAZEN",
+    "sub": "PALMER · XXI",
+    "fullName": "William B. Hazen’s Infantry Brigade",
+    "affiliation": "PALMER · XXI",
+    "commander": "William B. Hazen",
+    "id": "palmer-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "HAZEN",
+        "fontPixels512": 41,
+        "width": 115.0
+      },
+      "detail": {
+        "text": "PALMER · XXI",
+        "fontPixels512": 24,
+        "width": 129.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Hazen Brigade [palmer-2].png",
+    "sha256": "7890f45541392eacbdb6770777175a743606d8a041f003ecc3e179c4c807f002"
+  },
+  "ANA Union/ANA Grose Brigade [palmer-3]": {
+    "role": "INFANTRY",
+    "main": "GROSE",
+    "sub": "PALMER · XXI",
+    "fullName": "William Grose’s Infantry Brigade",
+    "affiliation": "PALMER · XXI",
+    "commander": "William Grose",
+    "id": "palmer-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "GROSE",
+        "fontPixels512": 41,
+        "width": 120.0
+      },
+      "detail": {
+        "text": "PALMER · XXI",
+        "fontPixels512": 24,
+        "width": 129.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Grose Brigade [palmer-3].png",
+    "sha256": "0c90e0b9e538f88e49a5365c4db02e5bc1eb4c94237acbc6973c7b35e2777ea1"
+  },
+  "ANA Union/ANA Connell Brigade [brannan-1]": {
+    "role": "INFANTRY",
+    "main": "CONNELL",
+    "sub": "BRANNAN · XIV",
+    "fullName": "John Connell’s Infantry Brigade",
+    "affiliation": "BRANNAN · XIV",
+    "commander": "John Connell",
+    "id": "brannan-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "CONNELL",
+        "fontPixels512": 41,
+        "width": 162.0
+      },
+      "detail": {
+        "text": "BRANNAN · XIV",
+        "fontPixels512": 24,
+        "width": 146.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Connell Brigade [brannan-1].png",
+    "sha256": "fce2972cd89b8c98d86ff2c0c277868b34309645a076c225b63eaf955fd9da22"
+  },
+  "ANA Union/ANA Croxton Brigade [brannan-2]": {
+    "role": "INFANTRY",
+    "main": "CROXTON",
+    "sub": "BRANNAN · XIV",
+    "fullName": "John T. Croxton’s Infantry Brigade",
+    "affiliation": "BRANNAN · XIV",
+    "commander": "John T. Croxton",
+    "id": "brannan-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "CROXTON",
+        "fontPixels512": 41,
+        "width": 166.98
+      },
+      "detail": {
+        "text": "BRANNAN · XIV",
+        "fontPixels512": 24,
+        "width": 146.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Croxton Brigade [brannan-2].png",
+    "sha256": "1a826b6d6aaa421012b98c03b0205fe80a82b04e56a9a2e5d245385026281029"
+  },
+  "ANA Union/ANA Van Derveer Brigade [brannan-3]": {
+    "role": "INFANTRY",
+    "main": "VAN DERVEER",
+    "sub": "BRANNAN · XIV",
+    "fullName": "Ferdinand Van Derveer’s Infantry Brigade",
+    "affiliation": "BRANNAN · XIV",
+    "commander": "Ferdinand Van Derveer",
+    "id": "brannan-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "VAN DERVEER",
+        "fontPixels512": 41,
+        "width": 238.95
+      },
+      "detail": {
+        "text": "BRANNAN · XIV",
+        "fontPixels512": 24,
+        "width": 146.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Van Derveer Brigade [brannan-3].png",
+    "sha256": "d87f5d2c10e6264cdfe0dff8fe7fa91a4bfdff8f1718c4a32df963020614cb28"
+  },
+  "ANA Union/ANA Turchin Brigade [reynolds-1]": {
+    "role": "INFANTRY",
+    "main": "TURCHIN",
+    "sub": "REYNOLDS · XIV",
+    "fullName": "John B. Turchin’s Infantry Brigade",
+    "affiliation": "REYNOLDS · XIV",
+    "commander": "John B. Turchin",
+    "id": "reynolds-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "TURCHIN",
+        "fontPixels512": 41,
+        "width": 150.0
+      },
+      "detail": {
+        "text": "REYNOLDS · XIV",
+        "fontPixels512": 24,
+        "width": 156.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Turchin Brigade [reynolds-1].png",
+    "sha256": "72a2f6278804e3165e6c6340c662866a3ab3ee0fd9711a70cd8ba2ed0d9a7cfd"
+  },
+  "ANA Union/ANA King Brigade [reynolds-2]": {
+    "role": "INFANTRY",
+    "main": "E. A. KING",
+    "sub": "REYNOLDS · XIV",
+    "fullName": "Edward A. King’s Infantry Brigade",
+    "affiliation": "REYNOLDS · XIV",
+    "commander": "Edward A. King",
+    "id": "reynolds-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "E. A. KING",
+        "fontPixels512": 41,
+        "width": 164.98
+      },
+      "detail": {
+        "text": "REYNOLDS · XIV",
+        "fontPixels512": 24,
+        "width": 156.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA King Brigade [reynolds-2].png",
+    "sha256": "2ed9335f4993084b253f8d369cea95524f9098cbc2dc36dcc227f00a884cad92"
+  },
+  "ANA Union/ANA Beatty Brigade [negley-1]": {
+    "role": "INFANTRY",
+    "main": "JOHN BEATTY",
+    "sub": "NEGLEY · XIV CORPS",
+    "fullName": "John Beatty’s Infantry Brigade",
+    "affiliation": "NEGLEY · XIV",
+    "commander": "John Beatty",
+    "id": "negley-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "JOHN BEATTY",
+        "fontPixels512": 41,
+        "width": 235.97
+      },
+      "detail": {
+        "text": "NEGLEY · XIV CORPS",
+        "fontPixels512": 24,
+        "width": 202.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Beatty Brigade [negley-1].png",
+    "sha256": "70b59dda0f76ab02b590c14e8bc3dea588f9f1f7647c4604eb515798e0346343"
+  },
+  "ANA Union/ANA Sirwell Brigade [negley-2]": {
+    "role": "INFANTRY",
+    "main": "SIRWELL",
+    "sub": "NEGLEY · XIV",
+    "fullName": "William Sirwell’s Infantry Brigade",
+    "affiliation": "NEGLEY · XIV",
+    "commander": "William Sirwell",
+    "id": "negley-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "SIRWELL",
+        "fontPixels512": 41,
+        "width": 150.98
+      },
+      "detail": {
+        "text": "NEGLEY · XIV",
+        "fontPixels512": 24,
+        "width": 128.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Sirwell Brigade [negley-2].png",
+    "sha256": "7a2f5ce5d9767d11fc1186f417d8c0ca89c0db5f3779734d7ce60b2a92b57df8"
+  },
+  "ANA Union/ANA Stanley Brigade [negley-3]": {
+    "role": "INFANTRY",
+    "main": "STANLEY",
+    "sub": "NEGLEY · XIV",
+    "fullName": "Timothy Stanley’s Infantry Brigade",
+    "affiliation": "NEGLEY · XIV",
+    "commander": "Timothy Stanley",
+    "id": "negley-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "STANLEY",
+        "fontPixels512": 41,
+        "width": 155.97
+      },
+      "detail": {
+        "text": "NEGLEY · XIV",
+        "fontPixels512": 24,
+        "width": 128.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Stanley Brigade [negley-3].png",
+    "sha256": "c12c617c870fc9190e125fd636e0eac3b0589df8479998456af7ba76d4340ff8"
+  },
+  "ANA Union/ANA Post Brigade [davis-1]": {
+    "role": "INFANTRY",
+    "main": "POST",
+    "sub": "DAVIS · XX",
+    "fullName": "Sidney Post’s Infantry Brigade",
+    "affiliation": "DAVIS · XX",
+    "commander": "Sidney Post",
+    "id": "davis-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "POST",
+        "fontPixels512": 41,
+        "width": 91.0
+      },
+      "detail": {
+        "text": "DAVIS · XX",
+        "fontPixels512": 24,
+        "width": 101.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Post Brigade [davis-1].png",
+    "sha256": "2f163eb42f73286855b42923eda7cc445d03e5af05eb32b48514582fcc0338f5"
+  },
+  "ANA Union/ANA Carlin Brigade [davis-2]": {
+    "role": "INFANTRY",
+    "main": "CARLIN",
+    "sub": "DAVIS · XX",
+    "fullName": "William P. Carlin’s Infantry Brigade",
+    "affiliation": "DAVIS · XX",
+    "commander": "William P. Carlin",
+    "id": "davis-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "CARLIN",
+        "fontPixels512": 41,
+        "width": 126.0
+      },
+      "detail": {
+        "text": "DAVIS · XX",
+        "fontPixels512": 24,
+        "width": 101.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Carlin Brigade [davis-2].png",
+    "sha256": "ca82585b66fd685d486161ba4d8c153ff1e353fa5a5b2ecd2d6e5730bddb850b"
+  },
+  "ANA Union/ANA Heg Brigade [davis-3]": {
+    "role": "INFANTRY",
+    "main": "HEG",
+    "sub": "DAVIS · XX",
+    "fullName": "Hans C. Heg’s Infantry Brigade",
+    "affiliation": "DAVIS · XX",
+    "commander": "Hans C. Heg",
+    "id": "davis-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "HEG",
+        "fontPixels512": 41,
+        "width": 72.0
+      },
+      "detail": {
+        "text": "DAVIS · XX",
+        "fontPixels512": 24,
+        "width": 101.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Heg Brigade [davis-3].png",
+    "sha256": "32ed58a7b29a0ac2d2a75d0ab3b2cd99c6ba542f2ab1406f286818ce8d98c8ab"
+  },
+  "ANA Union/ANA Lytle Brigade [sheridan-1]": {
+    "role": "INFANTRY",
+    "main": "LYTLE",
+    "sub": "SHERIDAN · XX",
+    "fullName": "William H. Lytle’s Infantry Brigade",
+    "affiliation": "SHERIDAN · XX",
+    "commander": "William H. Lytle",
+    "id": "sheridan-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "LYTLE",
+        "fontPixels512": 41,
+        "width": 106.95
+      },
+      "detail": {
+        "text": "SHERIDAN · XX",
+        "fontPixels512": 24,
+        "width": 144.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Lytle Brigade [sheridan-1].png",
+    "sha256": "0e2ccd583017fdd0ef53d29f8cef8bdca9199e58dbe43717cdb606b2aa5627da"
+  },
+  "ANA Union/ANA Laiboldt Brigade [sheridan-2]": {
+    "role": "INFANTRY",
+    "main": "LAIBOLDT",
+    "sub": "SHERIDAN · XX",
+    "fullName": "Bernard Laiboldt’s Infantry Brigade",
+    "affiliation": "SHERIDAN · XX",
+    "commander": "Bernard Laiboldt",
+    "id": "sheridan-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "LAIBOLDT",
+        "fontPixels512": 41,
+        "width": 170.0
+      },
+      "detail": {
+        "text": "SHERIDAN · XX",
+        "fontPixels512": 24,
+        "width": 144.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Laiboldt Brigade [sheridan-2].png",
+    "sha256": "0927c3728fe03b6a0a2a0f7b95de95ed048cc31970d60c48353661444099af4d"
+  },
+  "ANA Union/ANA Bradley Brigade [sheridan-3]": {
+    "role": "INFANTRY",
+    "main": "BRADLEY",
+    "sub": "SHERIDAN · XX",
+    "fullName": "Luther P. Bradley’s Infantry Brigade",
+    "affiliation": "SHERIDAN · XX",
+    "commander": "Luther P. Bradley",
+    "id": "sheridan-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "BRADLEY",
+        "fontPixels512": 41,
+        "width": 161.0
+      },
+      "detail": {
+        "text": "SHERIDAN · XX",
+        "fontPixels512": 24,
+        "width": 144.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Bradley Brigade [sheridan-3].png",
+    "sha256": "13f1ed02b42faac6e6a6b7f29a58c3588b6d89222e394abdfaba48044fa062c9"
+  },
+  "ANA Union/ANA Harker Brigade [wood-1]": {
+    "role": "INFANTRY",
+    "main": "HARKER",
+    "sub": "WOOD · XXI",
+    "fullName": "Charles G. Harker’s Infantry Brigade",
+    "affiliation": "WOOD · XXI",
+    "commander": "Charles G. Harker",
+    "id": "wood-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "HARKER",
+        "fontPixels512": 41,
+        "width": 142.0
+      },
+      "detail": {
+        "text": "WOOD · XXI",
+        "fontPixels512": 24,
+        "width": 111.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Harker Brigade [wood-1].png",
+    "sha256": "2ef9e5e01f79eb67442a1aca024efd363955a788abb086d1e520647b54510d12"
+  },
+  "ANA Union/ANA Buell Brigade [wood-2]": {
+    "role": "INFANTRY",
+    "main": "BUELL",
+    "sub": "WOOD · XXI",
+    "fullName": "George P. Buell’s Infantry Brigade",
+    "affiliation": "WOOD · XXI",
+    "commander": "George P. Buell",
+    "id": "wood-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "BUELL",
+        "fontPixels512": 41,
+        "width": 112.0
+      },
+      "detail": {
+        "text": "WOOD · XXI",
+        "fontPixels512": 24,
+        "width": 111.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Buell Brigade [wood-2].png",
+    "sha256": "f50ceaf263ca1a9dcd916df29709d1b206d97aa3bf21071a5c6749ab694e555c"
+  },
+  "ANA Union/ANA Beatty (Samuel) Brigade [vancleve-1]": {
+    "role": "INFANTRY",
+    "main": "SAMUEL BEATTY",
+    "sub": "VAN CLEVE · XXI",
+    "fullName": "Samuel Beatty’s Infantry Brigade",
+    "affiliation": "VAN CLEVE · XXI",
+    "commander": "Samuel Beatty",
+    "id": "vancleve-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "SAMUEL BEATTY",
+        "fontPixels512": 41,
+        "width": 283.95
+      },
+      "detail": {
+        "text": "VAN CLEVE · XXI",
+        "fontPixels512": 24,
+        "width": 158.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Beatty (Samuel) Brigade [vancleve-1].png",
+    "sha256": "f482859f21c38b1572b0c393b4884cbddaf2c55ccbf294588114ea65a5e0368b"
+  },
+  "ANA Union/ANA Dick Brigade [vancleve-2]": {
+    "role": "INFANTRY",
+    "main": "DICK",
+    "sub": "VAN CLEVE · XXI",
+    "fullName": "George F. Dick’s Infantry Brigade",
+    "affiliation": "VAN CLEVE · XXI",
+    "commander": "George F. Dick",
+    "id": "vancleve-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "DICK",
+        "fontPixels512": 41,
+        "width": 81.0
+      },
+      "detail": {
+        "text": "VAN CLEVE · XXI",
+        "fontPixels512": 24,
+        "width": 158.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Dick Brigade [vancleve-2].png",
+    "sha256": "45db89053b77e66e06ff971991c84023777571db91035c479ef73b57c288f60b"
+  },
+  "ANA Union/ANA Barnes Brigade [vancleve-3]": {
+    "role": "INFANTRY",
+    "main": "BARNES",
+    "sub": "VAN CLEVE · XXI",
+    "fullName": "Sidney Barnes’s Infantry Brigade",
+    "affiliation": "VAN CLEVE · XXI",
+    "commander": "Sidney Barnes",
+    "id": "vancleve-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "BARNES",
+        "fontPixels512": 41,
+        "width": 140.0
+      },
+      "detail": {
+        "text": "VAN CLEVE · XXI",
+        "fontPixels512": 24,
+        "width": 158.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Barnes Brigade [vancleve-3].png",
+    "sha256": "ac119326dbf459416e58857acb4dab033f58de90dd5510a02750a86161497cb9"
+  },
+  "ANA Union/ANA Whitaker Brigade [steedman-1]": {
+    "role": "INFANTRY",
+    "main": "WHITAKER",
+    "sub": "STEEDMAN · RESERVE",
+    "fullName": "Walter C. Whitaker’s Infantry Brigade",
+    "affiliation": "STEEDMAN · RESERVE",
+    "commander": "Walter C. Whitaker",
+    "id": "steedman-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "WHITAKER",
+        "fontPixels512": 41,
+        "width": 179.97
+      },
+      "detail": {
+        "text": "STEEDMAN · RESERVE",
+        "fontPixels512": 24,
+        "width": 219.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Whitaker Brigade [steedman-1].png",
+    "sha256": "1237ac6b61b8a5022406e15d313360460dbcdfb72f6f6fdc1819e597e987e771"
+  },
+  "ANA Union/ANA Mitchell Brigade [steedman-2]": {
+    "role": "INFANTRY",
+    "main": "MITCHELL",
+    "sub": "STEEDMAN · RESERVE",
+    "fullName": "John G. Mitchell’s Infantry Brigade",
+    "affiliation": "STEEDMAN · RESERVE",
+    "commander": "John G. Mitchell",
+    "id": "steedman-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "MITCHELL",
+        "fontPixels512": 41,
+        "width": 170.0
+      },
+      "detail": {
+        "text": "STEEDMAN · RESERVE",
+        "fontPixels512": 24,
+        "width": 219.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Mitchell Brigade [steedman-2].png",
+    "sha256": "d3149a89dda3925234c13bd1a2977711742e2772dcfe4ec11856c14d981a4f29"
+  },
+  "ANA Union/ANA Wilder Brigade [wilder-1]": {
+    "role": "MOUNTED INF.",
+    "main": "WILDER",
+    "sub": "MOUNTED INF. BRIGADE",
+    "fullName": "John T. Wilder’s Mounted Infantry Brigade",
+    "affiliation": "WILDER · XIV",
+    "commander": "John T. Wilder",
+    "id": "wilder-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "MOUNTED INF.",
+        "fontPixels512": 29,
+        "width": 209.95
+      },
+      "name": {
+        "text": "WILDER",
+        "fontPixels512": 41,
+        "width": 132.0
+      },
+      "detail": {
+        "text": "MOUNTED INF. BRIGADE",
+        "fontPixels512": 24,
+        "width": 232.97
+      }
+    },
+    "provenance": {
+      "figure": "USA-cav.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Wilder Brigade [wilder-1].png",
+    "sha256": "725c5faa528afdc8f721a9dab46e3a1be8db4c1334211a6734b7b483d313b916"
+  },
+  "ANA Confederacy/ANA Jackson Brigade [cheatham-1]": {
+    "role": "INFANTRY",
+    "main": "JACKSON",
+    "sub": "CHEATHAM · POLK’S",
+    "fullName": "John K. Jackson’s Infantry Brigade",
+    "affiliation": "CHEATHAM · POLK’S",
+    "commander": "John K. Jackson",
+    "id": "cheatham-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "JACKSON",
+        "fontPixels512": 41,
+        "width": 163.0
+      },
+      "detail": {
+        "text": "CHEATHAM · POLK’S",
+        "fontPixels512": 24,
+        "width": 199.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Jackson Brigade [cheatham-1].png",
+    "sha256": "08bed8e611fa5e86d3c4a133350fbe1c7febba6d3126f48144b750d76d126dca"
+  },
+  "ANA Confederacy/ANA Smith Brigade [cheatham-2]": {
+    "role": "INFANTRY",
+    "main": "P. SMITH",
+    "sub": "CHEATHAM · POLK’S",
+    "fullName": "Preston Smith’s Infantry Brigade",
+    "affiliation": "CHEATHAM · POLK’S",
+    "commander": "Preston Smith",
+    "id": "cheatham-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "P. SMITH",
+        "fontPixels512": 41,
+        "width": 143.94
+      },
+      "detail": {
+        "text": "CHEATHAM · POLK’S",
+        "fontPixels512": 24,
+        "width": 199.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Smith Brigade [cheatham-2].png",
+    "sha256": "4174a2e01e2b696e7c4fd287bb90a776582770a691e3bf4b28b1546c83953bdd"
+  },
+  "ANA Confederacy/ANA Maney Brigade [cheatham-3]": {
+    "role": "INFANTRY",
+    "main": "MANEY",
+    "sub": "CHEATHAM · POLK’S",
+    "fullName": "George Maney’s Infantry Brigade",
+    "affiliation": "CHEATHAM · POLK’S",
+    "commander": "George Maney",
+    "id": "cheatham-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "MANEY",
+        "fontPixels512": 41,
+        "width": 120.0
+      },
+      "detail": {
+        "text": "CHEATHAM · POLK’S",
+        "fontPixels512": 24,
+        "width": 199.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Maney Brigade [cheatham-3].png",
+    "sha256": "78359bdcc873048e6775436da3e67f8d5fe9985771be962f26a5468d6c00bb23"
+  },
+  "ANA Confederacy/ANA Strahl Brigade [cheatham-4]": {
+    "role": "INFANTRY",
+    "main": "STRAHL",
+    "sub": "CHEATHAM · POLK’S",
+    "fullName": "Otho F. Strahl’s Infantry Brigade",
+    "affiliation": "CHEATHAM · POLK’S",
+    "commander": "Otho F. Strahl",
+    "id": "cheatham-4",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "STRAHL",
+        "fontPixels512": 41,
+        "width": 136.0
+      },
+      "detail": {
+        "text": "CHEATHAM · POLK’S",
+        "fontPixels512": 24,
+        "width": 199.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Strahl Brigade [cheatham-4].png",
+    "sha256": "1425ec710e12ab52ddacd88add90f0e1917113daaf448ed567b270394d169550"
+  },
+  "ANA Confederacy/ANA Wright Brigade [cheatham-5]": {
+    "role": "INFANTRY",
+    "main": "WRIGHT",
+    "sub": "CHEATHAM · POLK’S",
+    "fullName": "Marcus J. Wright’s Infantry Brigade",
+    "affiliation": "CHEATHAM · POLK’S",
+    "commander": "Marcus J. Wright",
+    "id": "cheatham-5",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "WRIGHT",
+        "fontPixels512": 41,
+        "width": 136.0
+      },
+      "detail": {
+        "text": "CHEATHAM · POLK’S",
+        "fontPixels512": 24,
+        "width": 199.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Wright Brigade [cheatham-5].png",
+    "sha256": "f224908f6319232187431ce102e5496776c7f99bb6edc49c72019365e2548f6a"
+  },
+  "ANA Confederacy/ANA Deas Brigade [hindman-1]": {
+    "role": "INFANTRY",
+    "main": "DEAS",
+    "sub": "HINDMAN · POLK’S",
+    "fullName": "Zachariah C. Deas’s Infantry Brigade",
+    "affiliation": "HINDMAN · POLK’S",
+    "commander": "Zachariah C. Deas",
+    "id": "hindman-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "DEAS",
+        "fontPixels512": 41,
+        "width": 92.0
+      },
+      "detail": {
+        "text": "HINDMAN · POLK’S",
+        "fontPixels512": 24,
+        "width": 180.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Deas Brigade [hindman-1].png",
+    "sha256": "1d2ce9fa4f3d60f7567460c5ea36efefca10379dfe185af53eed7ad7282453e6"
+  },
+  "ANA Confederacy/ANA Manigault Brigade [hindman-2]": {
+    "role": "INFANTRY",
+    "main": "MANIGAULT",
+    "sub": "HINDMAN · POLK’S",
+    "fullName": "Arthur M. Manigault’s Infantry Brigade",
+    "affiliation": "HINDMAN · POLK’S",
+    "commander": "Arthur M. Manigault",
+    "id": "hindman-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "MANIGAULT",
+        "fontPixels512": 41,
+        "width": 200.97
+      },
+      "detail": {
+        "text": "HINDMAN · POLK’S",
+        "fontPixels512": 24,
+        "width": 180.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Manigault Brigade [hindman-2].png",
+    "sha256": "5d32a8634e431e11499e4fe54cbd101ba01eb9d441f9edf2e9f955373b63930e"
+  },
+  "ANA Confederacy/ANA Anderson Brigade [hindman-3]": {
+    "role": "INFANTRY",
+    "main": "ANDERSON",
+    "sub": "HINDMAN · POLK’S",
+    "fullName": "Patton Anderson’s Infantry Brigade",
+    "affiliation": "HINDMAN · POLK’S",
+    "commander": "Patton Anderson",
+    "id": "hindman-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "ANDERSON",
+        "fontPixels512": 41,
+        "width": 190.0
+      },
+      "detail": {
+        "text": "HINDMAN · POLK’S",
+        "fontPixels512": 24,
+        "width": 180.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Anderson Brigade [hindman-3].png",
+    "sha256": "1d2cdfc5447bf7964493ccccac46799bb1d668bfc49ab61b11ef9954e2002299"
+  },
+  "ANA Confederacy/ANA Wood Brigade [cleburne-1]": {
+    "role": "INFANTRY",
+    "main": "S. A. M. WOOD",
+    "sub": "CLEBURNE · HILL’S",
+    "fullName": "S. A. M. Wood’s Infantry Brigade",
+    "affiliation": "CLEBURNE · HILL’S",
+    "commander": "S. A. M. Wood",
+    "id": "cleburne-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "S. A. M. WOOD",
+        "fontPixels512": 41,
+        "width": 235.98
+      },
+      "detail": {
+        "text": "CLEBURNE · HILL’S",
+        "fontPixels512": 24,
+        "width": 185.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Wood Brigade [cleburne-1].png",
+    "sha256": "352274f672ff0e69e8c84f856898501428b3fcf303b757c527208c16d8cc6ab1"
+  },
+  "ANA Confederacy/ANA Polk Brigade [cleburne-2]": {
+    "role": "INFANTRY",
+    "main": "POLK",
+    "sub": "CLEBURNE · HILL’S",
+    "fullName": "Lucius E. Polk’s Infantry Brigade",
+    "affiliation": "CLEBURNE · HILL’S",
+    "commander": "Lucius E. Polk",
+    "id": "cleburne-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "POLK",
+        "fontPixels512": 41,
+        "width": 93.0
+      },
+      "detail": {
+        "text": "CLEBURNE · HILL’S",
+        "fontPixels512": 24,
+        "width": 185.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Polk Brigade [cleburne-2].png",
+    "sha256": "18ac2acefc4a348adf101c0a7064d841513fd6696921a01e8011d91e1231b6c8"
+  },
+  "ANA Confederacy/ANA Deshler Brigade [cleburne-3]": {
+    "role": "INFANTRY",
+    "main": "DESHLER",
+    "sub": "CLEBURNE · HILL’S",
+    "fullName": "James Deshler’s Infantry Brigade",
+    "affiliation": "CLEBURNE · HILL’S",
+    "commander": "James Deshler",
+    "id": "cleburne-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "DESHLER",
+        "fontPixels512": 41,
+        "width": 159.0
+      },
+      "detail": {
+        "text": "CLEBURNE · HILL’S",
+        "fontPixels512": 24,
+        "width": 185.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Deshler Brigade [cleburne-3].png",
+    "sha256": "314d23aa3aff65909807c62b03bae70725280e4de2a46f1e29f5b9486bbb482b"
+  },
+  "ANA Confederacy/ANA Helm Brigade [breck-1]": {
+    "role": "INFANTRY",
+    "main": "HELM",
+    "sub": "BRECKINRIDGE · HILL’S",
+    "fullName": "Benjamin H. Helm’s Infantry Brigade",
+    "affiliation": "BRECKINRIDGE · HILL’S",
+    "commander": "Benjamin H. Helm",
+    "id": "breck-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "HELM",
+        "fontPixels512": 41,
+        "width": 95.0
+      },
+      "detail": {
+        "text": "BRECKINRIDGE · HILL’S",
+        "fontPixels512": 24,
+        "width": 226.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Helm Brigade [breck-1].png",
+    "sha256": "0b0455adfd1bc70f955df04f1d55cc87c959234dedcfcbfd7a6e6724ca909185"
+  },
+  "ANA Confederacy/ANA Stovall Brigade [breck-2]": {
+    "role": "INFANTRY",
+    "main": "STOVALL",
+    "sub": "BRECKINRIDGE · HILL’S",
+    "fullName": "Marcellus A. Stovall’s Infantry Brigade",
+    "affiliation": "BRECKINRIDGE · HILL’S",
+    "commander": "Marcellus A. Stovall",
+    "id": "breck-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "STOVALL",
+        "fontPixels512": 41,
+        "width": 156.95
+      },
+      "detail": {
+        "text": "BRECKINRIDGE · HILL’S",
+        "fontPixels512": 24,
+        "width": 226.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Stovall Brigade [breck-2].png",
+    "sha256": "7ed4902985ee3af7edba72e286465d136cf2715db2989f3af11e1b2b4127f755"
+  },
+  "ANA Confederacy/ANA Adams Brigade [breck-3]": {
+    "role": "INFANTRY",
+    "main": "ADAMS",
+    "sub": "BRECKINRIDGE · HILL’S",
+    "fullName": "Daniel W. Adams’s Infantry Brigade",
+    "affiliation": "BRECKINRIDGE · HILL’S",
+    "commander": "Daniel W. Adams",
+    "id": "breck-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "ADAMS",
+        "fontPixels512": 41,
+        "width": 122.0
+      },
+      "detail": {
+        "text": "BRECKINRIDGE · HILL’S",
+        "fontPixels512": 24,
+        "width": 226.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Adams Brigade [breck-3].png",
+    "sha256": "dc261b0086d5f9360f55c71a0a4eaa4b3bd006924b841f6239a5c033cb3e013e"
+  },
+  "ANA Confederacy/ANA Brown Brigade [stewart-1]": {
+    "role": "INFANTRY",
+    "main": "BROWN",
+    "sub": "STEWART · BUCKNER’S",
+    "fullName": "John C. Brown’s Infantry Brigade",
+    "affiliation": "STEWART · BUCKNER’S",
+    "commander": "John C. Brown",
+    "id": "stewart-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "BROWN",
+        "fontPixels512": 41,
+        "width": 130.0
+      },
+      "detail": {
+        "text": "STEWART · BUCKNER’S",
+        "fontPixels512": 24,
+        "width": 228.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Brown Brigade [stewart-1].png",
+    "sha256": "be4d00c5c45ece89924b879c967d5e07d51e3a2c44801bc4733900eca25ed698"
+  },
+  "ANA Confederacy/ANA Clayton Brigade [stewart-2]": {
+    "role": "INFANTRY",
+    "main": "CLAYTON",
+    "sub": "STEWART · BUCKNER’S",
+    "fullName": "Henry D. Clayton’s Infantry Brigade",
+    "affiliation": "STEWART · BUCKNER’S",
+    "commander": "Henry D. Clayton",
+    "id": "stewart-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "CLAYTON",
+        "fontPixels512": 41,
+        "width": 161.94
+      },
+      "detail": {
+        "text": "STEWART · BUCKNER’S",
+        "fontPixels512": 24,
+        "width": 228.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Clayton Brigade [stewart-2].png",
+    "sha256": "91958796f229fe19b3a07f7ebbdf4d98e436eafef70544422ea03560c52395d4"
+  },
+  "ANA Confederacy/ANA Bate Brigade [stewart-3]": {
+    "role": "INFANTRY",
+    "main": "BATE",
+    "sub": "STEWART · BUCKNER’S",
+    "fullName": "William B. Bate’s Infantry Brigade",
+    "affiliation": "STEWART · BUCKNER’S",
+    "commander": "William B. Bate",
+    "id": "stewart-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "BATE",
+        "fontPixels512": 41,
+        "width": 90.97
+      },
+      "detail": {
+        "text": "STEWART · BUCKNER’S",
+        "fontPixels512": 24,
+        "width": 228.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Bate Brigade [stewart-3].png",
+    "sha256": "2fa0b173d06f13b20dbf540a38eeeb3daa1a455287d825320da713f2cb8e954a"
+  },
+  "ANA Confederacy/ANA Gracie Brigade [preston-1]": {
+    "role": "INFANTRY",
+    "main": "GRACIE",
+    "sub": "PRESTON · BUCKNER’S",
+    "fullName": "Archibald Gracie’s Infantry Brigade",
+    "affiliation": "PRESTON · BUCKNER’S",
+    "commander": "Archibald Gracie",
+    "id": "preston-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "GRACIE",
+        "fontPixels512": 41,
+        "width": 129.0
+      },
+      "detail": {
+        "text": "PRESTON · BUCKNER’S",
+        "fontPixels512": 24,
+        "width": 226.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Gracie Brigade [preston-1].png",
+    "sha256": "13934d094d97cdcaea8e0045b6b9de0abac72e38d5cba49aa9f69d9f8067f0e6"
+  },
+  "ANA Confederacy/ANA Kelly Brigade [preston-2]": {
+    "role": "INFANTRY",
+    "main": "KELLY",
+    "sub": "PRESTON · BUCKNER’S",
+    "fullName": "John H. Kelly’s Infantry Brigade",
+    "affiliation": "PRESTON · BUCKNER’S",
+    "commander": "John H. Kelly",
+    "id": "preston-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "KELLY",
+        "fontPixels512": 41,
+        "width": 109.95
+      },
+      "detail": {
+        "text": "PRESTON · BUCKNER’S",
+        "fontPixels512": 24,
+        "width": 226.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Kelly Brigade [preston-2].png",
+    "sha256": "f01d61ae0a0121aecb1ac43548284b2481204fbec2ce3a102d08f04701fac3cd"
+  },
+  "ANA Confederacy/ANA Trigg Brigade [preston-3]": {
+    "role": "INFANTRY",
+    "main": "TRIGG",
+    "sub": "PRESTON · BUCKNER’S",
+    "fullName": "Robert C. Trigg’s Infantry Brigade",
+    "affiliation": "PRESTON · BUCKNER’S",
+    "commander": "Robert C. Trigg",
+    "id": "preston-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "TRIGG",
+        "fontPixels512": 41,
+        "width": 106.0
+      },
+      "detail": {
+        "text": "PRESTON · BUCKNER’S",
+        "fontPixels512": 24,
+        "width": 226.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Trigg Brigade [preston-3].png",
+    "sha256": "3e5b55bd5c437bd7254e800504d1342ac10298a6f285819734bf14302dbdccdc"
+  },
+  "ANA Confederacy/ANA Govan Brigade [liddell-1]": {
+    "role": "INFANTRY",
+    "main": "GOVAN",
+    "sub": "LIDDELL · WALKER’S",
+    "fullName": "Daniel C. Govan’s Infantry Brigade",
+    "affiliation": "LIDDELL · WALKER’S",
+    "commander": "Daniel C. Govan",
+    "id": "liddell-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "GOVAN",
+        "fontPixels512": 41,
+        "width": 121.97
+      },
+      "detail": {
+        "text": "LIDDELL · WALKER’S",
+        "fontPixels512": 24,
+        "width": 202.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Govan Brigade [liddell-1].png",
+    "sha256": "6646956fece97679d256a885db27dea5f79b810f72726273a7dca1f1da33cef9"
+  },
+  "ANA Confederacy/ANA Walthall Brigade [liddell-2]": {
+    "role": "INFANTRY",
+    "main": "WALTHALL",
+    "sub": "LIDDELL · WALKER’S",
+    "fullName": "Edward C. Walthall’s Infantry Brigade",
+    "affiliation": "LIDDELL · WALKER’S",
+    "commander": "Edward C. Walthall",
+    "id": "liddell-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "WALTHALL",
+        "fontPixels512": 41,
+        "width": 187.94
+      },
+      "detail": {
+        "text": "LIDDELL · WALKER’S",
+        "fontPixels512": 24,
+        "width": 202.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Walthall Brigade [liddell-2].png",
+    "sha256": "4be5a7c25ff1055b173b87cc873be7abe4bb23cbfa6d592eace089043d52e2b8"
+  },
+  "ANA Confederacy/ANA Gist Brigade [gists-1]": {
+    "role": "INFANTRY",
+    "main": "COLQUITT",
+    "sub": "GIST’S BRIGADE",
+    "fullName": "Gist’s Infantry Brigade — Col. Peyton H. Colquitt",
+    "affiliation": "GIST · WALKER’S",
+    "commander": "Peyton H. Colquitt",
+    "id": "gists-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "COLQUITT",
+        "fontPixels512": 41,
+        "width": 172.0
+      },
+      "detail": {
+        "text": "GIST’S BRIGADE",
+        "fontPixels512": 24,
+        "width": 157.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Gist Brigade [gists-1].png",
+    "sha256": "f2e3c16a01ab265473998034f159106516c6a78cd6c83a2f28e8eac70fae0953"
+  },
+  "ANA Confederacy/ANA Wilson Brigade [gists-2]": {
+    "role": "INFANTRY",
+    "main": "WILSON",
+    "sub": "GIST · WALKER’S",
+    "fullName": "Claudius C. Wilson’s Infantry Brigade",
+    "affiliation": "GIST · WALKER’S",
+    "commander": "Claudius C. Wilson",
+    "id": "gists-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "WILSON",
+        "fontPixels512": 41,
+        "width": 134.0
+      },
+      "detail": {
+        "text": "GIST · WALKER’S",
+        "fontPixels512": 24,
+        "width": 165.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Wilson Brigade [gists-2].png",
+    "sha256": "dd02522b24f2d6ab60b316f45b799da73ceab811455c79593c6510545f710203"
+  },
+  "ANA Confederacy/ANA Ector Brigade [gists-3]": {
+    "role": "INFANTRY",
+    "main": "ECTOR",
+    "sub": "GIST · WALKER’S",
+    "fullName": "Mathew D. Ector’s Infantry Brigade",
+    "affiliation": "GIST · WALKER’S",
+    "commander": "Mathew D. Ector",
+    "id": "gists-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "ECTOR",
+        "fontPixels512": 41,
+        "width": 116.98
+      },
+      "detail": {
+        "text": "GIST · WALKER’S",
+        "fontPixels512": 24,
+        "width": 165.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Ector Brigade [gists-3].png",
+    "sha256": "8812702040b33707a2dd0073568af717bfa80670fbc9d465053fc199c7fa1797"
+  },
+  "ANA Confederacy/ANA Fulton Brigade [johnson_c-1]": {
+    "role": "INFANTRY",
+    "main": "FULTON",
+    "sub": "JOHNSON · PROVISIONAL",
+    "fullName": "John S. Fulton’s Infantry Brigade",
+    "affiliation": "JOHNSON · PROVISIONAL",
+    "commander": "John S. Fulton",
+    "id": "johnson_c-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "FULTON",
+        "fontPixels512": 41,
+        "width": 136.95
+      },
+      "detail": {
+        "text": "JOHNSON · PROVISIONAL",
+        "fontPixels512": 24,
+        "width": 246.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Fulton Brigade [johnson_c-1].png",
+    "sha256": "281154da6f20e52482b9024a2da9931b380b5976149f8cf56f2ababf69c3703f"
+  },
+  "ANA Confederacy/ANA McNair Brigade [johnson_c-2]": {
+    "role": "INFANTRY",
+    "main": "MCNAIR",
+    "sub": "JOHNSON · PROVISIONAL",
+    "fullName": "Evander McNair’s Infantry Brigade",
+    "affiliation": "JOHNSON · PROVISIONAL",
+    "commander": "Evander McNair",
+    "id": "johnson_c-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "MCNAIR",
+        "fontPixels512": 41,
+        "width": 133.0
+      },
+      "detail": {
+        "text": "JOHNSON · PROVISIONAL",
+        "fontPixels512": 24,
+        "width": 246.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA McNair Brigade [johnson_c-2].png",
+    "sha256": "1e5d7cd99e3f65daeeee7776f3557278b0dc7c08bdbaea1e6462accbc684b612"
+  },
+  "ANA Confederacy/ANA Gregg Brigade [johnson_c-3]": {
+    "role": "INFANTRY",
+    "main": "GREGG",
+    "sub": "JOHNSON · PROVISIONAL",
+    "fullName": "John Gregg’s Infantry Brigade",
+    "affiliation": "JOHNSON · PROVISIONAL",
+    "commander": "John Gregg",
+    "id": "johnson_c-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "GREGG",
+        "fontPixels512": 41,
+        "width": 124.0
+      },
+      "detail": {
+        "text": "JOHNSON · PROVISIONAL",
+        "fontPixels512": 24,
+        "width": 246.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Gregg Brigade [johnson_c-3].png",
+    "sha256": "2109bf0fbef9fe95ef916f4e66e6391c7c875ad62c5dc24ae436886ab7117276"
+  },
+  "ANA Confederacy/ANA Law Brigade [hood-1]": {
+    "role": "INFANTRY",
+    "main": "LAW",
+    "sub": "HOOD · VIRGINIA DET.",
+    "fullName": "Evander M. Law’s Infantry Brigade",
+    "affiliation": "HOOD · VIRGINIA DET.",
+    "commander": "Evander M. Law",
+    "id": "hood-1",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "LAW",
+        "fontPixels512": 41,
+        "width": 76.97
+      },
+      "detail": {
+        "text": "HOOD · VIRGINIA DET.",
+        "fontPixels512": 24,
+        "width": 208.95
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Law Brigade [hood-1].png",
+    "sha256": "739629c62334fff90a101c0bdc67d6c0e27755ff10ee6b0d33e9dcb1dde61da6"
+  },
+  "ANA Confederacy/ANA Robertson Brigade [hood-2]": {
+    "role": "INFANTRY",
+    "main": "ROBERTSON",
+    "sub": "HOOD · VIRGINIA DET.",
+    "fullName": "Jerome B. Robertson’s Infantry Brigade",
+    "affiliation": "HOOD · VIRGINIA DET.",
+    "commander": "Jerome B. Robertson",
+    "id": "hood-2",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "ROBERTSON",
+        "fontPixels512": 41,
+        "width": 213.0
+      },
+      "detail": {
+        "text": "HOOD · VIRGINIA DET.",
+        "fontPixels512": 24,
+        "width": 208.95
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Robertson Brigade [hood-2].png",
+    "sha256": "11b2812883864c14690f2530dc4260be935cc211121ff2296f54082ce8c58e9b"
+  },
+  "ANA Confederacy/ANA Benning Brigade [hood-3]": {
+    "role": "INFANTRY",
+    "main": "BENNING",
+    "sub": "HOOD · VIRGINIA DET.",
+    "fullName": "Henry L. Benning’s Infantry Brigade",
+    "affiliation": "HOOD · VIRGINIA DET.",
+    "commander": "Henry L. Benning",
+    "id": "hood-3",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "BENNING",
+        "fontPixels512": 41,
+        "width": 153.0
+      },
+      "detail": {
+        "text": "HOOD · VIRGINIA DET.",
+        "fontPixels512": 24,
+        "width": 208.95
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Benning Brigade [hood-3].png",
+    "sha256": "2bbe2da40d1f69f42a2ec68331f271328ffd70dd7f1ae938437fe1e4f6fd2ae8"
+  },
+  "ANA Confederacy/ANA Kershaw Brigade [hood-4]": {
+    "role": "INFANTRY",
+    "main": "KERSHAW",
+    "sub": "HOOD · VIRGINIA DET.",
+    "fullName": "Joseph B. Kershaw’s Infantry Brigade",
+    "affiliation": "HOOD · VIRGINIA DET.",
+    "commander": "Joseph B. Kershaw",
+    "id": "hood-4",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "KERSHAW",
+        "fontPixels512": 41,
+        "width": 171.97
+      },
+      "detail": {
+        "text": "HOOD · VIRGINIA DET.",
+        "fontPixels512": 24,
+        "width": 208.95
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Kershaw Brigade [hood-4].png",
+    "sha256": "413b91e63132567a282e2b9ca6df162af0eef3f586af9e574e76caf9b6b5bbc7"
+  },
+  "ANA Confederacy/ANA Humphreys Brigade [hood-5]": {
+    "role": "INFANTRY",
+    "main": "HUMPHREYS",
+    "sub": "HOOD · VIRGINIA DET.",
+    "fullName": "Benjamin G. Humphreys’s Infantry Brigade",
+    "affiliation": "HOOD · VIRGINIA DET.",
+    "commander": "Benjamin G. Humphreys",
+    "id": "hood-5",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "HUMPHREYS",
+        "fontPixels512": 41,
+        "width": 212.0
+      },
+      "detail": {
+        "text": "HOOD · VIRGINIA DET.",
+        "fontPixels512": 24,
+        "width": 208.95
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Humphreys Brigade [hood-5].png",
+    "sha256": "8f69e267264d035beead80094c11c8a2744d3f49b58f6d57aa0f91ad057bf703"
+  },
+  "ANA Union/ANA Lilly’s 18th Indiana [wilder-battery]": {
+    "role": "ARTILLERY",
+    "main": "LILLY’S",
+    "sub": "18TH INDIANA BATTERY",
+    "fullName": "Lilly’s 18th Indiana",
+    "affiliation": "WILDER · XIV",
+    "commander": "Eli Lilly",
+    "id": "wilder-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "LILLY’S",
+        "fontPixels512": 41,
+        "width": 124.95
+      },
+      "detail": {
+        "text": "18TH INDIANA BATTERY",
+        "fontPixels512": 24,
+        "width": 229.95
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Lilly’s 18th Indiana [wilder-battery].png",
+    "sha256": "f87ff1219dae10352d2c4a4c239ba1b3317a334ab5fcac4565c69870aae7b5bd"
+  },
+  "ANA Union/ANA Battery I, 4th U.S. [brannan-battery]": {
+    "role": "ARTILLERY",
+    "main": "BATTERY I",
+    "sub": "4TH U.S. ARTILLERY",
+    "fullName": "Battery I, 4th U.S.",
+    "affiliation": "BRANNAN · XIV",
+    "commander": "Frank G. Smith",
+    "id": "brannan-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "BATTERY I",
+        "fontPixels512": 41,
+        "width": 175.94
+      },
+      "detail": {
+        "text": "4TH U.S. ARTILLERY",
+        "fontPixels512": 24,
+        "width": 192.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Battery I, 4th U.S. [brannan-battery].png",
+    "sha256": "03d049d3b9676dfd73a539caa3f50632c861395f5e5cf03898e55195630a8829"
+  },
+  "ANA Union/ANA Battery F, 1st Ohio [palmer-battery]": {
+    "role": "ARTILLERY",
+    "main": "BATTERY F",
+    "sub": "1ST OHIO ARTILLERY",
+    "fullName": "Battery F, 1st Ohio",
+    "affiliation": "PALMER · XXI",
+    "commander": "Giles J. Cockerill",
+    "id": "palmer-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "BATTERY F",
+        "fontPixels512": 41,
+        "width": 187.94
+      },
+      "detail": {
+        "text": "1ST OHIO ARTILLERY",
+        "fontPixels512": 24,
+        "width": 203.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Battery F, 1st Ohio [palmer-battery].png",
+    "sha256": "4dafa5acca19e286edabff55ee83b56441bc5bfc603964a39ec3d6ebf0dce4e9"
+  },
+  "ANA Union/ANA Battery E, 1st Ohio [wood-battery]": {
+    "role": "ARTILLERY",
+    "main": "BATTERY E",
+    "sub": "1ST OHIO ARTILLERY",
+    "fullName": "Battery E, 1st Ohio",
+    "affiliation": "WOOD · XXI",
+    "commander": "Warren Estep",
+    "id": "wood-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "BATTERY E",
+        "fontPixels512": 41,
+        "width": 188.94
+      },
+      "detail": {
+        "text": "1ST OHIO ARTILLERY",
+        "fontPixels512": 24,
+        "width": 203.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Battery E, 1st Ohio [wood-battery].png",
+    "sha256": "d666b5d54f6543fe12fa54da23f17ae0022c8231dc262b82bfe88ee7e98e1f6e"
+  },
+  "ANA Union/ANA Battery G, 1st Missouri [sheridan-battery]": {
+    "role": "ARTILLERY",
+    "main": "BATTERY G",
+    "sub": "1ST MISSOURI ARTILLERY",
+    "fullName": "Battery G, 1st Missouri",
+    "affiliation": "SHERIDAN · XX",
+    "commander": "Henry Hescock",
+    "id": "sheridan-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "BATTERY G",
+        "fontPixels512": 41,
+        "width": 192.94
+      },
+      "detail": {
+        "text": "1ST MISSOURI ARTILLERY",
+        "fontPixels512": 24,
+        "width": 249.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Battery G, 1st Missouri [sheridan-battery].png",
+    "sha256": "e0e4316b2994e982d1be0a52e454313685d5ff23348a3cb8215f9fb4b235ae4b"
+  },
+  "ANA Union/ANA Battery M, 1st Illinois [steedman-battery]": {
+    "role": "ARTILLERY",
+    "main": "BATTERY M",
+    "sub": "1ST ILLINOIS ARTILLERY",
+    "fullName": "Battery M, 1st Illinois",
+    "affiliation": "STEEDMAN · RESERVE",
+    "commander": "John A. Elgin",
+    "id": "steedman-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "BATTERY M",
+        "fontPixels512": 41,
+        "width": 194.94
+      },
+      "detail": {
+        "text": "1ST ILLINOIS ARTILLERY",
+        "fontPixels512": 24,
+        "width": 235.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Battery M, 1st Illinois [steedman-battery].png",
+    "sha256": "8eba3d4623c81a7434ab8b2283a3491477399b8ab37a7b1c7eeb59d7e97f01fb"
+  },
+  "ANA Confederacy/ANA Smith’s Mississippi Battery [cheatham-battery]": {
+    "role": "ARTILLERY",
+    "main": "W. B. SMITH",
+    "sub": "MISSISSIPPI BATTERY",
+    "fullName": "Smith’s Mississippi Battery",
+    "affiliation": "CHEATHAM · POLK’S",
+    "commander": "William B. Smith",
+    "id": "cheatham-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "W. B. SMITH",
+        "fontPixels512": 41,
+        "width": 195.97
+      },
+      "detail": {
+        "text": "MISSISSIPPI BATTERY",
+        "fontPixels512": 24,
+        "width": 210.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Smith’s Mississippi Battery [cheatham-battery].png",
+    "sha256": "0db2742ab17f675ac8521f8c3ac383a7a7775f6d9256e4b50562940742b85c53"
+  },
+  "ANA Confederacy/ANA Semple’s Alabama Battery [cleburne-battery]": {
+    "role": "ARTILLERY",
+    "main": "SEMPLE’S",
+    "sub": "ALABAMA BATTERY",
+    "fullName": "Semple’s Alabama Battery",
+    "affiliation": "CLEBURNE · HILL’S",
+    "commander": "Henry C. Semple",
+    "id": "cleburne-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "SEMPLE’S",
+        "fontPixels512": 41,
+        "width": 168.0
+      },
+      "detail": {
+        "text": "ALABAMA BATTERY",
+        "fontPixels512": 24,
+        "width": 194.95
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Semple’s Alabama Battery [cleburne-battery].png",
+    "sha256": "1536aad926bca41a83060a1acac4df8880509dca05285aaf56fa47316c93832e"
+  },
+  "ANA Confederacy/ANA Fenner’s Louisiana Battery [stewart-battery]": {
+    "role": "ARTILLERY",
+    "main": "FENNER’S",
+    "sub": "LOUISIANA BATTERY",
+    "fullName": "Fenner’s Louisiana Battery",
+    "affiliation": "STEWART · BUCKNER’S",
+    "commander": "Charles E. Fenner",
+    "id": "stewart-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "FENNER’S",
+        "fontPixels512": 41,
+        "width": 168.0
+      },
+      "detail": {
+        "text": "LOUISIANA BATTERY",
+        "fontPixels512": 24,
+        "width": 202.95
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Fenner’s Louisiana Battery [stewart-battery].png",
+    "sha256": "a92d740d973b624a6a0ffc20f4fb9a2bc0e7e6aa09e987103bd595f5f60fa617"
+  },
+  "ANA Confederacy/ANA Swett’s Mississippi Battery [liddell-battery]": {
+    "role": "ARTILLERY",
+    "main": "SWETT’S",
+    "sub": "MISSISSIPPI BATTERY",
+    "fullName": "Swett’s Mississippi Battery",
+    "affiliation": "LIDDELL · WALKER’S",
+    "commander": "Charles Swett",
+    "id": "liddell-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "SWETT’S",
+        "fontPixels512": 41,
+        "width": 149.0
+      },
+      "detail": {
+        "text": "MISSISSIPPI BATTERY",
+        "fontPixels512": 24,
+        "width": 210.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Swett’s Mississippi Battery [liddell-battery].png",
+    "sha256": "cb37b2a1ff866f8812d845b2c0b9cc2c1c209ad5a7aed777918182ff6355b481"
+  },
+  "ANA Confederacy/ANA Representative Virginia section [hood-battery]": {
+    "role": "ARTILLERY",
+    "main": "VIRGINIA",
+    "sub": "REPRESENTATIVE SECTION",
+    "fullName": "Representative Virginia Artillery Section",
+    "affiliation": "HOOD · VIRGINIA DET.",
+    "commander": "Field battery command",
+    "id": "hood-battery",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "VIRGINIA",
+        "fontPixels512": 41,
+        "width": 147.0
+      },
+      "detail": {
+        "text": "REPRESENTATIVE SECTION",
+        "fontPixels512": 24,
+        "width": 266.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Representative Virginia section [hood-battery].png",
+    "sha256": "b206f3fce9bb2ab7fa912dc2779b44a86a6371bee232d3204df743274f0d5cd7"
+  },
+  "ANA Union/ANA Absalom Baird [HQ baird]": {
+    "role": "DIVISION HQ",
+    "main": "BAIRD",
+    "sub": "XIV",
+    "fullName": "Absalom Baird",
+    "affiliation": "BAIRD · XIV",
+    "commander": "Absalom Baird",
+    "id": "baird",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "BAIRD",
+        "fontPixels512": 41,
+        "width": 105.0
+      },
+      "detail": {
+        "text": "XIV",
+        "fontPixels512": 24,
+        "width": 31.0
+      }
+    },
+    "provenance": {
+      "portrait": "Absalom Baird",
+      "sourceMember": "portraits/mdl_USA_ABaird.png",
+      "cutout": "Cutouts/ANA Union/Absalom Baird.png",
+      "sha256": "c47f75810b0d6d8c10b1d397ef9821afbbbf39158ac34c9c6e4066bac5a3c16f"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Absalom Baird [HQ baird].png",
+    "sha256": "2bcc0b3f1cf2c618540db9e61a343a12595b7f607ed2951371d158c7ae2aa660"
+  },
+  "ANA Union/ANA Richard W. Johnson [HQ johnson_u]": {
+    "role": "DIVISION HQ",
+    "main": "R. W. JOHNSON",
+    "sub": "XX",
+    "fullName": "Richard W. Johnson",
+    "affiliation": "JOHNSON · XX",
+    "commander": "Richard W. Johnson",
+    "id": "johnson_u",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "R. W. JOHNSON",
+        "fontPixels512": 41,
+        "width": 256.97
+      },
+      "detail": {
+        "text": "XX",
+        "fontPixels512": 24,
+        "width": 26.0
+      }
+    },
+    "provenance": {
+      "portrait": "Richard W. Johnson",
+      "sourceMember": "portraits/mdl_USA_RJohnson.png",
+      "cutout": "Cutouts/ANA Union/Richard W. Johnson.png",
+      "sha256": "2ec8f98657b48e90482e6f92b532389ef39859fe843e215d147880c747b9815c"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Richard W. Johnson [HQ johnson_u].png",
+    "sha256": "805552eaf580323fde1ed2726e79da7e5c6be31795ffd0ef69c3d75fcf92c6b4"
+  },
+  "ANA Union/ANA John M. Palmer [HQ palmer]": {
+    "role": "DIVISION HQ",
+    "main": "PALMER",
+    "sub": "XXI",
+    "fullName": "John M. Palmer",
+    "affiliation": "PALMER · XXI",
+    "commander": "John M. Palmer",
+    "id": "palmer",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "PALMER",
+        "fontPixels512": 41,
+        "width": 140.97
+      },
+      "detail": {
+        "text": "XXI",
+        "fontPixels512": 24,
+        "width": 31.0
+      }
+    },
+    "provenance": {
+      "portrait": "John M. Palmer",
+      "sourceMember": "portraits/mdl_USA_JMPalmer.png",
+      "cutout": "Cutouts/ANA Union/John M. Palmer.png",
+      "sha256": "ceaa2f1a8dffc99309f4e220d0150ffc565bf07e04820a5341ac741431ee3169"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA John M. Palmer [HQ palmer].png",
+    "sha256": "fe1b27c83ce2b9c8be338c85ef4a9331736874aaa6e195e109001fa039629409"
+  },
+  "ANA Union/ANA John M. Brannan [HQ brannan]": {
+    "role": "DIVISION HQ",
+    "main": "BRANNAN",
+    "sub": "XIV",
+    "fullName": "John M. Brannan",
+    "affiliation": "BRANNAN · XIV",
+    "commander": "John M. Brannan",
+    "id": "brannan",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "BRANNAN",
+        "fontPixels512": 41,
+        "width": 168.0
+      },
+      "detail": {
+        "text": "XIV",
+        "fontPixels512": 24,
+        "width": 31.0
+      }
+    },
+    "provenance": {
+      "portrait": "John M. Brannan",
+      "sourceMember": "portraits/mdl_USA_JMBrannan.png",
+      "cutout": "Cutouts/ANA Union/John M. Brannan.png",
+      "sha256": "31b7246a142d16941234b3df406806dfb0527eec93ddcc6dcfe1466db51aba1d"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA John M. Brannan [HQ brannan].png",
+    "sha256": "45388fccfc8058e47e0574ac3e97df72e6e8f0e4f00181e006d18f28be9d855a"
+  },
+  "ANA Union/ANA Joseph J. Reynolds [HQ reynolds]": {
+    "role": "DIVISION HQ",
+    "main": "REYNOLDS",
+    "sub": "XIV",
+    "fullName": "Joseph J. Reynolds",
+    "affiliation": "REYNOLDS · XIV",
+    "commander": "Joseph J. Reynolds",
+    "id": "reynolds",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "REYNOLDS",
+        "fontPixels512": 41,
+        "width": 185.0
+      },
+      "detail": {
+        "text": "XIV",
+        "fontPixels512": 24,
+        "width": 31.0
+      }
+    },
+    "provenance": {
+      "portrait": "Joseph J. Reynolds",
+      "sourceMember": "portraits/mdl_USA_JJReynolds.png",
+      "cutout": "Cutouts/ANA Union/Joseph J. Reynolds.png",
+      "sha256": "b3b0a6f3edcf9563e8beba193f5109205332b63bddf459a57cd5e70da749e88d"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Joseph J. Reynolds [HQ reynolds].png",
+    "sha256": "3145d70dae3d0c5900b3b4789821c34958de13ece8cc01585c7ec546ffc4f64e"
+  },
+  "ANA Union/ANA James S. Negley [HQ negley]": {
+    "role": "DIVISION HQ",
+    "main": "NEGLEY",
+    "sub": "XIV",
+    "fullName": "James S. Negley",
+    "affiliation": "NEGLEY · XIV",
+    "commander": "James S. Negley",
+    "id": "negley",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "NEGLEY",
+        "fontPixels512": 41,
+        "width": 137.0
+      },
+      "detail": {
+        "text": "XIV",
+        "fontPixels512": 24,
+        "width": 31.0
+      }
+    },
+    "provenance": {
+      "portrait": "James S. Negley",
+      "sourceMember": "portraits/mdl_USA_JNegley.png",
+      "cutout": "Cutouts/ANA Union/James S. Negley.png",
+      "sha256": "2f0757c3b8fa89d7632f3d334b31cdf0cf2f9793472ff7741183b3456ad14090"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA James S. Negley [HQ negley].png",
+    "sha256": "d298fdd387f86d20c88d31654637895a9b46331aff1a25ae89f996f4b16be4cc"
+  },
+  "ANA Union/ANA Jefferson C. Davis [HQ davis]": {
+    "role": "DIVISION HQ",
+    "main": "DAVIS",
+    "sub": "XX",
+    "fullName": "Jefferson C. Davis",
+    "affiliation": "DAVIS · XX",
+    "commander": "Jefferson C. Davis",
+    "id": "davis",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "DAVIS",
+        "fontPixels512": 41,
+        "width": 100.97
+      },
+      "detail": {
+        "text": "XX",
+        "fontPixels512": 24,
+        "width": 26.0
+      }
+    },
+    "provenance": {
+      "portrait": "Jefferson C. Davis",
+      "sourceMember": "portraits/mdl_USA_JCDavis.png",
+      "cutout": "Cutouts/ANA Union/Jefferson C. Davis.png",
+      "sha256": "587ac6127e40d3f4a093d58d30d1c69a6e8a3debe094e1d9c3280b4cb4b95854"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Jefferson C. Davis [HQ davis].png",
+    "sha256": "feffbc6d34bf119d45eb2ab520586b471218db0143fa83b1cbc21e4293a73ff6"
+  },
+  "ANA Union/ANA Philip H. Sheridan [HQ sheridan]": {
+    "role": "DIVISION HQ",
+    "main": "SHERIDAN",
+    "sub": "XX",
+    "fullName": "Philip H. Sheridan",
+    "affiliation": "SHERIDAN · XX",
+    "commander": "Philip H. Sheridan",
+    "id": "sheridan",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "SHERIDAN",
+        "fontPixels512": 41,
+        "width": 173.0
+      },
+      "detail": {
+        "text": "XX",
+        "fontPixels512": 24,
+        "width": 26.0
+      }
+    },
+    "provenance": {
+      "portrait": "Philip H. Sheridan",
+      "sourceMember": "portraits/mdl_USA_PSheridan.png",
+      "cutout": "Cutouts/ANA Union/Philip H. Sheridan.png",
+      "sha256": "598de6cab3c4e9fcca032704312b81dab71cacca97fc13cf81eec7fc3d068f9c"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Philip H. Sheridan [HQ sheridan].png",
+    "sha256": "f703c004bfbe3ad5c400d1db3c018a6d42df3486f33cc03956cd68fe0d481449"
+  },
+  "ANA Union/ANA Thomas J. Wood [HQ wood]": {
+    "role": "DIVISION HQ",
+    "main": "T. J. WOOD",
+    "sub": "XXI",
+    "fullName": "Thomas J. Wood",
+    "affiliation": "WOOD · XXI",
+    "commander": "Thomas J. Wood",
+    "id": "wood",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "T. J. WOOD",
+        "fontPixels512": 41,
+        "width": 183.94
+      },
+      "detail": {
+        "text": "XXI",
+        "fontPixels512": 24,
+        "width": 31.0
+      }
+    },
+    "provenance": {
+      "portrait": "Thomas J. Wood",
+      "sourceMember": "portraits/mdl_USA_TWood.png",
+      "cutout": "Cutouts/ANA Union/Thomas J. Wood.png",
+      "sha256": "9f381a4beea47b6deaebb76b2cabfe2563c51a7b984f4086b1bc29db9799b4b0"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Thomas J. Wood [HQ wood].png",
+    "sha256": "f1ed9b3ccf47d15c1bd9f1b00fd9650f7b388b0d09fe093ec06a9604f33010e8"
+  },
+  "ANA Union/ANA Horatio P. Van Cleve [HQ vancleve]": {
+    "role": "DIVISION HQ",
+    "main": "VAN CLEVE",
+    "sub": "XXI",
+    "fullName": "Horatio P. Van Cleve",
+    "affiliation": "VAN CLEVE · XXI",
+    "commander": "Horatio P. Van Cleve",
+    "id": "vancleve",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "VAN CLEVE",
+        "fontPixels512": 41,
+        "width": 189.97
+      },
+      "detail": {
+        "text": "XXI",
+        "fontPixels512": 24,
+        "width": 31.0
+      }
+    },
+    "provenance": {
+      "portrait": "Horatio P. Van Cleve",
+      "sourceMember": "portraits/mdl_USA_HVanCleve.png",
+      "cutout": "Cutouts/ANA Union/Horatio P. Van Cleve.png",
+      "sha256": "2a6c28f0a7094dbc22326d29cedbe5ce412cbd00749bfb5f615106279e12ce0d"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Horatio P. Van Cleve [HQ vancleve].png",
+    "sha256": "9d4468646e4350de27fe3107eed7a1bbe45c9e262db707e00cea1dbb38af9e9a"
+  },
+  "ANA Union/ANA James B. Steedman [HQ steedman]": {
+    "role": "DIVISION HQ",
+    "main": "STEEDMAN",
+    "sub": "RESERVE",
+    "fullName": "James B. Steedman",
+    "affiliation": "STEEDMAN · RESERVE",
+    "commander": "James B. Steedman",
+    "id": "steedman",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "STEEDMAN",
+        "fontPixels512": 41,
+        "width": 187.0
+      },
+      "detail": {
+        "text": "RESERVE",
+        "fontPixels512": 24,
+        "width": 93.0
+      }
+    },
+    "provenance": {
+      "portrait": "James B. Steedman",
+      "sourceMember": "portraits/mdl_USA_JSteedman.png",
+      "cutout": "Cutouts/ANA Union/James B. Steedman.png",
+      "sha256": "4cb25c2164842078bc6f47ac7aa825d6cee01dcc4a54fb9d42c4bf967e6cbc35"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA James B. Steedman [HQ steedman].png",
+    "sha256": "0824f48c58f47247f18493e27e4b464e207848ed36fb7bc3cf1e57e7f231e817"
+  },
+  "ANA Union/ANA John T. Wilder [HQ wilder]": {
+    "role": "BRIGADE HQ",
+    "main": "WILDER",
+    "sub": "XIV",
+    "fullName": "John T. Wilder",
+    "affiliation": "WILDER · XIV",
+    "commander": "John T. Wilder",
+    "id": "wilder",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "BRIGADE HQ",
+        "fontPixels512": 29,
+        "width": 186.0
+      },
+      "name": {
+        "text": "WILDER",
+        "fontPixels512": 41,
+        "width": 132.0
+      },
+      "detail": {
+        "text": "XIV",
+        "fontPixels512": 24,
+        "width": 31.0
+      }
+    },
+    "provenance": {
+      "portrait": "John T. Wilder",
+      "sourceMember": "portraits/mdl_USA_JWilder.png",
+      "cutout": "Cutouts/ANA Union/John T. Wilder.png",
+      "sha256": "58a2ad81a927026fff5c410da7d9224a1d6e8178abd0d78eb7efc82dc22201c6"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA John T. Wilder [HQ wilder].png",
+    "sha256": "60f18dffabbe673e46a05c199db4d4cf7a800629d2199999678e5660d45e3fa3"
+  },
+  "ANA Confederacy/ANA Benjamin F. Cheatham [HQ cheatham]": {
+    "role": "DIVISION HQ",
+    "main": "CHEATHAM",
+    "sub": "POLK’S",
+    "fullName": "Benjamin F. Cheatham",
+    "affiliation": "CHEATHAM · POLK’S",
+    "commander": "Benjamin F. Cheatham",
+    "id": "cheatham",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "CHEATHAM",
+        "fontPixels512": 41,
+        "width": 190.97
+      },
+      "detail": {
+        "text": "POLK’S",
+        "fontPixels512": 24,
+        "width": 72.0
+      }
+    },
+    "provenance": {
+      "portrait": "Benjamin F. Cheatham",
+      "sourceMember": "portraits/mdl_CSA_BFCheatham.png",
+      "cutout": "Cutouts/ANA Confederacy/Benjamin F. Cheatham.png",
+      "sha256": "13a1695cf1961df1bb4835923adbd65ccd48b792d344a1dc3bef35acc15dd711"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Benjamin F. Cheatham [HQ cheatham].png",
+    "sha256": "7b7e40fee759098b03c9682554e1a6fc45f440d44de4a1b447cd6bd5abedfcef"
+  },
+  "ANA Confederacy/ANA Thomas C. Hindman [HQ hindman]": {
+    "role": "DIVISION HQ",
+    "main": "HINDMAN",
+    "sub": "POLK’S",
+    "fullName": "Thomas C. Hindman",
+    "affiliation": "HINDMAN · POLK’S",
+    "commander": "Thomas C. Hindman",
+    "id": "hindman",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "HINDMAN",
+        "fontPixels512": 41,
+        "width": 157.0
+      },
+      "detail": {
+        "text": "POLK’S",
+        "fontPixels512": 24,
+        "width": 72.0
+      }
+    },
+    "provenance": {
+      "portrait": "Thomas C. Hindman",
+      "sourceMember": "portraits/hindman.png.png",
+      "cutout": "Cutouts/ANA Confederacy/Thomas C. Hindman.png",
+      "sha256": "fa56a94bec62a7a5e3060799fe34877fe78c71b65df8d1615004cd07110cb950"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Thomas C. Hindman [HQ hindman].png",
+    "sha256": "95f7cbf2e3efb4dfaec9b7dfbc2b8a5a3ff18bd5448d21c79dd6a926d4d23d29"
+  },
+  "ANA Confederacy/ANA Patrick R. Cleburne [HQ cleburne]": {
+    "role": "DIVISION HQ",
+    "main": "CLEBURNE",
+    "sub": "HILL’S",
+    "fullName": "Patrick R. Cleburne",
+    "affiliation": "CLEBURNE · HILL’S",
+    "commander": "Patrick R. Cleburne",
+    "id": "cleburne",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "CLEBURNE",
+        "fontPixels512": 41,
+        "width": 185.0
+      },
+      "detail": {
+        "text": "HILL’S",
+        "fontPixels512": 24,
+        "width": 60.98
+      }
+    },
+    "provenance": {
+      "portrait": "Patrick R. Cleburne",
+      "sourceMember": "portraits/cleburne.png.png",
+      "cutout": "Cutouts/ANA Confederacy/Patrick R. Cleburne.png",
+      "sha256": "c20b7afdc7bbe2e0c03670e9ee5954fe850a318e95fa52b185cef2849a785bf8"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Patrick R. Cleburne [HQ cleburne].png",
+    "sha256": "38470283af58b19196266af06178d683c3cfa3850f55fd38467bc07299a4cca9"
+  },
+  "ANA Confederacy/ANA John C. Breckinridge [HQ breck]": {
+    "role": "DIVISION HQ",
+    "main": "BRECKINRIDGE",
+    "sub": "HILL’S",
+    "fullName": "John C. Breckinridge",
+    "affiliation": "BRECKINRIDGE · HILL’S",
+    "commander": "John C. Breckinridge",
+    "id": "breck",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "BRECKINRIDGE",
+        "fontPixels512": 41,
+        "width": 256.0
+      },
+      "detail": {
+        "text": "HILL’S",
+        "fontPixels512": 24,
+        "width": 60.98
+      }
+    },
+    "provenance": {
+      "portrait": "John C. Breckinridge",
+      "sourceMember": "portraits/mdl_CSA_JCBreckinridge.png",
+      "cutout": "Cutouts/ANA Confederacy/John C. Breckinridge.png",
+      "sha256": "a716b9676b7bb00c1f166e0800d827d747a6c3881d8a2dac8290ae3f290749f7"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA John C. Breckinridge [HQ breck].png",
+    "sha256": "412e5f805808b30e342ead0abca30beb7ea51473732ac10c5eed11d75d77cb38"
+  },
+  "ANA Confederacy/ANA Alexander P. Stewart [HQ stewart]": {
+    "role": "DIVISION HQ",
+    "main": "STEWART",
+    "sub": "BUCKNER’S",
+    "fullName": "Alexander P. Stewart",
+    "affiliation": "STEWART · BUCKNER’S",
+    "commander": "Alexander P. Stewart",
+    "id": "stewart",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "STEWART",
+        "fontPixels512": 41,
+        "width": 165.97
+      },
+      "detail": {
+        "text": "BUCKNER’S",
+        "fontPixels512": 24,
+        "width": 115.0
+      }
+    },
+    "provenance": {
+      "portrait": "Alexander P. Stewart",
+      "sourceMember": "portraits/mdl_CSA_APStewart.png",
+      "cutout": "Cutouts/ANA Confederacy/Alexander P. Stewart.png",
+      "sha256": "a2988a6b5f842ca95cc20c2e63578e3f23f7db2c8cf584f326149de26a912c98"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Alexander P. Stewart [HQ stewart].png",
+    "sha256": "94bf4ff6b4058ca85a994f3b6550249c10f30dbfdf655a68103b5b3f58e6288a"
+  },
+  "ANA Confederacy/ANA William Preston [HQ preston]": {
+    "role": "DIVISION HQ",
+    "main": "PRESTON",
+    "sub": "BUCKNER’S",
+    "fullName": "William Preston",
+    "affiliation": "PRESTON · BUCKNER’S",
+    "commander": "William Preston",
+    "id": "preston",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "PRESTON",
+        "fontPixels512": 41,
+        "width": 160.98
+      },
+      "detail": {
+        "text": "BUCKNER’S",
+        "fontPixels512": 24,
+        "width": 115.0
+      }
+    },
+    "provenance": {
+      "portrait": "William Preston",
+      "sourceMember": "portraits/mdl_CSA_WPreston.png",
+      "cutout": "Cutouts/ANA Confederacy/William Preston.png",
+      "sha256": "8175b06c6de1cb5dfe909a8392afcf8545354e1bb2a3d257ed2b5f319e3cc453"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA William Preston [HQ preston].png",
+    "sha256": "c1a49ee2835a75afcf09e1c6ab65a0e6ae3c50c09314ecb828352fda6c4cff26"
+  },
+  "ANA Confederacy/ANA St. John R. Liddell [HQ liddell]": {
+    "role": "DIVISION HQ",
+    "main": "LIDDELL",
+    "sub": "WALKER’S",
+    "fullName": "St. John R. Liddell",
+    "affiliation": "LIDDELL · WALKER’S",
+    "commander": "St. John R. Liddell",
+    "id": "liddell",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "LIDDELL",
+        "fontPixels512": 41,
+        "width": 142.0
+      },
+      "detail": {
+        "text": "WALKER’S",
+        "fontPixels512": 24,
+        "width": 103.98
+      }
+    },
+    "provenance": {
+      "portrait": "St. John R. Liddell",
+      "sourceMember": "portraits/mdl_CSA_SJLiddell.png",
+      "cutout": "Cutouts/ANA Confederacy/St. John R. Liddell.png",
+      "sha256": "2352303561bcce56962ac6a71f470cc5b0f79d4c47c7170f236e29bb23c0251c"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA St. John R. Liddell [HQ liddell].png",
+    "sha256": "18d5ab1975521088798a9d9ab6f173cce54d87998503b26f439187f89a14147d"
+  },
+  "ANA Confederacy/ANA States Rights Gist [HQ gists]": {
+    "role": "DIVISION HQ",
+    "main": "GIST",
+    "sub": "WALKER’S",
+    "fullName": "States Rights Gist",
+    "affiliation": "GIST · WALKER’S",
+    "commander": "States Rights Gist",
+    "id": "gists",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "GIST",
+        "fontPixels512": 41,
+        "width": 78.0
+      },
+      "detail": {
+        "text": "WALKER’S",
+        "fontPixels512": 24,
+        "width": 103.98
+      }
+    },
+    "provenance": {
+      "portrait": "States Rights Gist",
+      "sourceMember": "portraits/mdl_CSA_SRGist.png",
+      "cutout": "Cutouts/ANA Confederacy/States Rights Gist.png",
+      "sha256": "b42eded0e6c4757dc4a0843779f6ba970b37d444f4718c451a0ffbcb1e89710f"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA States Rights Gist [HQ gists].png",
+    "sha256": "91b3bf4c033899275daa38b0f00b5fc6a95ae1cd0a85a12249530c06d0b4cf56"
+  },
+  "ANA Confederacy/ANA Bushrod R. Johnson [HQ johnson_c]": {
+    "role": "DIVISION HQ",
+    "main": "B. R. JOHNSON",
+    "sub": "PROVISIONAL",
+    "fullName": "Bushrod R. Johnson",
+    "affiliation": "JOHNSON · PROVISIONAL",
+    "commander": "Bushrod R. Johnson",
+    "id": "johnson_c",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "B. R. JOHNSON",
+        "fontPixels512": 41,
+        "width": 249.0
+      },
+      "detail": {
+        "text": "PROVISIONAL",
+        "fontPixels512": 24,
+        "width": 133.0
+      }
+    },
+    "provenance": {
+      "portrait": "Bushrod R. Johnson",
+      "sourceMember": "portraits/mdl_CSA_BJohnson.png",
+      "cutout": "Cutouts/ANA Confederacy/Bushrod R. Johnson.png",
+      "sha256": "a4a7ce2d77184ba32239fd91e2519a6ea07ffb769c4691e7178b25f7c968c113"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Bushrod R. Johnson [HQ johnson_c].png",
+    "sha256": "3a3a0ffea5bcfcd3bdb873b03f10fc0505b82ceba2f621812ea6e77631b5cf23"
+  },
+  "ANA Confederacy/ANA John Bell Hood [HQ hood]": {
+    "role": "DIVISION HQ",
+    "main": "HOOD",
+    "sub": "VIRGINIA DET.",
+    "fullName": "John Bell Hood",
+    "affiliation": "HOOD · VIRGINIA DET.",
+    "commander": "John Bell Hood",
+    "id": "hood",
+    "named": true,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "HOOD",
+        "fontPixels512": 41,
+        "width": 100.0
+      },
+      "detail": {
+        "text": "VIRGINIA DET.",
+        "fontPixels512": 24,
+        "width": 133.95
+      }
+    },
+    "provenance": {
+      "portrait": "John Bell Hood",
+      "sourceMember": "portraits/hood.png.png",
+      "cutout": "Cutouts/ANA Confederacy/John Bell Hood.png",
+      "sha256": "6e37ddaff0019d6c6d7322fb29995ac0e88b8a8db387a9a1193103e09097e395"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA John Bell Hood [HQ hood].png",
+    "sha256": "5d0b7f66749ca006c9933abf29a8d11d2e489eecefcbbb5b716de00654136e2b"
+  },
+  "ANA Union/ANA Infantry Brigade": {
+    "role": "INFANTRY",
+    "main": "INFANTRY",
+    "sub": "GENERIC BRIGADE",
+    "fullName": "Infantry Brigade",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "INFANTRY",
+        "fontPixels512": 41,
+        "width": 168.95
+      },
+      "detail": {
+        "text": "GENERIC BRIGADE",
+        "fontPixels512": 24,
+        "width": 182.0
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Infantry Brigade.png",
+    "sha256": "7b0cc87844df8eaff5dcb12dab947a11346fd3f3ff05177278151b9d76ae24e9"
+  },
+  "ANA Union/ANA Cavalry Brigade": {
+    "role": "CAVALRY",
+    "main": "CAVALRY",
+    "sub": "GENERIC BRIGADE",
+    "fullName": "Cavalry Brigade",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "CAVALRY",
+        "fontPixels512": 29,
+        "width": 139.92
+      },
+      "name": {
+        "text": "CAVALRY",
+        "fontPixels512": 41,
+        "width": 160.92
+      },
+      "detail": {
+        "text": "GENERIC BRIGADE",
+        "fontPixels512": 24,
+        "width": 182.0
+      }
+    },
+    "provenance": {
+      "figure": "USA-cav.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Cavalry Brigade.png",
+    "sha256": "1753dd92933b448f533d1592d81d318a55ff7e68e775867d9e5b4f80cbde5015"
+  },
+  "ANA Union/ANA Field Battery": {
+    "role": "ARTILLERY",
+    "main": "FIELD BATTERY",
+    "sub": "GENERIC ARTILLERY",
+    "fullName": "Field Battery",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "FIELD BATTERY",
+        "fontPixels512": 41,
+        "width": 263.95
+      },
+      "detail": {
+        "text": "GENERIC ARTILLERY",
+        "fontPixels512": 24,
+        "width": 201.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Field Battery.png",
+    "sha256": "d9df160f19a042292551466a4cc11f7f7468d739442a9e0b7a3f271cad4b7ea5"
+  },
+  "ANA Union/ANA Division Headquarters": {
+    "role": "DIVISION HQ",
+    "main": "HEADQUARTERS",
+    "sub": "GENERIC DIVISION HQ",
+    "fullName": "Division Headquarters",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "HEADQUARTERS",
+        "fontPixels512": 41,
+        "width": 281.0
+      },
+      "detail": {
+        "text": "GENERIC DIVISION HQ",
+        "fontPixels512": 24,
+        "width": 211.0
+      }
+    },
+    "provenance": {
+      "figure": "HQ.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Division Headquarters.png",
+    "sha256": "25f6f2bcf983c43d310efcea7c21d94cb5bd5397bb30b89dc0cff8513b8c65c5"
+  },
+  "ANA Union/ANA Partisan Detachment": {
+    "role": "PARTISANS",
+    "main": "PARTISANS",
+    "sub": "GENERIC DETACHMENT",
+    "fullName": "Partisan Detachment",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "PARTISANS",
+        "fontPixels512": 29,
+        "width": 166.97
+      },
+      "name": {
+        "text": "PARTISANS",
+        "fontPixels512": 41,
+        "width": 191.97
+      },
+      "detail": {
+        "text": "GENERIC DETACHMENT",
+        "fontPixels512": 24,
+        "width": 228.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Partisan Detachment.png",
+    "sha256": "c63658854e1f04e1b48b127083bdeb7e061a609392c71d306c5910c04ce459fc"
+  },
+  "ANA Union/ANA Engineer Detachment": {
+    "role": "ENGINEERS",
+    "main": "ENGINEERS",
+    "sub": "GENERIC DETACHMENT",
+    "fullName": "Engineer Detachment",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "ENGINEERS",
+        "fontPixels512": 29,
+        "width": 170.0
+      },
+      "name": {
+        "text": "ENGINEERS",
+        "fontPixels512": 41,
+        "width": 195.0
+      },
+      "detail": {
+        "text": "GENERIC DETACHMENT",
+        "fontPixels512": 24,
+        "width": 228.98
+      }
+    },
+    "provenance": {
+      "figure": "USA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA Engineer Detachment.png",
+    "sha256": "e3176ca360f699123815bcfd9d82b9c2de09b450541081f31059c63556ccd0a4"
+  },
+  "ANA Union/ANA River Ironclad": {
+    "role": "IRONCLAD",
+    "main": "IRONCLAD",
+    "sub": "GENERIC RIVER VESSEL",
+    "fullName": "River Ironclad",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "IRONCLAD",
+        "fontPixels512": 29,
+        "width": 154.0
+      },
+      "name": {
+        "text": "IRONCLAD",
+        "fontPixels512": 41,
+        "width": 176.0
+      },
+      "detail": {
+        "text": "GENERIC RIVER VESSEL",
+        "fontPixels512": 24,
+        "width": 234.0
+      }
+    },
+    "provenance": {
+      "figure": "original procedural ironclad"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Union/ANA River Ironclad.png",
+    "sha256": "baa5b80cb96b8d0660fd3ee81e635bd60ffa2562e888ad114369b84419435a5b"
+  },
+  "ANA Confederacy/ANA Infantry Brigade": {
+    "role": "INFANTRY",
+    "main": "INFANTRY",
+    "sub": "GENERIC BRIGADE",
+    "fullName": "Infantry Brigade",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "INFANTRY",
+        "fontPixels512": 29,
+        "width": 146.95
+      },
+      "name": {
+        "text": "INFANTRY",
+        "fontPixels512": 41,
+        "width": 168.95
+      },
+      "detail": {
+        "text": "GENERIC BRIGADE",
+        "fontPixels512": 24,
+        "width": 182.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Infantry Brigade.png",
+    "sha256": "53aae0fe1c553e42eb8116c401f66d7f326c5d4e723d07a0f2f711976d3838df"
+  },
+  "ANA Confederacy/ANA Cavalry Brigade": {
+    "role": "CAVALRY",
+    "main": "CAVALRY",
+    "sub": "GENERIC BRIGADE",
+    "fullName": "Cavalry Brigade",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "CAVALRY",
+        "fontPixels512": 29,
+        "width": 139.92
+      },
+      "name": {
+        "text": "CAVALRY",
+        "fontPixels512": 41,
+        "width": 160.92
+      },
+      "detail": {
+        "text": "GENERIC BRIGADE",
+        "fontPixels512": 24,
+        "width": 182.0
+      }
+    },
+    "provenance": {
+      "figure": "CSA-cav.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Cavalry Brigade.png",
+    "sha256": "ec6aa4614769c420a3d66ce9bf89e3f061755310359b47711fe1b4ae34e55a07"
+  },
+  "ANA Confederacy/ANA Field Battery": {
+    "role": "ARTILLERY",
+    "main": "FIELD BATTERY",
+    "sub": "GENERIC ARTILLERY",
+    "fullName": "Field Battery",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "ARTILLERY",
+        "fontPixels512": 29,
+        "width": 162.98
+      },
+      "name": {
+        "text": "FIELD BATTERY",
+        "fontPixels512": 41,
+        "width": 263.95
+      },
+      "detail": {
+        "text": "GENERIC ARTILLERY",
+        "fontPixels512": 24,
+        "width": 201.97
+      }
+    },
+    "provenance": {
+      "figure": "battery.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Field Battery.png",
+    "sha256": "6e762bc41114688e77983afac6a3b498b1ba41b7b8eabd6b034365bd08f24713"
+  },
+  "ANA Confederacy/ANA Division Headquarters": {
+    "role": "DIVISION HQ",
+    "main": "HEADQUARTERS",
+    "sub": "GENERIC DIVISION HQ",
+    "fullName": "Division Headquarters",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "DIVISION HQ",
+        "fontPixels512": 29,
+        "width": 179.0
+      },
+      "name": {
+        "text": "HEADQUARTERS",
+        "fontPixels512": 41,
+        "width": 281.0
+      },
+      "detail": {
+        "text": "GENERIC DIVISION HQ",
+        "fontPixels512": 24,
+        "width": 211.0
+      }
+    },
+    "provenance": {
+      "figure": "HQ.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Division Headquarters.png",
+    "sha256": "b7f20829a4245f1bf3a9f16f74780be96bdcb7fd88f762bace105d517d6412e8"
+  },
+  "ANA Confederacy/ANA Partisan Detachment": {
+    "role": "PARTISANS",
+    "main": "PARTISANS",
+    "sub": "GENERIC DETACHMENT",
+    "fullName": "Partisan Detachment",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "PARTISANS",
+        "fontPixels512": 29,
+        "width": 166.97
+      },
+      "name": {
+        "text": "PARTISANS",
+        "fontPixels512": 41,
+        "width": 191.97
+      },
+      "detail": {
+        "text": "GENERIC DETACHMENT",
+        "fontPixels512": 24,
+        "width": 228.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Partisan Detachment.png",
+    "sha256": "630a465dc54d8269c5a7e6c750abf48911796203228a7eac478991b783ef5248"
+  },
+  "ANA Confederacy/ANA Engineer Detachment": {
+    "role": "ENGINEERS",
+    "main": "ENGINEERS",
+    "sub": "GENERIC DETACHMENT",
+    "fullName": "Engineer Detachment",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "ENGINEERS",
+        "fontPixels512": 29,
+        "width": 170.0
+      },
+      "name": {
+        "text": "ENGINEERS",
+        "fontPixels512": 41,
+        "width": 195.0
+      },
+      "detail": {
+        "text": "GENERIC DETACHMENT",
+        "fontPixels512": 24,
+        "width": 228.98
+      }
+    },
+    "provenance": {
+      "figure": "CSA.webp"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA Engineer Detachment.png",
+    "sha256": "e2d262a669af93ca55b8452d5f45e469726e26a23715f995526f55a2b6d2d312"
+  },
+  "ANA Confederacy/ANA River Ironclad": {
+    "role": "IRONCLAD",
+    "main": "IRONCLAD",
+    "sub": "GENERIC RIVER VESSEL",
+    "fullName": "River Ironclad",
+    "affiliation": "",
+    "commander": "",
+    "id": "",
+    "named": false,
+    "typography": {
+      "role": {
+        "text": "IRONCLAD",
+        "fontPixels512": 29,
+        "width": 154.0
+      },
+      "name": {
+        "text": "IRONCLAD",
+        "fontPixels512": 41,
+        "width": 176.0
+      },
+      "detail": {
+        "text": "GENERIC RIVER VESSEL",
+        "fontPixels512": 24,
+        "width": 234.0
+      }
+    },
+    "provenance": {
+      "figure": "original procedural ironclad"
+    },
+    "png": "A-Nation-Asunder/Graphics/Units/ANA Confederacy/ANA River Ironclad.png",
+    "sha256": "9067f3e89f285c52365e40dfee8b489959d75b7f8bf7d2de687d06aee7b34911"
+  }
+}
