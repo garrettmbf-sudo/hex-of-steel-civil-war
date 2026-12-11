@@ -1,0 +1,13 @@
+{
+  "nativeScenarios": 814,
+  "nativeNextLinkSlots": 3008,
+  "unresolvedNativeSlots": 0,
+  "missingOverlayFiles": [],
+  "uniqueOverlays": 21,
+  "previewScopedMatches": 0,
+  "openingRoots": 5,
+  "potentialReachableIncludingHiddenAndGradeAlternatives": 814,
+  "unreachableNames": [],
+  "terminalScenarioCount": 24,
+  "limits": "Potential reference reachability only; combines all declared win/loss/grade and hidden alternatives, does not prove runtime eligibility or attainable historical outcomes"
+}

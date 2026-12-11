@@ -4,6 +4,10 @@ Status: proposed sequence and scales, not implemented scenarios. Human Confedera
 
 **User requirement:** events and decisions must matter across the entire campaign. Each battle's actual results change the options available for the next operation and the conditions within its next battle. The campaign may never reach a siege. The historical battle list below is a reference route, not a mandatory itinerary.
 
+**Engine-first requirement:** this is a Hex of Steel campaign. Only native HoS rules and deliberate, verified extensions of those rules define gameplay. Historical geography and orders of battle are source material. Other games' movement, stacking, time scales, victory grades, combat formulas, campaign matrices and AI probabilities are not requirements to reproduce. Reuse Atlanta's working HoS patterns after adapting and testing them for Vicksburg; do not preserve an imported rule merely because it existed in a previous engine.
+
+The supplied Gates of Georgia archive has now been reviewed as a concrete HoS reference. See `vicksburg/campaign/ATLANTA-REFERENCE-REVIEW.md` and its supporting evidence. Reuse native choice links, hidden opposing-order variants and keyed human-core reconciliation, while extending the campaign ledger and correcting scope, roster and scale assumptions. Shipped archive behavior and newer nearby source are explicitly distinguished; no archive module has been installed into Vicksburg by this review.
+
 ## Opening and scope
 
 Open the main campaign at Chickasaw Bayou, December 26–29, 1862, the first major engagement of the conventional Vicksburg campaign. Port Gibson, May 1, 1863, opens Grant's successful inland offensive but omits the earlier failed approaches. Earlier northern operations, including Coffeeville (December 5) and Holly Springs (December 20), are suitable optional prologue chapters. Do not call them the earliest military activity anywhere around Vicksburg: skirmishes and the 1862 naval operations predate them.
@@ -128,4 +132,3 @@ Chickasaw Bayou, 150 yards/hex, with a registered master covering approximately 
 - [Official Records: Coffeeville report](https://ehistory.osu.edu/books/official-records/024/0503)
 
 Dates and battle sequence are historical inputs. Map extents, scales, phase splits, branch criteria and numerical tuning above are design proposals.
-

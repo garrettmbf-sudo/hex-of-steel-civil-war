@@ -1,0 +1,27 @@
+{
+  "archive": "The-Gates-of-Georgia.zip",
+  "archiveSHA256": "361c13ba10b3306becb48754dbee373382f07bc17a7228b73d8511849e83e4f4",
+  "archiveBytes": 842228021,
+  "zipCrcAllEntries": "passed",
+  "manifestVersion": "0.6.24",
+  "reviewInputSHA256": {
+    "COUNTER-SOURCES.md": "ee23e80f588cdd96ccbe1c1b67b569516d936e166a769b69c7fb2deecef966f0",
+    "FIELD-COMMAND.md": "f3181731e3a58106ea7f3e5ca59f237e0e5c6844bb3ea3bf950e16d6d5d4b8fc",
+    "field-rules.txt": "c8ed89b1682a3ab4d703a0beb5dc870b8a466bf900c0fb74be7845f888d01056",
+    "GOG-grades.txt": "1fff1ddc320210888f9126023ab0f11cf29e9b8d7c29f96ca2134f718e885389",
+    "GOG-hidden.txt": "20cfc10887ff547e3bfc2dc7fe8baffb1ade4f48faebe844d53e107b6fb50745",
+    "grade-rules.txt": "f513b138e4b9f939224069596b3e197699230cb1a682fa975bc823633977f90a",
+    "INSTALL.md": "4c18b6415797da4233abe50be32c8a2b3b7741b5db6c3ac0d68dc7351f52f4a8",
+    "Manifest.json": "665e7b1d3763d1f02cf74831538d700677b09beb93ce26bf8a08f12b75e11b18",
+    "order-of-battle.txt": "3622cfdeb617d04a3c688cbe5ffa346f46a949944a5713587cda984a3ec341d7",
+    "CSV/Countries.csv": "4f67011103566e07b2dcbd8f26b9dcc31e460e754c1fbcfea184b72cfd33abf2",
+    "CSV/Heroes.csv": "8b65091bff7b77cded34361e9e61373254fefd56692540977a37658ef7b9be04",
+    "CSV/Tiles.csv": "93e83a651171a9f44537996f685b52e0f140465ae75c230b756e6c33e6d96c95",
+    "CSV/Units.csv": "b870da0e2a6a800fac33b60223c04f8914d4b1b910b5a9ff72041e91464ff98c",
+    "Libraries/Gates.Arrivals.dll": "f1cd8fa3e5507c9749c47e850ad685adbc4e1a85c11e7eabcc043faaaeb5667e",
+    "Libraries/Gates.Counters.dll": "c58304b8360c8cdab9c4bac3eec3f24963a6dc2d2cec630b64bef6f0fe853311",
+    "Libraries/Gates.Field.dll": "203629763cca952f237d4977631bd7b4a0a1f9de30e43b4bb8917322b05dce6d",
+    "Libraries/Gates.Grade.dll": "041ba5d86a6353e7f1223385fa077881d0259401ec6143e1acc0405207dd648f"
+  },
+  "mode": "Read-only archive/native-record/assembly-metadata review; no game installation or live playtest"
+}

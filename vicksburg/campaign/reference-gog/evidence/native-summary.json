@@ -1,0 +1,35 @@
+{
+  "archiveSHA256": "361c13ba10b3306becb48754dbee373382f07bc17a7228b73d8511849e83e4f4",
+  "parsed": 814,
+  "errors": [],
+  "groups": {
+    "Cells": 485,
+    "Maps": 329
+  },
+  "geometryCounts": {
+    "108x72": 12,
+    "120x111": 30,
+    "74x81": 40,
+    "69x71": 40,
+    "100x101": 160,
+    "140x101": 40,
+    "50x61": 40,
+    "150x151": 78,
+    "140x151": 30,
+    "245x231": 48,
+    "65x81": 28,
+    "50x56": 80,
+    "55x61": 30,
+    "65x56": 30,
+    "115x211": 80,
+    "130x156": 10,
+    "74x191": 38
+  },
+  "nextLinkSlots": 3008,
+  "unresolvedLinkSlots": [],
+  "overlayMaps": 814,
+  "mapsWithCoreUnits": 814,
+  "duplicateScenarioNames": {},
+  "elapsedSeconds": 555.3,
+  "limits": "Inert metadata/link audit; no DLLs, Unity callbacks, scenarios or saved objects executed. Does not establish runtime routing, carry-over or play quality."
+}

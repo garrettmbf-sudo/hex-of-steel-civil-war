@@ -1,0 +1,17 @@
+{
+  "ScenarioName": "GOG 01a The Storm Breaks - Rocky Face Ridge - Hold Rocky Face screen Snake Creek - Confederate~c1u1",
+  "SizeX": 108,
+  "SizeY": 72,
+  "NumberOfTurnsToWin": 26,
+  "NextMap": "GOG 02a Snake Creek - Early Warning - Send Cleburne south sacrifice the ridge reserve - Confederate",
+  "NextMap2": "GOG 02b Snake Creek - Early Warning - Send Bate south keep Cleburne with the main army - Confederate",
+  "NextMapDefeat": "GOG 34a Snake Creek - McPherson Has The Head Start - Send Cleburne south sacrifice the ridge reserve - Confederate",
+  "NextMap2Defeat": "GOG 34b Snake Creek - McPherson Has The Head Start - Send Bate south keep Cleburne with the main army - Confederate",
+  "units": 94,
+  "unitCountries": {
+    "GOG Union": 52,
+    "GOG Confederacy": 42
+  },
+  "coreUnits": 42,
+  "note": "One inertly parsed authored cell, not a live transition test"
+}
