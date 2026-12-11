@@ -2,6 +2,8 @@
 
 Status: proposed sequence and scales, not implemented scenarios. Human Confederate command; Union AI. Prepared 11 December 2026. This replaces the single operational board as the intended campaign presentation, with individual brigade-scale battles and persistent consequences.
 
+**User requirement:** events and decisions must matter across the entire campaign. Each battle's actual results change the options available for the next operation and the conditions within its next battle. The campaign may never reach a siege. The historical battle list below is a reference route, not a mandatory itinerary.
+
 ## Opening and scope
 
 Open the main campaign at Chickasaw Bayou, December 26–29, 1862, the first major engagement of the conventional Vicksburg campaign. Port Gibson, May 1, 1863, opens Grant's successful inland offensive but omits the earlier failed approaches. Earlier northern operations, including Coffeeville (December 5) and Holly Springs (December 20), are suitable optional prologue chapters. Do not call them the earliest military activity anywhere around Vicksburg: skirmishes and the 1862 naval operations predate them.
@@ -55,6 +57,48 @@ The July 1 second mine had no following historical infantry assault. Represent t
 
 ## Branch examples and state
 
+### Required transition model
+
+`Observed battle results -> persistent campaign state -> eligible player choices and Union response -> next scenario and starting conditions`
+
+Do not route solely on a victory/defeat label. Capture which objectives and exits were held, formations and guns saved/lost, stores evacuated or destroyed, bridges intact/demolished, prisoners, remaining fighting capacity and elapsed time. Record the player's selected orders and their costs. These facts remain relevant beyond the immediately following map.
+
+Each campaign junction must specify:
+
+- what happened and which verified state values were updated;
+- which choices those facts unlock, block or make more expensive;
+- what the player can know about each choice, including known costs and uncertainties;
+- the time, movement, supply and force prerequisites for carrying it out;
+- which Union responses are plausible using its own information;
+- the next battle, its available forces, arrival schedule, supply, objective set and deployment;
+- later consequences and alternate endings, including skipping historical battles entirely.
+
+Illustrative choices, subject to detailed research and implementation:
+
+| Situation | Possible Confederate choices | Lasting consequence |
+|---|---|---|
+| Port Gibson held long enough and the withdrawal route remains usable | Continue the delay, withdraw intact, or concentrate elsewhere | More time can be bought at the cost of losses; surviving units, ammunition and arrival times follow that decision. |
+| Jackson threatened while an evacuation route remains open | Defend longer, evacuate stores and troops, or prioritize a junction with the field army | The city can be lost while preserving useful forces; leaving stores or bridges intact changes later operations. |
+| Champion Hill won with a viable field army and open routes | Maintain field operations, seek a junction, or move to another defensible position | The siege route may be bypassed. A costly win may leave fewer viable options than an orderly withdrawal. |
+| Big Black bridgehead failing but crossings still available | Rear-guard withdrawal, attempt to hold, or order demolition after evacuation | Bridge timing determines which troops/guns escape and what pursuit can follow. |
+| Vicksburg invested but an external route or relief opportunity remains credible | Sustain the defense, attempt coordination with relief forces, or prepare a breakout | Earlier strength, stocks, route control and campaign timing constrain the available options. Relief and breakout branches are explicitly alternate history. |
+
+These are conditional proposals, not guaranteed menu choices after every result. A lost route, insufficient transport, unavailable formation or exhausted supply can remove an option. Avoid presenting a choice whose next map or state transfer has not been implemented and tested.
+
+### Carry-over and consistency rules
+
+- Maintain one versioned campaign ledger and stable formation IDs across all branches and saves. A lost/captured formation cannot reappear because a later historical scenario's default roster includes it.
+- Preserve strength, guns, ammunition, stores, fatigue/cohesion, leader changes, prisoners, route/bridge status, engineering work, orders and elapsed campaign time. Recovery and replacements require time and resources.
+- Reconcile authored openings with the carried roster explicitly. Different map scales must not change the actual resources represented by a unit.
+- Side commands keep their own geographically plausible rosters. Transfer forces only when orders, routes and travel time permit it.
+- Treat simultaneous fronts as one time period: allocate reserves once, prevent duplicate use, then aggregate results. No free healing or instant transfer between sector maps.
+- Persist choices and consume their costs exactly once. Reloading, revisiting a junction or loading the next map must not duplicate troops, supplies or rewards.
+- Permit historical and alternate endings: city and army preserved, field army preserved with the city abandoned, limited escape, or surrender. Do not force every viable branch back into the siege.
+
+Acceptance must include two runs sharing the same most recent victory/defeat result but different earlier losses, stores, route control or orders: they must retain those differences and expose different next-state consequences where relevant. A save/reload must preserve both the available choices and the chosen branch.
+
+Implementation remains pending. Native scenario links provide destinations; the conditional decision gate, persistent ledger and state-to-scenario adapter require verified implementation and testing.
+
 1. Chickasaw: strong Confederate defense forces withdrawal; a Union foothold produces a closer, harder Dec 29 opening. Loss of the decisive bluff position permits an early alternate ending rather than forcing the historical campaign regardless.
 2. Northern approach chapters: depot/route outcomes modify delay and available stocks. They do not mechanically guarantee the result of a geographically separate battle.
 3. Port Gibson: successful delay gives the Confederates more concentration time. A costly retreat removes men/guns and delays arrivals at later battles.
@@ -84,3 +128,4 @@ Chickasaw Bayou, 150 yards/hex, with a registered master covering approximately 
 - [Official Records: Coffeeville report](https://ehistory.osu.edu/books/official-records/024/0503)
 
 Dates and battle sequence are historical inputs. Map extents, scales, phase splits, branch criteria and numerical tuning above are design proposals.
+
