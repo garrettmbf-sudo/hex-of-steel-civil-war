@@ -1,0 +1,5 @@
+nonDestructive=True targetBefore=3 template=2 targetAfter=2
+nonDestructive=True targetBefore=3 template=3 targetAfter=3
+nonDestructive=False targetBefore=3 template=2 targetAfter=2
+nonDestructive=False targetBefore=3 template=3 targetAfter=3
+Native MP refresh checks: 4/4 passed. Tests property-copy method only; not full load/reload.

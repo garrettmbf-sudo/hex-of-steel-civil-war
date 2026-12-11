@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "scenario": "ANA - Vicksburg 1863 - Assaults - Confederate",
+  "inputSHA256": "3845660e3d0494fd854e9e2d920ca0ce305357c90a382f3e4c6f0e0ce0ee38c3",
+  "encoding": "raw-deflate NRBF",
+  "columns": 60,
+  "rows": 48,
+  "cells": 2880,
+  "objectives": 16,
+  "types": {
+    "Forest": 912,
+    "Plain": 715,
+    "Marsh": 503,
+    "Hill": 97,
+    "River": 458,
+    "Road": 155,
+    "Trench": 40
+  },
+  "bridgeCells": 0,
+  "railCells": 28,
+  "reviewFlags": {
+    "blankObjectiveNames": [],
+    "genericObjectiveNames": [],
+    "duplicateObjectiveLabels": {},
+    "waterTypeObjectives": []
+  },
+  "profileMismatchCount": 0,
+  "limits": "Coordinates are native TilesTable indices, not source-map pixels. Profile differences and flags require review; no pathfinding, UI, AI, supply or historical placement acceptance is implied."
+}

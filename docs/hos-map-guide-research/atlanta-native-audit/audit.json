@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "scenario": "GOG - Atlanta 1864 - Campaign Return Preview - Confederate",
+  "inputSHA256": "f9d12733c846b2bba96d7fd11c306a6e39cc58318d5a19a2a3030d0abf135874",
+  "encoding": "raw-deflate NRBF",
+  "columns": 120,
+  "rows": 67,
+  "cells": 8040,
+  "objectives": 14,
+  "types": {
+    "Hill": 1121,
+    "River": 248,
+    "Plain": 5153,
+    "Forest": 1394,
+    "Road": 114,
+    "Bridge": 10
+  },
+  "bridgeCells": 10,
+  "railCells": 211,
+  "reviewFlags": {
+    "blankObjectiveNames": [],
+    "genericObjectiveNames": [],
+    "duplicateObjectiveLabels": {},
+    "waterTypeObjectives": []
+  },
+  "profileMismatchCount": 215,
+  "limits": "Coordinates are native TilesTable indices, not source-map pixels. Profile differences and flags require review; no pathfinding, UI, AI, supply or historical placement acceptance is implied."
+}
