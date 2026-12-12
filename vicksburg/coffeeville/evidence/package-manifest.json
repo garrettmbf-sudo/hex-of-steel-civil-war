@@ -1,0 +1,927 @@
+[
+  {
+    "path": "CSV/Countries.csv",
+    "bytes": 39,
+    "sha256": "9959226cc096465c9495b8b4998997cc3afbae72f7913f6f105e3511853fe3d0"
+  },
+  {
+    "path": "CSV/Tiles.csv",
+    "bytes": 15343,
+    "sha256": "cac6a4a53d01192ba3f422a174750b528f551b818676c2bcb815770487c9d006"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v0 r0 t0 c0 mp1.png",
+    "bytes": 47535,
+    "sha256": "8afbf877b6642843b0602526d18b6bcdc749d3ac09fd003ac7806c9586706757"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v0 r10 t0 c0 mp1 x13y1.png",
+    "bytes": 52711,
+    "sha256": "117102621cb2c3dd1bc4f0dea075e77db4698a2d9ba597fcb4ebe5499d184b1f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v0 r48 t0 c0 mp1 x24y12.png",
+    "bytes": 52284,
+    "sha256": "b783500677a24483199896b298ad15f8f050bad27d13d262cdc89d65c72309a3"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v1 r0 t0 c0 mp1.png",
+    "bytes": 47432,
+    "sha256": "940f310682604399238ae3db1b598479d7ad1deb5acde963857193092a1d3b57"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v1 r1 t0 c0 mp1 x13y0.png",
+    "bytes": 43240,
+    "sha256": "1e7856442421d8bf2f659854cf13ceeacee1845253fae60027fea8bde827342f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v1 r10 t0 c0 mp1 x23y14.png",
+    "bytes": 50364,
+    "sha256": "22d75e3f5b7058adb5159d2b1a999bb57bfc79d9f031e1728e5c1b8308b10bf8"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v1 r17 t0 c0 mp1 x14y1.png",
+    "bytes": 50734,
+    "sha256": "121b31abc4536d3872a03e41621fe04e663e1d913d0e9801161ae00ae3c7807f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v1 r40 t0 c0 mp1 x24y11.png",
+    "bytes": 51832,
+    "sha256": "7709482d666e651e3e76d969bfb15e81b96e2dafc4e80a92529d102b309805ea"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v2 r0 t0 c0 mp1.png",
+    "bytes": 46763,
+    "sha256": "bbbeb6e6db0af67521dc420c1f70ae05849a2995c4216f4305587127b306c13a"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v2 r5 t0 c0 mp1 x23y13.png",
+    "bytes": 49500,
+    "sha256": "f4ca8c2f0246f8c7d51393b1c6b3fea3f23e988877e335622531c3a101b6545e"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v2 r9 t0 c0 mp1 x24y10.png",
+    "bytes": 51431,
+    "sha256": "d1f774b0043c76e06c36e14648bc475d6288f940b47129e65f03927e98a769fd"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v3 r0 t0 c0 mp1.png",
+    "bytes": 46573,
+    "sha256": "e2d0c22785c045dde3caa647af1446a06c670dc6d9a39125a599e9a3dab61d20"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field level v3 r0 t2 c0 mp1 x15y0.png",
+    "bytes": 41909,
+    "sha256": "4710258f41bd3d3c0ce4ab0a2d3fd27ed8e3f349d735726958f1e62c787ba5f5"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field slope v0 r0 t0 c0 mp2.png",
+    "bytes": 53862,
+    "sha256": "397a160c39a36eeeb729ae264afb9433df68805a3039653a566661d1148b69b3"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field slope v1 r0 t0 c0 mp2.png",
+    "bytes": 55008,
+    "sha256": "de2eab5750b445d1d6f80a806689685b10a4ddf4e9a0288ab79bb0e7700a6e6e"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field slope v2 r0 t0 c0 mp2.png",
+    "bytes": 55161,
+    "sha256": "633e4528e373489876444f4908033d501da70834f3057d9b31c5c00beeab2ad3"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field slope v2 r48 t0 c0 mp1 x24y14.png",
+    "bytes": 50615,
+    "sha256": "fc2fe66970540b622ff462041c81ee3a0bb0f1d7d9a2bcd2e60e0c88b298fbdf"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field slope v3 r0 t0 c0 mp2.png",
+    "bytes": 53665,
+    "sha256": "7e184660e1d9500899389a854c53f8c091cc372ff9773f48e01a8ea1bbf0c64f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 field slope v3 r6 t0 c0 mp1 x23y12.png",
+    "bytes": 51726,
+    "sha256": "8f22e17eb1485c919d78e0ae6565340feb2a56218b6d1567ab01e45096849c25"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t0 c10 mp3 x34y6.png",
+    "bytes": 51341,
+    "sha256": "82782ae2c6064ae32b8fb408345a99388b0d4e0c4d10d5abb3ff6d26b11f9e36"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t0 c10 mp3 x36y8.png",
+    "bytes": 50932,
+    "sha256": "dacbff84495274067c4e690f58e9cf4a57908881e20ddf82f59a2e009845109a"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t0 c17 mp3 x35y7.png",
+    "bytes": 51302,
+    "sha256": "70fb9970b2b85e5b240463f6ed5c516928866df9d0c2b6d6aa1685213a6dbc18"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t0 c18 mp3 x37y9.png",
+    "bytes": 50854,
+    "sha256": "0155a32a6a3c15768d3ecb44dfde2e251ee2dbc95ac2d02783b6f1cfba4f91e3"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t0 c34 mp3 x37y5.png",
+    "bytes": 51083,
+    "sha256": "5ca105168977d26f3fb67b7bdb1d55e0eb46e0500759ea8edc3e2df1055eb188"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t0 c40 mp3 x15y19.png",
+    "bytes": 50829,
+    "sha256": "02832cd297a9436e427395e69e9dc58ce4f7c8ff0c9471df37ea9bb1c950a4c8"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t0 c5 mp3 x24y4.png",
+    "bytes": 50966,
+    "sha256": "99a09726cae72763acc90327ae54f09bc55a759782da329c928522e1b98c62b1"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t0 c5 mp3 x31y3.png",
+    "bytes": 50693,
+    "sha256": "8ef60b8e3e7e84a5cef5ff57da9c4b44dd68504505864ae806f4e94f10595225"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t0 c6 mp3 x13y21.png",
+    "bytes": 51213,
+    "sha256": "8e0d1ce2a264c890552d6121e8d3707425c84c105ce51dad90e6a60686700972"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v0 r0 t17 c5 mp3 x23y7.png",
+    "bytes": 47646,
+    "sha256": "dccce1a2006fc5a9c057bb8f3fb38d07dfaf33786098234721042850b2bec8aa"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c16 mp3 x39y10.png",
+    "bytes": 45156,
+    "sha256": "b9ad93cbbcc9a0fbf616c0591da0bbc81cb00cc2b318d66d83c2cb2d268268d2"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c16 mp3 x39y6.png",
+    "bytes": 45032,
+    "sha256": "aaf160f0bef053a79661e03abf229f138b864a650ce0054bcaeaad0d89550393"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c18 mp3 x33y4.png",
+    "bytes": 50875,
+    "sha256": "9ff45349f7adca6ce408dd629f62729a5a86ca4b4961accebe4af7d30c58f258"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c18 mp3 x38y5.png",
+    "bytes": 51008,
+    "sha256": "06450193d9ce444a4ef9215da3b6fff21e8ff4645cd40d3b03faf0b83f761cf7"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c18 mp3 x38y9.png",
+    "bytes": 50642,
+    "sha256": "2893054d865a41c016a240975ff46c97d419c0d2efd7d543c7bb5da6f36eb180"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c2 mp3 x29y0.png",
+    "bytes": 43831,
+    "sha256": "224e088ab46ea29663f689c03a04fa4a77fb1912c492240da752aa7b08b40317"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c33 mp3 x36y7.png",
+    "bytes": 51535,
+    "sha256": "39c2447e71454532ea4401837c474f375df2282e4a1cb4df0278a435c71bfa3b"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c34 mp3 x32y3.png",
+    "bytes": 51211,
+    "sha256": "0026122522e14178913b7e480275e411fbf161923ef08591accf7362172d95e2"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c40 mp3 x18y13.png",
+    "bytes": 50777,
+    "sha256": "5dd9a8ec7b884e11f7cead8a9603d8bd02eb53d075e74ce6ff42506e94511159"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c40 mp3 x20y11.png",
+    "bytes": 51942,
+    "sha256": "43c3f0f84a0c112551379dc3cc25afeeae121fb55c92dcfae33b4d47de53e726"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c40 mp3 x25y4.png",
+    "bytes": 51338,
+    "sha256": "1d3d529a5784390550d2eb8800bc093f7f06737d9377a3ee74beafa127f472e8"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c40 mp3 x26y1.png",
+    "bytes": 51294,
+    "sha256": "d05c36c01fcf0a9d6e4cfc1055de581a4d45d4aeb43e6045d7ecb43562960e44"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c48 mp3 x14y21.png",
+    "bytes": 51830,
+    "sha256": "67198c671316013a7d86cee80442b9e888bc0035755f152526fab51ff0a0888a"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c5 mp3 x34y5.png",
+    "bytes": 51099,
+    "sha256": "b15a5293595924900d07d1bc556b5e359ec50ffccab2948a1164b3d90dcd3f45"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v1 r0 t0 c6 mp3 x31y2.png",
+    "bytes": 51461,
+    "sha256": "7284af3bc0c2302b54d68cedff1be885293fc6d99496e5d9b9a4c2292890b769"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c18 mp3 x30y0.png",
+    "bytes": 49873,
+    "sha256": "3321a19ae5fbe0aa075928913681651ea7f93c77334ccb28aa0fdd64bf623602"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c18 mp3 x34y4.png",
+    "bytes": 50707,
+    "sha256": "635c94bea6e23048fcc7447b8369c83e794cf20ad7229244c2afe39744909143"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c3 mp3 x18y12.png",
+    "bytes": 51176,
+    "sha256": "42e8c6eb2bc3e9cf4dcf04db7c44ef6dd2d768a187cc8eb7c504bff2a0cd3eda"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c3 mp3 x20y10.png",
+    "bytes": 51704,
+    "sha256": "ef7b04f8e5ea8ec9cc9e0bcad81f352e109ec35473829adc433a69824661d96e"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c40 mp3 x14y20.png",
+    "bytes": 50790,
+    "sha256": "081447273b8f52db300babde7ed4a7ca83b27b3f0c951ea11014a0dac9174d30"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c40 mp3 x17y15.png",
+    "bytes": 50794,
+    "sha256": "52c351fee647b41d67d1bb465f2ce0b3b83a62438b8e28454cb9cbff58aae312"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c40 mp3 x24y6.png",
+    "bytes": 51714,
+    "sha256": "57fd3573c0e63af353991e14a215685ff18c664ad268a4ff870b96341eeb0d76"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c48 mp3 x32y2.png",
+    "bytes": 51515,
+    "sha256": "68e34e73ba2ae17ccce63fa5149fdd1d7a80ce704e030673c5088593364f24b0"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c5 mp3 x22y8.png",
+    "bytes": 50225,
+    "sha256": "ab3126802821b234fda38adfc3f7570cdcefc87120de036b8fc91954f9f4e78e"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c5 mp3 x26y0.png",
+    "bytes": 49547,
+    "sha256": "6a598c4c1ba9bc025aa25100c3aa83a71dc60758148707451d06a8450001b1db"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c50 mp3 x35y5.png",
+    "bytes": 50264,
+    "sha256": "4fb464f5025156cd25b414f2de54f0efcfaaa5793fcda5b98ffef243ec0d1177"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c8 mp3 x13y23.png",
+    "bytes": 51645,
+    "sha256": "5c25a9d11580b4dfb4616eae7ccb8a4db8d07449e85968dc1a7f9997fa4bb2cd"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v2 r0 t0 c9 mp3 x25y3.png",
+    "bytes": 51279,
+    "sha256": "129652213186e1610b6d2620871ed3d1337a8dc9a18d177d9528cd3785258c0f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c12 mp3 x31y4.png",
+    "bytes": 51345,
+    "sha256": "f91d8783663cd8a658adc221f4235d2f4655e47843f105fbf77f2760ccba9a58"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c12 mp3 x35y8.png",
+    "bytes": 51856,
+    "sha256": "64b0f0a994c0a73da37c0a6d1d261a7248940a9b730b081f971fad917aa72261"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c20 mp3 x36y5.png",
+    "bytes": 50742,
+    "sha256": "428349a471a2d25b497b528bd36555d91f8c9aef258cb236f71c327508eb2bee"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c32 mp3 x27y0.png",
+    "bytes": 43859,
+    "sha256": "ba647ecc670044fe0acbb75b851b0ddcae7a57ac56447a011c0ab273f289d2e7"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c5 mp3 x13y22.png",
+    "bytes": 50681,
+    "sha256": "fc008666a4ccdf25ea25d5537da8038ef52d598c3e54efa4d14efde58688ad48"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c5 mp3 x14y19.png",
+    "bytes": 51050,
+    "sha256": "d5e2ab1a735fdd8487cfb2505be390b4ccbeb23627ca47f75bc3df83e199ac35"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c5 mp3 x17y14.png",
+    "bytes": 50806,
+    "sha256": "73569a3bbf3b1480ed3605d517a270a096b2c47311193a735f9c2ef5eed3e990"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c5 mp3 x19y12.png",
+    "bytes": 50888,
+    "sha256": "293d16c977f67571ddcf91a14b28481fc13e41cdad38a5a32c6b25cc43fbd2cd"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c5 mp3 x21y10.png",
+    "bytes": 51302,
+    "sha256": "3ca703c38bfe9699568f63b115a7499ec0db601b63ce8b63d65472f2c6f46b63"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c5 mp3 x25y2.png",
+    "bytes": 51448,
+    "sha256": "ebf31db4227f60a0e6f97ee5343c96f73d5a0550184d612468e9e1fcbef85818"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow level v3 r0 t0 c9 mp3 x24y5.png",
+    "bytes": 50863,
+    "sha256": "68b9c28e64a29f8fb0db099b9d1f51e93a0e4e66e511f2f8306045bf5045a568"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow slope v1 r0 t0 c40 mp3 x22y9.png",
+    "bytes": 50964,
+    "sha256": "e330d02d04091a33e9e444225028d9701b64d36759ee58394e663a6d4cb03c92"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow slope v2 r0 t0 c24 mp3 x19y13.png",
+    "bytes": 52101,
+    "sha256": "331a75364aa59165aa9f4a1d31925c77050cfe7d018a18588d51564dfb3abd6b"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 hollow slope v2 r0 t0 c24 mp3 x21y11.png",
+    "bytes": 51855,
+    "sha256": "c42e438b8623c587cb42a646ecfbd91aa96836e91ede621d13808dba9cca2ced"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t0 c0 mp1.png",
+    "bytes": 43754,
+    "sha256": "cf3ea33db214675634d9e446af5d458f19f1182bc787cd0548a0ce8e947ccadf"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t10 c0 mp1 x26y10.png",
+    "bytes": 48786,
+    "sha256": "1f55e6755ee451c3e5d6158f1d23870aef8ed9d0cbcd4cc7a65d287f2a215c45"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t17 c0 mp1 x16y0.png",
+    "bytes": 47315,
+    "sha256": "a1672a6e38023fc8b99573a3eeb9bfa981156a3af1c9dcd59d50cf6c3588a4f2"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t17 c0 mp1 x21y5.png",
+    "bytes": 49059,
+    "sha256": "e7679b185de88cd46e04567061df4c5d1977dc13b53315772708ee5a8e1feb03"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t17 c0 mp1 x25y9.png",
+    "bytes": 47323,
+    "sha256": "2f01d688ee71f0cf5ec406cab84bdcc30a4f76d85746b3f4813eaf5aecc76090"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t17 c0 mp1 x27y11.png",
+    "bytes": 49559,
+    "sha256": "62a1d9623d034974415c12e01c26e4e8594846c6c045b6373f8a71f23b39b057"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t17 c0 mp1 x29y13.png",
+    "bytes": 49048,
+    "sha256": "e3b4a15e924ca29408ffd7ae38a4ae971d8df2ba61ab66a3d64763e69dde01cb"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t17 c0 mp1 x31y15.png",
+    "bytes": 49391,
+    "sha256": "90ed7fb3975335b6b7897abc1002a325650c42e058f7e3425aea9d5cc7fe4c9a"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t18 c0 mp1 x22y6.png",
+    "bytes": 47424,
+    "sha256": "8fd87bb227470d0c9c1e28525b0f46984724ed13bd43e93a3f9a62fa38904f1c"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r0 t18 c0 mp1 x30y14.png",
+    "bytes": 47637,
+    "sha256": "7aae469634d82cf838789d6675cd3c5660bd6671ea7cf706d664481cd98ae7d6"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r17 t0 c0 mp1 x15y3.png",
+    "bytes": 49088,
+    "sha256": "60790e7e3f2641c64b4de950ba28f406a71e5b259719df29546bd1253b08a33b"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r20 t0 c0 mp1 x12y4.png",
+    "bytes": 48637,
+    "sha256": "44e1e57db96bd32ce862f538e9c65c80f36e347ff2820cd655840e7fba1a35aa"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v0 r33 t10 c0 mp1 x24y8.png",
+    "bytes": 45180,
+    "sha256": "5d14ef6d23832f6b4d8fa764a610e9cde63cf6595c90d7b2bcd086921edf8cac"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v1 r0 t0 c0 mp1.png",
+    "bytes": 50344,
+    "sha256": "7b5e69fb060069a855b6fe6ebbdc95c8964c2f2fea91ec39aabdef3cd60cbf05"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v1 r0 t33 c0 mp1 x24y7.png",
+    "bytes": 49461,
+    "sha256": "2273de73c12c6e0ebf8022807992c2364db49a4c7bdeb64f8c1429eea1eb3da4"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v1 r0 t33 c0 mp1 x26y9.png",
+    "bytes": 50900,
+    "sha256": "6a0182a99adfae2fb4b8b623ea5d29fca076c57cd4c73c22585ebf55b29fa1fc"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v1 r10 t0 c0 mp1 x23y22.png",
+    "bytes": 49555,
+    "sha256": "e99b8d28182c04bb16279ca60248332cc9ff56e55446f2ac1f2d70d6eab46f02"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v2 r0 t0 c0 mp1.png",
+    "bytes": 45111,
+    "sha256": "678d330006880fb833f65e74e5bd9531068f8b35e8d58a17949039ad7f207a35"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v2 r0 t10 c0 mp1 x33y19.png",
+    "bytes": 50167,
+    "sha256": "91f8889af246b43e5b3204918c4488856a75888eaffd62797ec5db84d12eb206"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v2 r0 t10 c0 mp1 x35y21.png",
+    "bytes": 48058,
+    "sha256": "d7a934958318a089fce3dc39fa737e7713915068de23e83874275434241f5603"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v2 r10 t0 c0 mp1 x25y31.png",
+    "bytes": 47885,
+    "sha256": "d4372c59e40f9004013d3b578a39aeb5abe6c0d2ece403f464c93173ffb1815e"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v2 r18 t0 c0 mp1 x21y7.png",
+    "bytes": 48093,
+    "sha256": "835bede75122f7ecb8c3387123cf03891f8c62cb602a44f78502b21de3ed81af"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r0 t0 c0 mp1.png",
+    "bytes": 44798,
+    "sha256": "14911c7b1683ddc74d3e9e17dabdbb8b92bf96a2d5323e2ecc75a24777925410"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r0 t10 c0 mp1 x16y1.png",
+    "bytes": 48601,
+    "sha256": "6bc3add45cd342f2c056f3fe71450697294dd068a38159053ef1316b3681a715"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r0 t10 c0 mp1 x21y6.png",
+    "bytes": 48917,
+    "sha256": "c9549c2b68f6170d841065226e71782f15237f34b622e2f1b7e416b8600d5b48"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r0 t10 c0 mp1 x29y14.png",
+    "bytes": 48842,
+    "sha256": "edb7c90c54f775cfce7d5dbbbe4d9fb71d33a420a0ce2ac2fa7f72fb7f9e0eea"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r0 t10 c0 mp1 x32y17.png",
+    "bytes": 49145,
+    "sha256": "c6c6ecf99c26bc96fb11ad661a5c2478c36b0af330c0c14b3a4335484a0d731b"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r0 t12 c0 mp1 x25y10.png",
+    "bytes": 47541,
+    "sha256": "c74603938d97cfab412f16f57d00640284811a1bc26899003c4ef782668ed036"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r0 t17 c0 mp1 x33y18.png",
+    "bytes": 48468,
+    "sha256": "016d8b0a198523304fc492dac17ed37770de30d65845b840c8831e0a5e66b7fc"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r0 t18 c0 mp1 x17y2.png",
+    "bytes": 47894,
+    "sha256": "752a22db035cdfb68a5abe479d8189e09dfb6909eea9d219c764a95572afe95f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r16 t0 c0 mp1 x26y31.png",
+    "bytes": 39900,
+    "sha256": "e26565ac3434f8ef15fce8f3d9e654d369f0ef38be9d07d48cd450aaa8d51109"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r17 t12 c40 mp2 x23y8.png",
+    "bytes": 44847,
+    "sha256": "fccbdc50f2c6eff7619dce25da3a32f73b8f631c08102eadca51fe7f20f4e5e3"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture level v3 r18 t0 c0 mp1 x22y7.png",
+    "bytes": 47239,
+    "sha256": "7f90045d806e4bd909125061fafc4f65e4beda4e9d12b4a4289163b1e6c6d0da"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v0 r0 t0 c0 mp2.png",
+    "bytes": 44987,
+    "sha256": "86d36c700b6e0c2d874b671cf9e64713f0c29caa6a43359640408d8ce7f0e38f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v0 r0 t8 c0 mp2 x39y27.png",
+    "bytes": 44745,
+    "sha256": "40f8393c1b18a83f1ce16c3c8f635699025793d6a47b1052c89be8ab314561d0"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v0 r10 t0 c0 mp1 x14y2.png",
+    "bytes": 50746,
+    "sha256": "ef544207d2cb810a72f2cc26ae761acf2f34f97492e82b5c986973b7daf11d46"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v0 r48 t0 c0 mp1 x24y24.png",
+    "bytes": 48017,
+    "sha256": "136f7bfaee6373926aa4bfc75db35fc5f954a62c716088dc17059c0c64c80b9b"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v0 r6 t0 c0 mp1 x23y15.png",
+    "bytes": 50491,
+    "sha256": "728345a2ca958828dd39b69769b1a13cba45afab81d947beebeccbecf6299590"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v0 r6 t0 c0 mp1 x23y23.png",
+    "bytes": 48733,
+    "sha256": "619837d4b472d031c1e80a65e6c01190aea4fa7a74abcdc086a654af94ee44bf"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v0 r8 t0 c0 mp1 x9y5.png",
+    "bytes": 50602,
+    "sha256": "4b972ee860d2a39d25f341eff85dc6721e97cca8d923a30bac22a8eb0a525fb6"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v0 r9 t0 c0 mp1 x24y16.png",
+    "bytes": 49426,
+    "sha256": "41430b3f1a178ef5bdef4d8ec217758d585681347f8b1f4f2bc3e705862f1ecf"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v1 r0 t0 c0 mp2.png",
+    "bytes": 43889,
+    "sha256": "1b17d9924bbbf73644d09623e36312c4f385e988f1e6937d679f5ce921112093"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v1 r0 t17 c0 mp2 x39y26.png",
+    "bytes": 43862,
+    "sha256": "f7260965dca81b951e108207c7249c389fa767434f763a217fc8b44908fed7f1"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v1 r17 t0 c0 mp1 x24y15.png",
+    "bytes": 49037,
+    "sha256": "2510b1f636250be037c3352af345b87358357a1471b1a089f5972bb183f5dcee"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v1 r3 t0 c0 mp1 x9y4.png",
+    "bytes": 49745,
+    "sha256": "a3f2ab7db077a786b35ee7d8ad9a5d6409ed5166a1fba46579c55c01f79e3703"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v1 r34 t0 c0 mp1 x13y4.png",
+    "bytes": 48834,
+    "sha256": "40ead97f43b0ed38dc467726144dbf1bc629427e5b25fb16cefa20dedbbbd7ab"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v1 r48 t0 c0 mp1 x24y23.png",
+    "bytes": 48594,
+    "sha256": "c60ea60ae337f1d7df4a6315de81990c568541e9238ee89c6a15d9f247148cc6"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v2 r0 t0 c0 mp2.png",
+    "bytes": 51056,
+    "sha256": "6b0b11daaf2b80b528f4f47938c5afe1a372314cbcde9a52b88a246f735fdca8"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v2 r0 t10 c0 mp2 x36y22.png",
+    "bytes": 48340,
+    "sha256": "42aefa64e55bbe4844a6b3c7073980314c3cb6d78c36ffcc61df70131e2743e3"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v2 r12 t0 c0 mp1 x23y9.png",
+    "bytes": 49364,
+    "sha256": "7d3eb82ce6de84b2ef5be628ae57fb7e89c5606cb56a03120873fd872c3830fe"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v3 r0 t0 c0 mp2.png",
+    "bytes": 44495,
+    "sha256": "15915ce84cf6a76b214f23a6032e2a4be91fc8ca339a14f2f0be64671bc9bd89"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v3 r0 t10 c0 mp2 x27y12.png",
+    "bytes": 50876,
+    "sha256": "bfb2d95618d0d223d5f01eef9985f10c99d52f3996c88fd50bbc6b268e9d608c"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v3 r0 t10 c0 mp2 x31y16.png",
+    "bytes": 48472,
+    "sha256": "a147aea92aa24ffde57b109eab0746dbb5e953a647105d81fda82ec05045cd9c"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v3 r0 t17 c0 mp2 x35y20.png",
+    "bytes": 48729,
+    "sha256": "4e9d30d1696eed44681f53c00ea70a97fe0a5403eac4148ed7e4a21f1b5b7c92"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v3 r0 t17 c0 mp2 x36y21.png",
+    "bytes": 48558,
+    "sha256": "06604a67165cd0053fd5597890c156ebc0c000e76c176c1c87596d2249112ab1"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v3 r0 t18 c0 mp2 x34y19.png",
+    "bytes": 48271,
+    "sha256": "857841cc9356a45083173c3c6dfa0a3028a2f3b5e73f828c1202162bf9984827"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v3 r17 t0 c0 mp1 x24y25.png",
+    "bytes": 47972,
+    "sha256": "ebfb530e6e4b3f1ddaf88c4c60f47f7c037606685c2d616ca784b977e48d70c6"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 pasture slope v3 r9 t0 c0 mp1 x24y9.png",
+    "bytes": 48421,
+    "sha256": "16cdf2a129cc24ea081b768ec62d9d72a5d7b24955b6b98a18bcd7d38385f5c9"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 town level v1 r0 t0 c0 mp1.png",
+    "bytes": 53056,
+    "sha256": "5317b7852cc5cb110517b3c12198972f6198ccd636537e46fd33fbf93b4f51e8"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 town slope v0 r18 t0 c0 mp1 x16y4.png",
+    "bytes": 51776,
+    "sha256": "479a2c23096c02ceb3873542ef7b81ba3b49682918de3d0419a87c9358d96a15"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 town slope v0 r18 t0 c0 mp1 x17y5.png",
+    "bytes": 52616,
+    "sha256": "3aa34e71581f2850a65ecf6827852c65ccda6eda019122dc74c155a98334709a"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 town slope v2 r0 t0 c0 mp2.png",
+    "bytes": 55004,
+    "sha256": "196e758c2d01006d4f4c8967aba2d493dde6118b3ee91a74941719ea198a1848"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 town slope v3 r0 t0 c0 mp2.png",
+    "bytes": 55680,
+    "sha256": "68e9879de0f505e1b8cc49d126b2ff301e0feb5371e97ff82dfd469da39cbd32"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 town slope v3 r42 t0 c0 mp1 x15y4.png",
+    "bytes": 49963,
+    "sha256": "ec1ad1c8f72764c1cb7d0d5aa9d481495239558e41865aa884d3f4449cd6e291"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v0 r0 t0 c0 mp3.png",
+    "bytes": 53860,
+    "sha256": "af224850348a52ff4750d5819808a5071869a28470f7b1615810b6d8f46b5b8a"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v0 r0 t0 c9 mp4 x16y16.png",
+    "bytes": 53209,
+    "sha256": "4d0778d1613e53bb42347af77f7682d2138fdae752d301bccc4c9d7324d147ea"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v0 r0 t17 c0 mp3 x18y2.png",
+    "bytes": 52438,
+    "sha256": "74028fc27e6d3e4601573ebb89945d549305636671cbf09a823fd55ffda285dc"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v0 r0 t18 c0 mp3 x20y4.png",
+    "bytes": 50983,
+    "sha256": "611abea868603dcc1ae26e027116f89fd9fb39672fcadb7cbc8737c81ceeba7e"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v0 r0 t18 c0 mp3 x28y12.png",
+    "bytes": 51403,
+    "sha256": "1d20534206038fe656a94634abe331706dbc856d87df2bfa19cb616f34e6d2c7"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v0 r0 t33 c0 mp3 x19y3.png",
+    "bytes": 53599,
+    "sha256": "783e4cbce504e3648e740afafc8e9d8ae9ee88808bfb7afa0d858a5ce2e46d50"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v0 r9 t0 c0 mp1 x23y19.png",
+    "bytes": 52389,
+    "sha256": "1ff392933bc7c3a7e2bc95eb228602323624d6baa593aa87e82b112d882be64f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v1 r0 t0 c0 mp3.png",
+    "bytes": 48844,
+    "sha256": "19ec9fc124b01f20f5c6f3534dd49fd2077d8d1dce5c13289231a9cc34a9d292"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v1 r0 t0 c5 mp4 x15y18.png",
+    "bytes": 53567,
+    "sha256": "dfa1558b1e19dcf9cac0b71c9662abc544ea1fef67905d9268c0c13305db82a0"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v1 r0 t0 c5 mp4 x16y15.png",
+    "bytes": 53771,
+    "sha256": "75c5dbf4dbc2b6457e92fffbd88d40559ed96924e1b104f6e3b3240eaa48663b"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v1 r18 t0 c0 mp1 x18y5.png",
+    "bytes": 52868,
+    "sha256": "cfb396c34e5f9a28c27eb2746231370ba644f0463053ac88839636f08e2b7c75"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v1 r18 t0 c0 mp1 x19y6.png",
+    "bytes": 52468,
+    "sha256": "beebd7f20c8e552a34f0a3fd42d34dfbbac9bc0a5ccaecd91009ad271460cabc"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v2 r0 t0 c0 mp3.png",
+    "bytes": 49233,
+    "sha256": "08fad6b878267b6850649f0436be61e6174311b1e2d336cf55b581b1bd6ba99a"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v2 r0 t17 c0 mp3 x37y23.png",
+    "bytes": 51161,
+    "sha256": "9b846d0d4ec2a13330f47ea7c3eba58e77e4c7470d0eb669500fb6ff94f067a5"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v2 r18 t0 c0 mp1 x20y6.png",
+    "bytes": 51851,
+    "sha256": "05dd606282b0f51a39e606713e35c54f11ff9a01b3ff73bf1d3d572cb9cafa5c"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v2 r48 t0 c0 mp1 x24y22.png",
+    "bytes": 52259,
+    "sha256": "8505f2dc59b29797fb674cc7da0881f878c4f4c547a24b00e65e1ca320dfa9fc"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v2 r6 t0 c0 mp1 x23y25.png",
+    "bytes": 50866,
+    "sha256": "f49bc19e7fffc515d8e3be8b2ce685f0c9ee8ddbabf7c2e1afa370c02a8ecb70"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v2 r9 t0 c0 mp1 x23y21.png",
+    "bytes": 52077,
+    "sha256": "117b6433016b551ad4f6767b9d57a7257ca7fdb6ca79393279cd6416e20865de"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v3 r0 t0 c0 mp3.png",
+    "bytes": 55533,
+    "sha256": "c8719636b4ba5f2aecdc2458e66907bc237b3f4ee004b6781314d1ae061314c0"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v3 r0 t0 c40 mp4 x16y17.png",
+    "bytes": 53388,
+    "sha256": "d643e3ebe7b1e110bfd0a25c6470780b38b82c8bdcc8f799e9da3efd30fd6817"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v3 r0 t10 c0 mp3 x19y4.png",
+    "bytes": 51949,
+    "sha256": "6db5f631171d8148af08411e0d09ba443848a4c12273aa8929b552e983fcdaae"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods level v3 r0 t12 c0 mp3 x18y3.png",
+    "bytes": 53864,
+    "sha256": "60d57ae1c6ddde20d0f2763a3c9d51b66c8b919f3d29650269222ccc97efde0f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v0 r0 t0 c0 mp3.png",
+    "bytes": 47738,
+    "sha256": "103138f3fdf532a99ee79c32da8c9f59d7989b5549e61ff5ea2d063f2d0b06c7"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v0 r0 t17 c0 mp3 x32y16.png",
+    "bytes": 51658,
+    "sha256": "46c730f29950161338ce2f59da7ce25c20f50d67aa74305035d39e291db099db"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v0 r9 t0 c0 mp1 x25y29.png",
+    "bytes": 51859,
+    "sha256": "03d034a6a3bc013d9ec0faa2ed931b833a1832b71040095ab4657b6df1316fb2"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v1 r0 t0 c0 mp3.png",
+    "bytes": 47919,
+    "sha256": "d8f24656db38d40b435df8ee734bde2883d4ccf3e0cf5560c29157025bf84ea7"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v1 r0 t10 c0 mp3 x37y24.png",
+    "bytes": 52489,
+    "sha256": "518a4c54577e9c8e09ce3efa3c1cbfa13fdff9afe957a332722cfe925a1545f5"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v1 r0 t10 c0 mp3 x38y25.png",
+    "bytes": 52455,
+    "sha256": "175515ef34922e79143c06dafb148407058758507b4d40d2abccd0269adf69ff"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v1 r10 t0 c0 mp1 x24y27.png",
+    "bytes": 51591,
+    "sha256": "cf6f30e05001a72e484c62d9246265b8b847dd0afc711c1f50f017c043d20944"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v1 r17 t0 c0 mp1 x25y28.png",
+    "bytes": 51367,
+    "sha256": "0b4195178070df0f300e6621902191c41adc8c6deb7f55735ebc7923c914a367"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v1 r9 t0 c0 mp1 x23y18.png",
+    "bytes": 51590,
+    "sha256": "9331229d1846c5e7f8e7d6d1f625a3b5e8199acdd7aa901b5a841df1d5cd91ec"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v2 r0 t0 c0 mp3.png",
+    "bytes": 49677,
+    "sha256": "bcc60ea3feaeafa6e94715a6b1ada9d9b4258bf9b8eed717ecc1efedf088b2f2"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v2 r0 t0 c18 mp4 x31y1.png",
+    "bytes": 52115,
+    "sha256": "533c059f1f7100cd021fc2f9077493db05339c10296a88d1069a2b540ca172ea"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v2 r0 t17 c0 mp3 x38y24.png",
+    "bytes": 53089,
+    "sha256": "3d41e24b273733a8f25370f67e6487b14e1953f53791aef54235e8d9412af5d4"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v2 r20 t0 c0 mp1 x10y4.png",
+    "bytes": 51624,
+    "sha256": "429d4be7f8294240b9b734257021e333a985977e972e917ca1aebedf5d59ef87"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v2 r20 t0 c0 mp1 x14y4.png",
+    "bytes": 52866,
+    "sha256": "90593a19a067afe0bce360b0ce0e6d2b2191a7a377f1268fe15ccd05691a6743"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v2 r3 t0 c0 mp1 x23y17.png",
+    "bytes": 52796,
+    "sha256": "4ec5231e728e8546eef1e5c3cb8ab636c714e22fc49b0dcb4147dcb6b1fc1a12"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v2 r9 t0 c0 mp1 x24y26.png",
+    "bytes": 50648,
+    "sha256": "ea23dc9ff4534c98fe9f2c7b58f2e28aee77b0e366c134d470dbd20a78663ee9"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v3 r0 t0 c0 mp3.png",
+    "bytes": 50143,
+    "sha256": "6941b513a40926cabb0a8dc3c3d3f1225b2f450c962cc5907b0b1a04da149ac3"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v3 r0 t0 c48 mp4 x32y1.png",
+    "bytes": 52740,
+    "sha256": "2933347408299b1a6e7844de4880bd54e3e2e57de9fd62c406c202459e4ecfb3"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v3 r24 t0 c0 mp1 x24y17.png",
+    "bytes": 53422,
+    "sha256": "45adc7b22ffee1355a4f7b7796c430e868c65135979f310dfee72b7f1ca73d8f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v3 r34 t0 c0 mp1 x11y4.png",
+    "bytes": 51025,
+    "sha256": "7717b827ed4cd8bc84fa2a83127772f22e2c3b78664c6372e9131c1c1ce76a3d"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v3 r6 t0 c0 mp1 x23y24.png",
+    "bytes": 51166,
+    "sha256": "9c43b37d4cc766b9c5dc22d6a98e37f007b6555391f0b912de3550c089c37b8f"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v3 r9 t0 c0 mp1 x23y20.png",
+    "bytes": 51954,
+    "sha256": "863d3bc2b914185a5b25465338f1c8bc0ee17174382f7720756e162538bb58f1"
+  },
+  {
+    "path": "Graphics/Tiles/Summer/CV26 woods slope v3 r9 t0 c0 mp1 x25y30.png",
+    "bytes": 51278,
+    "sha256": "b797aa76b5ba75082cc9c43f20b53d9f7432738dfedbf2cc67e89e153fc710d9"
+  },
+  {
+    "path": "Manifest.json",
+    "bytes": 343,
+    "sha256": "5b5c8ad68f4cf329e413cf63198d9d2096fb0f52f37e7580e6bf70b10def7366"
+  },
+  {
+    "path": "Maps/ANA - Coffeeville 1862 - Terrain Study v0.1.sav",
+    "bytes": 26885,
+    "sha256": "bd4e9cc6e42a40d7992e4f47099c2f88089293fe31ba1197af39248a8b772b66"
+  },
+  {
+    "path": "Overlays/ana-coffeeville-1862-v01.jpg",
+    "bytes": 13042618,
+    "sha256": "b95db3eaf6207eb063fe73cb3d37ca95dc5f15791f551a254beebfcbe31f4475"
+  }
+]

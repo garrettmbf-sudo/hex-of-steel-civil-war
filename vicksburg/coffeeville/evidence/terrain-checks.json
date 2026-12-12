@@ -1,0 +1,27 @@
+{
+  "hexes": 1280,
+  "profiles": 180,
+  "creekHexes": 59,
+  "roadHexes": 55,
+  "railHexes": 43,
+  "crossings": 2,
+  "elevationRangeMetres": [
+    69.72,
+    115.41
+  ],
+  "routeCost": 35,
+  "allLandReachable": 1280,
+  "checks": [
+    "continuous main road",
+    "all route edges native-neighbor adjacent",
+    "all creeks passable land with persistent MP cost",
+    "no reservoir/modern lake imported",
+    "no movement costs above 4"
+  ],
+  "notRun": [
+    "native client/editor acceptance",
+    "native unit pathfinding",
+    "combat/balance",
+    "historical 1862 vegetation survey"
+  ]
+}

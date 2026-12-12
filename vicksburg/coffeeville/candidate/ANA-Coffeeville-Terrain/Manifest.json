@@ -1,0 +1,8 @@
+{
+  "modName": "A Nation Asunder - Coffeeville Terrain Study",
+  "modVersion": "0.1-terrain",
+  "modAuthor": "A Nation Asunder",
+  "supportedGameVersion": "8.5.2+",
+  "dependencies": "None",
+  "modDescription": "Original illustrated Coffeeville terrain/editor study. No battle roster, AI adapter, victory logic or campaign links yet."
+}

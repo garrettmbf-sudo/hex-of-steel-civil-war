@@ -1,0 +1,25 @@
+[
+  {
+    "file": "coffeeville-usgs-1955.pdf",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/MS/62500/MS_Coffeeville_336857_1955_62500_geo.pdf",
+    "bytes": 9744430,
+    "sha256": "40c5577be1cf1dcc9affc5abafd6606771f0bfb1d12da29642de035727b857fa"
+  },
+  {
+    "file": "battle-account.html",
+    "url": "https://www.angelfire.com/ms2/grantshilohvicksburg/Chapters/3TheBattleOfCoffeeville.html",
+    "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "file": "coffeeville-usgs-2015.pdf",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/USTopo/PDF/MS/MS_Coffeeville_20150615_TM_geo.pdf",
+    "bytes": 18380693,
+    "sha256": "f080684ccdeb62827755d106469885a4e8d7cb0d9a270d81a6e4170615b91216"
+  },
+  {
+    "file": "water-valley-usgs-1954.pdf",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/MS/62500/MS_Water%20Valley_337172_1954_62500_geo.pdf",
+    "bytes": 9292943,
+    "sha256": "3806c45cc674ff29c00467a4cdaa0fda74ab379b16f39a261638701e119dd79c"
+  }
+]

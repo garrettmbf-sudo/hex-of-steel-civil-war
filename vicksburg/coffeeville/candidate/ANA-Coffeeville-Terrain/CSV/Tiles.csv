@@ -1,0 +1,181 @@
+Season,Name,Type,FilterType,MPCost,DamageModificator,Bridge,Railroad,Capturable
+Summer,CV26 field level v0 r0 t0 c0 mp1,Plain,FilterAll,1,0,false,false,true
+Summer,CV26 field level v0 r10 t0 c0 mp1 x13y1,Road,FilterAll,1,0,false,false,true
+Summer,CV26 field level v0 r48 t0 c0 mp1 x24y12,Road,FilterAll,1,0,false,false,true
+Summer,CV26 field level v1 r0 t0 c0 mp1,Plain,FilterAll,1,0,false,false,true
+Summer,CV26 field level v1 r1 t0 c0 mp1 x13y0,Road,FilterAll,1,0,false,false,true
+Summer,CV26 field level v1 r10 t0 c0 mp1 x23y14,Road,FilterAll,1,0,false,false,true
+Summer,CV26 field level v1 r17 t0 c0 mp1 x14y1,Road,FilterAll,1,0,false,false,true
+Summer,CV26 field level v1 r40 t0 c0 mp1 x24y11,Road,FilterAll,1,0,false,false,true
+Summer,CV26 field level v2 r0 t0 c0 mp1,Plain,FilterAll,1,0,false,false,true
+Summer,CV26 field level v2 r5 t0 c0 mp1 x23y13,Road,FilterAll,1,0,false,false,true
+Summer,CV26 field level v2 r9 t0 c0 mp1 x24y10,Road,FilterAll,1,0,false,false,true
+Summer,CV26 field level v3 r0 t0 c0 mp1,Plain,FilterAll,1,0,false,false,true
+Summer,CV26 field level v3 r0 t2 c0 mp1 x15y0,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 field slope v0 r0 t0 c0 mp2,Hill,FilterAll,2,8,false,false,true
+Summer,CV26 field slope v1 r0 t0 c0 mp2,Hill,FilterAll,2,8,false,false,true
+Summer,CV26 field slope v2 r0 t0 c0 mp2,Hill,FilterAll,2,8,false,false,true
+Summer,CV26 field slope v2 r48 t0 c0 mp1 x24y14,Road,FilterAll,1,8,false,false,true
+Summer,CV26 field slope v3 r0 t0 c0 mp2,Hill,FilterAll,2,8,false,false,true
+Summer,CV26 field slope v3 r6 t0 c0 mp1 x23y12,Road,FilterAll,1,8,false,false,true
+Summer,CV26 hollow level v0 r0 t0 c10 mp3 x34y6,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v0 r0 t0 c10 mp3 x36y8,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v0 r0 t0 c17 mp3 x35y7,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v0 r0 t0 c18 mp3 x37y9,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v0 r0 t0 c34 mp3 x37y5,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v0 r0 t0 c40 mp3 x15y19,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v0 r0 t0 c5 mp3 x24y4,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v0 r0 t0 c5 mp3 x31y3,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v0 r0 t0 c6 mp3 x13y21,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v0 r0 t17 c5 mp3 x23y7,Marsh,FilterAll,3,0,true,true,true
+Summer,CV26 hollow level v1 r0 t0 c16 mp3 x39y10,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c16 mp3 x39y6,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c18 mp3 x33y4,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c18 mp3 x38y5,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c18 mp3 x38y9,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c2 mp3 x29y0,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c33 mp3 x36y7,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c34 mp3 x32y3,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c40 mp3 x18y13,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c40 mp3 x20y11,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c40 mp3 x25y4,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c40 mp3 x26y1,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c48 mp3 x14y21,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c5 mp3 x34y5,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v1 r0 t0 c6 mp3 x31y2,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c18 mp3 x30y0,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c18 mp3 x34y4,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c3 mp3 x18y12,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c3 mp3 x20y10,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c40 mp3 x14y20,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c40 mp3 x17y15,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c40 mp3 x24y6,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c48 mp3 x32y2,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c5 mp3 x22y8,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c5 mp3 x26y0,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c50 mp3 x35y5,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c8 mp3 x13y23,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v2 r0 t0 c9 mp3 x25y3,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c12 mp3 x31y4,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c12 mp3 x35y8,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c20 mp3 x36y5,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c32 mp3 x27y0,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c5 mp3 x13y22,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c5 mp3 x14y19,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c5 mp3 x17y14,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c5 mp3 x19y12,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c5 mp3 x21y10,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c5 mp3 x25y2,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow level v3 r0 t0 c9 mp3 x24y5,Marsh,FilterAll,3,0,false,false,true
+Summer,CV26 hollow slope v1 r0 t0 c40 mp3 x22y9,Hill,FilterAll,3,8,false,false,true
+Summer,CV26 hollow slope v2 r0 t0 c24 mp3 x19y13,Hill,FilterAll,3,8,false,false,true
+Summer,CV26 hollow slope v2 r0 t0 c24 mp3 x21y11,Hill,FilterAll,3,8,false,false,true
+Summer,CV26 pasture level v0 r0 t0 c0 mp1,Plain,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v0 r0 t10 c0 mp1 x26y10,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v0 r0 t17 c0 mp1 x16y0,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v0 r0 t17 c0 mp1 x21y5,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v0 r0 t17 c0 mp1 x25y9,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v0 r0 t17 c0 mp1 x27y11,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v0 r0 t17 c0 mp1 x29y13,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v0 r0 t17 c0 mp1 x31y15,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v0 r0 t18 c0 mp1 x22y6,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v0 r0 t18 c0 mp1 x30y14,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v0 r17 t0 c0 mp1 x15y3,Road,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v0 r20 t0 c0 mp1 x12y4,Road,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v0 r33 t10 c0 mp1 x24y8,Road,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v1 r0 t0 c0 mp1,Plain,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v1 r0 t33 c0 mp1 x24y7,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v1 r0 t33 c0 mp1 x26y9,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v1 r10 t0 c0 mp1 x23y22,Road,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v2 r0 t0 c0 mp1,Plain,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v2 r0 t10 c0 mp1 x33y19,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v2 r0 t10 c0 mp1 x35y21,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v2 r10 t0 c0 mp1 x25y31,Road,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v2 r18 t0 c0 mp1 x21y7,Road,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v3 r0 t0 c0 mp1,Plain,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v3 r0 t10 c0 mp1 x16y1,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v3 r0 t10 c0 mp1 x21y6,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v3 r0 t10 c0 mp1 x29y14,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v3 r0 t10 c0 mp1 x32y17,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v3 r0 t12 c0 mp1 x25y10,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v3 r0 t17 c0 mp1 x33y18,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v3 r0 t18 c0 mp1 x17y2,Plain,FilterAll,1,0,false,true,true
+Summer,CV26 pasture level v3 r16 t0 c0 mp1 x26y31,Road,FilterAll,1,0,false,false,true
+Summer,CV26 pasture level v3 r17 t12 c40 mp2 x23y8,Road,FilterAll,2,0,true,true,true
+Summer,CV26 pasture level v3 r18 t0 c0 mp1 x22y7,Road,FilterAll,1,0,false,false,true
+Summer,CV26 pasture slope v0 r0 t0 c0 mp2,Hill,FilterAll,2,8,false,false,true
+Summer,CV26 pasture slope v0 r0 t8 c0 mp2 x39y27,Hill,FilterAll,2,8,false,true,true
+Summer,CV26 pasture slope v0 r10 t0 c0 mp1 x14y2,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v0 r48 t0 c0 mp1 x24y24,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v0 r6 t0 c0 mp1 x23y15,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v0 r6 t0 c0 mp1 x23y23,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v0 r8 t0 c0 mp1 x9y5,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v0 r9 t0 c0 mp1 x24y16,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v1 r0 t0 c0 mp2,Hill,FilterAll,2,8,false,false,true
+Summer,CV26 pasture slope v1 r0 t17 c0 mp2 x39y26,Hill,FilterAll,2,8,false,true,true
+Summer,CV26 pasture slope v1 r17 t0 c0 mp1 x24y15,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v1 r3 t0 c0 mp1 x9y4,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v1 r34 t0 c0 mp1 x13y4,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v1 r48 t0 c0 mp1 x24y23,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v2 r0 t0 c0 mp2,Hill,FilterAll,2,8,false,false,true
+Summer,CV26 pasture slope v2 r0 t10 c0 mp2 x36y22,Hill,FilterAll,2,8,false,true,true
+Summer,CV26 pasture slope v2 r12 t0 c0 mp1 x23y9,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v3 r0 t0 c0 mp2,Hill,FilterAll,2,8,false,false,true
+Summer,CV26 pasture slope v3 r0 t10 c0 mp2 x27y12,Hill,FilterAll,2,8,false,true,true
+Summer,CV26 pasture slope v3 r0 t10 c0 mp2 x31y16,Hill,FilterAll,2,8,false,true,true
+Summer,CV26 pasture slope v3 r0 t17 c0 mp2 x35y20,Hill,FilterAll,2,8,false,true,true
+Summer,CV26 pasture slope v3 r0 t17 c0 mp2 x36y21,Hill,FilterAll,2,8,false,true,true
+Summer,CV26 pasture slope v3 r0 t18 c0 mp2 x34y19,Hill,FilterAll,2,8,false,true,true
+Summer,CV26 pasture slope v3 r17 t0 c0 mp1 x24y25,Road,FilterAll,1,8,false,false,true
+Summer,CV26 pasture slope v3 r9 t0 c0 mp1 x24y9,Road,FilterAll,1,8,false,false,true
+Summer,CV26 town level v1 r0 t0 c0 mp1,City,FilterAll,1,20,false,false,true
+Summer,CV26 town slope v0 r18 t0 c0 mp1 x16y4,Road,FilterAll,1,20,false,false,true
+Summer,CV26 town slope v0 r18 t0 c0 mp1 x17y5,Road,FilterAll,1,20,false,false,true
+Summer,CV26 town slope v2 r0 t0 c0 mp2,City,FilterAll,2,20,false,false,true
+Summer,CV26 town slope v3 r0 t0 c0 mp2,City,FilterAll,2,20,false,false,true
+Summer,CV26 town slope v3 r42 t0 c0 mp1 x15y4,Road,FilterAll,1,20,false,false,true
+Summer,CV26 woods level v0 r0 t0 c0 mp3,Forest,FilterAll,3,15,false,false,true
+Summer,CV26 woods level v0 r0 t0 c9 mp4 x16y16,Forest,FilterAll,4,15,false,false,true
+Summer,CV26 woods level v0 r0 t17 c0 mp3 x18y2,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods level v0 r0 t18 c0 mp3 x20y4,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods level v0 r0 t18 c0 mp3 x28y12,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods level v0 r0 t33 c0 mp3 x19y3,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods level v0 r9 t0 c0 mp1 x23y19,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods level v1 r0 t0 c0 mp3,Forest,FilterAll,3,15,false,false,true
+Summer,CV26 woods level v1 r0 t0 c5 mp4 x15y18,Forest,FilterAll,4,15,false,false,true
+Summer,CV26 woods level v1 r0 t0 c5 mp4 x16y15,Forest,FilterAll,4,15,false,false,true
+Summer,CV26 woods level v1 r18 t0 c0 mp1 x18y5,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods level v1 r18 t0 c0 mp1 x19y6,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods level v2 r0 t0 c0 mp3,Forest,FilterAll,3,15,false,false,true
+Summer,CV26 woods level v2 r0 t17 c0 mp3 x37y23,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods level v2 r18 t0 c0 mp1 x20y6,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods level v2 r48 t0 c0 mp1 x24y22,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods level v2 r6 t0 c0 mp1 x23y25,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods level v2 r9 t0 c0 mp1 x23y21,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods level v3 r0 t0 c0 mp3,Forest,FilterAll,3,15,false,false,true
+Summer,CV26 woods level v3 r0 t0 c40 mp4 x16y17,Forest,FilterAll,4,15,false,false,true
+Summer,CV26 woods level v3 r0 t10 c0 mp3 x19y4,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods level v3 r0 t12 c0 mp3 x18y3,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods slope v0 r0 t0 c0 mp3,Forest,FilterAll,3,15,false,false,true
+Summer,CV26 woods slope v0 r0 t17 c0 mp3 x32y16,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods slope v0 r9 t0 c0 mp1 x25y29,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v1 r0 t0 c0 mp3,Forest,FilterAll,3,15,false,false,true
+Summer,CV26 woods slope v1 r0 t10 c0 mp3 x37y24,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods slope v1 r0 t10 c0 mp3 x38y25,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods slope v1 r10 t0 c0 mp1 x24y27,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v1 r17 t0 c0 mp1 x25y28,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v1 r9 t0 c0 mp1 x23y18,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v2 r0 t0 c0 mp3,Forest,FilterAll,3,15,false,false,true
+Summer,CV26 woods slope v2 r0 t0 c18 mp4 x31y1,Forest,FilterAll,4,15,false,false,true
+Summer,CV26 woods slope v2 r0 t17 c0 mp3 x38y24,Forest,FilterAll,3,15,false,true,true
+Summer,CV26 woods slope v2 r20 t0 c0 mp1 x10y4,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v2 r20 t0 c0 mp1 x14y4,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v2 r3 t0 c0 mp1 x23y17,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v2 r9 t0 c0 mp1 x24y26,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v3 r0 t0 c0 mp3,Forest,FilterAll,3,15,false,false,true
+Summer,CV26 woods slope v3 r0 t0 c48 mp4 x32y1,Forest,FilterAll,4,15,false,false,true
+Summer,CV26 woods slope v3 r24 t0 c0 mp1 x24y17,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v3 r34 t0 c0 mp1 x11y4,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v3 r6 t0 c0 mp1 x23y24,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v3 r9 t0 c0 mp1 x23y20,Road,FilterAll,1,15,false,false,true
+Summer,CV26 woods slope v3 r9 t0 c0 mp1 x25y30,Road,FilterAll,1,15,false,false,true
