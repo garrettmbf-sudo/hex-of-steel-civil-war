@@ -1,0 +1,14 @@
+{
+  "hexes": 1760,
+  "profiles": 1760,
+  "creekHexes": 66,
+  "railHexes": 95,
+  "roadHexes": 142,
+  "nativeNeighborLinks": 10226,
+  "csvErrors": 0,
+  "authoredSaveRoundtrip": true,
+  "units": 0,
+  "objectives": 0,
+  "gameAssemblySHA256": "AEF8B79CB3581E489335E14831757269DC69B18EA5A66089E17AC1801A31A32D",
+  "nativeClientAcceptance": "NOT RUN"
+}

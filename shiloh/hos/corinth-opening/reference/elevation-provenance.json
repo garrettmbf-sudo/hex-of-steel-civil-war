@@ -1,0 +1,6 @@
+{
+  "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=json&bbox=-88.553%2C34.922%2C-88.485%2C34.979&bboxSR=4326&imageSR=4326&size=220%2C220&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A+%22None%22%7D",
+  "sha256": "67fd3acad8d100a864dda728a4dcb2db0b86e1ce5d57d9cd8cc566cac6495fe3",
+  "bytes": 262982,
+  "use": "modern landform reference; not a surveyed 1862 surface"
+}

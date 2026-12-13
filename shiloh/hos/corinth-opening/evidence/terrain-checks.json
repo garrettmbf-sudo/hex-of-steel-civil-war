@@ -1,0 +1,21 @@
+{
+  "hexes": 1760,
+  "uniqueProfiles": 1760,
+  "artFilesChecked": 1760,
+  "roadCells": 142,
+  "railCells": 95,
+  "creekCells": 66,
+  "nativeCrossingCells": 4,
+  "allLandReachable": true,
+  "departureCorridorsConnected": true,
+  "railCrossoverConnected": true,
+  "sourceHTMLExecuted": false,
+  "coverCounts": {
+    "pasture": 705,
+    "woods": 1020,
+    "town": 35
+  },
+  "nativePathfinding": "NOT RUN",
+  "editorAcceptance": "NOT RUN",
+  "counterReadability": "No counters deployed; reserved for later test"
+}

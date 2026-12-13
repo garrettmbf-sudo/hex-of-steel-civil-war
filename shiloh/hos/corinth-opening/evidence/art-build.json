@@ -1,0 +1,12 @@
+{
+  "trees": 11342,
+  "schematicBuildings": 50,
+  "artCrossings": 4,
+  "nativeHexes": 1760,
+  "nativeProfiles": 1760,
+  "hexBasedForestStamping": false,
+  "minimumHouseRouteClearance": 24.984927886992928,
+  "sourceSpriteSheet": "terrain-details-original.png",
+  "sourceCover": "interpretive continuous mask, not a surveyed 1862 boundary",
+  "nativeClientAcceptance": "NOT RUN"
+}
