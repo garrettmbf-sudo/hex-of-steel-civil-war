@@ -64,6 +64,8 @@ public static class Preflight {
             Type b=game.GetType("GameModification");int entries=0;
             foreach(Type t in ui.GetTypes())if(!t.IsAbstract && b.IsAssignableFrom(t))entries++;
             Ok(entries==1,"Field Desk has exactly one native mod entry point");
+            Type dock=ui.GetType("CounterDock");
+            Ok(dock!=null && (bool)dock.GetMethod("CheckSdk").Invoke(null,null),"native counter overlay fields and refresh hooks present");
         }
         return result==0 && problems==0?0:1;
     }

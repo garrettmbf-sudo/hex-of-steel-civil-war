@@ -1,4 +1,4 @@
-# The Fight for Brotherton Field — 0.6 Tactical Playtest candidate
+# The Fight for Brotherton Field — 0.7 Readable Counter candidate
 
 Native Hex of Steel. An isolated hypothetical September 19, 1863 division engagement on our registered Chickamauga battlefield: Alexander P. Stewart versus John M. Palmer. Three named infantry brigades, a representative battery and a named HQ on each side. Existing modeled strengths (not exact historic returns). No additional divisions, purchases, research, upkeep or arrivals. 12 rounds, both human sides supported, Confederate first. Hold Brotherton Field as Palmer or seize it as Stewart. Jay’s Mill Road approach is the second major objective to prevent an all-objectives win at opening. Native early objective victory remains possible.
 
@@ -6,7 +6,7 @@ Native Hex of Steel. An isolated hypothetical September 19, 1863 division engage
 Requires Python 3, .NET 8 SDK, .NET Framework 4.8 reference assemblies for full profile, and the developer's [pinned SDK](https://github.com/acorsicanfrog/Example-Mod-Harmony/tree/c8895ff16f10d4131004b60fc0251f8e6cc28190) Libraries folder. Install Python verifier: `python -m pip install nrbf==0.1.2 Pillow==11.3.0`.
 
 ```
-python scenarios/brotherton/build.py --sdk PATH_TO_SDK_Libraries --output Brotherton-0.6.zip
+python scenarios/brotherton/build.py --sdk PATH_TO_SDK_Libraries --output Brotherton-0.7.zip
 ```
 
 Add `--native` for a no-DLL fallback. Build uses an isolated temporary directory and the existing hash-pinned 0.9.1 assembler; it does not touch Steam, existing saves or the original maps. ZIP only written after the compiler, native read-back and package checks succeed. Full profile rebuilds five narrowly scoped Harmony DLLs; requires HarmonyCore separately. Do not activate together with other ANA mods (shared unit keys). Install the A-Nation-Asunder folder from the ZIP; back up existing install outside MODS. Start a fresh scenario, Complex Supplies on, infinite ammo/fuel off.
@@ -39,3 +39,6 @@ The selected friendly brigade or battery receives a small gold chevron pointing 
 
 ## 0.6 — tactical playtest candidate
 0.5.1 Full and Native built successfully, with 2,769 checks and both Field Book suites (run 49434629872; full SHA256 db68c9e2c674a8cc6b67100a3c6e17d158b42ab705c9b12981fe41c10f044a0c). Inspected packaged proof images. Subtle default grid, opt out with Landscape/HideHexGrid.option. Improved wagon park and objective labels in the planning proof. Converging fire counts the initiating angle once, then only formed, ammo-bearing, unspent infantry of the same command. AI discipline adjusts its own active player's visible candidate targets only. Same map, units, objectives, flags. Use a fresh start; no live release certification.
+
+## 0.7 - native status dock
+Removed CHICKAMAUGA from the Confederate flag's upper red field only. Union flag remains identical. GOG chits now have large top names and a dedicated lower dock for native strength, movement, firing, ammo, marching supplies and morale; optional stat readouts sit beside the illustration. Full preserves native icon visibility, values, colors and fog, using the existing wagon symbol instead of fuel. No change to autonomy, supply, combat or save schema. Native profile has the art but not the runtime layout. SDK preflight checks native field and method compatibility; normal zoom, actual prefab geometry and client overlay behavior still need live acceptance.

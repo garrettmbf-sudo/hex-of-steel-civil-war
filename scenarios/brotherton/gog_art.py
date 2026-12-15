@@ -72,9 +72,17 @@ for i,(side,key,name,role,parent,template) in enumerate(rows):
         im.paste(crop,(92,80),mask)
         # Ensure every original borrowed portrait pixel is covered; the
         # GOG portrait itself was 199px at (92,80).
-    a=title(d,parent,(192,48),298,25,18,fill="#f4e8cf")
-    b=title(d,name,(192,311),299,43,23,True)
-    title(d,role,(192,338),250,18,13,fill="#dfc9a2")
+    picture=im.crop((43,68,341,290)).resize((202,150),Image.Resampling.LANCZOS)
+    d.rectangle((42,32,342,102),fill=band)
+    d.rectangle((42,103,342,253),fill="#c9b38e")
+    im.paste(picture,(91,103),picture)
+    d.rectangle((42,254,342,348),fill=lower)
+    d.line((44,254,340,254),fill="#b5a07b",width=2)
+    d.line((44,302,340,302),fill="#776b58",width=1)
+    short={"JOHN M. PALMER":"PALMER","A. P. STEWART":"STEWART"}.get(name,name)
+    category="DIVISION HQ" if role=="DIVISION COMMAND" else "INFANTRY" if role=="BRIGADE" else "ARTILLERY"
+    a=title(d,category,(192,86),292,20,16,fill="#f4e8cf")
+    b=title(d,short,(192,56),300,52,32,False)
     assert im.getchannel("A").getextrema()==(0,255)
     if key.endswith("[stewart-battery]"):
         oldpath=p
@@ -93,11 +101,20 @@ for i,(side,key,name,role,parent,template) in enumerate(rows):
 for j,side in enumerate(("Union","Confederacy")):
     raw=asset(flags,"/Graphics/Flags/GOG "+side+"/Flag.png")
     flag=Image.open(io.BytesIO(raw)).convert("RGBA");assert flag.size==(200,100)
-    p=mod/"Graphics/Flags"/("ANA "+side)/"Flag.png";p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
-    assert p.read_bytes()==raw
-    report["flags"].append({"country":"ANA "+side,"sha256":digest(raw),"byteIdenticalGOG":True})
+    p=mod/"Graphics/Flags"/("ANA "+side)/"Flag.png";p.parent.mkdir(parents=True,exist_ok=True)
+    if side=="Confederacy":
+        before=flag.copy()
+        for y in range(13,22):
+            for x in range(64,137):
+                top=before.getpixel((100,12));bottom=before.getpixel((100,24))
+                f=(y-12)/12
+                flag.putpixel((x,y),tuple(round(a+(b-a)*f) for a,b in zip(top,bottom)))
+        assert all(flag.getpixel((x,y))==before.getpixel((x,y)) for y in range(100) for x in range(200) if not (64<=x<137 and 13<=y<22))
+        flag.save(p,optimize=True)
+    else:p.write_bytes(raw)
+    report["flags"].append({"country":"ANA "+side,"sourceSHA256":digest(raw),"sha256":digest(p.read_bytes()),"byteIdenticalGOG":p.read_bytes()==raw,"battleHonorRemoved":side=="Confederacy"})
     small=flag.resize((150,75),Image.Resampling.LANCZOS);proof.paste(small,(864+169*j,556),small)
 assert len(report["counters"])==10 and len(report["flags"])==2
 proof.save(work/"Counter proof.png")
 (work/"GOG ART CHECK.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
-print("PASS: ten GOG-style named native chits and both byte-identical GOG faction flags")
+print("PASS: ten overlay-ready GOG chits; Confederate battle honor removed")
