@@ -26,15 +26,15 @@ jobs:
       - name: Independent verifier dependency
         run: python -m pip install nrbf==0.1.2 Pillow==11.3.0
       - name: Native fallback
-        run: python scenarios/brotherton/build.py --sdk hos-sdk/Libraries --native --output Brotherton-0.3-Native.zip
+        run: python scenarios/brotherton/build.py --sdk hos-sdk/Libraries --native --output Brotherton-0.3.1-Native.zip
       - name: Preserve native candidate
         uses: actions/upload-artifact@v4
         with:
-          name: Brotherton-0.3-Native
-          path: Brotherton-0.3-Native.zip
+          name: Brotherton-0.3.1-Native
+          path: Brotherton-0.3.1-Native.zip
       - name: Full Harmony package
-        run: python scenarios/brotherton/build.py --sdk hos-sdk/Libraries --output Brotherton-0.3-Full.zip
+        run: python scenarios/brotherton/build.py --sdk hos-sdk/Libraries --output Brotherton-0.3.1-Full.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: Brotherton-0.3-Full
-          path: Brotherton-0.3-Full.zip
+          name: Brotherton-0.3.1-Full
+          path: Brotherton-0.3.1-Full.zip

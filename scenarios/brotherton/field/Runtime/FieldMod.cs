@@ -51,6 +51,7 @@ namespace GatesOfGeorgia.Field {
         ConductMod conduct;
         FacingWatch facing;
         Harmony report;
+        Readout readout;
 
         static string headline;
         static bool shown;
@@ -112,6 +113,8 @@ namespace GatesOfGeorgia.Field {
                     + (ModStore.Persistent ? "" : " per-save store unavailable, so"
                         + " strain and facing calibration are session-only."));
 
+                readout = new Readout();
+                readout.Start(settings);
                 headline = settings.Report ? audit.Headline() : null;
                 shown = false;
                 if (headline != null) WatchForScenarioStart();
@@ -126,6 +129,7 @@ namespace GatesOfGeorgia.Field {
         }
 
         public override void OnModUnloaded() {
+            if (readout != null) { readout.Stop(); readout = null; }
             if (report != null) { report.UnpatchAll(ReportId); report = null; }
             if (conduct != null) { conduct.Stop(); conduct = null; }
             if (haul != null) { haul.Stop(); haul = null; }

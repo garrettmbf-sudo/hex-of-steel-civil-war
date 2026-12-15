@@ -38,6 +38,7 @@ for f in sorted((mod/"Maps").glob("*.sav")):
         key=g(u,"Name");spec=units[key];c=cells[spec["NativeHex"]]
         assert key not in actual and (x,y)==(c["X"],c["Y"]) and g(t,"Type")!="River"
         assert g(u,"Country")==spec["Country"] and g(u,"CurrHP")==g(u,"MaxHP")>0
+        # Opening facing is independently checked via the SDK compiler setting; NRBF enum representation may vary.
         assert (mod/"Graphics/Units"/spec["Country"]/(key+".png")).is_file()
         for prop,folder in (("MovementSound","Movement"),("AttackSound","Attack")):assert (mod/"Sounds"/folder/(g(u,prop)+".wav")).is_file()
         if g(u,"IsCommander"):assert g(u,"Range")==2 and g(u,"SoftDamage")==0

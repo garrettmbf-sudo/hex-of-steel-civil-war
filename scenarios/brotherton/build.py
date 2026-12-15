@@ -34,6 +34,7 @@ def compile_source(work):
     ('round 19','round 13'),
     ('Rossville must start','Brotherton must start'),
     ('both Rossville ownership','both Brotherton ownership'),
+    ('Set(u,"Morale",100);','Set(u,"Morale",100); Set(u,"FacingRotation",country==blue?"SOUTH":"NORTH");'),
     ('Set(map,"EventIDs",events.Count);','if(id!=10 || events.Count!=0)throw new InvalidDataException("Expected ten opening units and no arrivals.");\n    Set(map,"EventIDs",events.Count);')]
     # The first two description anchors contain literal C# escape sequences.
     for a,b in edits:
@@ -102,9 +103,10 @@ def main():
             fieldout=work/"compiled/Ana.Brotherton.Field"
             run("dotnet","build",field/"Runtime/Gates.Field.csproj","-c","Release","-o",fieldout,"-p:HosSdkReferences="+str(sdk))
             shutil.copy2(fieldout/"Ana.Brotherton.Field.dll",lib/"Ana.Brotherton.Field.dll")
+            run("dotnet","run","--project",field/"Preflight","--",fieldout/"Ana.Brotherton.Field.dll",sdk,sdk/"0Harmony.dll")
             for n in ("field-rules.txt","order-of-battle.txt"):shutil.copy2(field/"Runtime"/n,mod/n)
         manifest=mod/"Manifest.json";md=json.loads(manifest.read_text(encoding="utf-8-sig"))
-        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.3.0",modDescription="Stewart versus Palmer; independent division action candidate.")
+        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.3.1",modDescription="Stewart versus Palmer; independent division action candidate.")
         write(manifest,json.dumps(md,indent=2))
         run(sys.executable,HERE/"verify.py",work)
         for src,name in [(HERE/"README.md","START HERE.md"),(release/"ART CREDITS.md","ART CREDITS.md"),(HERE/"source-check.json","SOURCE CHECK.json")]:shutil.copy2(src,work/name)
