@@ -56,6 +56,7 @@ def main():
             if "/Maps/" in name or name.lower().endswith(".dll"):continue
             f=work/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b)
         (mod/"Maps").mkdir()
+        run(sys.executable,HERE/"gog_art.py",mod,work)
         data=work/"tools/Data";data.mkdir(parents=True)
         plan=json.loads((ROOT/"tools/Data/Chickamauga.json").read_text(encoding="utf-8"))
         plan["Units"]=[u for u in plan["Units"] if u["Id"].split("-")[0] in ("palmer","stewart")]
@@ -83,6 +84,7 @@ def main():
                     s=cs.read_text(encoding="utf-8-sig")
                     if OLD in s:write(cs,s.replace(OLD,NEW))
                 if name=="Ana.FieldDesk":
+                    shutil.copy2(HERE/"Upright.cs",dest/"Upright.cs")
                     f=dest/"FieldDeskMod.cs";write(f,change(f.read_text(encoding="utf-8"),'const string Corridor = "Rossville road";','const string Corridor = "Brotherton Field";'))
                 if name=="Ana.FieldRules":
                     f=dest/"FieldRulesMod.cs";s=f.read_text(encoding="utf-8")
@@ -94,11 +96,11 @@ def main():
                 shutil.copy2(binout/(name+".dll"),lib/(name+".dll"))
             (mod/"Landscape/ShowHexGrid.option").touch()
         manifest=mod/"Manifest.json";md=json.loads(manifest.read_text(encoding="utf-8-sig"))
-        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.1.0",modDescription="Stewart versus Palmer; independent division action candidate.")
+        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.2.0",modDescription="Stewart versus Palmer; independent division action candidate.")
         write(manifest,json.dumps(md,indent=2))
         run(sys.executable,HERE/"verify.py",work)
         for src,name in [(HERE/"README.md","START HERE.md"),(release/"ART CREDITS.md","ART CREDITS.md"),(HERE/"source-check.json","SOURCE CHECK.json")]:shutil.copy2(src,work/name)
-        payload=[f for f in mod.rglob("*") if f.is_file()]+[work/n for n in ("START HERE.md","ART CREDITS.md","SOURCE CHECK.json","NATIVE CHECK.json")]
+        payload=[f for f in mod.rglob("*") if f.is_file()]+[work/n for n in ("START HERE.md","ART CREDITS.md","SOURCE CHECK.json","NATIVE CHECK.json","GOG ART CHECK.json","Counter proof.png")]
         hashes={f.relative_to(work).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in payload}
         write(work/"BUILD MANIFEST.json",json.dumps({"profile":"native" if a.native else "full","payload":hashes,"steamPlaythrough":False},indent=2))
         with zipfile.ZipFile(out,"x",zipfile.ZIP_DEFLATED) as z:
