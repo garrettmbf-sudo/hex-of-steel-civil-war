@@ -1,0 +1,11 @@
+# Brotherton: root is a division HQ, internally encoded as the upstream root-command role army; infantry brigades use the division maneuver role.
+ANA Union|palmer|-|army
+ANA Union|palmer-1|palmer|division
+ANA Union|palmer-2|palmer|division
+ANA Union|palmer-3|palmer|division
+ANA Union|palmer-battery|palmer|artillery
+ANA Confederacy|stewart|-|army
+ANA Confederacy|stewart-1|stewart|division
+ANA Confederacy|stewart-2|stewart|division
+ANA Confederacy|stewart-3|stewart|division
+ANA Confederacy|stewart-battery|stewart|artillery

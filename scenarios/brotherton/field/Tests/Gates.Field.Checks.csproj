@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The offline checks. These reference nothing from the game: every rule in
+    Rules/ is plain arithmetic over plain numbers, which is the point of
+    keeping the layer separate.
+
+
+    tools/build.ps1 builds and runs the same thing without an SDK.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Gates.Field.Checks</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Rules/*.cs" />
+  </ItemGroup>
+</Project>

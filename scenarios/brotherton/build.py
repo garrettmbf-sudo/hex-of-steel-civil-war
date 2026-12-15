@@ -89,14 +89,22 @@ def main():
                 if name=="Ana.FieldRules":
                     f=dest/"FieldRulesMod.cs";s=f.read_text(encoding="utf-8")
                     s=s.replace("InstallRally(harmony);","")
+                    # Field Command owns accumulated strain; do not also charge the legacy march-only penalty.
+                    s=change(s,'harmony.Patch(exertion, postfix: Hook(nameof(ExertionPostfix)));', '// Persistent Field Command cohesion replaces legacy exertion.')
                     s=change(s,'{ "Rossville road", "McFarland’s Gap", "Ringgold road entry", "Lee and Gordon’s Mills",\n      "Rossville Wagon Park", "McFarland’s Gap Depot", "Ringgold Road Depot", "Mills Wagon Park" }','{ "Dyer Road Wagon Park", "Alexander Road Wagon Park" }')
                     write(f,s)
                 binout=work/"compiled"/name
                 run("dotnet","build",dest/(name+".csproj"),"-c","Release","-o",binout,"-p:HosSdkReferences="+str(sdk))
                 shutil.copy2(binout/(name+".dll"),lib/(name+".dll"))
-            (mod/"Landscape/ShowHexGrid.option").touch()
+            # Shiloh-inspired unobtrusive grid: user may opt in with the existing marker file.
+            field=work/"field";shutil.copytree(HERE/"field",field)
+            run("dotnet","run","--project",field/"Tests","--",field/"Runtime")
+            fieldout=work/"compiled/Ana.Brotherton.Field"
+            run("dotnet","build",field/"Runtime/Gates.Field.csproj","-c","Release","-o",fieldout,"-p:HosSdkReferences="+str(sdk))
+            shutil.copy2(fieldout/"Ana.Brotherton.Field.dll",lib/"Ana.Brotherton.Field.dll")
+            for n in ("field-rules.txt","order-of-battle.txt"):shutil.copy2(field/"Runtime"/n,mod/n)
         manifest=mod/"Manifest.json";md=json.loads(manifest.read_text(encoding="utf-8-sig"))
-        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.2.0",modDescription="Stewart versus Palmer; independent division action candidate.")
+        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.3.0",modDescription="Stewart versus Palmer; independent division action candidate.")
         write(manifest,json.dumps(md,indent=2))
         run(sys.executable,HERE/"verify.py",work)
         for src,name in [(HERE/"README.md","START HERE.md"),(release/"ART CREDITS.md","ART CREDITS.md"),(HERE/"source-check.json","SOURCE CHECK.json")]:shutil.copy2(src,work/name)
