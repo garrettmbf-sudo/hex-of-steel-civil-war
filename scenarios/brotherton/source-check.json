@@ -117,7 +117,7 @@
     },
     {
       "id": "stewart-battery",
-      "name": "ANA Fenner’s Louisiana Battery [stewart-battery]",
+      "name": "ANA Eufaula Artillery [stewart-battery]",
       "hex": "8:25",
       "native": [
         8,
@@ -129,7 +129,9 @@
         20
       ],
       "dryHexPathToField": 7,
-      "friendlyDryPathToDepot": 2
+      "friendlyDryPathToDepot": 2,
+      "historicalCommander": "Capt. McDonald Oliver",
+      "historicalSource": "https://dlg.usg.edu/record/dlg_zlgb_gb5152"
     },
     {
       "id": "palmer",

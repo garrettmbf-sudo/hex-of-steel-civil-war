@@ -61,9 +61,14 @@ def main():
             f=work/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b)
         (mod/"Maps").mkdir()
         run(sys.executable,HERE/"gog_art.py",mod,work)
+        csvpath=mod/"CSV/Units.csv"
+        csvtext=csvpath.read_text(encoding="utf-8-sig")
+        write(csvpath,change(csvtext,"ANA Fenner’s Louisiana Battery [stewart-battery]","ANA Eufaula Artillery [stewart-battery]"))
         data=work/"tools/Data";data.mkdir(parents=True)
         plan=json.loads((ROOT/"tools/Data/Chickamauga.json").read_text(encoding="utf-8"))
         plan["Units"]=[u for u in plan["Units"] if u["Id"].split("-")[0] in ("palmer","stewart")]
+        for u in plan["Units"]:
+            if u["Id"]=="stewart-battery":u["Unit"]="ANA Eufaula Artillery [stewart-battery]"
         for c in plan["Cells"]:
             if c.get("Label")!="Brotherton Field":c.pop("Label",None);c.pop("Weight",None)
         cells={c["id"]:c for c in plan["Cells"]};cells["9:23"].update(Label="Jay’s Mill Road approach",Weight=3)
@@ -121,7 +126,7 @@ def main():
             run("dotnet","run","--project",field/"Preflight","--",fieldout/"Ana.Brotherton.Field.dll",sdk,sdk/"0Harmony.dll",lib/"Ana.FieldDesk.dll")
             for n in ("field-rules.txt","order-of-battle.txt"):shutil.copy2(field/"Runtime"/n,mod/n)
         manifest=mod/"Manifest.json";md=json.loads(manifest.read_text(encoding="utf-8-sig"))
-        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.5.0",modDescription="Stewart versus Palmer; independent division action candidate.")
+        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.5.1",modDescription="Stewart versus Palmer; independent division action candidate.")
         write(manifest,json.dumps(md,indent=2))
         run(sys.executable,HERE/"verify.py",work)
         run(sys.executable,HERE/"sector_proof.py",work)

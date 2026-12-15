@@ -41,7 +41,7 @@ rows=[
  ("Confederacy","ANA Brown Brigade [stewart-1]","BROWN","BRIGADE","STEWART’S DIVISION","GOG Cleburne’s Division [cleburne].png"),
  ("Confederacy","ANA Clayton Brigade [stewart-2]","CLAYTON","BRIGADE","STEWART’S DIVISION","GOG Cleburne’s Division [cleburne].png"),
  ("Confederacy","ANA Bate Brigade [stewart-3]","BATE","BRIGADE","STEWART’S DIVISION","GOG Cleburne’s Division [cleburne].png"),
- ("Confederacy","ANA Fenner’s Louisiana Battery [stewart-battery]","FENNER","LOUISIANA BATTERY","STEWART’S DIVISION","GOG Hardee Corps Artillery [hardee-guns].png"),
+ ("Confederacy","ANA Fenner’s Louisiana Battery [stewart-battery]","OLIVER","EUFAULA ARTILLERY","STEWART’S DIVISION","GOG Hardee Corps Artillery [hardee-guns].png"),
  ("Confederacy","ANA Alexander P. Stewart [HQ stewart]","A. P. STEWART","DIVISION COMMAND","BUCKNER’S CORPS","GOG William J. Hardee [hardee].png")]
 report={"sourceCommit":"418014b73586cdca5f77b6f259c07af8e6915478","flags":[],"counters":[],"liveClient":False}
 proof=Image.new("RGB",(1250,675),"#b0ab99")
@@ -76,7 +76,14 @@ for i,(side,key,name,role,parent,template) in enumerate(rows):
     b=title(d,name,(192,311),299,43,23,True)
     title(d,role,(192,338),250,18,13,fill="#dfc9a2")
     assert im.getchannel("A").getextrema()==(0,255)
-    im.save(p,optimize=True)
+    if key.endswith("[stewart-battery]"):
+        oldpath=p
+        key="ANA Eufaula Artillery [stewart-battery]"
+        p=oldpath.with_name(key+".png")
+        assert not p.exists()
+        im.save(p,optimize=True)
+        oldpath.unlink()
+    else:im.save(p,optimize=True)
     check=Image.open(p);assert check.size==(384,384);check.verify()
     report["counters"].append({"nativeKey":key,"faction":side,"sourceTemplate":template,"sourceSHA256":digest(raw),"previousSHA256":digest(original),"sha256":digest(p.read_bytes()),"titlePixels":b,"parentPixels":a})
     x=26+245*(i%5);y=82+236*(i//5)

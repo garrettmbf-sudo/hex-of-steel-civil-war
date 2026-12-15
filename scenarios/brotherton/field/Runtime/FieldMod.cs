@@ -52,6 +52,7 @@ namespace GatesOfGeorgia.Field {
         FacingWatch facing;
         Harmony report;
         Readout readout;
+        MapMarks marks;
 
         static string headline;
         static bool shown;
@@ -115,6 +116,9 @@ namespace GatesOfGeorgia.Field {
 
                 readout = new Readout();
                 readout.Start(settings);
+                if (from==null || !File.Exists(Path.Combine(from,"HideFieldMarks.option"))) {
+                    marks = new MapMarks(); marks.Start(settings);
+                }
                 headline = settings.Report ? audit.Headline() : null;
                 shown = false;
                 if (headline != null) WatchForScenarioStart();
@@ -129,6 +133,7 @@ namespace GatesOfGeorgia.Field {
         }
 
         public override void OnModUnloaded() {
+            if (marks != null) { marks.Stop(); marks = null; }
             if (readout != null) { readout.Stop(); readout = null; }
             if (report != null) { report.UnpatchAll(ReportId); report = null; }
             if (conduct != null) { conduct.Stop(); conduct = null; }

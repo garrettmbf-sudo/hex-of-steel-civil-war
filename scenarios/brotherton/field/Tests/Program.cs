@@ -682,6 +682,13 @@ public static class FieldChecks {
         }
         if (roster != null) {
             Ok(roster.Count == 10, "ten Brotherton formations");
+            for(int x=0;x<16;x++)for(int bearing=0;bearing<12;bearing++){
+                double dx,dy,ox,oy;
+                Ok(MarkGeometry.Direction(x,8,bearing,out dx,out dy),"mark direction exists");
+                Ok(Math.Abs(dx*dx+dy*dy-1)<1e-9,"unit-length mark direction");
+                Ok(MarkGeometry.Direction(x,8,(bearing+6)%12,out ox,out oy)
+                    && Math.Abs(dx+ox)<1e-9 && Math.Abs(dy+oy)<1e-9,"opposite front");
+            }
             for(int round=1;round<=13;round++) {
                 for(int strain=0;strain<=100;strain++) {
                     int actualRound,actualStrain;
