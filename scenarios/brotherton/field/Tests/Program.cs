@@ -682,6 +682,14 @@ public static class FieldChecks {
         }
         if (roster != null) {
             Ok(roster.Count == 10, "ten Brotherton formations");
+            Ok(TacticalReadiness.CanConverge(true,6,12,1,false,74),"formed infantry supplies another firing angle");
+            Ok(!TacticalReadiness.CanConverge(false,12,12,8,false,0),"headquarters and guns never add an infantry angle");
+            Ok(!TacticalReadiness.CanConverge(true,5,12,8,false,0),"shattered brigade adds no angle");
+            Ok(!TacticalReadiness.CanConverge(true,12,12,0,false,0),"empty cartridge boxes");
+            Ok(!TacticalReadiness.CanConverge(true,12,12,8,true,0),"transported formation");
+            Ok(!TacticalReadiness.CanConverge(true,12,12,8,false,75),"spent formation");
+            Ok(!TacticalReadiness.CanConverge(true,12,0,8,false,0),"invalid strength");
+            Ok(!TacticalReadiness.CanConverge(true,13,12,8,false,0),"invalid excess strength");
             for(int x=0;x<16;x++)for(int bearing=0;bearing<12;bearing++){
                 double dx,dy,ox,oy;
                 Ok(MarkGeometry.Direction(x,8,bearing,out dx,out dy),"mark direction exists");

@@ -167,7 +167,7 @@ namespace GatesOfGeorgia.Field {
         /// Hostility is read from the defender's own diplomacy rather than
         /// from a cached flag, and only ground units that are actually on the
         /// board are counted.
-        public static int ConvergingOffFront(Unit defender) {
+        public static int ConvergingOffFront(Unit attacker, Unit defender) {
             Tile centre = TileOf(defender);
             if (centre == null || centre.neighbours == null) return 1;
             Player defenderOwner = defender == null ? null : defender.OwnerPlayer;
@@ -175,18 +175,23 @@ namespace GatesOfGeorgia.Field {
             int bearing = Bearing(defender);
             if (bearing == Arc.Unknown) return 1;
 
-            int count = 0;
+            if (attacker == null || attacker.OwnerPlayer == null) return 1;
+            Formation own = FormationOf(attacker);
+            if (own == null || own.Parent == null) return 1;
+            // Count the initiating shot once, even for a battery at range.
+            int count = 1;
             List<Tile> ring = centre.neighbours;
             for (int i = 0; i < ring.Count; i++) {
                 Tile side = ring[i];
-                if (side == null || !side.isVisible) continue;
+                if (side == null) continue;
                 Unit other = side.GroundUnit;
-                if (other == null || other.IsDead || other.IsReserve) continue;
-                Player owner = other.OwnerPlayer;
-                if (owner == null || ReferenceEquals(owner, defenderOwner)) continue;
-                bool hostile;
-                try { hostile = defenderOwner.IsAtWarWith(owner); } catch { hostile = false; }
-                if (!hostile) continue;
+                if (other == null || ReferenceEquals(other,attacker) || other.IsDead || other.IsReserve ||
+                    !ReferenceEquals(other.OwnerPlayer,attacker.OwnerPlayer)) continue;
+                Formation supporting = FormationOf(other);
+                if (supporting == null || supporting.Parent != own.Parent ||
+                    !TacticalReadiness.CanConverge(supporting.Role == FieldRole.Division,
+                    other.CurrHP,other.MaxHP,other.CurrAmmo,other.IsTrain||other.IsOnBoat,
+                    ModStore.Strain(other.ID))) continue;
                 int face = HexGrid.AdjacentFace(centre.PosX, centre.PosY, side.PosX, side.PosY);
                 if (face < 0) continue;
                 int offset = Arc.OffsetFromBearing(bearing, face);

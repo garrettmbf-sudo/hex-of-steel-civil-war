@@ -41,14 +41,27 @@ for c in cells.values():
         vertices=[(x+88*math.cos(math.radians(60*i)),y+88*math.sin(math.radians(60*i))) for i in range(6)]
         draw.polygon(vertices,fill=color,outline="#7b806c")
     if c["Bridge"]:draw.ellipse((x-15,y-15,x+15,y+15),fill="#e9cf8e",outline="#473628",width=3)
+    if art:
+        vertices=[(x+88.4*math.cos(math.radians(60*i)),y+88.4*math.sin(math.radians(60*i))) for i in range(6)]
+        ImageDraw.Draw(plate,"RGBA").line(vertices+[vertices[0]],fill=(42,38,28,54),width=2)
     if c.get("Label"):
         draw.ellipse((x-20,y-20,x+20,y+20),outline="#f9dc75",width=5)
-        draw.text((x,y-40),c["Label"],font=font(26),anchor="mm",fill="white" if art else "#252b23",stroke_width=3 if art else 0,stroke_fill="#252b23")
 for u in plan["Units"]:
     c=cells[u["NativeHex"]];x,y=point(c)
     p=mod/"Graphics/Units"/u["Country"]/(u["Unit"]+".png")
     chit=Image.open(p).convert("RGBA").resize((118,118),Image.Resampling.LANCZOS)
     plate.paste(chit,(round(x-59),round(y-59)),chit)
+sites={"0:23":("Dyer Road wagon park",-155,0),"10:25":("Alexander Road wagon park",135,115),
+       "3:23":("Brotherton Field",-60,90),"9:23":("Jay’s Mill Road approach",-235,-65),
+       "10:26":("Alexander’s Bridge",125,-48)}
+for key,(label,dx,dy) in sites.items():
+    if key not in cells:continue
+    x,y=point(cells[key]);px=x+dx;py=y+dy
+    f=font(24);tw=draw.textlength(label,font=f)
+    px=max(tw/2+9,min(plate.width-tw/2-9,px));py=max(20,min(plate.height-20,py))
+    draw.line((x,y,px,py),fill="#f2d59b",width=3)
+    draw.rounded_rectangle((px-tw/2-7,py-17,px+tw/2+7,py+17),radius=5,fill="#302c24",outline="#b9a17b")
+    draw.text((px,py),label,font=f,anchor="mm",fill="#fff1cb")
 plate.thumbnail((1250,1500),Image.Resampling.LANCZOS)
 out=Image.new("RGB",(plate.width,plate.height+110),"#e5dac2")
 out.paste(plate,(0,110));d=ImageDraw.Draw(out)

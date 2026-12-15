@@ -22,6 +22,10 @@ def adapt(dest,name):
         change(p,"NativeY(x,y)-Y0","NativeY(x+16,y+9)-Y0")
         # Original full HD plate retained; load only the 304 cropped sprites.
         change(p,"ana.hexofsteel.chickamauga.landscape","ana.hexofsteel.brotherton.landscape")
+        change(p,'markGrid=File.Exists(Path.Combine(dir,"ShowHexGrid.option"));','markGrid=!File.Exists(Path.Combine(dir,"HideHexGrid.option"));')
+        change(p,"p.r*.85f","p.r*.90f")
+        change(p,"p.g*.85f","p.g*.90f")
+        change(p,"p.b*.85f","p.b*.90f")
         p=dest/"FieldReadout.cs"
         change(p,"GroundElevation[x*Rows+y]","GroundElevation[(x+16)*30+y+9]")
         # Resolve a conflicting inherited alias: keep the native source roster name.

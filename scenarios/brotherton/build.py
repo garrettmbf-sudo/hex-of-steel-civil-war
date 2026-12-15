@@ -126,14 +126,15 @@ def main():
             run("dotnet","run","--project",field/"Preflight","--",fieldout/"Ana.Brotherton.Field.dll",sdk,sdk/"0Harmony.dll",lib/"Ana.FieldDesk.dll")
             for n in ("field-rules.txt","order-of-battle.txt"):shutil.copy2(field/"Runtime"/n,mod/n)
         manifest=mod/"Manifest.json";md=json.loads(manifest.read_text(encoding="utf-8-sig"))
-        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.5.1",modDescription="Stewart versus Palmer; independent division action candidate.")
+        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.6.0",modDescription="Stewart versus Palmer; independent division action candidate.")
         write(manifest,json.dumps(md,indent=2))
         run(sys.executable,HERE/"verify.py",work)
         run(sys.executable,HERE/"sector_proof.py",work)
         run(sys.executable,HERE/"fieldbook.py","--self-test",str(mod/"Maps"),str(HERE/"source-check.json"))
         shutil.copy2(HERE/"fieldbook.py",work/"Field Book.py")
+        shutil.copy2(HERE/"PLAYTEST.md",work/"PLAYTEST.md")
         for src,name in [(HERE/"README.md","START HERE.md"),(release/"ART CREDITS.md","ART CREDITS.md"),(HERE/"source-check.json","SOURCE CHECK.json")]:shutil.copy2(src,work/name)
-        payload=[f for f in mod.rglob("*") if f.is_file()]+[work/n for n in ("START HERE.md","ART CREDITS.md","SOURCE CHECK.json","NATIVE CHECK.json","GOG ART CHECK.json","Counter proof.png","Field Book.py","Sector proof.png","SECTOR CHECK.json")]
+        payload=[f for f in mod.rglob("*") if f.is_file()]+[work/n for n in ("START HERE.md","ART CREDITS.md","SOURCE CHECK.json","NATIVE CHECK.json","GOG ART CHECK.json","Counter proof.png","Field Book.py","Sector proof.png","SECTOR CHECK.json","PLAYTEST.md")]
         hashes={f.relative_to(work).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in payload}
         write(work/"BUILD MANIFEST.json",json.dumps({"profile":"native" if a.native else "full","payload":hashes,"steamPlaythrough":False},indent=2))
         with zipfile.ZipFile(out,"x",zipfile.ZIP_DEFLATED) as z:

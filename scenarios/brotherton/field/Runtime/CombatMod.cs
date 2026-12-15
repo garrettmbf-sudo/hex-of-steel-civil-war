@@ -214,7 +214,7 @@ namespace GatesOfGeorgia.Field {
                 int damage = __instance.FinalDamage;
                 if (damage <= 0) return;
 
-                int converging = Board.ConvergingOffFront(shot.Defender);
+                int converging = Board.ConvergingOffFront(shot.Attacker, shot.Defender);
                 double m = Flank.Multiplier(rules.FlankRules, shot.Offset, converging,
                     shot.Arm == Arm.Cavalry, shot.Defender.IsCommander);
                 if (m <= 1.0) return;

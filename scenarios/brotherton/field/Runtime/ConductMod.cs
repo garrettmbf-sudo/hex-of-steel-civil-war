@@ -164,7 +164,11 @@ namespace GatesOfGeorgia.Field {
                 if (Board.FormationOf(attacker) == null) return;
                 if (Board.FormationOf(defender) == null) return;
 
+                if (!ReferenceEquals(attacker.OwnerPlayer,TurnManager.currPlayer) ||
+                    attacker.OwnerPlayer == null || !attacker.OwnerPlayer.IsComputer ||
+                    __1.tileGO == null || __1.tileGO.isInFogOfWar) return;
                 Tile ground = Board.TileOf(defender);
+                if (ground == null || !ground.isVisible) return;
                 int level = defender.EntrenchmentLevel;
                 if (level <= 0 && Board.Fortified(ground)) level = 2;
                 if (level <= 0) return;
