@@ -1,4 +1,4 @@
-# The Fight for Brotherton Field — 0.3.1 Field Command candidate
+# The Fight for Brotherton Field — 0.4 Field Command & Field Book candidate
 
 Native Hex of Steel. An isolated hypothetical September 19, 1863 division engagement on our registered Chickamauga battlefield: Alexander P. Stewart versus John M. Palmer. Three named infantry brigades, a representative battery and a named HQ on each side. Existing modeled strengths (not exact historic returns). No additional divisions, purchases, research, upkeep or arrivals. 12 rounds, both human sides supported, Confederate first. Hold Brotherton Field as Palmer or seize it as Stewart. Jay’s Mill Road approach is the second major objective to prevent an all-objectives win at opening. Native early objective victory remains possible.
 
@@ -6,7 +6,7 @@ Native Hex of Steel. An isolated hypothetical September 19, 1863 division engage
 Requires Python 3, .NET 8 SDK, .NET Framework 4.8 reference assemblies for full profile, and the developer's [pinned SDK](https://github.com/acorsicanfrog/Example-Mod-Harmony/tree/c8895ff16f10d4131004b60fc0251f8e6cc28190) Libraries folder. Install Python verifier: `python -m pip install nrbf==0.1.2 Pillow==11.3.0`.
 
 ```
-python scenarios/brotherton/build.py --sdk PATH_TO_SDK_Libraries --output Brotherton-0.3.1.zip
+python scenarios/brotherton/build.py --sdk PATH_TO_SDK_Libraries --output Brotherton-0.4.zip
 ```
 
 Add `--native` for a no-DLL fallback. Build uses an isolated temporary directory and the existing hash-pinned 0.9.1 assembler; it does not touch Steam, existing saves or the original maps. ZIP only written after the compiler, native read-back and package checks succeed. Full profile rebuilds four narrowly scoped Harmony DLLs; requires HarmonyCore separately. Do not activate together with other ANA mods (shared unit keys). Install the A-Nation-Asunder folder from the ZIP; back up existing install outside MODS. Start a fresh scenario, Complex Supplies on, infinite ammo/fuel off.
@@ -25,3 +25,8 @@ Actual Atlanta Field Command source at 418014b73586cdca5f77b6f259c07af8e6915478,
 
 ## 0.3.1 — visible field command and preflight
 Friendly hover shows the current stored front bearing, strain band/value and command reach; no enemy readiness display. Opening native formations face the opposing side (engine SOUTH/NORTH); direction is a modeled deployment, not a historical surveyed line. Adds the upstream reflection preflight (six declared hook families, table validation, persistent mod bag binding), so a full build fails if the SDK contract is not met. This is still not an actual client acceptance run. Start a fresh battle for the facing changes.
+
+## 0.4 — readiness and battle return
+0.3.1 passed both Windows packages, 872 offline checks, all six SDK seam families and native mod-bag binding (Actions 49431221362, Full SHA256 edb80a88743caf995cd1499418b0c75b45c60d37cfeb8776151e84aebbc314aa). This revision replaces separate readiness/stamp writes with one versioned per-formation native property value; rejects malformed values, reads legacy strain if no new record exists, and keeps ten formation records instead of purging them during play. No native morale or HP modified by persistence. The original GOG upright hook now belongs to the one Field Desk entry class, verified in preflight. Friendly hover is limited to the human player's own units. First-round refresh is allowed only once actual activity exists. These hooks still require live turn/save acceptance.
+
+**Field Book**: extract the package. Install Python 3 and `python -m pip install nrbf==0.1.2`. Run `python "Field Book.py" "A-Nation-Asunder/Maps/ANA - Brotherton 1863 - Confederate.sav" "path-to-your-saved-battle.sav" --output return.json` (use the matching Union map if playing Union). No save is modified. Report own units, native HP, ammo, morale, movement and position; `--reveal-both` is explicitly post-battle only, adds hidden opposing strength and objective ownership. Missing pieces are unconfirmed, not automatically counted as casualties. Native HP is not an exact personnel ledger. The package build checks untouched opening maps, then synthetic damage/removal/unknown-ID fixtures on decoded copies, for both sides. Actual midbattle and terminal saves are still needed to validate the report with the live client. Use a fresh start for 0.4 acceptance; old saves have read-only strain fallback but are not certified migrated.

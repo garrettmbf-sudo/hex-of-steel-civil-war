@@ -682,6 +682,16 @@ public static class FieldChecks {
         }
         if (roster != null) {
             Ok(roster.Count == 10, "ten Brotherton formations");
+            for(int round=1;round<=13;round++) {
+                for(int strain=0;strain<=100;strain++) {
+                    int actualRound,actualStrain;
+                    Ok(RefreshState.TryDecode(RefreshState.Encode(round,strain),out actualRound,out actualStrain)
+                       && actualRound==round && actualStrain==strain,"atomic refresh round and strain round-trip");
+                }
+            }
+            foreach(string invalid in new string[]{null,"","2;1;0","1;0;10","1;3;101","1;3;-1","1;3;20;1","1; 3;20"}) {
+                int r,s;Ok(!RefreshState.TryDecode(invalid,out r,out s),"malformed refresh rejected");
+            }
             Ok(roster.Armies("ANA Union").Count == 1, "one Federal root HQ");
             Ok(roster.Armies("ANA Confederacy").Count == 1, "one Confederate root HQ");
             foreach (string root in new[]{"palmer","stewart"}) {

@@ -23,14 +23,12 @@ namespace GatesOfGeorgia.Field {
         const string Owner = "cohesion";
 
         static FieldSettings rules;
-        static int lastPurgeTurn = -1;
         Harmony harmony;
 
         public static void Declare(SeamAudit audit) {
             Type u = typeof(Unit), c = typeof(BattleContext);
             audit.Method(Owner, u, "NextTurn", typeof(void));
             audit.Method(Owner, u, "ApplyMoraleDamageModifier", typeof(void), c);
-            audit.Method(Owner, typeof(Utils), "GetAllUnits", typeof(List<Unit>), typeof(bool));
             audit.Field(Owner, u, "moraleBreakdown", typeof(int));
             audit.Field(Owner, u, "SupplyPercentage", typeof(float));
             audit.Field(Owner, u, "hasBeenAttackedThisTurn", typeof(bool));
@@ -66,7 +64,6 @@ namespace GatesOfGeorgia.Field {
         public void Stop() {
             if (harmony != null) { harmony.UnpatchAll(Id); harmony = null; }
             rules = null;
-            lastPurgeTurn = -1;
         }
 
         static bool BadWeather(Map board) {
@@ -84,12 +81,10 @@ namespace GatesOfGeorgia.Field {
                 if (board == null) return;
                 if (Board.FormationOf(__instance) == null) return;
                 if (!ReferenceEquals(__instance.OwnerPlayer, TurnManager.currPlayer)) return;
-                if (!ModStore.Persistent || board.turnCount <= 1) return;
-                string stamp = "ana.brotherton.field.refresh." + __instance.ID;
-                string tick = board.turnCount.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                if (ModStore.Read(stamp) == tick) return;
-
-                Purge(board);
+                if (!ModStore.Available || board.turnCount < 1 || ModStore.AlreadyRefreshed(__instance.ID,board.turnCount)) return;
+                // Initial setup must not charge a unit which has not acted.
+                if (board.turnCount == 1 && __instance.CurrMP == __instance.MaxMP &&
+                    !__instance.HasAttacked && !__instance.hasBeenAttackedThisTurn) return;
 
                 int spent = __instance.MaxMP - __instance.CurrMP;
                 if (spent < 0) spent = 0;
@@ -101,29 +96,13 @@ namespace GatesOfGeorgia.Field {
                     (int)__instance.SupplyPercentage,
                     BadWeather(board),
                     __instance.EntrenchmentLevel > 0);
-                ModStore.SetStrain(__instance.ID, strain);
-                ModStore.Write(stamp, tick);
+                ModStore.CommitRefresh(__instance.ID,board.turnCount,strain);
             } catch (Exception e) { Complain(e); }
-        }
-
-        /// Once a turn, drop strain records for units that have left the game,
-        /// so a long campaign does not accumulate dead keys in the save.
-        static void Purge(Map board) {
-            if (board.turnCount == lastPurgeTurn) return;
-            lastPurgeTurn = board.turnCount;
-            try {
-                List<Unit> all = Utils.GetAllUnits(false);
-                if (all == null) return;
-                HashSet<int> living = new HashSet<int>();
-                for (int i = 0; i < all.Count; i++)
-                    if (all[i] != null) living.Add(all[i].ID);
-                ModStore.ForgetAllBut(living);
-            } catch { }
         }
 
         static void AfterMorale(Unit __instance, BattleContext __0) {
             try {
-                if (rules == null || __instance == null || __0 == null) return;
+                if (rules == null || __instance == null || __0 == null || !ModStore.Available) return;
                 if (Board.Active() == null) return;
                 if (Board.FormationOf(__instance) == null) return;
                 int damage = __instance.FinalDamage;

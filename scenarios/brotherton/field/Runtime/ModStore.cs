@@ -29,6 +29,7 @@ namespace GatesOfGeorgia.Field {
             new Dictionary<string, string>(StringComparer.Ordinal);
 
         public static bool Persistent { get; private set; }
+        public static bool Available { get { return Persistent && Bag()!=null; } }
 
         public static bool Bind() {
             bagField = AccessTools.Field(typeof(GameData), "_modDataBag");
@@ -59,7 +60,6 @@ namespace GatesOfGeorgia.Field {
                 } catch { }
                 return null;
             }
-            string fallback;
             return null;
         }
 
@@ -73,53 +73,35 @@ namespace GatesOfGeorgia.Field {
             Note("Persistent write unavailable; state not written: " + key);
         }
 
-        // ---- strain -----------------------------------------------------------
-
-        static Dictionary<int, int> strain;
-        static Map strainBoard;
-
-        static void LoadStrain() {
-            Map board = CurrentMap();
-            if (strain != null && ReferenceEquals(board, strainBoard)) return;
-            strainBoard = board;
-            Dictionary<int, int> loaded;
-            if (!Packed.TryDecodeMap(Read(KeyStrain), 0, Cohesion.Max, out loaded))
-                loaded = new Dictionary<int, int>();
-            strain = loaded;
-        }
+        // Each formation's last refresh and strain share one atomic value.
+        // No separate stamp, mutable cache, or in-memory fallback is needed.
+        static string UnitKey(int unitId) { return Prefix+"unit."+unitId; }
 
         public static int Strain(int unitId) {
-            LoadStrain();
-            int value;
-            return strain.TryGetValue(unitId, out value) ? value : 0;
+            int turn, value;
+            if (RefreshState.TryDecode(Read(UnitKey(unitId)),out turn,out value)) return value;
+            // Read-only compatibility with 0.3.1 saves, never write old keys.
+            Dictionary<int,int> legacy;
+            if (Packed.TryDecodeMap(Read(KeyStrain),0,Cohesion.Max,out legacy) &&
+                legacy.TryGetValue(unitId,out value)) return value;
+            return 0;
         }
 
-        public static void SetStrain(int unitId, int value) {
-            LoadStrain();
-            if (value < 0) value = 0;
-            if (value > Cohesion.Max) value = Cohesion.Max;
-            int previous;
-            bool had = strain.TryGetValue(unitId, out previous);
-            if (had && previous == value) return;
-            if (value == 0) { if (!had) return; strain.Remove(unitId); }
-            else strain[unitId] = value;
-            Write(KeyStrain, Packed.EncodeMap(strain, 0, Cohesion.Max));
+        public static bool AlreadyRefreshed(int unitId,int round) {
+            int turn,value;
+            if(RefreshState.TryDecode(Read(UnitKey(unitId)),out turn,out value)) return turn>=round;
+            return Read(Prefix+"refresh."+unitId)==round.ToString(System.Globalization.CultureInfo.InvariantCulture);
         }
 
-        /// Drop entries for units that no longer exist, so a long campaign
-        /// does not accumulate dead keys.
-        public static void ForgetAllBut(HashSet<int> living) {
-            LoadStrain();
-            if (living == null || strain.Count == 0) return;
-            List<int> gone = null;
-            foreach (KeyValuePair<int, int> pair in strain)
-                if (!living.Contains(pair.Key)) {
-                    if (gone == null) gone = new List<int>();
-                    gone.Add(pair.Key);
-                }
-            if (gone == null) return;
-            for (int i = 0; i < gone.Count; i++) strain.Remove(gone[i]);
-            Write(KeyStrain, Packed.EncodeMap(strain, 0, Cohesion.Max));
+        public static bool CommitRefresh(int unitId,int round,int strain) {
+            ModPropertyBag bag=Bag();
+            if(bag==null || AlreadyRefreshed(unitId,round))return false;
+            string encoded=RefreshState.Encode(round,strain);
+            try {
+                if(bag.TrySet<string>(UnitKey(unitId),encoded,true))return true;
+            } catch { }
+            Note("Persistent refresh rejected; no strain or refresh stamp committed for "+unitId);
+            return false;
         }
 
         // ---- the facing table -------------------------------------------------
@@ -156,7 +138,6 @@ namespace GatesOfGeorgia.Field {
         }
 
         public static void Forget() {
-            strain = null; strainBoard = null;
             faces = null; facesBoard = null;
         }
 

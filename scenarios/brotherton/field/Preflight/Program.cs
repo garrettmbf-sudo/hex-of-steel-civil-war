@@ -58,7 +58,14 @@ public static class Preflight {
         managed = argv[1];
         harmonyPath = argv[2];
         AppDomain.CurrentDomain.AssemblyResolve += new ResolveEventHandler(Resolve);
-        return Run(modPath);
+        int result=Run(modPath);
+        if(argv.Length>3) {
+            Assembly ui=Assembly.LoadFrom(argv[3]);Assembly game=Assembly.LoadFrom(Path.Combine(managed,"Assembly-CSharp.dll"));
+            Type b=game.GetType("GameModification");int entries=0;
+            foreach(Type t in ui.GetTypes())if(!t.IsAbstract && b.IsAssignableFrom(t))entries++;
+            Ok(entries==1,"Field Desk has exactly one native mod entry point");
+        }
+        return result==0 && problems==0?0:1;
     }
 
     static int Run(string modPath) {

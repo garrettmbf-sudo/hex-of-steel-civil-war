@@ -24,15 +24,15 @@ namespace GatesOfGeorgia.Field {
             try {
                 if(settings==null||Board.Active()==null||__0==null||__0.tileGO==null||__0.tileGO.isInFogOfWar)return;
                 Unit u=__0.unit; Formation f=Board.FormationOf(u);
-                if(f==null||u.OwnerPlayer==null||TurnManager.humanPlayer==null||!TurnManager.humanPlayer.IsAlliedWith(u.OwnerPlayer))return;
+                if(f==null||u.OwnerPlayer==null||TurnManager.humanPlayer==null||!ReferenceEquals(TurnManager.humanPlayer,u.OwnerPlayer))return;
                 var title=AccessTools.Field(typeof(HoverUnitUI),"_unitName_text").GetValue(__instance) as TMP_Text;
                 if(title==null)return;
                 int bearing=Board.Bearing(u);
                 string[] names={"N","NNE","NE","E","SE","SSE","S","SSW","SW","W","NW","NNW"};
                 string front=bearing>=0&&bearing<names.Length?names[bearing]:"?";
                 int strain=ModStore.Strain(u.ID);
-                string extra="Front "+front+" · Strain "+strain+"/100 ("+Cohesion.Name(strain)+")";
-                if(!f.IsCommand){
+                string extra="Front "+front+" · "+(settings.DoCohesion && ModStore.Available ? "Strain "+strain+"/100 ("+Cohesion.Name(strain)+")" : "Strain unavailable");
+                if(!f.IsCommand && settings.DoCommand){
                     int superior,army;Board.CommandDistances(u,f,out superior,out army);
                     extra+=" · "+Command.Describe(superior,army,settings.CommandRules.Reach);
                 }
