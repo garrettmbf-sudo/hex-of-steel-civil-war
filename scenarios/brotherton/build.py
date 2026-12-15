@@ -35,6 +35,9 @@ def compile_source(work):
     ('Rossville must start','Brotherton must start'),
     ('both Rossville ownership','both Brotherton ownership'),
     ('Set(u,"Morale",100);','Set(u,"Morale",100); Set(u,"FacingRotation",country==blue?"SOUTH":"NORTH");'),
+    ('if(totalEdges<4500||wrongEdges!=0)','if(totalEdges!=1686||wrongEdges!=0)'),
+    ('all four crossing hexes','the retained Alexander crossing hex'),
+    ('(x*17+y*13)%5<2','((x+16)*17+(y+9)*13)%5<2'),
     ('Set(map,"EventIDs",events.Count);','if(id!=10 || events.Count!=0)throw new InvalidDataException("Expected ten opening units and no arrivals.");\n    Set(map,"EventIDs",events.Count);')]
     # The first two description anchors contain literal C# escape sequences.
     for a,b in edits:
@@ -67,6 +70,8 @@ def main():
         assert len(plan["Units"])==len({u["NativeHex"] for u in plan["Units"]})==10
         assert all(cells[u["NativeHex"]]["Owner"]==u["Country"] and cells[u["NativeHex"]]["Name"]!="River" for u in plan["Units"])
         source=json.loads((HERE/"source-check.json").read_text(encoding="utf-8"))
+        from sector import crop
+        plan=crop(plan,source);cells={c["id"]:c for c in plan["Cells"]}
         log={"openingStores":{"ANA Union":55,"ANA Confederacy":55},"sites":source["sites"]}
         for site in log["sites"]:
             c=cells[site["id"]];assert c["Owner"]==site["country"] and c["Name"]=="Road" and "Label" not in c
@@ -87,6 +92,7 @@ def main():
                 if name=="Ana.FieldDesk":
                     shutil.copy2(HERE/"Upright.cs",dest/"Upright.cs")
                     f=dest/"FieldDeskMod.cs";s=change(f.read_text(encoding="utf-8"),'const string Corridor = "Rossville road";','const string Corridor = "Brotherton Field";')
+                    s=change(s,'InScope(game.map?.ScenarioName) && !game.isFromMapEditor','InScope(game.map?.ScenarioName) && game.map.SizeX==16 && game.map.SizeY==19 && !game.isFromMapEditor')
                     s=change(s,'    Harmony harmony;','    Harmony harmony;\n    readonly BrothertonCounters upright = new BrothertonCounters();')
                     s=change(s,'            Log("hooks registered; cosmetics apply only in the two local ANA Chickamauga scenarios.");','            upright.Start();\n            Log("hooks registered; cosmetics apply only in the two local ANA Brotherton scenarios.");')
                     s=change(s,'        harmony?.UnpatchAll(PatchId);','        upright.Stop();\n        harmony?.UnpatchAll(PatchId);')
@@ -94,11 +100,15 @@ def main():
                     write(f,s)
                 if name=="Ana.FieldRules":
                     f=dest/"FieldRulesMod.cs";s=f.read_text(encoding="utf-8")
+                    s=change(s,"data.map.SizeX==35 && data.map.SizeY==30","data.map.SizeX==16 && data.map.SizeY==19")
                     s=s.replace("InstallRally(harmony);","")
                     # Field Command owns accumulated strain; do not also charge the legacy march-only penalty.
                     s=change(s,'harmony.Patch(exertion, postfix: Hook(nameof(ExertionPostfix)));', '// Persistent Field Command cohesion replaces legacy exertion.')
                     s=change(s,'{ "Rossville road", "McFarland’s Gap", "Ringgold road entry", "Lee and Gordon’s Mills",\n      "Rossville Wagon Park", "McFarland’s Gap Depot", "Ringgold Road Depot", "Mills Wagon Park" }','{ "Dyer Road Wagon Park", "Alexander Road Wagon Park" }')
                     write(f,s)
+                if name in ("Ana.FieldFire","Ana.Landscape"):
+                    from sector_runtime import adapt
+                    adapt(dest,name)
                 binout=work/"compiled"/name
                 run("dotnet","build",dest/(name+".csproj"),"-c","Release","-o",binout,"-p:HosSdkReferences="+str(sdk))
                 shutil.copy2(binout/(name+".dll"),lib/(name+".dll"))
@@ -111,13 +121,14 @@ def main():
             run("dotnet","run","--project",field/"Preflight","--",fieldout/"Ana.Brotherton.Field.dll",sdk,sdk/"0Harmony.dll",lib/"Ana.FieldDesk.dll")
             for n in ("field-rules.txt","order-of-battle.txt"):shutil.copy2(field/"Runtime"/n,mod/n)
         manifest=mod/"Manifest.json";md=json.loads(manifest.read_text(encoding="utf-8-sig"))
-        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.4.0",modDescription="Stewart versus Palmer; independent division action candidate.")
+        md.update(modName="A Nation Asunder — Brotherton Field",modVersion="0.5.0",modDescription="Stewart versus Palmer; independent division action candidate.")
         write(manifest,json.dumps(md,indent=2))
         run(sys.executable,HERE/"verify.py",work)
+        run(sys.executable,HERE/"sector_proof.py",work)
         run(sys.executable,HERE/"fieldbook.py","--self-test",str(mod/"Maps"),str(HERE/"source-check.json"))
         shutil.copy2(HERE/"fieldbook.py",work/"Field Book.py")
         for src,name in [(HERE/"README.md","START HERE.md"),(release/"ART CREDITS.md","ART CREDITS.md"),(HERE/"source-check.json","SOURCE CHECK.json")]:shutil.copy2(src,work/name)
-        payload=[f for f in mod.rglob("*") if f.is_file()]+[work/n for n in ("START HERE.md","ART CREDITS.md","SOURCE CHECK.json","NATIVE CHECK.json","GOG ART CHECK.json","Counter proof.png","Field Book.py")]
+        payload=[f for f in mod.rglob("*") if f.is_file()]+[work/n for n in ("START HERE.md","ART CREDITS.md","SOURCE CHECK.json","NATIVE CHECK.json","GOG ART CHECK.json","Counter proof.png","Field Book.py","Sector proof.png","SECTOR CHECK.json")]
         hashes={f.relative_to(work).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in payload}
         write(work/"BUILD MANIFEST.json",json.dumps({"profile":"native" if a.native else "full","payload":hashes,"steamPlaythrough":False},indent=2))
         with zipfile.ZipFile(out,"x",zipfile.ZIP_DEFLATED) as z:

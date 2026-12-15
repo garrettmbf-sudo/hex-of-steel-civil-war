@@ -26,7 +26,7 @@ TITLES={"ANA - Brotherton 1863 - Union","ANA - Brotherton 1863 - Confederate"}
 SIDES={"ANA Union","ANA Confederacy"}
 def index(d):
     m=d["map"];title=prop(m,"ScenarioName");w=prop(m,"SizeX");h=prop(m,"SizeY")
-    need(title in TITLES and (w,h)==(35,30),"Not a supported Brotherton map")
+    need(title in TITLES and (w,h)==(16,19),"Not a supported Brotherton map")
     board=prop(m,"TilesTable");need(len(board)==w*h,"Incomplete board")
     formations={};objectives={}
     for i,t in enumerate(board):

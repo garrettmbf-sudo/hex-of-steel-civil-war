@@ -13,12 +13,13 @@ def unwrap(d):
     return old(d)
 nrbf._unwrap_collection=unwrap
 def g(d,k):return d[f"<{k}>k__BackingField"]
+by_position={(c["X"],c["Y"]):c for c in cells.values()}
 results={}
 for f in sorted((mod/"Maps").glob("*.sav")):
     raw=zlib.decompress(f.read_bytes(),-15)
     assert b"Assembly-CSharp, Version=0.0.0.0" in raw and b"System.Private.CoreLib" not in raw
     d=nrbf.loads(raw);m=d["map"];board=g(m,"TilesTable");w,h=g(m,"SizeX"),g(m,"SizeY")
-    assert (w,h,len(board))==(35,30,1050)
+    assert (w,h,len(board))==(16,19,304)
     assert g(m,"NumberOfTurnsToWin")==12 and g(m,"DisablePurchases") and not g(m,"Events")
     [hold]=m["listOfVPThatNeedsToBeHeld"];assert hold["value"]=="Allies" and g(hold["key"],"CityName")=="Brotherton Field"
     target=cells["3:23"];assert hold["key"]==board[target["X"]*h+target["Y"]]
@@ -26,6 +27,10 @@ for f in sorted((mod/"Maps").glob("*.sav")):
     for i,t in enumerate(board):
         x,y=divmod(i,h);name=g(t,"Name");assert name in tiles and g(t,"Type")==tiles[name]["Type"]
         assert (mod/"Graphics/Tiles/Summer"/(name+".png")).is_file()
+        c=by_position[x,y]
+        expected="Bridge" if c["Bridge"] else "Hill" if c["Name"]=="Plain" and c["z"]>=790 else c["Name"]
+        assert g(t,"Type")==expected, (x,y,expected,g(t,"Type"))
+        if c.get("Artwork"):assert name==c["Artwork"]
         if g(t,"Bridge"):bridges+=1;assert g(t,"Type")=="Bridge" and g(t,"MPCost")==2
         if g(t,"PrimaryObjective"):major[g(t,"CityName")]=g(t,"OwnerName")
         if g(t,"IsReinforcementTile"):
@@ -44,7 +49,7 @@ for f in sorted((mod/"Maps").glob("*.sav")):
         if g(u,"IsCommander"):assert g(u,"Range")==2 and g(u,"SoftDamage")==0
         if g(u,"Type")=="Artillery":assert g(u,"MoveOrAttack")
         actual[key]=g(u,"ID")
-    assert set(actual)==set(units) and len(set(actual.values()))==10 and bridges==4 and supply==set(depots)
+    assert set(actual)==set(units) and len(set(actual.values()))==10 and bridges==1 and supply==set(depots)
     assert major=={"Brotherton Field":"Army of the Cumberland","Jay’s Mill Road approach":"Army of Tennessee"}
     teams=d["listOfPlayers"];assert len(teams)==2
     for p in teams:

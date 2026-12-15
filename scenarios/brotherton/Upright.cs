@@ -9,7 +9,7 @@ internal sealed class BrothertonCounters {
     static readonly HashSet<UnitGO> edited=new HashSet<UnitGO>();
     Harmony patch;
     public static bool LocalMatch(string title,int x,int y,bool pbem,bool realtime,bool editor,bool nato) =>
-      x==35&&y==30&&!pbem&&!realtime&&!editor&&!nato&&(title==Prefix+"Union"||title==Prefix+"Confederate");
+      x==16&&y==19&&!pbem&&!realtime&&!editor&&!nato&&(title==Prefix+"Union"||title==Prefix+"Confederate");
     public void Start(){
         if(patch!=null)return;
         try{

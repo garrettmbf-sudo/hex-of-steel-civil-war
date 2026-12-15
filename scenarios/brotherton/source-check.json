@@ -1,107 +1,167 @@
 {
   "base": "6c0bb7de83293ceb06e63665dbbe075001618873",
-  "registeredHexes": 1015,
-  "nativeTiles": 1050,
+  "registeredHexes": 304,
+  "nativeTiles": 304,
   "units": [
     {
       "id": "palmer-1",
       "name": "ANA Cruft Brigade [palmer-1]",
       "hex": "4:22",
       "native": [
+        5,
+        6
+      ],
+      "modeledStrength": "1408",
+      "originalNative": [
         21,
         15
       ],
-      "modeledStrength": "1408"
+      "dryHexPathToField": 1,
+      "friendlyDryPathToDepot": 4
     },
     {
       "id": "palmer-2",
       "name": "ANA Hazen Brigade [palmer-2]",
       "hex": "4:23",
       "native": [
+        6,
+        6
+      ],
+      "modeledStrength": "1715",
+      "originalNative": [
         22,
         15
       ],
-      "modeledStrength": "1715"
+      "dryHexPathToField": 1,
+      "friendlyDryPathToDepot": 4
     },
     {
       "id": "palmer-3",
       "name": "ANA Grose Brigade [palmer-3]",
       "hex": "6:22",
       "native": [
+        5,
+        8
+      ],
+      "modeledStrength": "2022",
+      "originalNative": [
         21,
         17
       ],
-      "modeledStrength": "2022"
+      "dryHexPathToField": 3,
+      "friendlyDryPathToDepot": 6
     },
     {
       "id": "stewart-1",
       "name": "ANA Brown Brigade [stewart-1]",
       "hex": "9:24",
       "native": [
+        7,
+        12
+      ],
+      "modeledStrength": "1666",
+      "originalNative": [
         23,
         21
       ],
-      "modeledStrength": "1666"
+      "dryHexPathToField": 7,
+      "friendlyDryPathToDepot": 2
     },
     {
       "id": "stewart-2",
       "name": "ANA Clayton Brigade [stewart-2]",
       "hex": "9:25",
       "native": [
+        8,
+        12
+      ],
+      "modeledStrength": "1973",
+      "originalNative": [
         24,
         21
       ],
-      "modeledStrength": "1973"
+      "dryHexPathToField": 8,
+      "friendlyDryPathToDepot": 1
     },
     {
       "id": "stewart-3",
       "name": "ANA Bate Brigade [stewart-3]",
       "hex": "10:24",
       "native": [
+        7,
+        13
+      ],
+      "modeledStrength": "1280",
+      "originalNative": [
         23,
         22
       ],
-      "modeledStrength": "1280"
+      "dryHexPathToField": 8,
+      "friendlyDryPathToDepot": 1
     },
     {
       "id": "palmer-battery",
       "name": "ANA Battery F, 1st Ohio [palmer-battery]",
       "hex": "3:24",
       "native": [
+        7,
+        6
+      ],
+      "modeledStrength": "70",
+      "originalNative": [
         23,
         15
       ],
-      "modeledStrength": "70"
+      "dryHexPathToField": 1,
+      "friendlyDryPathToDepot": 4
     },
     {
       "id": "stewart-battery",
       "name": "ANA Fenner’s Louisiana Battery [stewart-battery]",
       "hex": "8:25",
       "native": [
+        8,
+        11
+      ],
+      "modeledStrength": "58",
+      "originalNative": [
         24,
         20
       ],
-      "modeledStrength": "58"
+      "dryHexPathToField": 7,
+      "friendlyDryPathToDepot": 2
     },
     {
       "id": "palmer",
       "name": "ANA John M. Palmer [HQ palmer]",
       "hex": "5:22",
       "native": [
+        5,
+        7
+      ],
+      "modeledStrength": "",
+      "originalNative": [
         21,
         16
       ],
-      "modeledStrength": ""
+      "dryHexPathToField": 2,
+      "friendlyDryPathToDepot": 5
     },
     {
       "id": "stewart",
       "name": "ANA Alexander P. Stewart [HQ stewart]",
       "hex": "8:24",
       "native": [
+        7,
+        11
+      ],
+      "modeledStrength": "",
+      "originalNative": [
         23,
         20
       ],
-      "modeledStrength": ""
+      "dryHexPathToField": 6,
+      "friendlyDryPathToDepot": 3
     }
   ],
   "sites": [
@@ -119,6 +179,15 @@
     }
   ],
   "rounds": 12,
-  "sourceChecks": "PASS: 10 unique friendly dry placements, two valid non-overlapping road depots",
-  "steamPlaythrough": false
+  "sourceChecks": "304 registered source cells, even-column origin; no invented border cells; 1686 directed source neighbor links; all ten formations and two depots retained",
+  "steamPlaythrough": false,
+  "originalNativeTiles": 1050,
+  "crop": {
+    "x": 16,
+    "y": 9,
+    "width": 16,
+    "height": 19
+  },
+  "directedEdges": 1686,
+  "bridges": 1
 }

@@ -38,7 +38,7 @@ namespace GatesOfGeorgia.Field {
             if (data.isPBEM || data.offlinePBEM || data.isFromMapEditor) return null;
             if (MultiplayerManager.IsRealtimeMultiplayer()) return null;
             Map board = data.map;
-            if (board == null || board.TilesTable == null || board.SizeX != 35 || board.SizeY != 30 || (board.ScenarioName != "ANA - Brotherton 1863 - Union" && board.ScenarioName != "ANA - Brotherton 1863 - Confederate")) return null;
+            if (board == null || board.TilesTable == null || board.SizeX != 16 || board.SizeY != 19 || (board.ScenarioName != "ANA - Brotherton 1863 - Union" && board.ScenarioName != "ANA - Brotherton 1863 - Confederate")) return null;
             if (Roster == null || Rules == null) return null;
             return board;
         }
