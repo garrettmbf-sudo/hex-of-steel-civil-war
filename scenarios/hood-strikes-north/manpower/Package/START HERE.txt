@@ -1,0 +1,60 @@
+HOOD STRIKES NORTH  |  FIELD EDITION 0.7.2
+Columbia and Spring Hill for Hex of Steel (built against 8.5.2 SDK)
+
+INSTALL
+1. Close the game. Back up and move your previous Hood-Strikes-North-Columbia
+   folder out of Mods. DON'T copy this release over an old folder: it replaces
+   the two old Field Orders libraries with a single library. Do not keep two
+   versions enabled. This is the full build; no earlier ZIP is needed.
+2. Extract the folder Hood-Strikes-North-Columbia into Mods. Enable just this
+   conversion plus HarmonyCore (Workshop 3574617535) for the first launch.
+3. Solo > Custom Scenarios. Start fresh to get the rewritten briefings and
+   ensure the new replacement costs are on the units. This zip offers:
+     HSN - Columbia Field Trial - Union / Confederate
+     HSN - Spring Hill - Union / Confederate
+
+REPLACEMENTS
+Each side starts with 120 reserve manpower, with no scheduled growth.
+A fully supplied, damaged 9-HP brigade like Reilly can replace up to 3 HP
+for 100 manpower using the normal reinforcement command. Money, supply and
+action-point requirements still apply. HP is not a headcount.
+
+FIND YOUR BEARINGS
+A diamond on the terrain marks the scored road objective. A small wheel marks
+a wagon park or issue point. The up-arrow is the optional Spring Hill relay.
+These marks show the site, not which army controls it.
+
+COLUMBIA | Franklin Pike - North Road (38,3) decides the battle at the end of
+round 12. The railroad and wagon bridges are different crossings. Select
+Reilly or Henderson as Union, Stevenson or Johnson as Confederate to see
+an opening brigade line.
+
+SPRING HILL | South Approach (15,21) decides the battle at the end of round 10.
+Select Bradley or Lane as Union, Lowrey or Govan as Confederate. For the
+separate Union field return: march the Army Wagon Train north and finish
+moving at Toward Franklin (14,1). Select the wagon and click File wagon
+arrival in Field Orders. This costs no CP and remains a report for this
+battle. It does not change victory, remove the wagon or load Franklin.
+
+FIELD COMMAND
+Select a friendly brigade to inspect its line. A link needs actual adjacent
+hexes, compatible facing and the same immediate command. One worn endpoint
+frays the link; two buckle it. Pressure affects strain, not instant hit points.
+Visible enemy stress marks never disclose either hidden endpoint.
+
+FIELD ORDERS
+Click the small Field Orders bar to expand it. Scout or issue reserve ammo
+with eligible selected units. Both use the same two points. Reserve stock is
+finite; the regular stock resupply action is separate. Wait for a patrol's
+next-turn report. No new patrol can launch on the last battle round.
+
+WHAT WAS CHECKED
+Both SDK modules compiled. All four native starts retained their terrain
+rules, objectives, positions, facing and unit stats. Native Road->PLAIN
+classification was reproduced and the wagon relay and road haul tests pass.
+Seven tile marks retained their original transparency. Steam rendering,
+a full live battle and save/reload are not verified. Forward links into
+Spring Hill and Franklin are deliberately not enabled.
+
+Historical context: https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=tn035
+The maps are original game interpretations; neither is a surveyed OOB.
