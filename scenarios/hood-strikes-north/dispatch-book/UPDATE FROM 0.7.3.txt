@@ -1,0 +1,10 @@
+HOOD STRIKES NORTH | 0.7.4 DISPATCH BOOK
+
+This appearance update goes over Hood Strikes North 0.7.3.
+1. Close Hex of Steel. Keep your 0.7.3 installation.
+2. Copy the Hood-Strikes-North-Columbia folder from this ZIP into Mods and
+   accept replacement of Manifest.json and Libraries/HSN.FieldOrders.dll.
+3. Keep HarmonyCore enabled. Open Field Orders using the upper-right tab.
+
+No maps or scenarios were replaced. The panel stays collapsed at battle start.
+No change to supply, replacements, battle lines, campaign linking or objectives.
