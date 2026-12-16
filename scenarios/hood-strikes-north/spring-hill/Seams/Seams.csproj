@@ -1,8 +1,8 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup><ItemGroup>
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization><NoWarn>SYSLIB0011</NoWarn></PropertyGroup><ItemGroup>
 <Reference Include="Assembly-CSharp" HintPath="$(HosSdkReferences)/Assembly-CSharp.dll"/>
 <Reference Include="UnityEngine.CoreModule" HintPath="$(HosSdkReferences)/UnityEngine.CoreModule.dll"/>
 <Reference Include="PhotonUnityNetworking" HintPath="$(HosSdkReferences)/PhotonUnityNetworking.dll"/>
 <Reference Include="0Harmony" HintPath="$(HosSdkReferences)/0Harmony.dll"/>
 <Reference Include="HSN.FieldCommand" HintPath="../Port/bin/Release/netstandard2.1/HSN.FieldCommand.dll"/>
-<Reference Include="HSN.SpringHill.FieldOrders" HintPath="../Orders/bin/Release/netstandard2.1/HSN.SpringHill.FieldOrders.dll"/>
+<Reference Include="HSN.FieldOrders" HintPath="../Orders/bin/Release/netstandard2.1/HSN.FieldOrders.dll"/>
 </ItemGroup></Project>

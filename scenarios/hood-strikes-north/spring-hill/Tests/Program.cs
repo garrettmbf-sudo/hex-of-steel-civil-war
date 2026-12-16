@@ -34,3 +34,21 @@ Need(WagonReturn.TryRound(WagonReturn.Encode(5),out int round)&&round==5&&!Wagon
 var o=Orders.Open;
 Need(!o.Issue(1,0,8,false,out _,out _)&&o.Issue(1,1,8,true,out var issued,out int n)&&n==2&&issued.Stock==2&&issued.CP==1,"ammunition stock debits exactly");
 Need(o.Patrol(1,2,8,out var outPatrol)&&!outPatrol.Report(1,3,8,out _)&&outPatrol.Report(2,3,8,out var report)&&report.ReportKind==3,"next-turn contested report");
+var col=ScenarioOrders.For("HSN - Columbia Field Trial - Confederate",46,33);
+var sh=ScenarioOrders.For("HSN - Spring Hill - Union",34,30);
+Need(col!=null&&col.Prefix=="hexofiron.hsn.columbia.orders.v1."&&col.Deadline==12&&!col.HasTrain,"Columbia ledger compatibility");
+Need(sh!=null&&sh.Prefix=="hexofiron.hsn.springhill.orders.v1."&&sh.Deadline==10&&sh.HasTrain,"Spring Hill ledger compatibility");
+Need(ScenarioOrders.For("HSN - Spring Hill - Union",46,33)==null&&ScenarioOrders.For("Other mod",46,33)==null,"orders restricted by title and dimensions");
+foreach(var spec in new[]{col,sh}){
+ Need(spec.CanSendPatrol(1)&&spec.CanSendPatrol(spec.Deadline-1)&&!spec.CanSendPatrol(spec.Deadline),"no scout order without a round to return");
+ Need(ScenarioOrders.Result(spec.Deadline,spec.Deadline,true,"HSN Confederacy","HSN Confederacy")==0,"not ended on final round");
+ foreach(var who in new[]{"HSN Union","HSN Confederacy"}){
+  Need(ScenarioOrders.Result(spec.Deadline+1,spec.Deadline,true,who,who)==1,"right side wins independent of turn owner");
+  Need(ScenarioOrders.Result(spec.Deadline+1,spec.Deadline,true,who,who=="HSN Union"?"HSN Confederacy":"HSN Union")==-1,"other side loses");
+ }
+ Need(ScenarioOrders.Result(spec.Deadline+1,spec.Deadline,false,"HSN Union","HSN Union")==0,"invalid objective leaves stock result alone");
+}
+var haul=new Haul.Settings{Road=.70,Rail=.35,Bridge=1.20,UnbridgedWater=14,ByTerrain=new[]{1.25,.70},Minimum=1,Maximum=60};
+Need(Haul.Penalty(haul,0,0,false,true,true,false,false,false)==0,"intact rail preserves native zero rail cost");
+Need(Haul.Penalty(haul,2,1,true,false,false,false,false,false)<Haul.Penalty(haul,2,0,false,false,false,false,false,false),"wagon road is cheaper than plain");
+Need(Haul.Penalty(haul,0,0,false,true,true,true,false,false)>0,"broken rail span never receives intact-rail factor");

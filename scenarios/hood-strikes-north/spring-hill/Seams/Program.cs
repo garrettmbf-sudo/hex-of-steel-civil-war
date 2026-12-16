@@ -27,3 +27,35 @@ foreach(var owner in new[]{"combat","cohesion","command","haul","march","discipl
 Need(typeof(MapGO),"CheckEndOfScenarioHoldingVPs",typeof(GameStates));
 if(!typeof(GameModification).IsAssignableFrom(typeof(HSN.Spring.FieldMod))||typeof(HSN.Spring.FieldMod).GetConstructor(new[]{typeof(Mod)})==null)throw new Exception("Spring Hill loader");
 Console.WriteLine("PASS Spring Hill order and result hooks");
+// Construct a native Tile and perform the same runtime initialization as MapGO.
+Tile relay=new Tile{Type="Road",Name="HSN Test Relay",Season="Summer",FilterType="FilterRoad",CityName=HSN.Spring.WagonReturn.ExitName,PosX=14,PosY=1};
+relay.SetRuntimeOptimizations();
+if(relay.enumType!=TileTypes.PLAIN)throw new Exception("Unexpected 8.5.2 Road runtime classification; revisit the adapter");
+if(!NativeOrderTile.Relay(relay)||!Board.IsRoad(relay)||Board.Terrain(relay)!=1)throw new Exception("real native road got rejected");
+relay.IsBridgeDestroyed=true;
+if(NativeOrderTile.Relay(relay))throw new Exception("Closed relay was accepted");
+relay.IsBridgeDestroyed=false;relay.PosX=13;
+if(NativeOrderTile.Relay(relay))throw new Exception("Wrong road coordinate accepted");
+relay.PosX=14;relay.Type="Plain";relay.SetRuntimeOptimizations();
+if(NativeOrderTile.Relay(relay)||Board.IsRoad(relay)||Board.Terrain(relay)!=0)throw new Exception("Plain mistaken for native road");
+Console.WriteLine("PASS native Road→PLAIN relay, haul classification, wrong-tile and blocked guards");
+var bag=new ModPropertyBag();
+var a=HSN.Spring.ScenarioOrders.Columbia.Prefix+"union";
+var b=HSN.Spring.ScenarioOrders.Spring.Prefix+"union";
+if(!bag.TrySet(a,HSN.Spring.Orders.Open.Encode(),true)||
+   !bag.TrySet(b,new HSN.Spring.Orders(1,2,2,0,0,0,0,0).Encode(),true)||
+   !bag.TryGet(a,out string old)||!HSN.Spring.Orders.TryParse(old,out var oldState)||oldState.CP!=2||
+   !bag.TryGet(b,out string cur)||!HSN.Spring.Orders.TryParse(cur,out var newState)||newState.CP!=1)
+  throw new Exception("Scenario order ledgers clash");
+Console.WriteLine("PASS SDK ModPropertyBag reads independently keyed Columbia and Spring Hill ledgers");
+// Deserialize only the fresh in-memory fixture made in this test, not a saved game.
+var trainKey=HSN.Spring.ScenarioOrders.Spring.Prefix+"union.train.arrival";
+if(!bag.TrySet(trainKey,HSN.Spring.WagonReturn.Encode(4),true))throw new Exception("wagon receipt write");
+using var memory=new System.IO.MemoryStream();
+var fmt=new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
+fmt.Serialize(memory,bag);memory.Position=0;
+var reloaded=(ModPropertyBag)fmt.Deserialize(memory);
+if(!reloaded.TryGet(trainKey,out string stamp)||!HSN.Spring.WagonReturn.TryRound(stamp,out int filed)||filed!=4||
+   !reloaded.TryGet(a,out string cf)||cf!=old||!reloaded.TryGet(b,out string sf)||sf!=cur)
+ throw new Exception("Independent field orders or wagon receipt did not survive save fixture");
+Console.WriteLine("PASS SDK-serialized property bag retains both spending ledgers and the wagon receipt");

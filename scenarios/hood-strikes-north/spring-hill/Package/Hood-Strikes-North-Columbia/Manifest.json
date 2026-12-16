@@ -1,8 +1,8 @@
 {
-  "modName": "Hood Strikes North: Columbia and Spring Hill",
-  "modVersion": "0.7.0",
+  "modName": "Hood Strikes North: Field Edition",
+  "modVersion": "0.7.1",
   "supportedGameVersion": "8.5.2+",
   "modAuthor": "Hex of Iron",
   "dependencies": "None",
-  "modDescription": "Two Columbia and two Spring Hill starts with native Field Command and scenario-specific Field Orders. Enable HarmonyCore for formations, pressure and orders."
+  "modDescription": "Columbia and Spring Hill. Two sides on both boards. Enable HarmonyCore for Field Command and the Field Orders desk."
 }

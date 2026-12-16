@@ -20,6 +20,22 @@
  
  	public static string[] FortifiedMarkers = new string[0];
  
+@@ -92,12 +93,15 @@
+ 		return formation;
+ 	}
+ 
++	public static bool IsRoad(Tile tile) => tile != null && (tile.Type == "Road" || tile.enumType == TileTypes.ROAD);
++
+ 	public static int Terrain(Tile tile)
+ 	{
+ 		if (tile == null)
+ 		{
+ 			return 8;
+ 		}
++		if (IsRoad(tile)) return 1;
+ 		return tile.enumType switch
+ 		{
+ 			TileTypes.PLAIN => 0, 
 --- a/Port/Runtime/GatesFieldMod.cs
 +++ b/Port/Runtime/GatesFieldMod.cs
 @@ -71,7 +71,8 @@
@@ -41,6 +57,35 @@
  		Board.FortifiedMarkers = new string[0];
  		Board.Forget();
  		ModStore.Forget();
+--- a/Port/Runtime/Haul.cs
++++ b/Port/Runtime/Haul.cs
+@@ -29,6 +29,7 @@
+ 		{
+ 			return nativePenalty;
+ 		}
++		if (hasRail && !bridgeDestroyed && nativePenalty == 0) return 0;
+ 		double num = ((nativePenalty > 0) ? ((double)nativePenalty) : 1.0);
+ 		bool flag = terrain == 7;
+ 		bool flag2 = hasRail && !bridgeDestroyed;
+--- a/Port/Runtime/HaulMod.cs
++++ b/Port/Runtime/HaulMod.cs
+@@ -27,6 +27,7 @@
+ 		audit.Method("haul", typeof(Tile), "GetTileSuppliesPenalty", typeof(int), typeof(Unit));
+ 		audit.Field("haul", typeof(Tile), "enumType", typeof(TileTypes));
+ 		audit.Field("haul", typeof(Tile), "isFrozen", typeof(bool));
++		audit.Property("haul", typeof(Tile), "Type", typeof(string));
+ 		audit.Property("haul", typeof(Tile), "Railroad", typeof(bool));
+ 		audit.Property("haul", typeof(Tile), "Bridge", typeof(bool));
+ 		audit.Property("haul", typeof(Tile), "IsBridgeDestroyed", typeof(bool));
+@@ -123,7 +124,7 @@
+ 		{
+ 			return native;
+ 		}
+-		return Haul.Penalty(rules.HaulRules, native, Board.Terrain(tile), tile.enumType == TileTypes.ROAD, tile.Railroad, tile.Bridge, tile.IsBridgeDestroyed, BadWeather(map), tile.isFrozen);
++		return Haul.Penalty(rules.HaulRules, native, Board.Terrain(tile), Board.IsRoad(tile), tile.Railroad, tile.Bridge, tile.IsBridgeDestroyed, BadWeather(map), tile.isFrozen);
+ 	}
+ 
+ 	private static void AfterTilePenalty(Tile __instance, Unit __0, ref int __result)
 --- a/Port/Runtime/HoodScope.cs
 +++ b/Port/Runtime/HoodScope.cs
 @@ -1,11 +1,12 @@
@@ -69,6 +114,15 @@
     }catch(Exception e){Stop();Debug.LogWarning("[HSN Line Pressure] not registered: "+e.Message);}
    }
    public void Stop(){harmony?.UnpatchAll(Owner);harmony=null;ClearInk();complaints=0;}
+@@ -112,7 +112,7 @@
+   }
+   static void Note(Exception e){if(complaints++<4)Debug.LogWarning("[HSN Line Pressure] skipped: "+e.GetType().Name+" "+e.Message);}
+   static void AfterReport(Unit __0,Formation __1,ref string __result){
+-   try {if(Active()!=null&&!string.IsNullOrEmpty(__result)&&Infantry(__0)!=null&&Buckle(__0))__result+=" · Buckled seam";}
++   try {if(Active()!=null&&!string.IsNullOrEmpty(__result)&&Infantry(__0)!=null&&Buckle(__0))__result+="\nBuckled seam · flank support strained";}
+    catch(Exception e){Note(e);}
+   }
+   static bool BeforeBar(UnitGO __0,Vector3 __1,float __2,float __3,float __4,Color __5,int __6){
 --- a/Port/Runtime/Wagon.cs
 +++ b/Port/Runtime/Wagon.cs
 @@ -9,7 +9,7 @@

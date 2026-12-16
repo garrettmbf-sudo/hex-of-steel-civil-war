@@ -3,19 +3,24 @@ from pathlib import Path
 import json, csv, os, collections
 from PIL import Image
 M=Path('Package/Hood-Strikes-North-Columbia')
-ORIG=Path(os.environ.get('HSN_COLUMBIA_BASE','../corps/Game/Package/Hood-Strikes-North-Columbia'))
+ORIG=Path(os.environ.get('HSN_07_BASE','../spring/Package/Hood-Strikes-North-Columbia'))
 s0,s1=json.loads(Path('Inputs/pilot.json').read_text())
 oldfiles=set()
+changed_names={"HSN Atlas 38-03","HSN Atlas 38-08","HSN Atlas 17-28","HSN Spring 15-21","HSN Spring 16-15","HSN Spring 26-23","HSN Spring 14-01"}
 for q in ORIG.rglob('*'):
- if not q.is_file() or q.name in {'HSN.FieldCommand.dll','Manifest.json'} or q.name=='Units.csv':continue
- oldfiles.add(q.relative_to(ORIG)); assert q.read_bytes()==(M/q.relative_to(ORIG)).read_bytes(),q
-def units(p):
- with p.open() as f:return list(csv.DictReader(f))
-old=units(ORIG/'CSV/Units.csv');new=units(M/'CSV/Units.csv')
-assert new[:len(old)]==old and len(set((u['Country'],u['Name']) for u in new))==len(new)
-for u in new:
- assert (M/'Graphics/Units'/u['Country']/(u['Name']+'.png')).is_file(),u
-print(f'PASS Columbia files bytewise preserved ({len(oldfiles)}) and all {len(old)} existing unit rows unchanged')
+ if not q.is_file() or q.name=='Manifest.json' or q.suffix in {'.dll','.sav'}:continue
+ cur=M/q.relative_to(ORIG)
+ if q.stem in changed_names:
+  with Image.open(q) as a, Image.open(cur) as b:
+   assert a.size==b.size==(144,144) and a.getchannel('A').tobytes()==b.getchannel('A').tobytes()
+   assert a.tobytes()!=b.tobytes(),q
+  changed_names.remove(q.stem)
+ else:
+  assert q.read_bytes()==cur.read_bytes(),q
+  oldfiles.add(q.relative_to(ORIG))
+assert not changed_names,changed_names
+assert {p.name for p in (M/'Libraries').glob('*.dll')}=={'HSN.FieldCommand.dll','HSN.FieldOrders.dll'}
+print(f'PASS {len(oldfiles)} unchanged asset/data files, 7 alpha-identical marked tiles, one Orders DLL without legacy duplicates')
 def near(p):
  x,y=p;k=y+int(not x%2)
  return [(x,y-1),(x+1,k-1),(x+1,k),(x,y+1),(x-1,k),(x-1,k-1)]
@@ -31,6 +36,24 @@ def native(p):
   assert key not in placed
   placed[key]=(t,u)
  return m,placed
+fields=('IsCoreUnit','FacingRotation','ID','CurrHP','MaxHP','CurrAmmo','MaxAmmo','CurrMP','MaxMP','CurrAutonomy','MaxAutonomy','SoftDamage','Range','FilterType','NoCapture','IsCommander')
+briefs=set()
+for scenario in (M/'Maps').glob('*.sav'):
+ prior=ORIG/'Maps'/scenario.name
+ m0,p0=native(prior);m1,p1=native(scenario)
+ assert audit(prior)[1]==audit(scenario)[1],scenario
+ assert p0.keys()==p1.keys()
+ for key in p0:
+  a,b=p0[key],p1[key]
+  assert (a[0]['PosX'],a[0]['PosY'])==(b[0]['PosX'],b[0]['PosY']),key
+  for k in fields:assert a[1][k]==b[1][k],(key,k)
+ for k in ('ScenarioName','FileName','SizeX','SizeY','NumberOfTurnsToWin','IsCampaign','NextMap','NextMap2','NextMapDefeat','NextMap2Defeat'):
+  assert m0[k]==m1[k],(scenario,k)
+ assert 'Field Orders' in m1['ScenarioDescription'] and m0['ScenarioDescription']!=m1['ScenarioDescription']
+ briefs.add(m1['ScenarioDescription'])
+ assert len(m1['ScenarioDescription'])<670
+ print('PASS',scenario.stem,'preserved tile effects, objectives, positions, unit stats, facing and next-map settings; briefing updated')
+assert len(briefs)==4
 assert s0['cells']==s1['cells'] and s0['units']==s1['units']
 assert list(sorted(p.stem for p in (M/'Maps').glob('*.sav')))==sorted([s0['title'],s1['title'],'HSN - Columbia Field Trial - Union','HSN - Columbia Field Trial - Confederate'])
 G={(c['x'],c['y']):c for c in s0['cells']}; W,H=s0['w'],s0['h']

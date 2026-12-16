@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace HSN.Spring {
  public sealed class FieldMod : GameModification {
-  const string Id="hexofiron.hsn.springhill.orders.03";
+  const string Id="hexofiron.hsn.fieldorders.071";
   static Harmony harmony;
   static GameObject desk;
   public FieldMod(Mod mod):base(mod){}
@@ -15,51 +15,57 @@ namespace HSN.Spring {
    try{
     var update=AccessTools.DeclaredMethod(typeof(UIManager),"Update",Type.EmptyTypes);
     var deadline=AccessTools.DeclaredMethod(typeof(MapGO),"CheckEndOfScenarioHoldingVPs",Type.EmptyTypes);
-    if(update?.ReturnType!=typeof(void)||deadline?.ReturnType!=typeof(GameStates))throw new MissingMethodException("Spring Hill UI or victory interface");
+    if(update?.ReturnType!=typeof(void)||deadline?.ReturnType!=typeof(GameStates))throw new MissingMethodException("Hood UI or victory interface");
     harmony=new Harmony(Id);
     harmony.Patch(update,postfix:new HarmonyMethod(typeof(FieldMod),nameof(Update)));
     harmony.Patch(deadline,prefix:new HarmonyMethod(typeof(FieldMod),nameof(Deadline)));
-    Debug.Log("[HSN Spring Hill] field orders registered");
-   }catch(Exception e){OnModUnloaded();Debug.LogWarning("[HSN Spring Hill] not armed: "+e.Message);}
+    Debug.Log("[HSN Field Orders] field orders registered");
+   }catch(Exception e){OnModUnloaded();Debug.LogWarning("[HSN Field Orders] not armed: "+e.Message);}
   }
   public override void OnModUnloaded(){harmony?.UnpatchAll(Id);harmony=null;Close();}
   static void Close(){if(desk!=null)UnityEngine.Object.Destroy(desk);desk=null;}
   static void Update(){
    try{
     if(Board.Map==null){Close();return;}
-    if(desk==null){desk=new GameObject("Spring Hill Field Orders");desk.AddComponent<Desk>();}
-   }catch(Exception e){Close();harmony?.UnpatchAll(Id);harmony=null;Debug.LogWarning("[HSN Spring Hill] disabled: "+e.Message);}
+    if(desk==null){desk=new GameObject("Hood Field Orders");desk.AddComponent<Desk>();}
+   }catch(Exception e){Close();harmony?.UnpatchAll(Id);harmony=null;Debug.LogWarning("[HSN Field Orders] disabled: "+e.Message);}
   }
   static bool Deadline(ref GameStates __result){
    try{
-    var m=Board.Map;var p=TurnManager.humanPlayer;
-    if(m==null||p==null||m.turnCount<=m.NumberOfTurnsToWin)return true;
-    var o=m.TilesTable[15,21];
-    if(!o.PrimaryObjective||o.ownerPlayer==null||!(o.ownerPlayer.Country=="HSN Union"||o.ownerPlayer.Country=="HSN Confederacy"))return true;
-    __result=o.ownerPlayer==p?GameStates.VICTORY:GameStates.DEFEAT;
+    var m=Board.Map;var p=TurnManager.humanPlayer;var profile=Board.Profile(m);
+    if(profile==null||p==null||m.turnCount<=m.NumberOfTurnsToWin)return true;
+    var o=Board.At(m,profile.Objective);
+    int result=ScenarioOrders.Result(m.turnCount,m.NumberOfTurnsToWin,
+     o!=null&&o.PrimaryObjective&&o.IsVictoryPoint&&o.CityName==profile.Objective.Label,o?.ownerPlayer?.Country,p.Country);
+    if(result==0)return true;
+    __result=result>0?GameStates.VICTORY:GameStates.DEFEAT;
     return false;
    }catch(Exception){return true;}
   }
  }
  public static class Board {
-  const string Prefix="hexofiron.hsn.springhill.orders.v1.";
+  public static ScenarioOrders Profile(Map m)=>m==null?null:ScenarioOrders.For(m.ScenarioName,m.SizeX,m.SizeY);
+  public static ScenarioOrders Spec=>Profile(Map);
+  public static Tile At(Map m,Site p)=>m?.TilesTable?[p.X,p.Y];
+  static string Prefix=>Spec?.Prefix;
+
   public static Map Map {
    get{
     var g=GameData.Instance;
     if(g==null||g.isPBEM||g.offlinePBEM||g.isFromMapEditor||MultiplayerManager.IsRealtimeMultiplayer())return null;
     var m=g.map;
-    if(m?.TilesTable==null||m.SizeX!=34||m.SizeY!=30)return null;
-    return m.ScenarioName=="HSN - Spring Hill - Union"||m.ScenarioName=="HSN - Spring Hill - Confederate"?m:null;
+    if(m?.TilesTable==null||Profile(m)==null||m.TilesTable.GetLength(0)!=m.SizeX||m.TilesTable.GetLength(1)!=m.SizeY)return null;
+    return m;
    }
   }
   public static Player Human=>TurnManager.humanPlayer;
   public static bool Blue=>Human?.Country=="HSN Union";
-  public static bool CanShow=>Map!=null&&Map.turnCount>=1&&Human!=null&&Human==TurnManager.currPlayer&&!MapGO.isOver&&!UIManager.isUIOpen&&(UIManager.instance?.end_Panel==null||!UIManager.instance.end_Panel.activeInHierarchy);
+  public static bool CanShow=>Map!=null&&Map.turnCount>=1&&ScenarioOrders.Side(Human?.Country)&&Human==TurnManager.currPlayer&&!MapGO.isOver&&!UIManager.isUIOpen&&(UIManager.instance?.end_Panel==null||!UIManager.instance.end_Panel.activeInHierarchy);
   static string Key=>Prefix+(Blue?"union":"confederacy");
   public static bool Read(out Orders p){
    p=Orders.Open;
    var bag=GameData.Instance?.ModDataBag;
-   if(bag==null)return false;
+   if(bag==null||Spec==null)return false;
    return !bag.TryGet(Key,out string s)||Orders.TryParse(s,out p);
   }
   static bool Commit(Orders old,Orders next){
@@ -72,26 +78,27 @@ namespace HSN.Spring {
   public static Unit Selected{
    get{
     var u=MapGO.selectedUnitGO?.unit;
-    return CanShow&&u!=null&&u.OwnerPlayer==Human&&!u.IsDead&&!u.IsReserve&&!u.IsOnBoat&&!u.IsTrain&&u.CurrHP>0&&Tile(u)!=null?u:null;
+    return CanShow&&u!=null&&u.OwnerPlayer==Human&&OnGround(u)?u:null;
    }
   }
   static Tile Tile(Unit u)=>u?.unitGO?.tileGO?.tile;
-  public static Tile Sector(int which)=>which==1?Map.TilesTable[15,21]:Map.TilesTable[26,22];
-  public static string SectorName(int which)=>which==1?"South Approach":"Rally Hill Approach";
-  public static string ParkName=>Blue?WagonReturn.ParkName:"Cheatham’s issue point";
-  static Tile Park=>Blue?Map.TilesTable[16,15]:Map.TilesTable[26,23];
-  const string WagonStamp=Prefix+"union.train.arrival";
+  static bool OnGround(Unit u)=>u!=null&&u.unitGO!=null&&!u.unitGO.isMoving&&!u.IsDead&&!u.IsReserve&&!u.IsOnBoat&&!u.IsTrain&&u.CurrHP>0&&Tile(u)?.GroundUnit==u;
+  public static Tile Sector(int which)=>At(Map,Spec.Sector(which));
+  public static string SectorName(int which)=>Spec.Sector(which).Label;
+  public static string ParkName=>Spec.Park(Blue).Label;
+  static Tile Park=>At(Map,Spec.Park(Blue));
+  static string WagonStamp=>Prefix+"union.train.arrival";
   public static int WagonRound(){
    var bag=GameData.Instance?.ModDataBag;
-   return Blue && bag!=null && bag.TryGet(WagonStamp,out string value) && WagonReturn.TryRound(value,out int turn)?turn:0;
+   return Spec?.HasTrain==true && Blue && bag!=null && bag.TryGet(WagonStamp,out string value) && WagonReturn.TryRound(value,out int turn)?turn:0;
   }
   public static string TrainCheck(){
-   if(!Blue)return "Union field return only";
+   if(Spec?.HasTrain!=true||!Blue)return "Union field return only";
    var u=Selected;
    var t=Tile(u);
    return WagonReturn.Reason(WagonRound()>0,u?.Name?.EndsWith(WagonReturn.WagonKey,StringComparison.Ordinal)==true,
-    t?.CityName==WagonReturn.ExitName && t.PosX==WagonReturn.ExitX && t.PosY==WagonReturn.ExitY,
-    t?.ownerPlayer==Human,t!=null&&t.enumType==TileTypes.ROAD&&!t.IsBridgeDestroyed);
+    t?.PosX==WagonReturn.ExitX && t.PosY==WagonReturn.ExitY,
+    t?.ownerPlayer==Human,NativeOrderTile.Relay(t));
   }
   public static string Train(){
    var no=TrainCheck();if(no!=null)return no;
@@ -111,7 +118,7 @@ namespace HSN.Spring {
    if(u==null||!u.IsCavalry||u.IsDead||u.IsReserve||u.IsOnBoat||u.IsTrain||u.CurrHP<=0||u.MaxHP<1||u.Morale<35)return 0;
    return Math.Max(1,Math.Min(10,(10*u.CurrHP/u.MaxHP + Math.Min(10,(int)u.Morale/10))/2));
   }
-  static bool Legal(Tile t,bool park){
+  static bool Legal(Tile t){
    if(t==null||t.IsBridgeDestroyed||t.enumType==TileTypes.RIVER||t.enumType==TileTypes.SEA||t.enumType==TileTypes.MOUNTAIN)return false;
    if(t.ownerPlayer!=null?t.ownerPlayer!=Human:t.OwnerName!=Human.Name)return false;
    var occ=t.GroundUnit;
@@ -130,7 +137,7 @@ namespace HSN.Spring {
      if(k>=0&&k<h)yield return nx*h+k;
     }
    }
-   return Orders.Route(Cell(a),Cell(p),28,i=>Legal(m.TilesTable[i/h,i%h],i==Cell(p)),h*w,Near);
+   return Orders.Route(Cell(a),Cell(p),28,i=>Legal(m.TilesTable[i/h,i%h]),h*w,Near);
   }
   static bool Fresh(Unit u)=>u!=null&&!u.HasMoved&&!u.HasAttacked&&u.ActionPoints>0;
   public static string AmmoCheck(Orders p,Unit u){
@@ -148,6 +155,7 @@ namespace HSN.Spring {
    if(p.CP==0)return "No command points";
    if(p.Last>=Map.turnCount)return "An order was already issued";
    if(p.PendingRound>0)return "Patrol already out";
+   if(!Spec.CanSendPatrol(Map.turnCount))return "No time for a report";
    if(!Fresh(u)||Fitness(u)<4)return "Cavalry has acted or is too worn";
    if(Distance(Tile(u),Sector(s))>14)return "Approach out of patrol range";
    return null;
@@ -192,7 +200,7 @@ namespace HSN.Spring {
   public static string Report(Orders p){
    if(p.PendingRound>0)return SectorName(p.Sector)+": patrol out.";
    if(p.ReportRound==0)return "Patrols spend the cavalry’s turn.";
-   string msg=p.ReportKind==1?"Nothing definite seen":p.ReportKind==2?"Signs of a screen; details uncertain":p.ReportKind==3?"Screened; no reliable report":"Troops sighted; numbers unknown";
+   string msg=p.ReportKind==1?"Nothing definite seen":p.ReportKind==2?"Signs of a screen; details uncertain":p.ReportKind==3?"Screened; no reliable report":"Enemy activity observed; strength unknown";
    return "R"+p.ReportRound+" "+SectorName(p.Sector)+": "+msg+".";
   }
  }
@@ -200,6 +208,9 @@ namespace HSN.Spring {
   Canvas canvas;
   RectTransform panel;
   Font font;
+  RectTransform header;
+  Map lastMap;
+  bool open;
   Text status,report,ammoTitle,railTitle,pikeTitle,trainTitle;
   Button ammo,rail,pike,train;
   string notice=null;
@@ -207,18 +218,25 @@ namespace HSN.Spring {
   void Awake(){
    font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
    if(font==null)font=Resources.GetBuiltinResource<Font>("Arial.ttf");
-   if(font==null)throw new InvalidOperationException("Spring Hill desk font not found");
-   var o=new GameObject("Spring Hill canvas",typeof(RectTransform),typeof(Canvas),typeof(GraphicRaycaster));
+   if(font==null)throw new InvalidOperationException("Hood field desk font not found");
+   var o=new GameObject("Hood field desk canvas",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
    o.transform.SetParent(transform,false);
    canvas=o.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=32;
-   panel=Box("Field desk",o.transform,new Vector2(1,1),new Vector2(-166,-144),new Vector2(309,212));
+   var scaler=o.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
+   scaler.referenceResolution=new Vector2(1600,900);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;scaler.matchWidthOrHeight=1;
+   header=Box("Open Field Orders",o.transform,Vector2.one,new Vector2(-181,-74),new Vector2(334,31));
+   var headInk=header.gameObject.AddComponent<Image>();headInk.color=new Color(.20f,.175f,.13f,.98f);
+   var toggle=header.gameObject.AddComponent<Button>();toggle.targetGraphic=headInk;
+   toggle.onClick.AddListener(()=>{open=!open;next=0;});
+   status=Label("Field Orders",0,28,14,header);
+   panel=Box("Field desk",o.transform,Vector2.one,new Vector2(-181,-180),new Vector2(334,174));
    var image=panel.gameObject.AddComponent<Image>();image.color=new Color(.13f,.115f,.09f,.95f);image.raycastTarget=false;
-   status=Label("Stores",77,31,14);
-   ammo=ButtonAt("Ammo",42,()=>Board.Issue(),out ammoTitle);
-   rail=ButtonAt("Scout South Approach",11,()=>Board.Scout(1),out railTitle);
-   pike=ButtonAt("Scout Rally Hill",-20,()=>Board.Scout(2),out pikeTitle);
-   train=ButtonAt("File the wagon return",-51,()=>Board.Train(),out trainTitle);
-   report=Label("Report",-82,32,11);
+   ammo=ButtonAt("Ammo",67,()=>Board.Issue(),out ammoTitle);
+   rail=ButtonAt("Scout first sector",36,()=>Board.Scout(1),out railTitle);
+   pike=ButtonAt("Scout second sector",5,()=>Board.Scout(2),out pikeTitle);
+   train=ButtonAt("File the wagon return",-26,()=>Board.Train(),out trainTitle);
+   report=Label("Report",-60,39,11);
+   panel.gameObject.SetActive(false);
    canvas.enabled=false;
   }
   RectTransform Box(string n,Transform parent,Vector2 a,Vector2 position,Vector2 size){
@@ -226,16 +244,16 @@ namespace HSN.Spring {
    r.SetParent(parent,false);r.anchorMin=r.anchorMax=a;r.anchoredPosition=position;r.sizeDelta=size;return r;
   }
   Text Label(string n,float y,float h,int sz,Transform parent=null){
-   var r=Box(n,parent??panel,new Vector2(.5f,.5f),new Vector2(0,y),new Vector2(294,h));
+   var r=Box(n,parent??panel,new Vector2(.5f,.5f),new Vector2(0,y),new Vector2(320,h));
    var t=r.gameObject.AddComponent<Text>();t.font=font;t.fontSize=sz;t.color=new Color(.98f,.91f,.76f,1f);
    t.raycastTarget=false;t.alignment=TextAnchor.MiddleCenter;t.resizeTextForBestFit=true;t.resizeTextMinSize=10;t.resizeTextMaxSize=sz;
    return t;
   }
   Button ButtonAt(string n,float y,Func<string> action,out Text title){
-   var r=Box(n,panel,new Vector2(.5f,.5f),new Vector2(0,y),new Vector2(292,28));
+   var r=Box(n,panel,new Vector2(.5f,.5f),new Vector2(0,y),new Vector2(318,28));
    var image=r.gameObject.AddComponent<Image>();image.color=new Color(.40f,.33f,.23f,1f);
    var b=r.gameObject.AddComponent<Button>();b.targetGraphic=image;
-   b.onClick.AddListener(()=>{try{notice=action();expires=Time.unscaledTime+4;next=0;}catch(Exception e){notice="Order could not be processed.";expires=Time.unscaledTime+4;Debug.LogWarning("[HSN Spring Hill] "+e.Message);}});
+   b.onClick.AddListener(()=>{try{notice=action();expires=Time.unscaledTime+4;next=0;}catch(Exception e){notice="Order could not be processed.";expires=Time.unscaledTime+4;Debug.LogWarning("[HSN Field Orders] "+e.Message);}});
    title=Label(n,0,25,12,r);return b;
   }
   static void Show(Button b,Text text,string name,string failure){
@@ -243,26 +261,40 @@ namespace HSN.Spring {
   }
   void Update(){
    try{
+    var m=Board.Map;
+    if(lastMap!=m){lastMap=m;open=false;notice=null;next=0;}
     bool ok=Board.CanShow;
     canvas.enabled=ok;if(!ok||Time.unscaledTime<next)return;
     next=Time.unscaledTime+.22f;
-    if(!Board.Read(out var p)){canvas.enabled=false;return;}
+    var spec=Board.Profile(m);
+    panel.gameObject.SetActive(open);
+    if(!Board.Read(out var p)){
+     status.text="FIELD ORDERS · LEDGER UNAVAILABLE";
+     panel.gameObject.SetActive(false);
+     return;
+    }
     Board.CompletePatrol(p);
-    if(!Board.Read(out p)){canvas.enabled=false;return;}
+    if(!Board.Read(out p))return;
+    bool trainVisible=spec.HasTrain&&Board.Blue;
+    int stamp=trainVisible?Board.WagonRound():0;
+    bool freshReport=p.ReportRound==m.turnCount&&p.ReportKind>0;
+    status.text=(open?"− ":"+ ")+"FIELD ORDERS  |  "+p.CP+" CP · "+p.Stock+" ammo"+
+      (freshReport?" · Report in":stamp>0?" · Train R"+stamp:"");
+    if(!open)return;
     var u=Board.Selected;
-    status.text="SPRING HILL  |  "+p.CP+" CP   ·   "+p.Stock+" reserve ammo";
     Show(ammo,ammoTitle,"Issue ammunition",Board.AmmoCheck(p,u));
-    Show(rail,railTitle,"Scout South Approach",Board.ScoutCheck(p,u,1));
-    Show(pike,pikeTitle,"Scout Rally Hill",Board.ScoutCheck(p,u,2));
-    train.gameObject.SetActive(Board.Blue);
-    if(Board.Blue){
+    Show(rail,railTitle,"Scout "+spec.FirstPatrol.Label,Board.ScoutCheck(p,u,1));
+    Show(pike,pikeTitle,"Scout "+spec.SecondPatrol.Label,Board.ScoutCheck(p,u,2));
+    train.gameObject.SetActive(trainVisible);
+    if(trainVisible){
      var reason=Board.TrainCheck();
      train.interactable=reason==null;
-     int done=Board.WagonRound();
-     trainTitle.text=done>0?"Wagon train reported through · R"+done:reason??"File wagon arrival · no CP";
+     trainTitle.text=stamp>0?"Wagon train reported through · R"+stamp:reason??"File wagon arrival · no CP";
     }
-    report.text=notice!=null&&Time.unscaledTime<expires?notice:Board.Report(p);
-   }catch(Exception e){canvas.enabled=false;enabled=false;Debug.LogWarning("[HSN Spring Hill] desk hidden: "+e.Message);}
+    report.text=notice!=null&&Time.unscaledTime<expires?notice:
+     p.PendingRound>0||p.ReportRound>0?Board.Report(p):
+     "Hold "+spec.Objective.Label+" at the close of R"+spec.Deadline+".";
+   }catch(Exception e){canvas.enabled=false;enabled=false;Debug.LogWarning("[HSN Field Orders] desk hidden: "+e.Message);}
   }
  }
 }

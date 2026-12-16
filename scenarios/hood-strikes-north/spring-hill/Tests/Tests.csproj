@@ -1,4 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup>
-  <ItemGroup><Compile Include="../Orders/Rules.cs;../Orders/WagonReturn.cs" /><Compile Include="../Port/Runtime/*.cs" Exclude="../Port/Runtime/*Mod.cs;../Port/Runtime/Board.cs;../Port/Runtime/FacingWatch.cs;../Port/Runtime/MapMarks.cs;../Port/Runtime/Readout.cs;../Port/Runtime/Relief.cs;../Port/Runtime/Reform.cs;../Port/Runtime/Wagon.cs;../Port/Runtime/SeamAudit.cs;../Port/Runtime/ModStore.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../Orders/Rules.cs;../Orders/WagonReturn.cs;../Orders/Scenarios.cs" /><Compile Include="../Port/Runtime/*.cs" Exclude="../Port/Runtime/*Mod.cs;../Port/Runtime/Board.cs;../Port/Runtime/FacingWatch.cs;../Port/Runtime/MapMarks.cs;../Port/Runtime/Readout.cs;../Port/Runtime/Relief.cs;../Port/Runtime/Reform.cs;../Port/Runtime/Wagon.cs;../Port/Runtime/SeamAudit.cs;../Port/Runtime/ModStore.cs" /></ItemGroup>
 </Project>
