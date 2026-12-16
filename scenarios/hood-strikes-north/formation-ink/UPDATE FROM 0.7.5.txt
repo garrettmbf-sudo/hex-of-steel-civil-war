@@ -1,0 +1,12 @@
+HOOD STRIKES NORTH 0.7.6 | FORMATION INK
+
+Apply over 0.7.5. Close Hex of Steel, copy the Hood-Strikes-North-Columbia
+folder into Mods, and accept replacement of the manifest and the one
+HSN.FieldCommand.dll. Keep HarmonyCore and the installed Field Orders DLL.
+Do not enable a duplicate full copy of the mod.
+
+Select a formation in the ordinary counter view. A continuous rule marks a
+steady link; three gold stitches mark a strained link; the broken rust mark
+means both linked brigades are strained. The enemy's marks still require
+both linked counters to be visible. These are shapes for existing states,
+not new combat rules. Maps, rosters, and the Dispatch Book are unchanged.
