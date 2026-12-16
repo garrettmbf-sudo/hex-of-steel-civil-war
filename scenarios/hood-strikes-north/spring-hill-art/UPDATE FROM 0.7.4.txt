@@ -1,0 +1,9 @@
+HOOD STRIKES NORTH 0.7.5 | SPRING HILL MAP
+
+Apply over the 0.7.4 Dispatch Book build. Close the game and copy the
+Hood-Strikes-North-Columbia folder into Mods. Accept replacement of the
+manifest and the Spring Hill tile graphics. There are no new maps or DLLs.
+
+The painted field textures, trees and hachures are illustrative and do not
+add terrain, obstacle, or line-of-sight rules. The existing roads, rail,
+creek, objective and markers are unchanged. Columbia is not updated.
