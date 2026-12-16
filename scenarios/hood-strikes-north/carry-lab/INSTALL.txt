@@ -1,0 +1,10 @@
+HOOD STRIKES NORTH | REILLY CARRY LAB
+Add-on to the installed Hood Strikes North 0.7.1 Field Edition. Do not use this with 0.7 or an older version.
+
+Close Hex of Steel. Copy the Hood-Strikes-North-Columbia folder from this ZIP into the same MODS folder as 0.7.1. This adds two maps and HSN.CarryLab.dll without replacing any files. If installation asks to replace a file on a first install of the lab, cancel and check the destination. Leave HarmonyCore and Hood Strikes North enabled.
+
+Start HSN Carry Lab - 1 Columbia (Union). This disposable map ends after one round whether the Union wins or loses. Reilly should open at 4 HP / 0 ammo. Do not resupply him in this check. After the result, click through to HSN Carry Lab - 2 Spring Hill. Reilly should be the one existing counter at (15,27), one hex east of Cox, at the same strength and ammo he had when leaving Columbia. If lost, his opening hex should be empty. Starting Spring Hill directly keeps its original garrison.
+
+Neither regular battle nor the Confederate starts is changed. The test does not carry treasury, wagons, other formations or depot balances. It does not include Franklin. To uninstall, remove only HSN.CarryLab.dll and the two HSN Carry Lab .sav files. Do not reuse a lab-scenario save without the lab installed.
+
+Native SDK fixtures and compiled save fields were checked. The Steam result button, the actual scene change, and in-client save/reload have not been tested.
