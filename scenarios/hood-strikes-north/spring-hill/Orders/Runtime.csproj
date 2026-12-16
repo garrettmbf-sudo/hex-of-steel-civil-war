@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
+<TargetFramework>netstandard2.1</TargetFramework><LangVersion>latest</LangVersion><AssemblyName>HSN.SpringHill.FieldOrders</AssemblyName>
+</PropertyGroup><ItemGroup>
+<Reference Include="Assembly-CSharp" HintPath="$(HosSdkReferences)/Assembly-CSharp.dll" Private="false"/>
+<Reference Include="0Harmony" HintPath="$(HosSdkReferences)/0Harmony.dll" Private="false"/>
+<Reference Include="PhotonUnityNetworking" HintPath="$(HosSdkReferences)/PhotonUnityNetworking.dll" Private="false"/>
+<Reference Include="UnityEngine.CoreModule" HintPath="$(HosSdkReferences)/UnityEngine.CoreModule.dll" Private="false"/>
+<Reference Include="UnityEngine.UIModule" HintPath="$(HosSdkReferences)/UnityEngine.UIModule.dll" Private="false"/>
+<Reference Include="UnityEngine.UI" HintPath="$(HosSdkReferences)/UnityEngine.UI.dll" Private="false"/>
+<Reference Include="UnityEngine.TextRenderingModule" HintPath="$(HosSdkReferences)/UnityEngine.TextRenderingModule.dll" Private="false"/>
+</ItemGroup></Project>

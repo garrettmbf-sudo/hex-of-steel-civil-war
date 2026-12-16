@@ -1,5 +1,7 @@
 # Hood Strikes North · Field Command release slate
 
+**0.7 campaign candidate:** [Spring Hill: Keep the Pike Open](../../scenarios/hood-strikes-north/spring-hill/README.md) brings the Corps Clash battle-line rules to Spring Hill and preserves the two Columbia saves. The four starts are separate while carryover and Windows verification remain open.
+
 **Release gate: no Hood Strikes North battle should be marked Field Command complete without working battle lines.** Bring across the Clash of Corps rules, not the Chickamauga roster, artwork, supply parks, or DLLs as-is. This is the release checklist, not evidence that these features already run in Hood Strikes North.
 
 **Current candidate:** [Columbia 0.6 source, test evidence, and remaining gates](../../scenarios/hood-strikes-north/field-command/README.md). Both native starts now include the Clash line/pressure port. Reserve withdrawal and later battle activation remain open; Steam proof is still required.

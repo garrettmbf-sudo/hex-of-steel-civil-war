@@ -1,0 +1,46 @@
+HOOD STRIKES NORTH 0.7 CANDIDATE
+Columbia and Spring Hill | Hex of Iron for Hex of Steel 8.5.2 SDK
+
+Close the game. Back up and move the older Hood-Strikes-North-Columbia
+folder out of Mods; don't merge it with this one. Extract the single mod
+folder named Hood-Strikes-North-Columbia into Mods. Enable it and
+HarmonyCore (Workshop 3574617535). Leave other total conversions off for
+the first launch. Start fresh via Solo > Custom Scenarios.
+
+THE NEW STARTS
+  HSN - Spring Hill - Union
+  HSN - Spring Hill - Confederate
+  (Columbia's two Field Trial starts are still included.)
+
+SPRING HILL | NOVEMBER 29, 1864
+  Confederates move first. At the end of round 10 the holder of Columbia
+  Pike - South Approach wins. Town and wagon park don't decide the battle.
+  Select Bradley or Lane as Union, or Lowrey or Govan as Confederacy,
+  to see the opening brigade seams. Nearby counters elsewhere don't form
+  links merely for being friendly. Real adjacency, command and facing
+  matter. Damaging artillery can fray a link; two strained brigades can
+  buckle it. Pressure affects strain, not an instant hit-point penalty.
+  Use a battery near its friendly, reachable issue point. Reserve ammo
+  is finite; scout orders and ammunition use the same command points.
+  The Union wagon starts south of the road objective. Move it yourself
+  north to Toward Franklin (14,1), then use File wagon arrival. It does
+  not cost CP. This records an arrival in the current save, not a victory,
+  an automatic move, an AI convoy order, or an import into Franklin.
+  In the Union opening, Opdycke is on the pike farther north. Move him off
+  the road if you need passage. Don't mistake the rail for the wagon road.
+
+WHAT IS VERIFIED
+  SDK compile, serialized starts, identical Columbia saves and assets,
+  route topology, opening formation geometry, pressure and order rules.
+  Windows Steam rendering, save/reload and balance are not yet confirmed.
+  The starts are separate battles. Automatic Columbia -> Spring Hill ->
+  Franklin carryover and a Franklin playable stage are not in this ZIP.
+
+HISTORICAL REFERENCES
+  Spring Hill National Register narrative: https://npgallery.nps.gov/GetAsset/71330ca4-6710-41b8-ad9b-77d0e03f2925
+  Army reports: https://texashistory.unt.edu/ark:/67531/metapth142228/m1/180/
+  NPS battle summary: https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=tn035
+  The board preserves the principal relationships in those accounts; it
+  is a compact interpretation, not a registered survey or a claim about
+  precise brigade positions, house sites or side-road bends. The terrain
+  art is original. No commercial board art is in this package.

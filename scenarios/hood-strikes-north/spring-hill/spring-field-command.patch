@@ -1,0 +1,109 @@
+--- a/Port/HSN.FieldCommand.csproj
++++ b/Port/HSN.FieldCommand.csproj
+@@ -2,6 +2,7 @@
+   <PropertyGroup><TargetFramework>netstandard2.1</TargetFramework><LangVersion>latest</LangVersion><AssemblyName>HSN.FieldCommand</AssemblyName><DebugType>none</DebugType></PropertyGroup>
+   <ItemGroup>
+     <Reference Include="$(HosSdkReferences)/Assembly-CSharp.dll;$(HosSdkReferences)/0Harmony.dll;$(HosSdkReferences)/PhotonUnityNetworking.dll;$(HosSdkReferences)/UnityEngine.CoreModule.dll;$(HosSdkReferences)/Unity.TextMeshPro.dll;$(HosSdkReferences)/UnityEngine.UI.dll" Private="false" />
++    <EmbeddedResource Include="spring-order-of-battle.txt" LogicalName="GatesOfGeorgia.Field.SpringOrderOfBattle" />
+     <EmbeddedResource Include="hood-field-rules.txt" LogicalName="GatesOfGeorgia.Field.Rules" />
+     <EmbeddedResource Include="hood-order-of-battle.txt" LogicalName="GatesOfGeorgia.Field.OrderOfBattle" />
+   </ItemGroup>
+--- a/Port/Runtime/Board.cs
++++ b/Port/Runtime/Board.cs
+@@ -18,7 +18,8 @@
+ 	public static FieldRules Rules;
+     internal static int CommandReach=4;
+ 
+-	public static OrderOfBattle Roster;
++	public static OrderOfBattle ColumbiaRoster, SpringRoster;
++    public static OrderOfBattle Roster { get { var m=GameData.Instance?.map; return m!=null&&HoodScope.IsSpring(m.ScenarioName,m.SizeX,m.SizeY)?SpringRoster:ColumbiaRoster; } }
+ 
+ 	public static string[] FortifiedMarkers = new string[0];
+ 
+--- a/Port/Runtime/GatesFieldMod.cs
++++ b/Port/Runtime/GatesFieldMod.cs
+@@ -71,7 +71,8 @@
+ 			FieldSettings fieldSettings = new FieldSettings(fieldRules);
+ 			Board.Rules = fieldRules;
+ 			Board.CommandReach=fieldSettings.CommandRules.Reach;
+-			Board.Roster = orderOfBattle;
++			Board.ColumbiaRoster = orderOfBattle;
++            using (TextReader spring = Open(text, "spring-order-of-battle.txt", "GatesOfGeorgia.Field.SpringOrderOfBattle")) Board.SpringRoster = new OrderOfBattle(spring);
+ 			Board.FortifiedMarkers = fieldSettings.FortifiedMarkers;
+ 			if (!ModStore.Bind())
+ 			{
+@@ -200,7 +201,7 @@
+ 			facing = null;
+ 		}
+ 		Board.Rules = null;
+-		Board.Roster = null;
++		Board.ColumbiaRoster = Board.SpringRoster = null;
+ 		Board.FortifiedMarkers = new string[0];
+ 		Board.Forget();
+ 		ModStore.Forget();
+--- a/Port/Runtime/HoodScope.cs
++++ b/Port/Runtime/HoodScope.cs
+@@ -1,11 +1,12 @@
+ namespace GatesOfGeorgia.Field;
+ public static class HoodScope {
+  public static bool Supports(string title,int w,int h) =>
+-  w==46 && h==33 && (title=="HSN - Columbia Field Trial - Union" || title=="HSN - Columbia Field Trial - Confederate");
++  IsSpring(title,w,h) || w==46 && h==33 && (title=="HSN - Columbia Field Trial - Union" || title=="HSN - Columbia Field Trial - Confederate");
++ public static bool IsSpring(string title,int w,int h)=>w==34 && h==30 && (title=="HSN - Spring Hill - Union" || title=="HSN - Spring Hill - Confederate");
+  public static string LineGroup(Formation f) {
+   if(f==null||f.Role!=FieldRole.Division)return null;
+   // These are composite/attached counters, not brigades in one fictitious division.
+-  if(f.Key=="cheatham"||f.Key=="stewart"||f.Key=="ruger")return f.Key;
++  if(f.Key=="cheatham"||f.Key=="stewart"||f.Key=="ruger"||f.Key=="bate"||f.Key=="brown")return f.Key;
+   return f.Parent;
+  }
+  public static string Park(string side)=>side=="HSN Union"?"Union wagon park":side=="HSN Confederacy"?"Lee’s issue point":null;
+--- a/Port/Runtime/LinePressureMod.cs
++++ b/Port/Runtime/LinePressureMod.cs
+@@ -35,7 +35,7 @@
+     harmony.Patch(bar,prefix:Hook(nameof(BeforeBar)));
+     harmony.Patch(Need(marks,"Report",typeof(string),typeof(Unit),typeof(Formation)),postfix:Hook(nameof(AfterReport)));
+     harmony.Patch(Need(typeof(UIManager),"Update",typeof(void)),postfix:Hook(nameof(EnemyMarks)));
+-    Debug.Log("[HSN Line Pressure] Hooks registered for the two Columbia starts.");
++    Debug.Log("[HSN Line Pressure] Hooks registered for Columbia and Spring Hill.");
+    }catch(Exception e){Stop();Debug.LogWarning("[HSN Line Pressure] not registered: "+e.Message);}
+   }
+   public void Stop(){harmony?.UnpatchAll(Owner);harmony=null;ClearInk();complaints=0;}
+--- a/Port/Runtime/Wagon.cs
++++ b/Port/Runtime/Wagon.cs
+@@ -9,7 +9,7 @@
+ 		{
+ 			return false;
+ 		}
+-		string park=HoodScope.Park(u.Country); if (park==null) return false;
++		string park=HoodScope.IsSpring(m.ScenarioName,m.SizeX,m.SizeY)&&u.Country=="HSN Confederacy"?"Cheatham’s issue point":HoodScope.Park(u.Country); if (park==null) return false;
+ 		return Delivery.Route(tile.PosX, tile.PosY, m.SizeX, m.SizeY, delegate(int x, int y)
+ 		{
+ 			Tile tile2 = m.TilesTable[x, y];
+--- /dev/null
++++ b/Port/spring-order-of-battle.txt
+@@ -0,0 +1,24 @@
++# Branches of command at the scenario start, not a claim about exact placement.
++HSN Union|schofield|-|army
++HSN Union|cox|schofield|corps
++HSN Union|stanley|schofield|corps
++HSN Union|wagner|stanley|corps
++HSN Union|opdycke|wagner|division
++HSN Union|lane|wagner|division
++HSN Union|bradley|wagner|division
++HSN Union|reilly|cox|division
++HSN Union|casement|cox|division
++HSN Union|spring-battery|wagner|artillery
++HSN Union|wilson|schofield|cavalry
++HSN Union|union-engr|schofield|engineer
++HSN Confederacy|hood|-|army
++HSN Confederacy|spring-cheatham|hood|corps
++HSN Confederacy|cleburne|spring-cheatham|corps
++HSN Confederacy|lowrey|cleburne|division
++HSN Confederacy|govan|cleburne|division
++HSN Confederacy|granbury|cleburne|division
++HSN Confederacy|bate|spring-cheatham|division
++HSN Confederacy|brown|spring-cheatham|division
++HSN Confederacy|forrest|hood|cavalry
++HSN Confederacy|spring-cs-battery|spring-cheatham|artillery
++HSN Confederacy|cs-engr|hood|engineer
