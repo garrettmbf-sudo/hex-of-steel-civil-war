@@ -1,0 +1,8 @@
+Both starts preserve Atlas terrain, objective, bridges, counter art,
+stats and Field Orders. Reilly and Johnson each moved one hex so each
+army opens with a live formation seam to inspect: Reilly -> 25,26;
+Johnson -> 23,28. Union starts facing south, Confederates north.
+These are representative scenario placements, not historical claims.
+
+Rules derive from the user's Clash of Corps Preview 2 field command
+and the Battle Line Pressure add-on. See the GitHub Field Command slate.

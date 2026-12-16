@@ -1,0 +1,278 @@
+[
+  {
+    "title": "HSN - Columbia Field Trial - Confederate",
+    "units": [
+      {
+        "key": "schofield",
+        "name": "John M. Schofield",
+        "side": "Union",
+        "x": 38,
+        "y": 4
+      },
+      {
+        "key": "cox",
+        "name": "Jacob D. Cox",
+        "side": "Union",
+        "x": 31,
+        "y": 24
+      },
+      {
+        "key": "reilly",
+        "name": "Reilly\u2019s Brigade",
+        "side": "Union",
+        "x": 25,
+        "y": 26
+      },
+      {
+        "key": "henderson",
+        "name": "Henderson\u2019s Brigade",
+        "side": "Union",
+        "x": 26,
+        "y": 26
+      },
+      {
+        "key": "casement",
+        "name": "Casement\u2019s Brigade",
+        "side": "Union",
+        "x": 30,
+        "y": 26
+      },
+      {
+        "key": "cockerill",
+        "name": "Cockerill\u2019s Battery D, 1st Ohio",
+        "side": "Union",
+        "x": 26,
+        "y": 24
+      },
+      {
+        "key": "ruger",
+        "name": "Ruger\u2019s Detachment",
+        "side": "Union",
+        "x": 21,
+        "y": 5
+      },
+      {
+        "key": "wilson",
+        "name": "Wilson\u2019s Cavalry Detachment",
+        "side": "Union",
+        "x": 41,
+        "y": 11
+      },
+      {
+        "key": "union-engr",
+        "name": "Federal Pioneers",
+        "side": "Union",
+        "x": 35,
+        "y": 18
+      },
+      {
+        "key": "hood",
+        "name": "John Bell Hood",
+        "side": "Confederate",
+        "x": 30,
+        "y": 30
+      },
+      {
+        "key": "lee",
+        "name": "Stephen D. Lee",
+        "side": "Confederate",
+        "x": 21,
+        "y": 30
+      },
+      {
+        "key": "stevenson",
+        "name": "Stevenson\u2019s Detachment",
+        "side": "Confederate",
+        "x": 22,
+        "y": 28
+      },
+      {
+        "key": "johnson",
+        "name": "Johnson\u2019s Detachment",
+        "side": "Confederate",
+        "x": 23,
+        "y": 28
+      },
+      {
+        "key": "clayton",
+        "name": "Clayton\u2019s Detachment",
+        "side": "Confederate",
+        "x": 27,
+        "y": 29
+      },
+      {
+        "key": "lee-guns",
+        "name": "Lee\u2019s Reserve Battery",
+        "side": "Confederate",
+        "x": 24,
+        "y": 30
+      },
+      {
+        "key": "cheatham",
+        "name": "Cheatham\u2019s Advance",
+        "side": "Confederate",
+        "x": 36,
+        "y": 29
+      },
+      {
+        "key": "stewart",
+        "name": "Stewart\u2019s Advance",
+        "side": "Confederate",
+        "x": 39,
+        "y": 29
+      },
+      {
+        "key": "forrest",
+        "name": "Forrest\u2019s Cavalry Detachment",
+        "side": "Confederate",
+        "x": 43,
+        "y": 23
+      },
+      {
+        "key": "cs-engr",
+        "name": "Confederate Pioneers",
+        "side": "Confederate",
+        "x": 34,
+        "y": 25
+      }
+    ]
+  },
+  {
+    "title": "HSN - Columbia Field Trial - Union",
+    "units": [
+      {
+        "key": "schofield",
+        "name": "John M. Schofield",
+        "side": "Union",
+        "x": 38,
+        "y": 4
+      },
+      {
+        "key": "cox",
+        "name": "Jacob D. Cox",
+        "side": "Union",
+        "x": 31,
+        "y": 24
+      },
+      {
+        "key": "reilly",
+        "name": "Reilly\u2019s Brigade",
+        "side": "Union",
+        "x": 25,
+        "y": 26
+      },
+      {
+        "key": "henderson",
+        "name": "Henderson\u2019s Brigade",
+        "side": "Union",
+        "x": 26,
+        "y": 26
+      },
+      {
+        "key": "casement",
+        "name": "Casement\u2019s Brigade",
+        "side": "Union",
+        "x": 30,
+        "y": 26
+      },
+      {
+        "key": "cockerill",
+        "name": "Cockerill\u2019s Battery D, 1st Ohio",
+        "side": "Union",
+        "x": 26,
+        "y": 24
+      },
+      {
+        "key": "ruger",
+        "name": "Ruger\u2019s Detachment",
+        "side": "Union",
+        "x": 21,
+        "y": 5
+      },
+      {
+        "key": "wilson",
+        "name": "Wilson\u2019s Cavalry Detachment",
+        "side": "Union",
+        "x": 41,
+        "y": 11
+      },
+      {
+        "key": "union-engr",
+        "name": "Federal Pioneers",
+        "side": "Union",
+        "x": 35,
+        "y": 18
+      },
+      {
+        "key": "hood",
+        "name": "John Bell Hood",
+        "side": "Confederate",
+        "x": 30,
+        "y": 30
+      },
+      {
+        "key": "lee",
+        "name": "Stephen D. Lee",
+        "side": "Confederate",
+        "x": 21,
+        "y": 30
+      },
+      {
+        "key": "stevenson",
+        "name": "Stevenson\u2019s Detachment",
+        "side": "Confederate",
+        "x": 22,
+        "y": 28
+      },
+      {
+        "key": "johnson",
+        "name": "Johnson\u2019s Detachment",
+        "side": "Confederate",
+        "x": 23,
+        "y": 28
+      },
+      {
+        "key": "clayton",
+        "name": "Clayton\u2019s Detachment",
+        "side": "Confederate",
+        "x": 27,
+        "y": 29
+      },
+      {
+        "key": "lee-guns",
+        "name": "Lee\u2019s Reserve Battery",
+        "side": "Confederate",
+        "x": 24,
+        "y": 30
+      },
+      {
+        "key": "cheatham",
+        "name": "Cheatham\u2019s Advance",
+        "side": "Confederate",
+        "x": 36,
+        "y": 29
+      },
+      {
+        "key": "stewart",
+        "name": "Stewart\u2019s Advance",
+        "side": "Confederate",
+        "x": 39,
+        "y": 29
+      },
+      {
+        "key": "forrest",
+        "name": "Forrest\u2019s Cavalry Detachment",
+        "side": "Confederate",
+        "x": 43,
+        "y": 23
+      },
+      {
+        "key": "cs-engr",
+        "name": "Confederate Pioneers",
+        "side": "Confederate",
+        "x": 34,
+        "y": 25
+      }
+    ]
+  }
+]

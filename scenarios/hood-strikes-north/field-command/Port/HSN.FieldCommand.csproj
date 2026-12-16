@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.1</TargetFramework><LangVersion>latest</LangVersion><AssemblyName>HSN.FieldCommand</AssemblyName><DebugType>none</DebugType></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(HosSdkReferences)/Assembly-CSharp.dll;$(HosSdkReferences)/0Harmony.dll;$(HosSdkReferences)/PhotonUnityNetworking.dll;$(HosSdkReferences)/UnityEngine.CoreModule.dll;$(HosSdkReferences)/Unity.TextMeshPro.dll;$(HosSdkReferences)/UnityEngine.UI.dll" Private="false" />
+    <EmbeddedResource Include="hood-field-rules.txt" LogicalName="GatesOfGeorgia.Field.Rules" />
+    <EmbeddedResource Include="hood-order-of-battle.txt" LogicalName="GatesOfGeorgia.Field.OrderOfBattle" />
+  </ItemGroup>
+</Project>

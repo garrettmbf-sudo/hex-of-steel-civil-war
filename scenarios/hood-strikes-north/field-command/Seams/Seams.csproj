@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup><ItemGroup>
+<Reference Include="Assembly-CSharp" HintPath="$(HosSdkReferences)/Assembly-CSharp.dll"/>
+<Reference Include="UnityEngine.CoreModule" HintPath="$(HosSdkReferences)/UnityEngine.CoreModule.dll"/>
+<Reference Include="PhotonUnityNetworking" HintPath="$(HosSdkReferences)/PhotonUnityNetworking.dll"/>
+<Reference Include="0Harmony" HintPath="$(HosSdkReferences)/0Harmony.dll"/>
+<Reference Include="HSN.FieldCommand" HintPath="../Port/bin/Release/netstandard2.1/HSN.FieldCommand.dll"/>
+</ItemGroup></Project>

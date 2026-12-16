@@ -1,0 +1,20 @@
+# Columbia Atlas 0.5's 19 existing counters. Roles are mod behavior, not rank.
+HSN Union|schofield|-|army
+HSN Union|cox|schofield|corps
+HSN Union|reilly|cox|division
+HSN Union|henderson|cox|division
+HSN Union|casement|cox|division
+HSN Union|cockerill|cox|artillery
+HSN Union|ruger|schofield|division
+HSN Union|wilson|schofield|cavalry
+HSN Union|union-engr|schofield|engineer
+HSN Confederacy|hood|-|army
+HSN Confederacy|lee|hood|corps
+HSN Confederacy|stevenson|lee|division
+HSN Confederacy|johnson|lee|division
+HSN Confederacy|clayton|lee|division
+HSN Confederacy|lee-guns|lee|artillery
+HSN Confederacy|cheatham|hood|division
+HSN Confederacy|stewart|hood|division
+HSN Confederacy|forrest|hood|cavalry
+HSN Confederacy|cs-engr|hood|engineer

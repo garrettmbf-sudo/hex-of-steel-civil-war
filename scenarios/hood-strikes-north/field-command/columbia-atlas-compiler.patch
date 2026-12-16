@@ -1,0 +1,21 @@
+--- a/Compiler/Program.cs
++++ b/Compiler/Program.cs
+@@ -83,8 +83,8 @@
+     foreach(var field in new[]{"NextMap","NextMap2","NextMapDefeat","NextMap2Defeat"})Set(map,field,"");
+     string obj=J(stage,"objective");
+     Set(map,"ScenarioDescription",human==gray?
+-        "COLUMBIA, TENNESSEE | ARMY OF TENNESSEE\n\nTake Franklin Pike - North Road by the end of round 12. Columbia is not the objective. Lee can keep Cox occupied at the south-bank works, but you'll need troops across the Duck. The railroad bridge is northwest; the wagon bridge is east of town. Davis Ford is off this board.\n\nWith Field Orders enabled, send Forrest to scout a crossing or keep the point for reserve ammunition.":
+-        "COLUMBIA, TENNESSEE | ARMY OF THE OHIO\n\nHold Franklin Pike - North Road through the end of round 12. Hold the works while they buy you time, then fall back before the pike is cut. Ruger covers the railroad bridge; leave a reserve that can reach the east road bridge. The wagon park stands on the pike.\n\nWith Field Orders enabled, Wilson can scout a crossing, but scouting and emergency ammunition draw on the same command points.");
++        "COLUMBIA, TENNESSEE | ARMY OF TENNESSEE\n\nTake Franklin Pike - North Road by the end of round 12. Columbia is not the objective. Lee can keep Cox occupied at the south-bank works, but you'll need troops across the Duck. The railroad bridge is northwest; the wagon bridge is east of town. Davis Ford is off this board.\n\nField Command: select Stevenson or Johnson to inspect their starting line. Turn one away or leave a gap and the link breaks.\n\nWith Field Orders enabled, send Forrest to scout a crossing or keep the point for reserve ammunition.":
++        "COLUMBIA, TENNESSEE | ARMY OF THE OHIO\n\nHold Franklin Pike - North Road through the end of round 12. Hold the works while they buy you time, then fall back before the pike is cut. Ruger covers the railroad bridge; leave a reserve that can reach the east road bridge. The wagon park stands on the pike.\n\nField Command: select Reilly or Henderson to inspect their starting line. Watch the seam if both brigades are worn.\n\nWith Field Orders enabled, Wilson can scout a crossing, but scouting and emergency ammunition draw on the same command points.");
+     Set(map,"ScenarioVictoryText",human==gray?"The Army of Tennessee cut the north road.":"The Army of the Ohio kept its road north.");
+     Set(map,"ScenarioDefeatText",human==gray?"The Army of the Ohio kept its road north.":"The Army of Tennessee cut the north road.");
+     Set(map,"NumberOfTurnsToWin",turns);Set(map,"NumberOfDaysThatGoesByPerTurn",0);
+@@ -176,6 +176,7 @@
+         Set(unit,"CurrHP",Get(unit,"MaxHP"));Set(unit,"CurrMP",Get(unit,"MaxMP"));Set(unit,"CurrAmmo",Get(unit,"MaxAmmo"));
+         Set(unit,"CurrAutonomy",Get(unit,"MaxAutonomy"));Set(unit,"ActionPoints",2);Set(unit,"Morale",100);
+         Set(unit,"IsCoreUnit",false);
++        Set(unit,"FacingRotation",country==blue?"SOUTH":"NORTH");
+         int x=N(r,"x"),y=N(r,"y");
+         var pos=grid.GetValue(x,y);
+         Require(pos!=null&&used.Add((x,y))&&(string)Get(pos,"Type")!="River"&&!Flag(pos,"Bridge")&&!Flag(pos,"IsVictoryPoint"),"Invalid starting hex: "+key);
