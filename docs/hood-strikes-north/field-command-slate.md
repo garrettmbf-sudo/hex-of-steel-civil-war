@@ -2,6 +2,8 @@
 
 **Release gate: no Hood Strikes North battle should be marked Field Command complete without working battle lines.** Bring across the Clash of Corps rules, not the Chickamauga roster, artwork, supply parks, or DLLs as-is. This is the release checklist, not evidence that these features already run in Hood Strikes North.
 
+**Current candidate:** [Columbia 0.6 source, test evidence, and remaining gates](../../scenarios/hood-strikes-north/field-command/README.md). Both native starts now include the Clash line/pressure port. Reserve withdrawal and later battle activation remain open; Steam proof is still required.
+
 ## Required slate
 
 | System | What the player gets | Gate in a Hood battle |
