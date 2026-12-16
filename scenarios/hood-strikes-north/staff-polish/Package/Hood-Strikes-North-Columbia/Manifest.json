@@ -1,0 +1,8 @@
+{
+  "modName": "Hood Strikes North: Field Edition",
+  "modVersion": "0.7.3",
+  "supportedGameVersion": "8.5.2+",
+  "modAuthor": "Hex of Iron",
+  "dependencies": "None",
+  "modDescription": "Columbia and Spring Hill. Clearer opening briefings and live replacement quotes in the Field Orders desk. Enable HarmonyCore."
+}

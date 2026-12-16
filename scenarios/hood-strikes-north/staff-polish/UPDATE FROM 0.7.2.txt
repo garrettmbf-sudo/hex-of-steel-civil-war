@@ -1,0 +1,21 @@
+HOOD STRIKES NORTH | 0.7.3 FIELD DESK UPDATE
+
+Use this only on the complete 0.7.2 Field Edition. Close Hex of Steel.
+Copy the Hood-Strikes-North-Columbia folder from this ZIP into Mods and accept
+replacement of the manifest, four scenario files, and HSN.FieldOrders.dll.
+No files need to be deleted. Keep HarmonyCore enabled. Start a fresh scenario
+to see the new briefing; keep the optional carryover lab separate.
+
+FIELD DESK
+Click Field Orders in the upper right. Select a friendly ground counter.
+The replacement line previews what ordinary HP resupply will restore and
+what it will cost. It is not a second button or another pool. Never spend CP
+to replace manpower. Use the normal HP resupply button to make the purchase.
+Ammunition orders use CP and stock from a local issue point, not manpower.
+
+AT A GLANCE
+Columbia: Franklin Pike – North Road, end of round 12.
+Spring Hill: South Approach on Columbia Pike, end of round 10.
+The wheel is supply, the diamond scores, and the arrow is the optional relay.
+Battle lines: Reilly–Henderson or Stevenson–Johnson at Columbia;
+Bradley–Lane or Lowrey–Govan at Spring Hill.
